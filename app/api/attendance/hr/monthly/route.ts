@@ -44,7 +44,7 @@ export async function GET(request: NextRequest) {
         select: {
           employeeUserId: true,
           employee: { select: { fullName: true, employeeProfile: { select: { personnelCode: true, employmentStatus: true } } } },
-          requiredMinutes: true, workedMinutes: true, holidayWorkMinutes: true, approvedLeaveMinutes: true,
+          requiredMinutes: true, workedMinutes: true, holidayWorkMinutes: true, holidayOvertimeMinutes: true, nightWorkMinutes: true, approvedLeaveMinutes: true,
           overtimeMinutes: true, uncoveredMinutes: true, unresolvedCount: true,
           calculationVersion: true, calculatedAt: true,
         },

@@ -2917,6 +2917,8 @@ model MonthlyWorkSummary {
   requiredMinutes      Int                     @default(0)
   workedMinutes        Int                     @default(0)
   holidayWorkMinutes Int @default(0)
+  holidayOvertimeMinutes Int @default(0)
+  nightWorkMinutes Int @default(0)
   approvedLeaveMinutes Int                     @default(0)
   overtimeMinutes      Int                     @default(0)
   uncoveredMinutes     Int                     @default(0)

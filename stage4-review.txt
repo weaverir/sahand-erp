@@ -1,0 +1,1177 @@
+﻿SAHAND ERP - STAGE 4 REVIEW
+
+========== modules/attendance/monthly-period-lock-policy.ts ==========
+
+/** Pure policy for guarding changes that affect persisted monthly payroll inputs.
+ * This is deliberately independent of Prisma and authorization. The caller must
+ * acquire the matching period row lock in its write transaction BEFORE using it.
+ */
+import { getJalaliMonthBounds } from "./jalali-monthly-period";
+import type { MonthlyPeriodState } from "./monthly-work-save-policy";
+
+export type PeriodLockState = MonthlyPeriodState | null;
+
+export class ClosedMonthlyPeriodError extends Error {
+  readonly statusCode = 409;
+  constructor() {
+    super("دوره حضور و غیاب بسته شده است و تغییر اطلاعات مؤثر بر آن مجاز نیست.");
+    this.name = "ClosedMonthlyPeriodError";
+  }
+}
+
+export function assertMonthlyPeriodWritable(status: PeriodLockState): void {
+  if (status === "CLOSED") throw new ClosedMonthlyPeriodError();
+}
+
+/** Half-open UTC interval overlap; adjacent intervals are not overlapping. */
+export function overlapsMonthlyPeriod(
+  changeStart: Date,
+  changeEnd: Date,
+  periodStart: Date,
+  periodEnd: Date,
+): boolean {
+  const values = [changeStart, changeEnd, periodStart, periodEnd].map((d) => d.getTime());
+  if (values.some((n) => !Number.isFinite(n))) throw new Error("Invalid interval date");
+  if (values[0] >= values[1] || values[2] >= values[3]) throw new Error("Invalid interval bounds");
+  return values[0] < values[3] && values[2] < values[1];
+}
+
+/** Used by callers that already know the Jalali year/month of the affected date. */
+export function periodContainsInstant(year: number, month: number, at: Date): boolean {
+  const { startsAt, endsAt } = getJalaliMonthBounds(year, month);
+  const value = at.getTime();
+  if (!Number.isFinite(value)) throw new Error("Invalid instant");
+  return value >= startsAt.getTime() && value < endsAt.getTime();
+}
+
+========== modules/attendance/monthly-period-write-guard.ts ==========
+
+import "server-only";
+
+import type { Prisma } from "@/generated/prisma/client";
+import {
+  assertMonthlyPeriodWritable,
+  overlapsMonthlyPeriod,
+} from "./monthly-period-lock-policy";
+
+/**
+ * Call inside the SAME transaction as the protected write.
+ * Locks existing overlapping monthly period rows until commit, so a close
+ * transaction using the same row locks cannot overtake this write.
+ *
+ * This does not create missing periods and is not a substitute for protecting
+ * all other write paths before enabling period closing.
+ */
+export async function assertAttendanceIntervalWritable(
+  tx: Prisma.TransactionClient,
+  startsAt: Date,
+  endsAt: Date,
+): Promise<void> {
+  if (!Number.isFinite(startsAt.getTime()) ||
+      !Number.isFinite(endsAt.getTime()) ||
+      startsAt >= endsAt) {
+    throw new Error("Invalid attendance interval");
+  }
+
+  const periods = await tx.$queryRaw<
+    Array<{ id: string; status: string; startsAt: Date; endsAt: Date }>
+  >`
+    SELECT "id", "status", "startsAt", "endsAt"
+    FROM "AttendanceMonthlyPeriod"
+    WHERE "startsAt" < ${endsAt}
+      AND "endsAt" > ${startsAt}
+    ORDER BY "startsAt", "id"
+    FOR UPDATE
+  `;
+
+  for (const period of periods) {
+    if (overlapsMonthlyPeriod(startsAt, endsAt, period.startsAt, period.endsAt)) {
+      assertMonthlyPeriodWritable(period.status as Parameters<typeof assertMonthlyPeriodWritable>[0]);
+    }
+  }
+}
+
+========== app/api/attendance/hr/monthly/route.ts ==========
+
+import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "@/libs/prisma";
+import { authorizeGlobalRequest } from "@/modules/auth/auth.middleware";
+
+const headers = { "Cache-Control": "no-store" };
+const fail = (error: string, status: number) => NextResponse.json({ error }, { status, headers });
+
+/** Read-only view of persisted monthly calculations. Never creates or finalizes payroll data. */
+export async function GET(request: NextRequest) {
+  try {
+    await authorizeGlobalRequest(request, "attendance.attendance.view");
+  } catch {
+    return fail("مجوز مشاهده گزارش حضور و غیاب را ندارید.", 403);
+  }
+
+  const params = request.nextUrl.searchParams;
+  const rawYear = params.get("year") ?? "";
+  const rawMonth = params.get("month") ?? "";
+  const rawPage = params.get("page") ?? "1";
+  if (!/^14\d{2}$/.test(rawYear) || !/^(?:[1-9]|1[0-2])$/.test(rawMonth) || !/^[1-9]\d{0,3}$/.test(rawPage)) {
+    return fail("سال، ماه یا شماره صفحه نامعتبر است.", 400);
+  }
+  const year = Number(rawYear);
+  const month = Number(rawMonth);
+  const page = Number(rawPage);
+  const pageSize = 20;
+
+  try {
+    const period = await prisma.attendanceMonthlyPeriod.findUnique({
+      where: { jalaliYear_jalaliMonth: { jalaliYear: year, jalaliMonth: month } },
+      select: { id: true, status: true, revision: true, calculatedAt: true, closedAt: true },
+    });
+    if (!period) {
+      return NextResponse.json({ period: null, rows: [], pagination: { page, pageSize, total: 0, pages: 0 }, note: "برای این ماه هنوز دوره محاسباتی ثبت نشده است." }, { headers });
+    }
+    const where = { periodId: period.id };
+    const [total, summaries] = await prisma.$transaction([
+      prisma.monthlyWorkSummary.count({ where }),
+      prisma.monthlyWorkSummary.findMany({
+        where,
+        orderBy: [{ employee: { fullName: "asc" } }, { employeeUserId: "asc" }],
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+        select: {
+          employeeUserId: true,
+          employee: { select: { fullName: true, employeeProfile: { select: { personnelCode: true, employmentStatus: true } } } },
+          requiredMinutes: true, workedMinutes: true, holidayWorkMinutes: true, approvedLeaveMinutes: true,
+          overtimeMinutes: true, uncoveredMinutes: true, unresolvedCount: true,
+          calculationVersion: true, calculatedAt: true,
+        },
+      }),
+    ]);
+    return NextResponse.json({
+      period: { status: period.status, revision: period.revision, calculatedAt: period.calculatedAt, closedAt: period.closedAt },
+      rows: summaries.map(({ employee, ...summary }) => ({
+        ...summary, fullName: employee.fullName,
+        personnelCode: employee.employeeProfile?.personnelCode ?? null,
+        employmentStatus: employee.employeeProfile?.employmentStatus ?? null,
+      })),
+      pagination: { page, pageSize, total, pages: Math.ceil(total / pageSize) },
+      note: period.status === "CLOSED" ? "دوره بسته شده است؛ مقادیر ثبت‌شده را با نسخه دوره کنترل کنید." : "دوره هنوز بسته نشده است؛ ارقام صرفاً گزارش محاسبات ذخیره‌شده هستند و نهایی نیستند.",
+    }, { headers });
+  } catch (error) {
+    console.error("attendance/hr/monthly GET", error);
+    return fail("دریافت گزارش ماهانه امکان‌پذیر نشد.", 500);
+  }
+}
+
+========== app/api/attendance/hr/corrections/[id]/review/route.ts ==========
+
+import { NextRequest, NextResponse } from "next/server";
+import { Prisma } from "@/generated/prisma/client";
+import { prisma } from "@/libs/prisma";
+import { assertSameOriginRequest, authorizeGlobalRequest } from "@/modules/auth/auth.middleware";
+import { validateCorrectionReview, applyApprovedCorrections, type CorrectionRequest } from "@/modules/attendance/attendance-correction-policy";
+import { evaluateHrAttendanceEditWindow } from "@/modules/attendance/attendance-hr-edit-window";
+import { calculateAttendance } from "@/modules/attendance/attendance-calculator";
+import { assertAttendanceIntervalWritable } from "@/modules/attendance/monthly-period-write-guard";
+import { ClosedMonthlyPeriodError } from "@/modules/attendance/monthly-period-lock-policy";
+import { getTehranWorkDateBounds } from "@/modules/attendance/tehran-work-date-bounds";
+
+type Context = { params: Promise<{ id: string }> };
+class ReviewFailure extends Error {
+  constructor(message: string, readonly statusCode: number) { super(message); }
+}
+const fail = (message: string, code = 409): never => { throw new ReviewFailure(message, code); };
+
+/** HR decision: serializes concurrent reviews; never edits raw AttendanceEvent rows. */
+export async function POST(request: NextRequest, context: Context) {
+  try {
+    assertSameOriginRequest(request);
+    const auth = await authorizeGlobalRequest(request, "attendance.attendance.update");
+    const reviewerId = auth.user.id;
+    const reviewer = await prisma.user.findUnique({
+      where: { id: reviewerId },
+      select: {
+        isActive: true, isSystem: true,
+        roles: { where: { isActive: true }, select: { role: { select: { key: true } } } },
+        employeeAssignments: {
+          where: { status: "ACTIVE" },
+          select: { roles: { where: { isActive: true }, select: { role: { select: { key: true } } } } },
+        },
+      },
+    });
+    const globalRoles = reviewer?.roles.map((r) => r.role.key) ?? [];
+    const assignmentRoles = reviewer?.employeeAssignments.flatMap((a) => a.roles.map((r) => r.role.key)) ?? [];
+    if (!reviewer?.isActive || reviewer.isSystem || globalRoles.includes("system_admin") ||
+        ![...globalRoles, ...assignmentRoles].includes("hr_manager")) {
+      return NextResponse.json({ error: "این اقدام فقط برای مدیر منابع انسانی مجاز است." }, { status: 403 });
+    }
+
+    const { id } = await context.params;
+    if (!id || id.length > 128) return NextResponse.json({ error: "شناسه نامعتبر است." }, { status: 400 });
+    if (Number(request.headers.get("content-length") ?? 0) > 4096) return NextResponse.json({ error: "حجم درخواست زیاد است." }, { status: 413 });
+    let body: unknown;
+    try { body = await request.json(); } catch { return NextResponse.json({ error: "JSON نامعتبر است." }, { status: 400 }); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ error: "بدنه درخواست نامعتبر است." }, { status: 400 });
+    const input = body as Record<string, unknown>;
+    if ((input.decision !== "APPROVED" && input.decision !== "REJECTED") ||
+        typeof input.comment !== "string" || input.comment.trim().length < 5 || input.comment.length > 2000) {
+      return NextResponse.json({ error: "تصمیم و توضیح معتبر لازم است." }, { status: 400 });
+    }
+    const decision = input.decision;
+    const comment = input.comment.trim();
+
+    const result = await prisma.$transaction(async (tx) => {
+      // Lock the request first, then its parent record; serialize competing decisions.
+      await tx.$queryRaw`SELECT id FROM "AttendanceAdjustment" WHERE id = ${id} FOR UPDATE`;
+      const adjustment = await tx.attendanceAdjustment.findUnique({ where: { id } });
+      if (!adjustment) return fail("درخواست پیدا نشد.", 404);
+      await tx.$queryRaw`SELECT id FROM "AttendanceRecord" WHERE id = ${adjustment.attendanceRecordId} FOR UPDATE`;
+      const record = await tx.attendanceRecord.findUnique({
+        where: { id: adjustment.attendanceRecordId },
+        include: { employeeAssignment: { select: { userId: true } }, events: true,
+          adjustments: { orderBy: [{ reviewedAt: "asc" }, { id: "asc" }] } },
+      });
+      if (!record) return fail("رکورد حضور یافت نشد.", 404);
+      // Protect the Tehran work-date day. Lock period rows in this transaction
+      // before approving/rejecting the adjustment or changing calculated totals.
+      const { startsAt: dayStart, endsAt: dayEnd } =
+        getTehranWorkDateBounds(record.workDate);
+      await assertAttendanceIntervalWritable(tx, dayStart, dayEnd);
+      const window = evaluateHrAttendanceEditWindow({ workDate: record.workDate, payrollClosed: false });
+      const requestData: CorrectionRequest = {
+        id: adjustment.id, attendanceRecordId: adjustment.attendanceRecordId,
+        attendanceEventId: adjustment.attendanceEventId,
+        proposedEventType: adjustment.proposedEventType,
+        proposedOccurredAt: adjustment.proposedOccurredAt,
+        reason: adjustment.reason,
+        status: adjustment.status === "CANCELLED" ? "REJECTED" : adjustment.status,
+        requestedByUserId: adjustment.requestedByUserId,
+        reviewedByUserId: adjustment.reviewedByUserId,
+        reviewedAt: adjustment.reviewedAt, reviewerComment: adjustment.reviewerComment,
+      };
+      const verdict = validateCorrectionReview({ actor: "HR", reviewerUserId: reviewerId,
+        request: requestData, decision, comment, editWindowAllowed: window.allowed, payrollClosed: false });
+      if (!verdict.allowed) return fail(verdict.message);
+      if (decision === "REJECTED") {
+        return tx.attendanceAdjustment.update({ where: { id }, data: {
+          status: "REJECTED", reviewedByUserId: reviewerId, reviewedAt: new Date(), reviewerComment: comment,
+        }, select: { id: true, status: true, reviewedAt: true, reviewerComment: true } });
+      }
+      const approved: CorrectionRequest[] = [...record.adjustments.filter((a) => a.status === "APPROVED"), adjustment].map((a) => ({
+        id: a.id, attendanceRecordId: a.attendanceRecordId, attendanceEventId: a.attendanceEventId,
+        proposedEventType: a.proposedEventType, proposedOccurredAt: a.proposedOccurredAt,
+        reason: a.reason, status: "APPROVED", requestedByUserId: a.requestedByUserId,
+        reviewedByUserId: a.id === id ? reviewerId : a.reviewedByUserId,
+        reviewedAt: a.id === id ? new Date() : a.reviewedAt, reviewerComment: a.reviewerComment,
+      }));
+      let effective;
+      try {
+        effective = applyApprovedCorrections({ events: record.events, adjustments: approved });
+      } catch { return fail("تغییر پیشنهادی با تاریخچه رویدادها سازگار نیست."); }
+      const calculated = calculateAttendance({
+        punches: effective.map((e) => ({ type: e.eventType, occurredAt: e.occurredAt })),
+        requiredMinutes: record.requiredMinutes,
+        scheduledStartAt: record.scheduledStartAt, scheduledEndAt: record.scheduledEndAt,
+      });
+      if (calculated.requiresReview || !calculated.isComplete) {
+        return fail("پس از اصلاح، توالی ورود و خروج کامل و معتبر نیست. درخواست را رد کنید یا اصلاح دیگری ثبت شود.");
+      }
+      const reviewedAt = new Date();
+      const updated = await tx.attendanceAdjustment.update({ where: { id }, data: {
+        status: "APPROVED", reviewedByUserId: reviewerId, reviewedAt, reviewerComment: comment,
+      }, select: { id: true, status: true, reviewedAt: true, reviewerComment: true } });
+      await tx.attendanceRecord.update({ where: { id: record.id }, data: {
+        firstCheckInAt: calculated.firstCheckInAt, lastCheckOutAt: calculated.lastCheckOutAt,
+        workedMinutes: calculated.workedMinutes, breakMinutes: calculated.breakMinutes,
+        overtimeMinutes: calculated.overtimeMinutes, lateMinutes: calculated.lateMinutes,
+        earlyLeaveMinutes: calculated.earlyLeaveMinutes,
+        status: "PENDING_REVIEW", approvedAt: null, approvedByUserId: null,
+      } });
+      return updated;
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, timeout: 15000 });
+    return NextResponse.json({ request: result, message: "تصمیم منابع انسانی ثبت شد." }, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    if (error instanceof ReviewFailure) return NextResponse.json({ error: error.message }, { status: error.statusCode });
+    if (error instanceof ClosedMonthlyPeriodError) {
+      return NextResponse.json({ error: error.message }, { status: 409 });
+    }
+    console.error("attendance HR correction review", error);
+    return NextResponse.json({ error: "ثبت تصمیم امکان‌پذیر نشد." }, { status: 500 });
+  }
+}
+
+========== app/api/attendance/hr/leave/requests/[id]/decision/route.ts ==========
+
+import { NextRequest, NextResponse } from 'next/server';
+import { Prisma } from '@/generated/prisma/client';
+import { prisma } from '@/libs/prisma';
+import { authenticateRequest, assertSameOriginRequest } from '@/modules/auth/auth.middleware';
+import { nextUndecidedStep, canReviewLeaveStep } from '@/modules/attendance/leave-request-policy';
+const send=(body:object,status=200)=>NextResponse.json(body,{status,headers:{'Cache-Control':'no-store'}});
+export async function POST(request:NextRequest,context:{params:Promise<{id:string}>}) {
+  let actorId:string;
+  try {assertSameOriginRequest(request);actorId=(await authenticateRequest(request)).id;}catch{return send({error:'دسترسی معتبر نیست.'},403);}
+  const {id}=await context.params;
+  if(!id || id.length>128) return send({error:'شناسه نامعتبر است.'},400);
+  let decision:'APPROVED'|'REJECTED',note:string;
+  try {const body:unknown=await request.json();if(!body||typeof body!=='object'||Array.isArray(body))throw Error();const b=body as Record<string,unknown>;if(b.decision!=='APPROVED'&&b.decision!=='REJECTED'||typeof b.note!=='string'||b.note.length>1000)throw Error();decision=b.decision;note=b.note.trim();}catch{return send({error:'اطلاعات تصمیم نامعتبر است.'},400);}
+  try {
+    const result=await prisma.$transaction(async tx=>{
+      await tx.$queryRaw`SELECT id FROM "LeaveRequest" WHERE id = ${id} FOR UPDATE`;
+      const leave=await tx.leaveRequest.findUnique({where:{id},include:{approvalSteps:{orderBy:{stepOrder:'asc'}},employeeAssignment:{select:{managerAssignmentId:true,organizationUnitId:true}}}});
+      if(!leave) throw Error('NOT_FOUND');
+      if(!['PENDING','PARTIALLY_APPROVED'].includes(leave.status))throw Error('ALREADY_DECIDED');
+      if(leave.employeeUserId===actorId)throw Error('SELF_APPROVAL');
+      const step=nextUndecidedStep(leave.approvalSteps);
+      if(!step)throw Error('ALREADY_DECIDED');
+      const actor=await tx.user.findUnique({where:{id:actorId},select:{isActive:true,isSystem:true,roles:{where:{isActive:true,role:{isActive:true}},select:{role:{select:{key:true}}}},employeeAssignments:{where:{status:'ACTIVE'},select:{id:true,organizationUnitId:true,roles:{where:{isActive:true,role:{isActive:true}},select:{role:{select:{key:true}}}}}}}});
+      if(!actor?.isActive || actor.isSystem)throw Error('NO_PERMISSION');
+      const roleKeys=new Set([...actor.roles.map(r=>r.role.key),...actor.employeeAssignments.flatMap(a=>a.roles.map(r=>r.role.key))]);
+      const allowed=canReviewLeaveStep({
+        requiredRole:step.requiredRole,
+        roleKeys,
+        reviewerAssignments:actor.employeeAssignments.map(a=>({
+          id:a.id,
+          organizationUnitId:a.organizationUnitId,
+          roleKeys:a.roles.map(r=>r.role.key),
+        })),
+        employeeManagerAssignmentId:leave.employeeAssignment.managerAssignmentId,
+        employeeOrganizationUnitId:leave.employeeAssignment.organizationUnitId,
+      });
+      if(!allowed)throw Error('NO_PERMISSION');
+      await tx.leaveApprovalStep.update({where:{id:step.id},data:{decision,reviewerUserId:actorId,decidedAt:new Date(),note:note||null}});
+      const final=decision==='REJECTED' || leave.approvalSteps.every(s=>s.id===step.id||s.decision==='APPROVED');
+      const status=decision==='REJECTED'?'REJECTED':final?'APPROVED':'PARTIALLY_APPROVED';
+      await tx.leaveRequest.update({where:{id},data:{status,decidedAt:final?new Date():null,approvedMinutes:status==='APPROVED'?leave.requestedMinutes:null}});
+      if(status==='APPROVED'){
+        const date=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{timeZone:'Asia/Tehran',year:'numeric',month:'numeric'}).formatToParts(leave.startAt);
+        const get=(key:string)=>Number(date.find(p=>p.type===key)?.value);
+        await tx.leaveLedgerEntry.create({data:{employeeUserId:leave.employeeUserId,leaveTypeKey:leave.leaveTypeKey,jalaliYear:get('year'),jalaliMonth:get('month'),entryType:'APPROVED_USAGE',minutes:-leave.requestedMinutes,idempotencyKey:`usage:${leave.id}`,leaveRequestId:leave.id,createdByUserId:actorId,note:'کسر مرخصی پس از تأیید نهایی'}});
+      }
+      return {id,status};
+    },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});
+    return send({request:result});
+  }catch(e){
+    if(e instanceof Error){if(e.message==='NOT_FOUND')return send({error:'درخواست یافت نشد.'},404);if(e.message==='NO_PERMISSION'||e.message==='SELF_APPROVAL')return send({error:'مجوز تأیید این مرحله را ندارید.'},403);if(e.message==='ALREADY_DECIDED')return send({error:'درخواست قبلاً تعیین تکلیف شده است.'},409);}
+    if(e instanceof Prisma.PrismaClientKnownRequestError&&(e.code==='P2002'||e.code==='P2034'))return send({error:'درخواست همزمان یا تکراری است.'},409);
+    console.error('leave decision',e);return send({error:'ثبت تصمیم ناموفق بود.'},500);
+  }
+}
+
+========== app/api/attendance/shift-assignments/route.ts ==========
+
+import { NextRequest } from "next/server";
+
+import {
+  Prisma,
+  ShiftAssignmentTarget,
+} from "@/generated/prisma/client";
+
+import { prisma } from "@/libs/prisma";
+import { runShiftWrite } from "@/modules/shifts/shift-write-transaction";
+import { findShiftAssignmentConflict } from "@/modules/shifts/assignment-conflict-db";
+
+import {
+  successResponse,
+  errorResponse,
+} from "@/libs/api-response";
+
+import {
+  authorizeGlobalRequest,
+  assertSameOriginRequest,
+} from "@/modules/auth/auth.middleware";
+
+import { AuthError } from "@/modules/auth/auth.service";
+
+import {
+  PermissionDeniedError,
+} from "@/modules/permissions/access-control";
+
+// ==========================================
+// TYPES
+// ==========================================
+
+class ShiftAssignmentError extends Error {
+  constructor(
+    message: string,
+    public statusCode = 400
+  ) {
+    super(message);
+    this.name = "ShiftAssignmentError";
+  }
+}
+
+type AssignmentInput = {
+  shiftId: string;
+  targetType: ShiftAssignmentTarget;
+  organizationUnitId: string | null;
+  employeeAssignmentId: string | null;
+  validFrom: Date;
+  validTo: Date | null;
+  notes: string | null;
+};
+
+// ==========================================
+// HELPERS
+// ==========================================
+
+function isObject(
+  value: unknown
+): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
+}
+
+function parseString(
+  value: unknown,
+  field: string,
+  maxLength = 200
+): string {
+  if (typeof value !== "string") {
+    throw new ShiftAssignmentError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  const result = value.trim();
+
+  if (!result) {
+    throw new ShiftAssignmentError(
+      `${field} الزامی است.`
+    );
+  }
+
+  if (result.length > maxLength) {
+    throw new ShiftAssignmentError(
+      `${field} بیش از حد مجاز طولانی است.`
+    );
+  }
+
+  return result;
+}
+
+function parseOptionalString(
+  value: unknown,
+  field: string,
+  maxLength = 1000
+): string | null {
+  if (
+    value === undefined ||
+    value === null ||
+    value === ""
+  ) {
+    return null;
+  }
+
+  if (typeof value !== "string") {
+    throw new ShiftAssignmentError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  const result = value.trim();
+
+  if (result.length > maxLength) {
+    throw new ShiftAssignmentError(
+      `${field} بیش از حد مجاز طولانی است.`
+    );
+  }
+
+  return result || null;
+}
+
+function parseDate(
+  value: unknown,
+  field: string,
+  optional = false
+): Date | null {
+  if (
+    value === undefined ||
+    value === null ||
+    value === ""
+  ) {
+    if (optional) return null;
+
+    throw new ShiftAssignmentError(
+      `${field} الزامی است.`
+    );
+  }
+
+  if (
+    typeof value !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(value)
+  ) {
+    throw new ShiftAssignmentError(
+      `${field} باید با فرمت YYYY-MM-DD باشد.`
+    );
+  }
+
+  const date = new Date(
+    `${value}T00:00:00.000Z`
+  );
+
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.toISOString().slice(0, 10) !== value
+  ) {
+    throw new ShiftAssignmentError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  return date;
+}
+
+function parseAssignment(
+  body: Record<string, unknown>
+): AssignmentInput {
+  const shiftId = parseString(
+    body.shiftId,
+    "شناسه شیفت",
+    100
+  );
+
+  const targetType = body.targetType;
+
+  if (
+    typeof targetType !== "string" ||
+    !Object.values(ShiftAssignmentTarget).includes(
+      targetType as ShiftAssignmentTarget
+    )
+  ) {
+    throw new ShiftAssignmentError(
+      "نوع اختصاص شیفت معتبر نیست."
+    );
+  }
+
+  const organizationUnitId =
+    parseOptionalString(
+      body.organizationUnitId,
+      "واحد سازمانی",
+      100
+    );
+
+  const employeeAssignmentId =
+    parseOptionalString(
+      body.employeeAssignmentId,
+      "پرسنل",
+      100
+    );
+
+  const validFrom = parseDate(
+    body.validFrom,
+    "تاریخ شروع"
+  )!;
+
+  const validTo = parseDate(
+    body.validTo,
+    "تاریخ پایان",
+    true
+  );
+
+  if (
+    validTo &&
+    validTo.getTime() < validFrom.getTime()
+  ) {
+    throw new ShiftAssignmentError(
+      "تاریخ پایان نمی‌تواند قبل از تاریخ شروع باشد."
+    );
+  }
+
+  if (
+    targetType === ShiftAssignmentTarget.COMPANY &&
+    (organizationUnitId || employeeAssignmentId)
+  ) {
+    throw new ShiftAssignmentError(
+      "برای اختصاص شیفت به کل شرکت، شناسه واحد و کارمند نباید ارسال شود."
+    );
+  }
+
+  if (
+    targetType === ShiftAssignmentTarget.UNIT &&
+    (!organizationUnitId || employeeAssignmentId)
+  ) {
+    throw new ShiftAssignmentError(
+      "برای اختصاص شیفت به واحد، فقط شناسه واحد سازمانی الزامی است."
+    );
+  }
+
+  if (
+    targetType === ShiftAssignmentTarget.EMPLOYEE &&
+    (!employeeAssignmentId || organizationUnitId)
+  ) {
+    throw new ShiftAssignmentError(
+      "برای اختصاص شیفت به کارمند، فقط شناسه انتصاب کارمند الزامی است."
+    );
+  }
+
+  return {
+    shiftId,
+    targetType: targetType as ShiftAssignmentTarget,
+    organizationUnitId,
+    employeeAssignmentId,
+    validFrom,
+    validTo,
+    notes: parseOptionalString(
+      body.notes,
+      "توضیحات"
+    ),
+  };
+}
+
+function getErrorResponse(error: unknown) {
+  if (error instanceof ShiftAssignmentError) {
+    return errorResponse(
+      error.message,
+      error.statusCode
+    );
+  }
+
+  if (error instanceof AuthError) {
+    return errorResponse(
+      "احراز هویت ناموفق است.",
+      401
+    );
+  }
+
+  if (error instanceof PermissionDeniedError) {
+    return errorResponse(
+      "شما مجوز انجام این عملیات را ندارید.",
+      403
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2002"
+  ) {
+    return errorResponse(
+      "اطلاعات تکراری است.",
+      409
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2003"
+  ) {
+    return errorResponse(
+      "ارتباط با اطلاعات سازمانی معتبر نیست.",
+      400
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2025"
+  ) {
+    return errorResponse(
+      "اطلاعات موردنظر پیدا نشد.",
+      404
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2034"
+  ) {
+    return errorResponse(
+      "عملیات هم‌زمان دیگری انجام شده است. دوباره تلاش کنید.",
+      409
+    );
+  }
+
+  console.error(
+    "[SHIFT_ASSIGNMENT_ERROR]",
+    error
+  );
+
+  return errorResponse(
+    "خطای داخلی در مدیریت اختصاص شیفت.",
+    500
+  );
+}
+
+function getClientIp(request: NextRequest) {
+  return (
+    request.headers
+      .get("x-forwarded-for")
+      ?.split(",")[0]
+      ?.trim() ||
+    request.headers.get("x-real-ip") ||
+    null
+  );
+}
+
+// ==========================================
+// GET - LIST SHIFT ASSIGNMENTS
+// ==========================================
+
+export async function GET(
+  request: NextRequest
+) {
+  try {
+    await authorizeGlobalRequest(
+      request,
+      "attendance.shift.view"
+    );
+
+    const params =
+      request.nextUrl.searchParams;
+
+    const targetTypeParam =
+      params.get("targetType");
+
+    const shiftId =
+      params.get("shiftId");
+
+    const organizationUnitId =
+      params.get("organizationUnitId");
+
+    const employeeAssignmentId =
+      params.get("employeeAssignmentId");
+
+    const activeParam =
+      params.get("active");
+
+    const page = Number(
+      params.get("page") || "1"
+    );
+
+    const pageSize = Number(
+      params.get("pageSize") || "50"
+    );
+
+    if (
+      !Number.isInteger(page) ||
+      page < 1 ||
+      page > 100000
+    ) {
+      throw new ShiftAssignmentError(
+        "شماره صفحه معتبر نیست."
+      );
+    }
+
+    if (
+      !Number.isInteger(pageSize) ||
+      pageSize < 1 ||
+      pageSize > 100
+    ) {
+      throw new ShiftAssignmentError(
+        "تعداد رکورد در صفحه باید بین ۱ تا ۱۰۰ باشد."
+      );
+    }
+
+    const where: Prisma.ShiftAssignmentWhereInput = {};
+
+    if (shiftId) {
+      where.shiftId = shiftId;
+    }
+
+    if (organizationUnitId) {
+      where.organizationUnitId =
+        organizationUnitId;
+    }
+
+    if (employeeAssignmentId) {
+      where.employeeAssignmentId =
+        employeeAssignmentId;
+    }
+
+    if (targetTypeParam) {
+      if (
+        !Object.values(
+          ShiftAssignmentTarget
+        ).includes(
+          targetTypeParam as ShiftAssignmentTarget
+        )
+      ) {
+        throw new ShiftAssignmentError(
+          "نوع اختصاص شیفت معتبر نیست."
+        );
+      }
+
+      where.targetType =
+        targetTypeParam as ShiftAssignmentTarget;
+    }
+
+    if (activeParam === "true") {
+      where.isActive = true;
+    } else if (activeParam === "false") {
+      where.isActive = false;
+    } else if (
+      activeParam !== null &&
+      activeParam !== "all"
+    ) {
+      throw new ShiftAssignmentError(
+        "فیلتر وضعیت معتبر نیست."
+      );
+    }
+
+    const [assignments, total] =
+      await prisma.$transaction([
+        prisma.shiftAssignment.findMany({
+          where,
+
+          include: {
+            shift: {
+              include: {
+                days: {
+                  orderBy: [
+                    { dayOfWeek: "asc" },
+                    { segmentOrder: "asc" },
+                  ],
+                },
+              },
+            },
+
+            organizationUnit: {
+              select: {
+                id: true,
+                code: true,
+                name: true,
+                status: true,
+              },
+            },
+
+            employeeAssignment: {
+              include: {
+                user: {
+                  select: {
+                    id: true,
+                    username: true,
+                    fullName: true,
+                    isActive: true,
+                  },
+                },
+
+                organizationUnit: {
+                  select: {
+                    id: true,
+                    code: true,
+                    name: true,
+                  },
+                },
+
+                position: {
+                  select: {
+                    id: true,
+                    title: true,
+                  },
+                },
+              },
+            },
+          },
+
+          orderBy: [
+            { validFrom: "desc" },
+            { createdAt: "desc" },
+          ],
+
+          skip: (page - 1) * pageSize,
+          take: pageSize,
+        }),
+
+        prisma.shiftAssignment.count({
+          where,
+        }),
+      ]);
+
+    return successResponse({
+      assignments,
+
+      pagination: {
+        page,
+        pageSize,
+        total,
+        totalPages: Math.ceil(
+          total / pageSize
+        ),
+      },
+    });
+
+  } catch (error) {
+    return getErrorResponse(error);
+  }
+}
+
+// ==========================================
+// POST - CREATE SHIFT ASSIGNMENT
+// ==========================================
+
+export async function POST(
+  request: NextRequest
+) {
+  try {
+    assertSameOriginRequest(request);
+
+    const { user: actor } =
+      await authorizeGlobalRequest(
+        request,
+        "attendance.shift.create"
+      );
+
+    let body: unknown;
+
+    try {
+      body = await request.json();
+    } catch {
+      throw new ShiftAssignmentError(
+        "ساختار اطلاعات ارسالی معتبر نیست."
+      );
+    }
+
+    if (!isObject(body)) {
+      throw new ShiftAssignmentError(
+        "اطلاعات ارسالی معتبر نیست."
+      );
+    }
+
+    const input = parseAssignment(body);
+
+    const assignment = await runShiftWrite(
+      async (tx) => {
+        // ----------------------------------
+        // 1. Check shift
+        // ----------------------------------
+
+        const shift =
+          await tx.workShift.findUnique({
+            where: {
+              id: input.shiftId,
+            },
+          });
+
+        if (!shift) {
+          throw new ShiftAssignmentError(
+            "شیفت موردنظر پیدا نشد.",
+            404
+          );
+        }
+
+        if (!shift.isActive) {
+          throw new ShiftAssignmentError(
+            "امکان اختصاص شیفت غیرفعال وجود ندارد."
+          );
+        }
+
+        // ----------------------------------
+        // 2. Check organization target
+        // ----------------------------------
+
+        if (
+          input.targetType ===
+          ShiftAssignmentTarget.UNIT
+        ) {
+          const unit =
+            await tx.organizationUnit.findUnique({
+              where: {
+                id: input.organizationUnitId!,
+              },
+
+              select: {
+                id: true,
+                status: true,
+              },
+            });
+
+          if (!unit) {
+            throw new ShiftAssignmentError(
+              "واحد سازمانی موردنظر پیدا نشد.",
+              404
+            );
+          }
+
+          if (unit.status !== "ACTIVE") {
+            throw new ShiftAssignmentError(
+              "واحد سازمانی غیرفعال است."
+            );
+          }
+        }
+
+        // ----------------------------------
+        // 3. Check employee target
+        // ----------------------------------
+
+        if (
+          input.targetType ===
+          ShiftAssignmentTarget.EMPLOYEE
+        ) {
+          const employee =
+            await tx.employeeAssignment.findUnique({
+              where: {
+                id: input.employeeAssignmentId!,
+              },
+
+              include: {
+                user: {
+                  select: {
+                    isActive: true,
+                  },
+                },
+              },
+            });
+
+          if (!employee) {
+            throw new ShiftAssignmentError(
+              "انتصاب کارمند موردنظر پیدا نشد.",
+              404
+            );
+          }
+
+          if (
+            employee.status !== "ACTIVE" ||
+            !employee.user.isActive
+          ) {
+            throw new ShiftAssignmentError(
+              "کارمند موردنظر فعال نیست."
+            );
+          }
+
+          if (
+            employee.endDate &&
+            new Date(employee.endDate) <
+              input.validFrom
+          ) {
+            throw new ShiftAssignmentError(
+              "تاریخ شروع شیفت بعد از پایان انتصاب کارمند است."
+            );
+          }
+
+          if (
+            new Date(employee.startDate) >
+            (input.validTo ?? input.validFrom)
+          ) {
+            throw new ShiftAssignmentError(
+              "بازه اختصاص شیفت با تاریخ شروع انتصاب کارمند مطابقت ندارد."
+            );
+          }
+        }
+
+        // ----------------------------------
+        // 4. Prevent overlapping assignments
+        // ----------------------------------
+
+        const conflict = await findShiftAssignmentConflict(tx, input);
+        if (conflict) {
+          throw new ShiftAssignmentError(
+            `این کارمند در تاریخ ${conflict.workDate} با تخصیص ${conflict.assignmentId} به مدت ${conflict.overlapMinutes} دقیقه تداخل شیفت دارد.`,
+            409
+          );
+        }
+
+        // ----------------------------------
+        // 5. Create assignment
+        // ----------------------------------
+
+        const created =
+          await tx.shiftAssignment.create({
+            data: {
+              shiftId: input.shiftId,
+              targetType: input.targetType,
+
+              organizationUnitId:
+                input.organizationUnitId,
+
+              employeeAssignmentId:
+                input.employeeAssignmentId,
+
+              validFrom: input.validFrom,
+              validTo: input.validTo,
+
+              isActive: true,
+
+              assignedById: actor.id,
+              notes: input.notes,
+            },
+
+            include: {
+              shift: {
+                include: {
+                  days: {
+                    orderBy: [
+                      { dayOfWeek: "asc" },
+                      { segmentOrder: "asc" },
+                    ],
+                  },
+                },
+              },
+
+              organizationUnit: {
+                select: {
+                  id: true,
+                  code: true,
+                  name: true,
+                },
+              },
+
+              employeeAssignment: {
+                include: {
+                  user: {
+                    select: {
+                      id: true,
+                      fullName: true,
+                      username: true,
+                    },
+                  },
+                },
+              },
+            },
+          });
+
+        // ----------------------------------
+        // 6. Audit log
+        // ----------------------------------
+
+        await tx.organizationAuditLog.create({
+          data: {
+            actorUserId: actor.id,
+
+            entityType: "ShiftAssignment",
+            entityId: created.id,
+
+            action: "SHIFT_ASSIGNED",
+
+            afterData: {
+              shiftId: created.shiftId,
+              shiftName: created.shift.name,
+
+              targetType: created.targetType,
+
+              organizationUnitId:
+                created.organizationUnitId,
+
+              employeeAssignmentId:
+                created.employeeAssignmentId,
+
+              validFrom: input.validFrom.toISOString(),
+
+              validTo:
+                input.validTo?.toISOString() ?? null,
+
+              isActive: true,
+            },
+
+            ipAddress: getClientIp(request),
+          },
+        });
+
+        return created;
+      }
+    );
+
+    return successResponse(
+      {
+        assignment,
+
+        message:
+          "شیفت با موفقیت به هدف موردنظر اختصاص داده شد.",
+      },
+      201
+    );
+
+  } catch (error) {
+    return getErrorResponse(error);
+  }
+}

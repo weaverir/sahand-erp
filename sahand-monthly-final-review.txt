@@ -1,0 +1,5813 @@
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\app\api\attendance\holidays\[calendarId]\route.ts
+========================================
+
+import { NextRequest } from "next/server";
+
+import {
+  HolidayType,
+  Prisma,
+} from "@/generated/prisma/client";
+
+import { prisma } from "@/libs/prisma";
+
+import {
+  successResponse,
+  errorResponse,
+} from "@/libs/api-response";
+
+import {
+  authorizeGlobalRequest,
+  assertSameOriginRequest,
+} from "@/modules/auth/auth.middleware";
+
+import { AuthError } from "@/modules/auth/auth.service";
+
+import {
+  PermissionDeniedError,
+} from "@/modules/permissions/access-control";
+
+// ==========================================
+// TYPES
+// ==========================================
+
+type RouteContext = {
+  params: Promise<{
+    calendarId: string;
+  }>;
+};
+
+class HolidayError extends Error {
+  constructor(
+    message: string,
+    public statusCode = 400
+  ) {
+    super(message);
+    this.name = "HolidayError";
+  }
+}
+
+type HolidayInput = {
+  date: Date;
+  jalaliDate: string;
+  title: string;
+  holidayType: HolidayType;
+  isHoliday: boolean;
+  isWorkingDayOverride: boolean | null;
+};
+
+// ==========================================
+// HELPERS
+// ==========================================
+
+function isObject(
+  value: unknown
+): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
+}
+
+function parseString(
+  value: unknown,
+  field: string,
+  maxLength: number
+): string {
+  if (typeof value !== "string") {
+    throw new HolidayError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  const result = value.trim();
+
+  if (!result) {
+    throw new HolidayError(
+      `${field} الزامی است.`
+    );
+  }
+
+  if (result.length > maxLength) {
+    throw new HolidayError(
+      `${field} بیش از حد مجاز طولانی است.`
+    );
+  }
+
+  return result;
+}
+
+function parseHolidayInput(
+  value: unknown,
+  jalaliYear: number
+): HolidayInput {
+  if (!isObject(value)) {
+    throw new HolidayError(
+      "اطلاعات روز تعطیل معتبر نیست."
+    );
+  }
+
+  const dateString = parseString(
+    value.date,
+    "تاریخ میلادی",
+    10
+  );
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+    throw new HolidayError(
+      "تاریخ میلادی باید با فرمت YYYY-MM-DD باشد."
+    );
+  }
+
+  const date = new Date(
+    `${dateString}T00:00:00.000Z`
+  );
+
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.toISOString().slice(0, 10) !== dateString
+  ) {
+    throw new HolidayError(
+      "تاریخ میلادی معتبر نیست."
+    );
+  }
+
+  const jalaliDate = parseString(
+    value.jalaliDate,
+    "تاریخ شمسی",
+    10
+  );
+
+  if (!/^\d{4}\/\d{2}\/\d{2}$/.test(jalaliDate)) {
+    throw new HolidayError(
+      "تاریخ شمسی باید با فرمت YYYY/MM/DD باشد."
+    );
+  }
+
+  const parsedYear = Number(
+    jalaliDate.slice(0, 4)
+  );
+
+  if (parsedYear !== jalaliYear) {
+    throw new HolidayError(
+      "سال تاریخ مناسبت با سال تقویم مطابقت ندارد."
+    );
+  }
+
+  const title = parseString(
+    value.title,
+    "عنوان مناسبت",
+    200
+  );
+
+  const allowedTypes = Object.values(HolidayType);
+
+  if (
+    typeof value.holidayType !== "string" ||
+    !allowedTypes.includes(
+      value.holidayType as HolidayType
+    )
+  ) {
+    throw new HolidayError(
+      "نوع تعطیلی معتبر نیست."
+    );
+  }
+
+  if (typeof value.isHoliday !== "boolean") {
+    throw new HolidayError(
+      "وضعیت تعطیلی معتبر نیست."
+    );
+  }
+
+  const override = value.isWorkingDayOverride;
+
+  if (
+    override !== null &&
+    typeof override !== "boolean"
+  ) {
+    throw new HolidayError(
+      "وضعیت استثنای روز کاری معتبر نیست."
+    );
+  }
+
+  return {
+    date,
+    jalaliDate,
+    title,
+    holidayType: value.holidayType as HolidayType,
+    isHoliday: value.isHoliday,
+    isWorkingDayOverride: override,
+  };
+}
+
+function getErrorResponse(error: unknown) {
+  if (error instanceof HolidayError) {
+    return errorResponse(
+      error.message,
+      error.statusCode
+    );
+  }
+
+  if (error instanceof AuthError) {
+    return errorResponse(
+      "احراز هویت ناموفق است.",
+      401
+    );
+  }
+
+  if (error instanceof PermissionDeniedError) {
+    return errorResponse(
+      "شما مجوز انجام این عملیات را ندارید.",
+      403
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2002"
+  ) {
+    return errorResponse(
+      "برای این تاریخ قبلاً مناسبت ثبت شده است.",
+      409
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2025"
+  ) {
+    return errorResponse(
+      "اطلاعات موردنظر پیدا نشد.",
+      404
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2034"
+  ) {
+    return errorResponse(
+      "اطلاعات هم‌زمان تغییر کرده است. دوباره تلاش کنید.",
+      409
+    );
+  }
+
+  console.error(
+    "[HOLIDAY_API_ERROR]",
+    error
+  );
+
+  return errorResponse(
+    "خطای داخلی در مدیریت تقویم تعطیلات.",
+    500
+  );
+}
+
+function getClientIp(request: NextRequest) {
+  return (
+    request.headers
+      .get("x-forwarded-for")
+      ?.split(",")[0]
+      ?.trim() ||
+    request.headers.get("x-real-ip") ||
+    null
+  );
+}
+
+// ==========================================
+// GET - GET SINGLE CALENDAR
+// ==========================================
+
+export async function GET(
+  request: NextRequest,
+  context: RouteContext
+) {
+  try {
+    await authorizeGlobalRequest(
+      request,
+      "attendance.attendance.view"
+    );
+
+    const { calendarId } = await context.params;
+
+    if (!calendarId?.trim()) {
+      throw new HolidayError(
+        "شناسه تقویم معتبر نیست."
+      );
+    }
+
+    const calendar =
+      await prisma.holidayCalendar.findUnique({
+        where: {
+          id: calendarId,
+        },
+
+        include: {
+          days: {
+            orderBy: {
+              date: "asc",
+            },
+          },
+
+          _count: {
+            select: {
+              days: true,
+            },
+          },
+        },
+      });
+
+    if (!calendar) {
+      throw new HolidayError(
+        "تقویم موردنظر پیدا نشد.",
+        404
+      );
+    }
+
+    return successResponse({
+      calendar,
+    });
+
+  } catch (error) {
+    return getErrorResponse(error);
+  }
+}
+
+// ==========================================
+// PATCH - UPDATE CALENDAR
+// ==========================================
+
+export async function PATCH(
+  request: NextRequest,
+  context: RouteContext
+) {
+  try {
+    assertSameOriginRequest(request);
+
+    const { user: actor } =
+      await authorizeGlobalRequest(
+        request,
+        "attendance.attendance.update"
+      );
+
+    const { calendarId } = await context.params;
+
+    if (!calendarId?.trim()) {
+      throw new HolidayError(
+        "شناسه تقویم معتبر نیست."
+      );
+    }
+
+    let body: unknown;
+
+    try {
+      body = await request.json();
+    } catch {
+      throw new HolidayError(
+        "ساختار اطلاعات ارسالی معتبر نیست."
+      );
+    }
+
+    if (!isObject(body)) {
+      throw new HolidayError(
+        "اطلاعات ارسالی معتبر نیست."
+      );
+    }
+
+    const existing =
+      await prisma.holidayCalendar.findUnique({
+        where: {
+          id: calendarId,
+        },
+
+        include: {
+          days: true,
+        },
+      });
+
+    if (!existing) {
+      throw new HolidayError(
+        "تقویم موردنظر پیدا نشد.",
+        404
+      );
+    }
+
+    const updateData: Prisma.HolidayCalendarUpdateInput = {};
+
+    if (body.name !== undefined) {
+      updateData.name = parseString(
+        body.name,
+        "نام تقویم",
+        150
+      );
+    }
+
+    if (body.isActive !== undefined) {
+      if (typeof body.isActive !== "boolean") {
+        throw new HolidayError(
+          "وضعیت فعال بودن تقویم معتبر نیست."
+        );
+      }
+
+      updateData.isActive = body.isActive;
+    }
+
+    let parsedDays: HolidayInput[] | undefined;
+
+    if (body.days !== undefined) {
+      if (
+        !Array.isArray(body.days) ||
+        body.days.length > 400
+      ) {
+        throw new HolidayError(
+          "فهرست تعطیلات معتبر نیست."
+        );
+      }
+
+      parsedDays = body.days.map((item) =>
+        parseHolidayInput(
+          item,
+          existing.jalaliYear
+        )
+      );
+
+      const uniqueDates = new Set(
+        parsedDays.map((item) =>
+          item.date.toISOString().slice(0, 10)
+        )
+      );
+
+      if (uniqueDates.size !== parsedDays.length) {
+        throw new HolidayError(
+          "تاریخ تکراری در فهرست تعطیلات وجود دارد."
+        );
+      }
+    }
+
+    const updated = await prisma.$transaction(
+      async (tx) => {
+        if (parsedDays !== undefined) {
+          for (const day of parsedDays) {
+            const existingDay =
+              await tx.holidayCalendarDay.findUnique({
+                where: {
+                  calendarId_date: {
+                    calendarId,
+                    date: day.date,
+                  },
+                },
+              });
+
+            if (existingDay) {
+              await tx.holidayCalendarDay.update({
+                where: {
+                  id: existingDay.id,
+                },
+
+                data: {
+                  jalaliDate: day.jalaliDate,
+                  title: day.title,
+                  holidayType: day.holidayType,
+                  isHoliday: day.isHoliday,
+                  isWorkingDayOverride:
+                    day.isWorkingDayOverride,
+                },
+              });
+            } else {
+              await tx.holidayCalendarDay.create({
+                data: {
+                  calendarId,
+                  ...day,
+                },
+              });
+            }
+          }
+        }
+
+        const result =
+          await tx.holidayCalendar.update({
+            where: {
+              id: calendarId,
+            },
+
+            data: updateData,
+
+            include: {
+              days: {
+                orderBy: {
+                  date: "asc",
+                },
+              },
+
+              _count: {
+                select: {
+                  days: true,
+                },
+              },
+            },
+          });
+
+        await tx.organizationAuditLog.create({
+          data: {
+            actorUserId: actor.id,
+            entityType: "HolidayCalendar",
+            entityId: calendarId,
+            action: "HOLIDAY_CALENDAR_UPDATED",
+
+            beforeData: {
+              name: existing.name,
+              isActive: existing.isActive,
+              daysCount: existing.days.length,
+            },
+
+            afterData: {
+              name: result.name,
+              isActive: result.isActive,
+              daysCount: result.days.length,
+            },
+
+            ipAddress: getClientIp(request),
+          },
+        });
+
+        return result;
+      },
+      {
+        isolationLevel:
+          Prisma.TransactionIsolationLevel.Serializable,
+      }
+    );
+
+    return successResponse({
+      calendar: updated,
+      message:
+        "تقویم تعطیلات با موفقیت ویرایش شد.",
+    });
+
+  } catch (error) {
+    return getErrorResponse(error);
+  }
+}
+
+// ==========================================
+// DELETE - SOFT DEACTIVATE CALENDAR
+// ==========================================
+
+export async function DELETE(
+  request: NextRequest,
+  context: RouteContext
+) {
+  try {
+    assertSameOriginRequest(request);
+
+    const { user: actor } =
+      await authorizeGlobalRequest(
+        request,
+        "attendance.attendance.update"
+      );
+
+    const { calendarId } = await context.params;
+
+    if (!calendarId?.trim()) {
+      throw new HolidayError(
+        "شناسه تقویم معتبر نیست."
+      );
+    }
+
+    const existing =
+      await prisma.holidayCalendar.findUnique({
+        where: {
+          id: calendarId,
+        },
+
+        include: {
+          _count: {
+            select: {
+              days: true,
+            },
+          },
+        },
+      });
+
+    if (!existing) {
+      throw new HolidayError(
+        "تقویم موردنظر پیدا نشد.",
+        404
+      );
+    }
+
+    if (!existing.isActive) {
+      return successResponse({
+        message:
+          "این تقویم قبلاً غیرفعال شده است.",
+      });
+    }
+
+    await prisma.$transaction(
+      async (tx) => {
+        await tx.holidayCalendar.update({
+          where: {
+            id: calendarId,
+          },
+
+          data: {
+            isActive: false,
+          },
+        });
+
+        await tx.organizationAuditLog.create({
+          data: {
+            actorUserId: actor.id,
+            entityType: "HolidayCalendar",
+            entityId: calendarId,
+            action: "HOLIDAY_CALENDAR_DEACTIVATED",
+
+            beforeData: {
+              name: existing.name,
+              isActive: true,
+            },
+
+            afterData: {
+              name: existing.name,
+              isActive: false,
+            },
+
+            ipAddress: getClientIp(request),
+          },
+        });
+      }
+    );
+
+    return successResponse({
+      message:
+        "تقویم با موفقیت غیرفعال شد. اطلاعات و سوابق آن حفظ شده‌اند.",
+    });
+
+  } catch (error) {
+    return getErrorResponse(error);
+  }
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\app\api\attendance\holidays\route.ts
+========================================
+
+import { NextRequest } from "next/server";
+
+import {
+  HolidayType,
+  Prisma,
+} from "@/generated/prisma/client";
+
+import { prisma } from "@/libs/prisma";
+
+import {
+  successResponse,
+  errorResponse,
+} from "@/libs/api-response";
+
+import {
+  authorizeGlobalRequest,
+  assertSameOriginRequest,
+} from "@/modules/auth/auth.middleware";
+
+import { AuthError } from "@/modules/auth/auth.service";
+
+import {
+  PermissionDeniedError,
+} from "@/modules/permissions/access-control";
+
+// ==========================================
+// TYPES
+// ==========================================
+
+class HolidayCalendarError extends Error {
+  constructor(
+    message: string,
+    public statusCode = 400
+  ) {
+    super(message);
+    this.name = "HolidayCalendarError";
+  }
+}
+
+type HolidayDayInput = {
+  date: Date;
+  jalaliDate: string;
+  title: string;
+  holidayType: HolidayType;
+  isHoliday: boolean;
+  isWorkingDayOverride: boolean | null;
+};
+
+// ==========================================
+// HELPERS
+// ==========================================
+
+function isObject(
+  value: unknown
+): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
+}
+
+function parseYear(value: unknown): number {
+  if (
+    typeof value !== "number" ||
+    !Number.isInteger(value) ||
+    value < 1300 ||
+    value > 1600
+  ) {
+    throw new HolidayCalendarError(
+      "سال شمسی معتبر نیست."
+    );
+  }
+
+  return value;
+}
+
+function parseString(
+  value: unknown,
+  field: string,
+  maxLength: number
+): string {
+  if (typeof value !== "string") {
+    throw new HolidayCalendarError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  const result = value.trim();
+
+  if (!result) {
+    throw new HolidayCalendarError(
+      `${field} الزامی است.`
+    );
+  }
+
+  if (result.length > maxLength) {
+    throw new HolidayCalendarError(
+      `${field} بیش از حد مجاز طولانی است.`
+    );
+  }
+
+  return result;
+}
+
+function parseHolidayDays(
+  value: unknown
+): HolidayDayInput[] {
+  if (value === undefined) {
+    return [];
+  }
+
+  if (
+    !Array.isArray(value) ||
+    value.length > 400
+  ) {
+    throw new HolidayCalendarError(
+      "فهرست تعطیلات معتبر نیست."
+    );
+  }
+
+  const days: HolidayDayInput[] = [];
+  const usedDates = new Set<string>();
+
+  const allowedTypes = Object.values(HolidayType);
+
+  for (const item of value) {
+    if (!isObject(item)) {
+      throw new HolidayCalendarError(
+        "اطلاعات روز تعطیل معتبر نیست."
+      );
+    }
+
+    const dateString = parseString(
+      item.date,
+      "تاریخ میلادی",
+      10
+    );
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+      throw new HolidayCalendarError(
+        "تاریخ میلادی باید با فرمت YYYY-MM-DD باشد."
+      );
+    }
+
+    const date = new Date(
+      `${dateString}T00:00:00.000Z`
+    );
+
+    if (
+      Number.isNaN(date.getTime()) ||
+      date.toISOString().slice(0, 10) !== dateString
+    ) {
+      throw new HolidayCalendarError(
+        "تاریخ میلادی معتبر نیست."
+      );
+    }
+
+    if (usedDates.has(dateString)) {
+      throw new HolidayCalendarError(
+        "برای یک تاریخ نمی‌توان بیش از یک رکورد در یک تقویم ثبت کرد."
+      );
+    }
+
+    usedDates.add(dateString);
+
+    const jalaliDate = parseString(
+      item.jalaliDate,
+      "تاریخ شمسی",
+      10
+    );
+
+    if (!/^\d{4}\/\d{2}\/\d{2}$/.test(jalaliDate)) {
+      throw new HolidayCalendarError(
+        "تاریخ شمسی باید با فرمت YYYY/MM/DD باشد."
+      );
+    }
+
+    const title = parseString(
+      item.title,
+      "عنوان مناسبت",
+      200
+    );
+
+    if (
+      typeof item.holidayType !== "string" ||
+      !allowedTypes.includes(
+        item.holidayType as HolidayType
+      )
+    ) {
+      throw new HolidayCalendarError(
+        "نوع تعطیلی معتبر نیست."
+      );
+    }
+
+    if (typeof item.isHoliday !== "boolean") {
+      throw new HolidayCalendarError(
+        "وضعیت تعطیلی معتبر نیست."
+      );
+    }
+
+    const override = item.isWorkingDayOverride;
+
+    if (
+      override !== null &&
+      typeof override !== "boolean"
+    ) {
+      throw new HolidayCalendarError(
+        "وضعیت استثنای روز کاری معتبر نیست."
+      );
+    }
+
+    days.push({
+      date,
+      jalaliDate,
+      title,
+      holidayType: item.holidayType as HolidayType,
+      isHoliday: item.isHoliday,
+      isWorkingDayOverride: override,
+    });
+  }
+
+  return days;
+}
+
+function getErrorResponse(error: unknown) {
+  if (error instanceof HolidayCalendarError) {
+    return errorResponse(
+      error.message,
+      error.statusCode
+    );
+  }
+
+  if (error instanceof AuthError) {
+    return errorResponse(
+      "احراز هویت ناموفق است.",
+      401
+    );
+  }
+
+  if (error instanceof PermissionDeniedError) {
+    return errorResponse(
+      "شما مجوز انجام این عملیات را ندارید.",
+      403
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2002"
+  ) {
+    return errorResponse(
+      "برای این سال یا تاریخ قبلاً اطلاعات ثبت شده است.",
+      409
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2034"
+  ) {
+    return errorResponse(
+      "اطلاعات هم‌زمان تغییر کرده است. دوباره تلاش کنید.",
+      409
+    );
+  }
+
+  console.error(
+    "[HOLIDAY_CALENDAR_ERROR]",
+    error
+  );
+
+  return errorResponse(
+    "خطای داخلی در مدیریت تقویم تعطیلات.",
+    500
+  );
+}
+
+// ==========================================
+// GET - LIST HOLIDAY CALENDARS
+// ==========================================
+
+export async function GET(
+  request: NextRequest
+) {
+  try {
+    await authorizeGlobalRequest(
+      request,
+      "attendance.attendance.view"
+    );
+
+    const params =
+      request.nextUrl.searchParams;
+
+    const yearParam = params.get("year");
+    const activeParam = params.get("active");
+
+    const where: Prisma.HolidayCalendarWhereInput = {};
+
+    if (yearParam !== null) {
+      const year = Number(yearParam);
+
+      where.jalaliYear = parseYear(year);
+    }
+
+    if (activeParam === "true") {
+      where.isActive = true;
+    } else if (activeParam === "false") {
+      where.isActive = false;
+    }
+
+    const calendars =
+      await prisma.holidayCalendar.findMany({
+        where,
+
+        include: {
+          days: {
+            orderBy: {
+              date: "asc",
+            },
+          },
+
+          _count: {
+            select: {
+              days: true,
+            },
+          },
+        },
+
+        orderBy: {
+          jalaliYear: "desc",
+        },
+
+        take: 100,
+      });
+
+    return successResponse({
+      calendars,
+      count: calendars.length,
+    });
+
+  } catch (error) {
+    return getErrorResponse(error);
+  }
+}
+
+// ==========================================
+// POST - CREATE HOLIDAY CALENDAR
+// ==========================================
+
+export async function POST(
+  request: NextRequest
+) {
+  try {
+    assertSameOriginRequest(request);
+
+    const { user: actor } =
+      await authorizeGlobalRequest(
+        request,
+        "attendance.attendance.create"
+      );
+
+    let body: unknown;
+
+    try {
+      body = await request.json();
+    } catch {
+      throw new HolidayCalendarError(
+        "ساختار اطلاعات ارسالی معتبر نیست."
+      );
+    }
+
+    if (!isObject(body)) {
+      throw new HolidayCalendarError(
+        "اطلاعات تقویم معتبر نیست."
+      );
+    }
+
+    const jalaliYear = parseYear(
+      body.jalaliYear
+    );
+
+    const name = parseString(
+      body.name,
+      "نام تقویم",
+      150
+    );
+
+    const isActive =
+      body.isActive === undefined
+        ? true
+        : body.isActive;
+
+    if (typeof isActive !== "boolean") {
+      throw new HolidayCalendarError(
+        "وضعیت فعال بودن تقویم معتبر نیست."
+      );
+    }
+
+    const days = parseHolidayDays(
+      body.days
+    );
+
+    // Ensure every registered date belongs
+    // to the selected Jalali year.
+
+    for (const day of days) {
+      const dayYear = Number(
+        day.jalaliDate.slice(0, 4)
+      );
+
+      if (dayYear !== jalaliYear) {
+        throw new HolidayCalendarError(
+          "سال تاریخ مناسبت با سال تقویم مطابقت ندارد."
+        );
+      }
+    }
+
+    const calendar = await prisma.$transaction(
+      async (tx) => {
+        const created =
+          await tx.holidayCalendar.create({
+            data: {
+              jalaliYear,
+              name,
+              isActive,
+
+              days: {
+                create: days,
+              },
+            },
+
+            include: {
+              days: {
+                orderBy: {
+                  date: "asc",
+                },
+              },
+
+              _count: {
+                select: {
+                  days: true,
+                },
+              },
+            },
+          });
+
+        await tx.organizationAuditLog.create({
+          data: {
+            actorUserId: actor.id,
+            entityType: "HolidayCalendar",
+            entityId: created.id,
+            action: "HOLIDAY_CALENDAR_CREATED",
+
+            afterData: {
+              jalaliYear: created.jalaliYear,
+              name: created.name,
+              isActive: created.isActive,
+              daysCount: created.days.length,
+            },
+
+            ipAddress:
+              request.headers
+                .get("x-forwarded-for")
+                ?.split(",")[0]
+                ?.trim() ||
+              request.headers.get("x-real-ip") ||
+              null,
+          },
+        });
+
+        return created;
+      },
+      {
+        isolationLevel:
+          Prisma.TransactionIsolationLevel.Serializable,
+      }
+    );
+
+    return successResponse(
+      {
+        calendar,
+        message:
+          "تقویم تعطیلات با موفقیت ایجاد شد.",
+      },
+      201
+    );
+
+  } catch (error) {
+    return getErrorResponse(error);
+  }
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\app\api\attendance\hr\monthly\route.ts
+========================================
+import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "@/libs/prisma";
+import { authorizeGlobalRequest } from "@/modules/auth/auth.middleware";
+
+const headers = { "Cache-Control": "no-store" };
+const fail = (error: string, status: number) => NextResponse.json({ error }, { status, headers });
+
+/** Read-only view of persisted monthly calculations. Never creates or finalizes payroll data. */
+export async function GET(request: NextRequest) {
+  try {
+    await authorizeGlobalRequest(request, "attendance.attendance.view");
+  } catch {
+    return fail("مجوز مشاهده گزارش حضور و غیاب را ندارید.", 403);
+  }
+
+  const params = request.nextUrl.searchParams;
+  const rawYear = params.get("year") ?? "";
+  const rawMonth = params.get("month") ?? "";
+  const rawPage = params.get("page") ?? "1";
+  if (!/^14\d{2}$/.test(rawYear) || !/^(?:[1-9]|1[0-2])$/.test(rawMonth) || !/^[1-9]\d{0,3}$/.test(rawPage)) {
+    return fail("سال، ماه یا شماره صفحه نامعتبر است.", 400);
+  }
+  const year = Number(rawYear);
+  const month = Number(rawMonth);
+  const page = Number(rawPage);
+  const pageSize = 20;
+
+  try {
+    const period = await prisma.attendanceMonthlyPeriod.findUnique({
+      where: { jalaliYear_jalaliMonth: { jalaliYear: year, jalaliMonth: month } },
+      select: { id: true, status: true, revision: true, calculatedAt: true, closedAt: true },
+    });
+    if (!period) {
+      return NextResponse.json({ period: null, rows: [], pagination: { page, pageSize, total: 0, pages: 0 }, note: "برای این ماه هنوز دوره محاسباتی ثبت نشده است." }, { headers });
+    }
+    const where = { periodId: period.id };
+    const [total, summaries] = await prisma.$transaction([
+      prisma.monthlyWorkSummary.count({ where }),
+      prisma.monthlyWorkSummary.findMany({
+        where,
+        orderBy: [{ employee: { fullName: "asc" } }, { employeeUserId: "asc" }],
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+        select: {
+          employeeUserId: true,
+          employee: { select: { fullName: true, employeeProfile: { select: { personnelCode: true, employmentStatus: true } } } },
+          requiredMinutes: true, workedMinutes: true, holidayWorkMinutes: true, approvedLeaveMinutes: true,
+          overtimeMinutes: true, uncoveredMinutes: true, unresolvedCount: true,
+          calculationVersion: true, calculatedAt: true,
+        },
+      }),
+    ]);
+    return NextResponse.json({
+      period: { status: period.status, revision: period.revision, calculatedAt: period.calculatedAt, closedAt: period.closedAt },
+      rows: summaries.map(({ employee, ...summary }) => ({
+        ...summary, fullName: employee.fullName,
+        personnelCode: employee.employeeProfile?.personnelCode ?? null,
+        employmentStatus: employee.employeeProfile?.employmentStatus ?? null,
+      })),
+      pagination: { page, pageSize, total, pages: Math.ceil(total / pageSize) },
+      note: period.status === "CLOSED" ? "دوره بسته شده است؛ مقادیر ثبت‌شده را با نسخه دوره کنترل کنید." : "دوره هنوز بسته نشده است؛ ارقام صرفاً گزارش محاسبات ذخیره‌شده هستند و نهایی نیستند.",
+    }, { headers });
+  } catch (error) {
+    console.error("attendance/hr/monthly GET", error);
+    return fail("دریافت گزارش ماهانه امکان‌پذیر نشد.", 500);
+  }
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\app\api\attendance\hr\shift-eligibility\route.ts
+========================================
+import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "@/libs/prisma";
+import { authorizeGlobalRequest } from "@/modules/auth/auth.middleware";
+import { findRecurringShiftConflict, type RecurringAssignment } from "@/modules/shifts/recurring-shift-conflict";
+import { findRecurringVsWeeklyConflict } from "@/modules/shifts/recurring-vs-weekly";
+
+const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+const dateKey = (date: Date) => date.toISOString().slice(0, 10);
+
+export async function GET(request: NextRequest) {
+  try {
+    await authorizeGlobalRequest(request, "attendance.shift.view");
+  } catch {
+    return NextResponse.json({ error: "دسترسی ندارید." }, { status: 403 });
+  }
+  const shiftId = request.nextUrl.searchParams.get("shiftId") ?? "";
+  const validFrom = request.nextUrl.searchParams.get("validFrom") ?? "";
+  if (!shiftId || shiftId.length > 100 || !datePattern.test(validFrom) ||
+      Number.isNaN(Date.parse(`${validFrom}T00:00:00.000Z`)) ||
+      dateKey(new Date(`${validFrom}T00:00:00.000Z`)) !== validFrom) {
+    return NextResponse.json({ error: "شیفت یا تاریخ شروع معتبر نیست." }, { status: 400 });
+  }
+  const [shift, employees, assignments, weeklySegments] = await Promise.all([
+    prisma.workShift.findUnique({ where: { id: shiftId }, include: { days: true } }),
+    prisma.employeeAssignment.findMany({
+      where: { status: "ACTIVE", user: { isActive: true } },
+      select: { id: true, userId: true, organizationUnitId: true },
+    }),
+    prisma.shiftAssignment.findMany({
+      where: { isActive: true, OR: [{ validTo: null }, { validTo: { gte: new Date(`${validFrom}T00:00:00.000Z`) } }] },
+      include: { shift: { include: { days: true } } },
+    }),
+    prisma.employeeShiftScheduleSegment.findMany({
+      where: { schedule: { status: "APPROVED" } },
+      select: { startsAt: true, endsAt: true, schedule: { select: { employeeUserId: true } } },
+    }),
+  ]);
+  if (!shift || !shift.isActive) return NextResponse.json({ error: "شیفت فعال یافت نشد." }, { status: 404 });
+  const recurring = (id: string, from: string, to: string | null, days: typeof shift.days): RecurringAssignment => ({
+    id, validFrom: from, validTo: to,
+    days: days.map(d => ({ dayOfWeek: d.dayOfWeek, isWorkingDay: d.isWorkingDay,
+      startMinute: d.startMinute, endMinute: d.endMinute, dayType: d.dayType })),
+  });
+  const candidate = recurring("candidate", validFrom, null, shift.days);
+  const unavailable: Record<string, { shiftName: string; workDate: string; overlapMinutes: number }> = {};
+  try {
+    for (const assignment of assignments) {
+      const other = recurring(assignment.id, dateKey(assignment.validFrom),
+        assignment.validTo ? dateKey(assignment.validTo) : null, assignment.shift.days);
+      const conflict = findRecurringShiftConflict(candidate, other);
+      if (!conflict) continue;
+      for (const employee of employees) {
+        if (unavailable[employee.id]) continue;
+        const affected = assignment.targetType === "COMPANY" ||
+          (assignment.targetType === "UNIT" && assignment.organizationUnitId === employee.organizationUnitId) ||
+          (assignment.targetType === "EMPLOYEE" && assignment.employeeAssignmentId === employee.id);
+        if (affected) unavailable[employee.id] = {
+          shiftName: assignment.shift.name, workDate: conflict.workDate,
+          overlapMinutes: conflict.overlapMinutes,
+        };
+      }
+    }
+    // Weekly schedules are stored by user ID, not employee assignment ID.
+    // Check them too, including overnight occurrences from the previous date.
+    for (const segment of weeklySegments) {
+      const conflict = findRecurringVsWeeklyConflict(candidate, segment);
+      if (!conflict) continue;
+      for (const employee of employees) {
+        if (employee.userId !== segment.schedule.employeeUserId || unavailable[employee.id]) continue;
+        unavailable[employee.id] = {
+          shiftName: "برنامه هفتگی تأییدشده",
+          workDate: conflict.workDate,
+          overlapMinutes: conflict.overlapMinutes,
+        };
+      }
+    }
+  } catch {
+    return NextResponse.json({ error: "بررسی زمان‌بندی شیفت‌ها ناموفق بود." }, { status: 422 });
+  }
+  return NextResponse.json({ unavailable }, { headers: { "Cache-Control": "no-store" } });
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\app\api\attendance\hr\shift-targets\route.ts
+========================================
+import {NextRequest,NextResponse} from 'next/server';
+import {prisma} from '@/libs/prisma';
+import {authorizeGlobalRequest} from '@/modules/auth/auth.middleware';
+export async function GET(request:NextRequest){try{await authorizeGlobalRequest(request,'attendance.shift.view');}catch{return NextResponse.json({error:'دسترسی ندارید.'},{status:403});}
+ const [employees,units]=await Promise.all([prisma.employeeAssignment.findMany({where:{status:'ACTIVE'},select:{id:true,user:{select:{id:true,fullName:true}},organizationUnit:{select:{name:true}}},orderBy:{createdAt:'desc'},take:500}),prisma.organizationUnit.findMany({where:{status:'ACTIVE'},select:{id:true,name:true},orderBy:{name:'asc'},take:500})]);return NextResponse.json({employees,units},{headers:{'Cache-Control':'no-store'}});}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\app\api\attendance\shift-assignments\[id]\route.ts
+========================================
+import { NextRequest } from "next/server";
+
+import {
+  Prisma,
+} from "@/generated/prisma/client";
+
+import { prisma } from "@/libs/prisma";
+import { runShiftWrite } from "@/modules/shifts/shift-write-transaction";
+import { findShiftAssignmentConflict } from "@/modules/shifts/assignment-conflict-db";
+import { assertRecurringAssignmentWritable } from "@/modules/shifts/recurring-assignment-period-guard";
+import { ClosedMonthlyPeriodError } from "@/modules/attendance/monthly-period-lock-policy";
+
+import {
+  successResponse,
+  errorResponse,
+} from "@/libs/api-response";
+
+import {
+  authorizeGlobalRequest,
+  assertSameOriginRequest,
+} from "@/modules/auth/auth.middleware";
+
+import { AuthError } from "@/modules/auth/auth.service";
+
+import {
+  PermissionDeniedError,
+} from "@/modules/permissions/access-control";
+
+// ==========================================
+// TYPES
+// ==========================================
+
+type RouteContext = {
+  params: Promise<{
+    id: string;
+  }>;
+};
+
+class ShiftAssignmentError extends Error {
+  constructor(
+    message: string,
+    public statusCode = 400
+  ) {
+    super(message);
+    this.name = "ShiftAssignmentError";
+  }
+}
+
+// ==========================================
+// HELPERS
+// ==========================================
+
+function isObject(
+  value: unknown
+): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
+}
+
+function parseString(
+  value: unknown,
+  field: string,
+  maxLength = 200
+): string {
+  if (typeof value !== "string") {
+    throw new ShiftAssignmentError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  const result = value.trim();
+
+  if (!result) {
+    throw new ShiftAssignmentError(
+      `${field} الزامی است.`
+    );
+  }
+
+  if (result.length > maxLength) {
+    throw new ShiftAssignmentError(
+      `${field} بیش از حد مجاز طولانی است.`
+    );
+  }
+
+  return result;
+}
+
+function parseOptionalString(
+  value: unknown,
+  field: string,
+  maxLength = 1000
+): string | null {
+  if (
+    value === null ||
+    value === ""
+  ) {
+    return null;
+  }
+
+  if (typeof value !== "string") {
+    throw new ShiftAssignmentError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  const result = value.trim();
+
+  if (result.length > maxLength) {
+    throw new ShiftAssignmentError(
+      `${field} بیش از حد مجاز طولانی است.`
+    );
+  }
+
+  return result || null;
+}
+
+function parseDate(
+  value: unknown,
+  field: string
+): Date {
+  if (
+    typeof value !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(value)
+  ) {
+    throw new ShiftAssignmentError(
+      `${field} باید با فرمت YYYY-MM-DD باشد.`
+    );
+  }
+
+  const date = new Date(
+    `${value}T00:00:00.000Z`
+  );
+
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.toISOString().slice(0, 10) !== value
+  ) {
+    throw new ShiftAssignmentError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  return date;
+}
+
+function getClientIp(request: NextRequest) {
+  return (
+    request.headers
+      .get("x-forwarded-for")
+      ?.split(",")[0]
+      ?.trim() ||
+    request.headers.get("x-real-ip") ||
+    null
+  );
+}
+
+function getErrorResponse(error: unknown) {
+  if (error instanceof ClosedMonthlyPeriodError) {
+    return errorResponse(error.message, 409);
+  }
+  if (error instanceof ShiftAssignmentError) {
+    return errorResponse(
+      error.message,
+      error.statusCode
+    );
+  }
+
+  if (error instanceof AuthError) {
+    return errorResponse(
+      "احراز هویت ناموفق است.",
+      401
+    );
+  }
+
+  if (error instanceof PermissionDeniedError) {
+    return errorResponse(
+      "شما مجوز انجام این عملیات را ندارید.",
+      403
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2002"
+  ) {
+    return errorResponse(
+      "اطلاعات تکراری است.",
+      409
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2003"
+  ) {
+    return errorResponse(
+      "ارتباط با اطلاعات موردنظر معتبر نیست.",
+      400
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2025"
+  ) {
+    return errorResponse(
+      "اطلاعات موردنظر پیدا نشد.",
+      404
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2034"
+  ) {
+    return errorResponse(
+      "تغییر هم‌زمان دیگری انجام شده است. دوباره تلاش کنید.",
+      409
+    );
+  }
+
+  console.error(
+    "[SHIFT_ASSIGNMENT_DETAIL_ERROR]",
+    error
+  );
+
+  return errorResponse(
+    "خطای داخلی در مدیریت انتصاب شیفت.",
+    500
+  );
+}
+
+// ==========================================
+// INCLUDE
+// ==========================================
+
+const assignmentInclude = {
+  shift: {
+    include: {
+      days: {
+        orderBy: [
+          { dayOfWeek: "asc" as const },
+          { segmentOrder: "asc" as const },
+        ],
+      },
+    },
+  },
+
+  organizationUnit: {
+    select: {
+      id: true,
+      code: true,
+      name: true,
+      status: true,
+    },
+  },
+
+  employeeAssignment: {
+    include: {
+      user: {
+        select: {
+          id: true,
+          username: true,
+          fullName: true,
+          isActive: true,
+        },
+      },
+
+      organizationUnit: {
+        select: {
+          id: true,
+          code: true,
+          name: true,
+        },
+      },
+
+      position: {
+        select: {
+          id: true,
+          title: true,
+        },
+      },
+    },
+  },
+} satisfies Prisma.ShiftAssignmentInclude;
+
+// ==========================================
+// GET - GET ASSIGNMENT DETAILS
+// ==========================================
+
+export async function GET(
+  request: NextRequest,
+  context: RouteContext
+) {
+  try {
+    await authorizeGlobalRequest(
+      request,
+      "attendance.shift.view"
+    );
+
+    const { id } = await context.params;
+
+    if (!id?.trim()) {
+      throw new ShiftAssignmentError(
+        "شناسه انتصاب معتبر نیست."
+      );
+    }
+
+    const assignment =
+      await prisma.shiftAssignment.findUnique({
+        where: {
+          id,
+        },
+
+        include: assignmentInclude,
+      });
+
+    if (!assignment) {
+      throw new ShiftAssignmentError(
+        "انتصاب شیفت پیدا نشد.",
+        404
+      );
+    }
+
+    return successResponse({
+      assignment,
+    });
+
+  } catch (error) {
+    return getErrorResponse(error);
+  }
+}
+
+// ==========================================
+// PATCH - UPDATE ASSIGNMENT
+// ==========================================
+
+export async function PATCH(
+  request: NextRequest,
+  context: RouteContext
+) {
+  try {
+    assertSameOriginRequest(request);
+
+    const { user: actor } =
+      await authorizeGlobalRequest(
+        request,
+        "attendance.shift.update"
+      );
+
+    const { id } = await context.params;
+
+    if (!id?.trim()) {
+      throw new ShiftAssignmentError(
+        "شناسه انتصاب معتبر نیست."
+      );
+    }
+
+    let body: unknown;
+
+    try {
+      body = await request.json();
+    } catch {
+      throw new ShiftAssignmentError(
+        "ساختار اطلاعات ارسالی معتبر نیست."
+      );
+    }
+
+    if (!isObject(body)) {
+      throw new ShiftAssignmentError(
+        "اطلاعات ارسالی معتبر نیست."
+      );
+    }
+
+    const updated = await runShiftWrite(
+      async (tx) => {
+        const existing =
+          await tx.shiftAssignment.findUnique({
+            where: {
+              id,
+            },
+
+            include: {
+              shift: true,
+            },
+          });
+
+        if (!existing) {
+          throw new ShiftAssignmentError(
+            "انتصاب شیفت پیدا نشد.",
+            404
+          );
+        }
+
+        if (!existing.isActive) {
+          throw new ShiftAssignmentError(
+            "انتصاب غیرفعال قابل ویرایش نیست."
+          );
+        }
+
+        // ------------------------------
+        // Parse update fields
+        // ------------------------------
+
+        let shiftId = existing.shiftId;
+
+        if (body.shiftId !== undefined) {
+          shiftId = parseString(
+            body.shiftId,
+            "شناسه شیفت",
+            100
+          );
+        }
+
+        let validFrom = existing.validFrom;
+
+        if (body.validFrom !== undefined) {
+          validFrom = parseDate(
+            body.validFrom,
+            "تاریخ شروع"
+          );
+        }
+
+        let validTo = existing.validTo;
+
+        if (body.validTo !== undefined) {
+          validTo =
+            body.validTo === null
+              ? null
+              : parseDate(
+                  body.validTo,
+                  "تاریخ پایان"
+                );
+        }
+
+        let notes = existing.notes;
+
+        if (body.notes !== undefined) {
+          notes = parseOptionalString(
+            body.notes,
+            "توضیحات"
+          );
+        }
+
+        if (
+          validTo &&
+          validTo.getTime() < validFrom.getTime()
+        ) {
+          throw new ShiftAssignmentError(
+            "تاریخ پایان نمی‌تواند قبل از تاریخ شروع باشد."
+          );
+        }
+
+        // ------------------------------
+        // Check shift
+        // ------------------------------
+
+        const shift =
+          await tx.workShift.findUnique({
+            where: {
+              id: shiftId,
+            },
+          });
+
+        if (!shift) {
+          throw new ShiftAssignmentError(
+            "شیفت انتخاب‌شده پیدا نشد.",
+            404
+          );
+        }
+
+        if (!shift.isActive) {
+          throw new ShiftAssignmentError(
+            "امکان اختصاص شیفت غیرفعال وجود ندارد."
+          );
+        }
+
+        // ------------------------------
+        // Check target overlap
+        // ------------------------------
+
+        const conflict = await findShiftAssignmentConflict(tx, {
+          shiftId,
+          targetType: existing.targetType,
+          organizationUnitId: existing.organizationUnitId,
+          employeeAssignmentId: existing.employeeAssignmentId,
+          validFrom,
+          validTo,
+        }, id);
+        if (conflict) {
+          throw new ShiftAssignmentError(
+            `این کارمند در تاریخ ${conflict.workDate} با تخصیص ${conflict.assignmentId} به مدت ${conflict.overlapMinutes} دقیقه تداخل شیفت دارد.`,
+            409
+          );
+        }
+
+        await assertRecurringAssignmentWritable(tx, existing);
+        await assertRecurringAssignmentWritable(tx, { validFrom, validTo });
+
+        // ------------------------------
+        // Update
+        // ------------------------------
+
+        const result =
+          await tx.shiftAssignment.update({
+            where: {
+              id,
+            },
+
+            data: {
+              shiftId,
+              validFrom,
+              validTo,
+              notes,
+            },
+
+            include: assignmentInclude,
+          });
+
+        // ------------------------------
+        // Audit log
+        // ------------------------------
+
+        await tx.organizationAuditLog.create({
+          data: {
+            actorUserId: actor.id,
+
+            entityType: "ShiftAssignment",
+            entityId: id,
+
+            action: "SHIFT_ASSIGNMENT_UPDATED",
+
+            beforeData: {
+              shiftId: existing.shiftId,
+              validFrom:
+                existing.validFrom.toISOString(),
+
+              validTo:
+                existing.validTo?.toISOString() ?? null,
+
+              notes: existing.notes,
+            },
+
+            afterData: {
+              shiftId: result.shiftId,
+              validFrom:
+                result.validFrom.toISOString(),
+
+              validTo:
+                result.validTo?.toISOString() ?? null,
+
+              notes: result.notes,
+            },
+
+            ipAddress: getClientIp(request),
+          },
+        });
+
+        return result;
+      }
+    );
+
+    return successResponse({
+      assignment: updated,
+
+      message:
+        "انتصاب شیفت با موفقیت ویرایش شد.",
+    });
+
+  } catch (error) {
+    return getErrorResponse(error);
+  }
+}
+
+// ==========================================
+// DELETE - SOFT DEACTIVATE
+// ==========================================
+
+export async function DELETE(
+  request: NextRequest,
+  context: RouteContext
+) {
+  try {
+    assertSameOriginRequest(request);
+
+    const { user: actor } =
+      await authorizeGlobalRequest(
+        request,
+        "attendance.shift.update"
+      );
+
+    const { id } = await context.params;
+
+    if (!id?.trim()) {
+      throw new ShiftAssignmentError(
+        "شناسه انتصاب معتبر نیست."
+      );
+    }
+
+    const result = await runShiftWrite(
+      async (tx) => {
+        const existing =
+          await tx.shiftAssignment.findUnique({
+            where: {
+              id,
+            },
+          });
+
+        if (!existing) {
+          throw new ShiftAssignmentError(
+            "انتصاب شیفت پیدا نشد.",
+            404
+          );
+        }
+
+        if (!existing.isActive) {
+          throw new ShiftAssignmentError(
+            "این انتصاب قبلاً غیرفعال شده است."
+          );
+        }
+
+        await assertRecurringAssignmentWritable(tx, existing);
+
+        const updated =
+          await tx.shiftAssignment.update({
+            where: {
+              id,
+            },
+
+            data: {
+              isActive: false,
+            },
+          });
+
+        await tx.organizationAuditLog.create({
+          data: {
+            actorUserId: actor.id,
+
+            entityType: "ShiftAssignment",
+            entityId: id,
+
+            action: "SHIFT_ASSIGNMENT_DEACTIVATED",
+
+            beforeData: {
+              shiftId: existing.shiftId,
+              targetType: existing.targetType,
+              validFrom:
+                existing.validFrom.toISOString(),
+
+              validTo:
+                existing.validTo?.toISOString() ?? null,
+
+              isActive: true,
+            },
+
+            afterData: {
+              isActive: false,
+            },
+
+            ipAddress: getClientIp(request),
+          },
+        });
+
+        return updated;
+      }
+    );
+
+    return successResponse({
+      assignment: result,
+
+      message:
+        "انتصاب شیفت غیرفعال شد و سوابق آن حفظ گردید.",
+    });
+
+  } catch (error) {
+    return getErrorResponse(error);
+  }
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\app\api\attendance\shift-assignments\route.ts
+========================================
+import { NextRequest } from "next/server";
+
+import {
+  Prisma,
+  ShiftAssignmentTarget,
+} from "@/generated/prisma/client";
+
+import { prisma } from "@/libs/prisma";
+import { runShiftWrite } from "@/modules/shifts/shift-write-transaction";
+import { findShiftAssignmentConflict } from "@/modules/shifts/assignment-conflict-db";
+import { assertRecurringAssignmentWritable } from "@/modules/shifts/recurring-assignment-period-guard";
+import { ClosedMonthlyPeriodError } from "@/modules/attendance/monthly-period-lock-policy";
+
+import {
+  successResponse,
+  errorResponse,
+} from "@/libs/api-response";
+
+import {
+  authorizeGlobalRequest,
+  assertSameOriginRequest,
+} from "@/modules/auth/auth.middleware";
+
+import { AuthError } from "@/modules/auth/auth.service";
+
+import {
+  PermissionDeniedError,
+} from "@/modules/permissions/access-control";
+
+// ==========================================
+// TYPES
+// ==========================================
+
+class ShiftAssignmentError extends Error {
+  constructor(
+    message: string,
+    public statusCode = 400
+  ) {
+    super(message);
+    this.name = "ShiftAssignmentError";
+  }
+}
+
+type AssignmentInput = {
+  shiftId: string;
+  targetType: ShiftAssignmentTarget;
+  organizationUnitId: string | null;
+  employeeAssignmentId: string | null;
+  validFrom: Date;
+  validTo: Date | null;
+  notes: string | null;
+};
+
+// ==========================================
+// HELPERS
+// ==========================================
+
+function isObject(
+  value: unknown
+): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
+}
+
+function parseString(
+  value: unknown,
+  field: string,
+  maxLength = 200
+): string {
+  if (typeof value !== "string") {
+    throw new ShiftAssignmentError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  const result = value.trim();
+
+  if (!result) {
+    throw new ShiftAssignmentError(
+      `${field} الزامی است.`
+    );
+  }
+
+  if (result.length > maxLength) {
+    throw new ShiftAssignmentError(
+      `${field} بیش از حد مجاز طولانی است.`
+    );
+  }
+
+  return result;
+}
+
+function parseOptionalString(
+  value: unknown,
+  field: string,
+  maxLength = 1000
+): string | null {
+  if (
+    value === undefined ||
+    value === null ||
+    value === ""
+  ) {
+    return null;
+  }
+
+  if (typeof value !== "string") {
+    throw new ShiftAssignmentError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  const result = value.trim();
+
+  if (result.length > maxLength) {
+    throw new ShiftAssignmentError(
+      `${field} بیش از حد مجاز طولانی است.`
+    );
+  }
+
+  return result || null;
+}
+
+function parseDate(
+  value: unknown,
+  field: string,
+  optional = false
+): Date | null {
+  if (
+    value === undefined ||
+    value === null ||
+    value === ""
+  ) {
+    if (optional) return null;
+
+    throw new ShiftAssignmentError(
+      `${field} الزامی است.`
+    );
+  }
+
+  if (
+    typeof value !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(value)
+  ) {
+    throw new ShiftAssignmentError(
+      `${field} باید با فرمت YYYY-MM-DD باشد.`
+    );
+  }
+
+  const date = new Date(
+    `${value}T00:00:00.000Z`
+  );
+
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.toISOString().slice(0, 10) !== value
+  ) {
+    throw new ShiftAssignmentError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  return date;
+}
+
+function parseAssignment(
+  body: Record<string, unknown>
+): AssignmentInput {
+  const shiftId = parseString(
+    body.shiftId,
+    "شناسه شیفت",
+    100
+  );
+
+  const targetType = body.targetType;
+
+  if (
+    typeof targetType !== "string" ||
+    !Object.values(ShiftAssignmentTarget).includes(
+      targetType as ShiftAssignmentTarget
+    )
+  ) {
+    throw new ShiftAssignmentError(
+      "نوع اختصاص شیفت معتبر نیست."
+    );
+  }
+
+  const organizationUnitId =
+    parseOptionalString(
+      body.organizationUnitId,
+      "واحد سازمانی",
+      100
+    );
+
+  const employeeAssignmentId =
+    parseOptionalString(
+      body.employeeAssignmentId,
+      "پرسنل",
+      100
+    );
+
+  const validFrom = parseDate(
+    body.validFrom,
+    "تاریخ شروع"
+  )!;
+
+  const validTo = parseDate(
+    body.validTo,
+    "تاریخ پایان",
+    true
+  );
+
+  if (
+    validTo &&
+    validTo.getTime() < validFrom.getTime()
+  ) {
+    throw new ShiftAssignmentError(
+      "تاریخ پایان نمی‌تواند قبل از تاریخ شروع باشد."
+    );
+  }
+
+  if (
+    targetType === ShiftAssignmentTarget.COMPANY &&
+    (organizationUnitId || employeeAssignmentId)
+  ) {
+    throw new ShiftAssignmentError(
+      "برای اختصاص شیفت به کل شرکت، شناسه واحد و کارمند نباید ارسال شود."
+    );
+  }
+
+  if (
+    targetType === ShiftAssignmentTarget.UNIT &&
+    (!organizationUnitId || employeeAssignmentId)
+  ) {
+    throw new ShiftAssignmentError(
+      "برای اختصاص شیفت به واحد، فقط شناسه واحد سازمانی الزامی است."
+    );
+  }
+
+  if (
+    targetType === ShiftAssignmentTarget.EMPLOYEE &&
+    (!employeeAssignmentId || organizationUnitId)
+  ) {
+    throw new ShiftAssignmentError(
+      "برای اختصاص شیفت به کارمند، فقط شناسه انتصاب کارمند الزامی است."
+    );
+  }
+
+  return {
+    shiftId,
+    targetType: targetType as ShiftAssignmentTarget,
+    organizationUnitId,
+    employeeAssignmentId,
+    validFrom,
+    validTo,
+    notes: parseOptionalString(
+      body.notes,
+      "توضیحات"
+    ),
+  };
+}
+
+function getErrorResponse(error: unknown) {
+  if (error instanceof ClosedMonthlyPeriodError) {
+    return errorResponse(error.message, 409);
+  }
+  if (error instanceof ShiftAssignmentError) {
+    return errorResponse(
+      error.message,
+      error.statusCode
+    );
+  }
+
+  if (error instanceof AuthError) {
+    return errorResponse(
+      "احراز هویت ناموفق است.",
+      401
+    );
+  }
+
+  if (error instanceof PermissionDeniedError) {
+    return errorResponse(
+      "شما مجوز انجام این عملیات را ندارید.",
+      403
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2002"
+  ) {
+    return errorResponse(
+      "اطلاعات تکراری است.",
+      409
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2003"
+  ) {
+    return errorResponse(
+      "ارتباط با اطلاعات سازمانی معتبر نیست.",
+      400
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2025"
+  ) {
+    return errorResponse(
+      "اطلاعات موردنظر پیدا نشد.",
+      404
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2034"
+  ) {
+    return errorResponse(
+      "عملیات هم‌زمان دیگری انجام شده است. دوباره تلاش کنید.",
+      409
+    );
+  }
+
+  console.error(
+    "[SHIFT_ASSIGNMENT_ERROR]",
+    error
+  );
+
+  return errorResponse(
+    "خطای داخلی در مدیریت اختصاص شیفت.",
+    500
+  );
+}
+
+function getClientIp(request: NextRequest) {
+  return (
+    request.headers
+      .get("x-forwarded-for")
+      ?.split(",")[0]
+      ?.trim() ||
+    request.headers.get("x-real-ip") ||
+    null
+  );
+}
+
+// ==========================================
+// GET - LIST SHIFT ASSIGNMENTS
+// ==========================================
+
+export async function GET(
+  request: NextRequest
+) {
+  try {
+    await authorizeGlobalRequest(
+      request,
+      "attendance.shift.view"
+    );
+
+    const params =
+      request.nextUrl.searchParams;
+
+    const targetTypeParam =
+      params.get("targetType");
+
+    const shiftId =
+      params.get("shiftId");
+
+    const organizationUnitId =
+      params.get("organizationUnitId");
+
+    const employeeAssignmentId =
+      params.get("employeeAssignmentId");
+
+    const activeParam =
+      params.get("active");
+
+    const page = Number(
+      params.get("page") || "1"
+    );
+
+    const pageSize = Number(
+      params.get("pageSize") || "50"
+    );
+
+    if (
+      !Number.isInteger(page) ||
+      page < 1 ||
+      page > 100000
+    ) {
+      throw new ShiftAssignmentError(
+        "شماره صفحه معتبر نیست."
+      );
+    }
+
+    if (
+      !Number.isInteger(pageSize) ||
+      pageSize < 1 ||
+      pageSize > 100
+    ) {
+      throw new ShiftAssignmentError(
+        "تعداد رکورد در صفحه باید بین ۱ تا ۱۰۰ باشد."
+      );
+    }
+
+    const where: Prisma.ShiftAssignmentWhereInput = {};
+
+    if (shiftId) {
+      where.shiftId = shiftId;
+    }
+
+    if (organizationUnitId) {
+      where.organizationUnitId =
+        organizationUnitId;
+    }
+
+    if (employeeAssignmentId) {
+      where.employeeAssignmentId =
+        employeeAssignmentId;
+    }
+
+    if (targetTypeParam) {
+      if (
+        !Object.values(
+          ShiftAssignmentTarget
+        ).includes(
+          targetTypeParam as ShiftAssignmentTarget
+        )
+      ) {
+        throw new ShiftAssignmentError(
+          "نوع اختصاص شیفت معتبر نیست."
+        );
+      }
+
+      where.targetType =
+        targetTypeParam as ShiftAssignmentTarget;
+    }
+
+    if (activeParam === "true") {
+      where.isActive = true;
+    } else if (activeParam === "false") {
+      where.isActive = false;
+    } else if (
+      activeParam !== null &&
+      activeParam !== "all"
+    ) {
+      throw new ShiftAssignmentError(
+        "فیلتر وضعیت معتبر نیست."
+      );
+    }
+
+    const [assignments, total] =
+      await prisma.$transaction([
+        prisma.shiftAssignment.findMany({
+          where,
+
+          include: {
+            shift: {
+              include: {
+                days: {
+                  orderBy: [
+                    { dayOfWeek: "asc" },
+                    { segmentOrder: "asc" },
+                  ],
+                },
+              },
+            },
+
+            organizationUnit: {
+              select: {
+                id: true,
+                code: true,
+                name: true,
+                status: true,
+              },
+            },
+
+            employeeAssignment: {
+              include: {
+                user: {
+                  select: {
+                    id: true,
+                    username: true,
+                    fullName: true,
+                    isActive: true,
+                  },
+                },
+
+                organizationUnit: {
+                  select: {
+                    id: true,
+                    code: true,
+                    name: true,
+                  },
+                },
+
+                position: {
+                  select: {
+                    id: true,
+                    title: true,
+                  },
+                },
+              },
+            },
+          },
+
+          orderBy: [
+            { validFrom: "desc" },
+            { createdAt: "desc" },
+          ],
+
+          skip: (page - 1) * pageSize,
+          take: pageSize,
+        }),
+
+        prisma.shiftAssignment.count({
+          where,
+        }),
+      ]);
+
+    return successResponse({
+      assignments,
+
+      pagination: {
+        page,
+        pageSize,
+        total,
+        totalPages: Math.ceil(
+          total / pageSize
+        ),
+      },
+    });
+
+  } catch (error) {
+    return getErrorResponse(error);
+  }
+}
+
+// ==========================================
+// POST - CREATE SHIFT ASSIGNMENT
+// ==========================================
+
+export async function POST(
+  request: NextRequest
+) {
+  try {
+    assertSameOriginRequest(request);
+
+    const { user: actor } =
+      await authorizeGlobalRequest(
+        request,
+        "attendance.shift.create"
+      );
+
+    let body: unknown;
+
+    try {
+      body = await request.json();
+    } catch {
+      throw new ShiftAssignmentError(
+        "ساختار اطلاعات ارسالی معتبر نیست."
+      );
+    }
+
+    if (!isObject(body)) {
+      throw new ShiftAssignmentError(
+        "اطلاعات ارسالی معتبر نیست."
+      );
+    }
+
+    const input = parseAssignment(body);
+
+    const assignment = await runShiftWrite(
+      async (tx) => {
+        // ----------------------------------
+        // 1. Check shift
+        // ----------------------------------
+
+        const shift =
+          await tx.workShift.findUnique({
+            where: {
+              id: input.shiftId,
+            },
+          });
+
+        if (!shift) {
+          throw new ShiftAssignmentError(
+            "شیفت موردنظر پیدا نشد.",
+            404
+          );
+        }
+
+        if (!shift.isActive) {
+          throw new ShiftAssignmentError(
+            "امکان اختصاص شیفت غیرفعال وجود ندارد."
+          );
+        }
+
+        // ----------------------------------
+        // 2. Check organization target
+        // ----------------------------------
+
+        if (
+          input.targetType ===
+          ShiftAssignmentTarget.UNIT
+        ) {
+          const unit =
+            await tx.organizationUnit.findUnique({
+              where: {
+                id: input.organizationUnitId!,
+              },
+
+              select: {
+                id: true,
+                status: true,
+              },
+            });
+
+          if (!unit) {
+            throw new ShiftAssignmentError(
+              "واحد سازمانی موردنظر پیدا نشد.",
+              404
+            );
+          }
+
+          if (unit.status !== "ACTIVE") {
+            throw new ShiftAssignmentError(
+              "واحد سازمانی غیرفعال است."
+            );
+          }
+        }
+
+        // ----------------------------------
+        // 3. Check employee target
+        // ----------------------------------
+
+        if (
+          input.targetType ===
+          ShiftAssignmentTarget.EMPLOYEE
+        ) {
+          const employee =
+            await tx.employeeAssignment.findUnique({
+              where: {
+                id: input.employeeAssignmentId!,
+              },
+
+              include: {
+                user: {
+                  select: {
+                    isActive: true,
+                  },
+                },
+              },
+            });
+
+          if (!employee) {
+            throw new ShiftAssignmentError(
+              "انتصاب کارمند موردنظر پیدا نشد.",
+              404
+            );
+          }
+
+          if (
+            employee.status !== "ACTIVE" ||
+            !employee.user.isActive
+          ) {
+            throw new ShiftAssignmentError(
+              "کارمند موردنظر فعال نیست."
+            );
+          }
+
+          if (
+            employee.endDate &&
+            new Date(employee.endDate) <
+              input.validFrom
+          ) {
+            throw new ShiftAssignmentError(
+              "تاریخ شروع شیفت بعد از پایان انتصاب کارمند است."
+            );
+          }
+
+          if (
+            new Date(employee.startDate) >
+            (input.validTo ?? input.validFrom)
+          ) {
+            throw new ShiftAssignmentError(
+              "بازه اختصاص شیفت با تاریخ شروع انتصاب کارمند مطابقت ندارد."
+            );
+          }
+        }
+
+        // ----------------------------------
+        // 4. Prevent overlapping assignments
+        // ----------------------------------
+
+        const conflict = await findShiftAssignmentConflict(tx, input);
+        if (conflict) {
+          throw new ShiftAssignmentError(
+            `این کارمند در تاریخ ${conflict.workDate} با تخصیص ${conflict.assignmentId} به مدت ${conflict.overlapMinutes} دقیقه تداخل شیفت دارد.`,
+            409
+          );
+        }
+
+        await assertRecurringAssignmentWritable(tx, input);
+
+        // ----------------------------------
+        // 5. Create assignment
+        // ----------------------------------
+
+        const created =
+          await tx.shiftAssignment.create({
+            data: {
+              shiftId: input.shiftId,
+              targetType: input.targetType,
+
+              organizationUnitId:
+                input.organizationUnitId,
+
+              employeeAssignmentId:
+                input.employeeAssignmentId,
+
+              validFrom: input.validFrom,
+              validTo: input.validTo,
+
+              isActive: true,
+
+              assignedById: actor.id,
+              notes: input.notes,
+            },
+
+            include: {
+              shift: {
+                include: {
+                  days: {
+                    orderBy: [
+                      { dayOfWeek: "asc" },
+                      { segmentOrder: "asc" },
+                    ],
+                  },
+                },
+              },
+
+              organizationUnit: {
+                select: {
+                  id: true,
+                  code: true,
+                  name: true,
+                },
+              },
+
+              employeeAssignment: {
+                include: {
+                  user: {
+                    select: {
+                      id: true,
+                      fullName: true,
+                      username: true,
+                    },
+                  },
+                },
+              },
+            },
+          });
+
+        // ----------------------------------
+        // 6. Audit log
+        // ----------------------------------
+
+        await tx.organizationAuditLog.create({
+          data: {
+            actorUserId: actor.id,
+
+            entityType: "ShiftAssignment",
+            entityId: created.id,
+
+            action: "SHIFT_ASSIGNED",
+
+            afterData: {
+              shiftId: created.shiftId,
+              shiftName: created.shift.name,
+
+              targetType: created.targetType,
+
+              organizationUnitId:
+                created.organizationUnitId,
+
+              employeeAssignmentId:
+                created.employeeAssignmentId,
+
+              validFrom: input.validFrom.toISOString(),
+
+              validTo:
+                input.validTo?.toISOString() ?? null,
+
+              isActive: true,
+            },
+
+            ipAddress: getClientIp(request),
+          },
+        });
+
+        return created;
+      }
+    );
+
+    return successResponse(
+      {
+        assignment,
+
+        message:
+          "شیفت با موفقیت به هدف موردنظر اختصاص داده شد.",
+      },
+      201
+    );
+
+  } catch (error) {
+    return getErrorResponse(error);
+  }
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\app\api\attendance\shifts\[id]\route.ts
+========================================
+import { runShiftWrite } from "@/modules/shifts/shift-write-transaction";
+
+import { NextRequest } from "next/server";
+
+import {
+  Prisma,
+  WorkShiftDayType,
+} from "@/generated/prisma/client";
+
+import { prisma } from "@/libs/prisma";
+
+import {
+  successResponse,
+  errorResponse,
+} from "@/libs/api-response";
+
+import {
+  assertSameOriginRequest,
+  authorizeGlobalRequest,
+} from "@/modules/auth/auth.middleware";
+
+import { AuthError } from "@/modules/auth/auth.service";
+
+import {
+  PermissionDeniedError,
+} from "@/modules/permissions/access-control";
+
+// ==========================================
+// TYPES
+// ==========================================
+
+type Context = {
+  params: Promise<{
+    id: string;
+  }>;
+};
+
+class WorkShiftError extends Error {
+  constructor(
+    message: string,
+    public statusCode = 400
+  ) {
+    super(message);
+    this.name = "WorkShiftError";
+  }
+}
+
+type WorkShiftDayInput = {
+  dayOfWeek: number;
+  segmentOrder: number;
+  dayType: WorkShiftDayType;
+  isWorkingDay: boolean;
+  startMinute: number | null;
+  endMinute: number | null;
+  requiredMinutes: number;
+};
+
+// ==========================================
+// HELPERS
+// ==========================================
+
+function isObject(
+  value: unknown
+): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
+}
+
+function readString(
+  value: unknown,
+  field: string,
+  required = true
+): string | null {
+  if (
+    value === undefined ||
+    value === null ||
+    value === ""
+  ) {
+    if (required) {
+      throw new WorkShiftError(
+        `${field} الزامی است.`
+      );
+    }
+
+    return null;
+  }
+
+  if (typeof value !== "string") {
+    throw new WorkShiftError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  const result = value.trim();
+
+  if (!result && required) {
+    throw new WorkShiftError(
+      `${field} الزامی است.`
+    );
+  }
+
+  return result || null;
+}
+
+function readInteger(
+  value: unknown,
+  field: string,
+  min: number,
+  max: number
+): number {
+  if (
+    typeof value !== "number" ||
+    !Number.isInteger(value) ||
+    value < min ||
+    value > max
+  ) {
+    throw new WorkShiftError(
+      `${field} باید عدد صحیح بین ${min} و ${max} باشد.`
+    );
+  }
+
+  return value;
+}
+
+function getIpAddress(
+  request: NextRequest
+): string | null {
+  return (
+    request.headers
+      .get("x-forwarded-for")
+      ?.split(",")[0]
+      ?.trim() ||
+    request.headers.get("x-real-ip") ||
+    null
+  );
+}
+
+function parseDays(
+  value: unknown
+): WorkShiftDayInput[] {
+  if (
+    !Array.isArray(value) ||
+    value.length === 0 ||
+    value.length > 100
+  ) {
+    throw new WorkShiftError(
+      "برنامه هفتگی شیفت معتبر نیست."
+    );
+  }
+
+  const days: WorkShiftDayInput[] = [];
+  const uniqueSegments = new Set<string>();
+
+  for (const item of value) {
+    if (!isObject(item)) {
+      throw new WorkShiftError(
+        "اطلاعات روز کاری معتبر نیست."
+      );
+    }
+
+    const dayOfWeek = readInteger(
+      item.dayOfWeek,
+      "روز هفته",
+      0,
+      6
+    );
+
+    const segmentOrder = readInteger(
+      item.segmentOrder ?? 1,
+      "ترتیب بازه کاری",
+      1,
+      100
+    );
+
+    const dayType =
+      item.dayType ?? WorkShiftDayType.NORMAL;
+
+    if (
+      dayType !== WorkShiftDayType.NORMAL &&
+      dayType !== WorkShiftDayType.HOLIDAY
+    ) {
+      throw new WorkShiftError(
+        "نوع روز کاری معتبر نیست."
+      );
+    }
+
+    if (typeof item.isWorkingDay !== "boolean") {
+      throw new WorkShiftError(
+        "وضعیت روز کاری معتبر نیست."
+      );
+    }
+
+    const requiredMinutes = readInteger(
+      item.requiredMinutes ??
+        (item.isWorkingDay ? 480 : 0),
+      "دقایق کاری",
+      0,
+      1440
+    );
+
+    let startMinute: number | null = null;
+    let endMinute: number | null = null;
+
+    if (item.isWorkingDay) {
+      startMinute = readInteger(
+        item.startMinute,
+        "ساعت شروع",
+        0,
+        1439
+      );
+
+      endMinute = readInteger(
+        item.endMinute,
+        "ساعت پایان",
+        0,
+        1439
+      );
+
+      if (startMinute === endMinute) {
+        throw new WorkShiftError(
+          "ساعت شروع و پایان نمی‌توانند یکسان باشند."
+        );
+      }
+
+      if (requiredMinutes <= 0) {
+        throw new WorkShiftError(
+          "مدت کارکرد باید بیشتر از صفر باشد."
+        );
+      }
+    } else {
+      if (
+        item.startMinute != null ||
+        item.endMinute != null
+      ) {
+        throw new WorkShiftError(
+          "روز غیرکاری نباید ساعت شروع یا پایان داشته باشد."
+        );
+      }
+    }
+
+    const uniqueKey =
+      `${dayOfWeek}-${dayType}-${segmentOrder}`;
+
+    if (uniqueSegments.has(uniqueKey)) {
+      throw new WorkShiftError(
+        "ترتیب بازه‌های یک روز نباید تکراری باشد."
+      );
+    }
+
+    uniqueSegments.add(uniqueKey);
+
+    days.push({
+      dayOfWeek,
+      segmentOrder,
+      dayType,
+      isWorkingDay: item.isWorkingDay,
+      startMinute,
+      endMinute,
+      requiredMinutes,
+    });
+  }
+
+  return days;
+}
+
+// ==========================================
+// ERROR HANDLER
+// ==========================================
+
+function handleError(error: unknown) {
+  if (error instanceof WorkShiftError) {
+    return errorResponse(
+      error.message,
+      error.statusCode
+    );
+  }
+
+  if (error instanceof AuthError) {
+    return errorResponse(
+      "احراز هویت ناموفق است.",
+      401
+    );
+  }
+
+  if (error instanceof PermissionDeniedError) {
+    return errorResponse(
+      "شما مجوز انجام این عملیات را ندارید.",
+      403
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2002"
+  ) {
+    return errorResponse(
+      "اطلاعات تکراری است.",
+      409
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2034"
+  ) {
+    return errorResponse(
+      "اطلاعات هم‌زمان تغییر کرده است. دوباره تلاش کنید.",
+      409
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2025"
+  ) {
+    return errorResponse(
+      "شیفت موردنظر پیدا نشد.",
+      404
+    );
+  }
+
+  console.error(
+    "[WORK_SHIFT_DETAIL_ERROR]",
+    error
+  );
+
+  return errorResponse(
+    "خطای داخلی در مدیریت شیفت کاری.",
+    500
+  );
+}
+
+// ==========================================
+// GET - WORK SHIFT DETAILS
+// ==========================================
+
+export async function GET(
+  request: NextRequest,
+  context: Context
+) {
+  try {
+    await authorizeGlobalRequest(
+      request,
+      "attendance.shift.view"
+    );
+
+    const { id: shiftId } = await context.params;
+
+    if (!shiftId?.trim()) {
+      throw new WorkShiftError(
+        "شناسه شیفت معتبر نیست."
+      );
+    }
+
+    const shift = await prisma.workShift.findUnique({
+      where: {
+        id: shiftId,
+      },
+
+      include: {
+        days: {
+          orderBy: [
+            { dayOfWeek: "asc" },
+            { segmentOrder: "asc" },
+          ],
+        },
+
+        assignments: {
+          where: {
+            isActive: true,
+          },
+
+          include: {
+            organizationUnit: {
+              select: {
+                id: true,
+                code: true,
+                name: true,
+              },
+            },
+
+            employeeAssignment: {
+              select: {
+                id: true,
+                user: {
+                  select: {
+                    id: true,
+                    fullName: true,
+                    username: true,
+                  },
+                },
+                organizationUnit: {
+                  select: {
+                    id: true,
+                    name: true,
+                  },
+                },
+              },
+            },
+          },
+
+          orderBy: {
+            validFrom: "desc",
+          },
+        },
+
+        _count: {
+          select: {
+            assignments: true,
+          },
+        },
+      },
+    });
+
+    if (!shift) {
+      throw new WorkShiftError(
+        "شیفت موردنظر پیدا نشد.",
+        404
+      );
+    }
+
+    const latestVersion =
+      await prisma.workShift.findFirst({
+        where: {
+          code: shift.code,
+        },
+
+        orderBy: {
+          version: "desc",
+        },
+
+        select: {
+          id: true,
+          version: true,
+        },
+      });
+
+    return successResponse({
+      shift,
+
+      versionInfo: {
+        currentVersion: shift.version,
+        latestVersion:
+          latestVersion?.version ?? shift.version,
+        isLatestVersion:
+          latestVersion?.id === shift.id,
+      },
+
+      statistics: {
+        totalAssignments:
+          shift._count.assignments,
+
+        activeAssignments:
+          shift.assignments.length,
+      },
+    });
+
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "P2034") return errorResponse("اطلاعات هم‌زمان تغییر کرده است. دوباره تلاش کنید.", 409);
+    return handleError(error);
+  }
+}
+
+// ==========================================
+// PATCH - UPDATE WORK SHIFT
+// ==========================================
+
+export async function PATCH(
+  request: NextRequest,
+  context: Context
+) {
+  try {
+    assertSameOriginRequest(request);
+
+    const { user: actor } =
+      await authorizeGlobalRequest(
+        request,
+        "attendance.shift.update"
+      );
+
+    const { id: shiftId } = await context.params;
+
+    if (!shiftId?.trim()) {
+      throw new WorkShiftError(
+        "شناسه شیفت معتبر نیست."
+      );
+    }
+
+    let body: unknown;
+
+    try {
+      body = await request.json();
+    } catch {
+      throw new WorkShiftError(
+        "ساختار اطلاعات ارسالی معتبر نیست."
+      );
+    }
+
+    if (!isObject(body)) {
+      throw new WorkShiftError(
+        "اطلاعات ارسالی معتبر نیست."
+      );
+    }
+
+    const result = await runShiftWrite(
+      async (tx) => {
+        const existing =
+          await tx.workShift.findUnique({
+            where: {
+              id: shiftId,
+            },
+
+            include: {
+              days: true,
+              _count: {
+                select: {
+                  assignments: true,
+                },
+              },
+            },
+          });
+
+        if (!existing) {
+          throw new WorkShiftError(
+            "شیفت موردنظر پیدا نشد.",
+            404
+          );
+        }
+
+        if (!existing.isActive) {
+          throw new WorkShiftError(
+            "شیفت غیرفعال قابل ویرایش نیست."
+          );
+        }
+
+        const latestVersion =
+          await tx.workShift.findFirst({
+            where: {
+              code: existing.code,
+            },
+
+            orderBy: {
+              version: "desc",
+            },
+
+            select: {
+              id: true,
+            },
+          });
+
+        if (latestVersion?.id !== existing.id) {
+          throw new WorkShiftError(
+            "فقط آخرین نسخه فعال شیفت قابل ویرایش است."
+          );
+        }
+
+        const data: Prisma.WorkShiftUpdateInput = {};
+
+        if ("name" in body) {
+          const name = readString(
+            body.name,
+            "نام شیفت"
+          )!;
+
+          if (name.length > 150) {
+            throw new WorkShiftError(
+              "نام شیفت نباید بیشتر از ۱۵۰ کاراکتر باشد."
+            );
+          }
+
+          data.name = name;
+        }
+
+        if ("description" in body) {
+          const description = readString(
+            body.description,
+            "توضیحات",
+            false
+          );
+
+          if (
+            description &&
+            description.length > 2000
+          ) {
+            throw new WorkShiftError(
+              "توضیحات نباید بیشتر از ۲۰۰۰ کاراکتر باشد."
+            );
+          }
+
+          data.description = description;
+        }
+
+        if ("isDefault" in body) {
+          if (typeof body.isDefault !== "boolean") {
+            throw new WorkShiftError(
+              "وضعیت شیفت پیش‌فرض معتبر نیست."
+            );
+          }
+
+          data.isDefault = body.isDefault;
+        }
+
+        let parsedDays:
+          WorkShiftDayInput[] | undefined;
+
+        if ("days" in body) {
+          if (existing._count.assignments > 0) {
+            throw new WorkShiftError(
+              "این شیفت دارای سوابق انتصاب است. برای تغییر ساعات کاری باید نسخه جدیدی از شیفت ایجاد شود.",
+              409
+            );
+          }
+
+          parsedDays = parseDays(body.days);
+        }
+
+        const isBecomingDefault =
+          body.isDefault === true;
+
+        if (isBecomingDefault) {
+          await tx.workShift.updateMany({
+            where: {
+              isActive: true,
+              isDefault: true,
+              id: {
+                not: shiftId,
+              },
+            },
+
+            data: {
+              isDefault: false,
+            },
+          });
+        }
+
+        if (parsedDays) {
+          await tx.workShiftDay.deleteMany({
+            where: {
+              shiftId,
+            },
+          });
+
+          await tx.workShiftDay.createMany({
+            data: parsedDays.map((day) => ({
+              ...day,
+              shiftId,
+            })),
+          });
+        }
+
+        const updated =
+          await tx.workShift.update({
+            where: {
+              id: shiftId,
+            },
+
+            data,
+
+            include: {
+              days: {
+                orderBy: [
+                  { dayOfWeek: "asc" },
+                  { segmentOrder: "asc" },
+                ],
+              },
+            },
+          });
+
+        await tx.organizationAuditLog.create({
+          data: {
+            actorUserId: actor.id,
+            entityType: "WorkShift",
+            entityId: updated.id,
+            action: "WORK_SHIFT_UPDATED",
+
+            beforeData: {
+              name: existing.name,
+              description: existing.description,
+              isDefault: existing.isDefault,
+              days: existing.days.map((day) => ({
+                dayOfWeek: day.dayOfWeek,
+                segmentOrder: day.segmentOrder,
+                dayType: day.dayType,
+                isWorkingDay: day.isWorkingDay,
+                startMinute: day.startMinute,
+                endMinute: day.endMinute,
+                requiredMinutes: day.requiredMinutes,
+              })),
+            } satisfies Prisma.InputJsonObject,
+
+            afterData: {
+              name: updated.name,
+              description: updated.description,
+              isDefault: updated.isDefault,
+              days: updated.days.map((day) => ({
+                dayOfWeek: day.dayOfWeek,
+                segmentOrder: day.segmentOrder,
+                dayType: day.dayType,
+                isWorkingDay: day.isWorkingDay,
+                startMinute: day.startMinute,
+                endMinute: day.endMinute,
+                requiredMinutes: day.requiredMinutes,
+              })),
+            } satisfies Prisma.InputJsonObject,
+
+            ipAddress: getIpAddress(request),
+          },
+        });
+
+        return updated;
+      }
+    );
+
+    return successResponse({
+      shift: result,
+      message: "اطلاعات شیفت با موفقیت ویرایش شد.",
+    });
+
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "P2034") return errorResponse("اطلاعات هم‌زمان تغییر کرده است. دوباره تلاش کنید.", 409);
+    return handleError(error);
+  }
+}
+
+// ==========================================
+// DELETE - DEACTIVATE WORK SHIFT
+// ==========================================
+
+export async function DELETE(
+  request: NextRequest,
+  context: Context
+) {
+  try {
+    assertSameOriginRequest(request);
+
+    const { user: actor } =
+      await authorizeGlobalRequest(
+        request,
+        "attendance.shift.delete"
+      );
+
+    const { id: shiftId } = await context.params;
+
+    if (!shiftId?.trim()) {
+      throw new WorkShiftError(
+        "شناسه شیفت معتبر نیست."
+      );
+    }
+
+    const result = await runShiftWrite(
+      async (tx) => {
+        const existing =
+          await tx.workShift.findUnique({
+            where: {
+              id: shiftId,
+            },
+          });
+
+        if (!existing) {
+          throw new WorkShiftError(
+            "شیفت موردنظر پیدا نشد.",
+            404
+          );
+        }
+
+        if (!existing.isActive) {
+          throw new WorkShiftError(
+            "این شیفت قبلاً غیرفعال شده است."
+          );
+        }
+
+        const updated =
+          await tx.workShift.update({
+            where: {
+              id: shiftId,
+            },
+
+            data: {
+              isActive: false,
+              isDefault: false,
+            },
+          });
+
+        await tx.organizationAuditLog.create({
+          data: {
+            actorUserId: actor.id,
+            entityType: "WorkShift",
+            entityId: shiftId,
+            action: "WORK_SHIFT_DEACTIVATED",
+
+            beforeData: {
+              isActive: existing.isActive,
+              isDefault: existing.isDefault,
+            },
+
+            afterData: {
+              isActive: false,
+              isDefault: false,
+            },
+
+            ipAddress: getIpAddress(request),
+          },
+        });
+
+        return updated;
+      }
+    );
+
+    return successResponse({
+      shift: result,
+      message:
+        "شیفت با موفقیت غیرفعال شد. سوابق قبلی حفظ شده‌اند.",
+    });
+
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "P2034") return errorResponse("اطلاعات هم‌زمان تغییر کرده است. دوباره تلاش کنید.", 409);
+    return handleError(error);
+  }
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\app\api\attendance\shifts\route.ts
+========================================
+import { runShiftWrite } from "@/modules/shifts/shift-write-transaction";
+
+import { NextRequest } from "next/server";
+
+import {
+  WorkShiftDayType,
+} from "@/generated/prisma/client";
+
+import { prisma } from "@/libs/prisma";
+
+import {
+  successResponse,
+  errorResponse,
+} from "@/libs/api-response";
+
+import {
+  assertSameOriginRequest,
+  authorizeGlobalRequest,
+  RequestOriginError,
+} from "@/modules/auth/auth.middleware";
+
+import { AuthError } from "@/modules/auth/auth.service";
+
+import {
+  PermissionDeniedError,
+} from "@/modules/permissions/access-control";
+
+// ==========================================
+// TYPES
+// ==========================================
+
+class ShiftError extends Error {
+  constructor(
+    message: string,
+    public statusCode = 400
+  ) {
+    super(message);
+    this.name = "ShiftError";
+  }
+}
+
+type ShiftDayInput = {
+  dayOfWeek: number;
+  segmentOrder: number;
+  dayType: WorkShiftDayType;
+  isWorkingDay: boolean;
+  startMinute: number | null;
+  endMinute: number | null;
+  requiredMinutes: number;
+};
+
+// ==========================================
+// HELPERS
+// ==========================================
+
+function isObject(
+  value: unknown
+): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
+}
+
+function readText(
+  value: unknown,
+  field: string,
+  maxLength: number
+): string {
+  if (typeof value !== "string") {
+    throw new ShiftError(`${field} الزامی است.`);
+  }
+
+  const result = value.trim();
+
+  if (!result || result.length > maxLength) {
+    throw new ShiftError(`${field} معتبر نیست.`);
+  }
+
+  return result;
+}
+
+function readInteger(
+  value: unknown,
+  field: string,
+  min: number,
+  max: number,
+  fallback?: number
+): number {
+  if (value === undefined && fallback !== undefined) {
+    return fallback;
+  }
+
+  if (
+    typeof value !== "number" ||
+    !Number.isInteger(value) ||
+    value < min ||
+    value > max
+  ) {
+    throw new ShiftError(`${field} معتبر نیست.`);
+  }
+
+  return value;
+}
+
+function parseDays(value: unknown): ShiftDayInput[] {
+  if (!Array.isArray(value) || value.length === 0) {
+    throw new ShiftError(
+      "حداقل یک روز کاری یا تعطیل باید تعریف شود."
+    );
+  }
+
+  const allowedTypes = Object.values(
+    WorkShiftDayType
+  ) as string[];
+
+  const days = value.map((item, index) => {
+    if (!isObject(item)) {
+      throw new ShiftError("ساختار روز شیفت معتبر نیست.");
+    }
+
+    const dayOfWeek = readInteger(
+      item.dayOfWeek,
+      "روز هفته",
+      0,
+      6
+    );
+
+    const segmentOrder = readInteger(
+      item.segmentOrder,
+      "ترتیب بازه",
+      1,
+      100,
+      1
+    );
+
+    const dayType =
+      item.dayType === undefined
+        ? WorkShiftDayType.NORMAL
+        : item.dayType;
+
+    if (
+      typeof dayType !== "string" ||
+      !allowedTypes.includes(dayType)
+    ) {
+      throw new ShiftError("نوع روز معتبر نیست.");
+    }
+
+    const isWorkingDay =
+      item.isWorkingDay === undefined
+        ? true
+        : item.isWorkingDay;
+
+    if (typeof isWorkingDay !== "boolean") {
+      throw new ShiftError("وضعیت روز کاری معتبر نیست.");
+    }
+
+    const startMinute =
+      item.startMinute === null ||
+      item.startMinute === undefined
+        ? null
+        : readInteger(
+            item.startMinute,
+            "ساعت شروع",
+            0,
+            1439
+          );
+
+    const endMinute =
+      item.endMinute === null ||
+      item.endMinute === undefined
+        ? null
+        : readInteger(
+            item.endMinute,
+            "ساعت پایان",
+            0,
+            1439
+          );
+
+    if (
+      isWorkingDay &&
+      (startMinute === null || endMinute === null)
+    ) {
+      throw new ShiftError(
+        "برای روز کاری ساعت شروع و پایان الزامی است."
+      );
+    }
+
+    const requiredMinutes = readInteger(
+      item.requiredMinutes,
+      "ساعت موظفی",
+      0,
+      1440,
+      isWorkingDay ? 480 : 0
+    );
+
+    if (!isWorkingDay && requiredMinutes !== 0) {
+      throw new ShiftError(
+        "روز غیرکاری نباید ساعت موظفی داشته باشد."
+      );
+    }
+
+    return {
+      dayOfWeek,
+      segmentOrder,
+      dayType: dayType as WorkShiftDayType,
+      isWorkingDay,
+      startMinute,
+      endMinute,
+      requiredMinutes,
+    };
+  });
+
+  const uniqueSegments = new Set(
+    days.map(
+      (day) =>
+        `${day.dayOfWeek}-${day.dayType}-${day.segmentOrder}`
+    )
+  );
+
+  if (uniqueSegments.size !== days.length) {
+    throw new ShiftError(
+      "ترتیب بازه‌های یک روز نباید تکراری باشد."
+    );
+  }
+
+  return days;
+}
+
+function getErrorResponse(error: unknown) {
+  if (
+    error instanceof ShiftError ||
+    error instanceof RequestOriginError ||
+    error instanceof AuthError ||
+    error instanceof PermissionDeniedError
+  ) {
+    return errorResponse(
+      error.message,
+      error.statusCode
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2002"
+  ) {
+    return errorResponse(
+      "کد این شیفت قبلاً ثبت شده است.",
+      409
+    );
+  }
+
+  console.error("[WORK_SHIFT_ERROR]", error);
+
+  return errorResponse(
+    "خطا در پردازش اطلاعات شیفت.",
+    500
+  );
+}
+
+// ==========================================
+// GET - LIST SHIFTS
+// ==========================================
+
+export async function GET(request: NextRequest) {
+  try {
+    await authorizeGlobalRequest(
+      request,
+      "attendance.shift.view"
+    );
+
+    const shifts = await prisma.workShift.findMany({
+      include: {
+        days: {
+          orderBy: [
+            { dayOfWeek: "asc" },
+            { dayType: "asc" },
+            { segmentOrder: "asc" },
+          ],
+        },
+
+        _count: {
+          select: {
+            assignments: true,
+          },
+        },
+      },
+
+      orderBy: [
+        { isDefault: "desc" },
+        { createdAt: "desc" },
+      ],
+    });
+
+    return successResponse({
+      shifts,
+      count: shifts.length,
+    });
+
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "P2034") return errorResponse("اطلاعات هم‌زمان تغییر کرده است. دوباره تلاش کنید.", 409);
+    return getErrorResponse(error);
+  }
+}
+
+// ==========================================
+// POST - CREATE SHIFT
+// ==========================================
+
+export async function POST(request: NextRequest) {
+  try {
+    assertSameOriginRequest(request);
+
+    const { user: actor } =
+      await authorizeGlobalRequest(
+        request,
+        "attendance.shift.create"
+      );
+
+    let body: unknown;
+
+    try {
+      body = await request.json();
+    } catch {
+      throw new ShiftError(
+        "ساختار درخواست معتبر نیست."
+      );
+    }
+
+    if (!isObject(body)) {
+      throw new ShiftError(
+        "اطلاعات شیفت معتبر نیست."
+      );
+    }
+
+    const code = readText(
+      body.code,
+      "کد شیفت",
+      50
+    );
+
+    const name = readText(
+      body.name,
+      "نام شیفت",
+      120
+    );
+
+    const description =
+      body.description === undefined ||
+      body.description === null ||
+      body.description === ""
+        ? null
+        : readText(
+            body.description,
+            "توضیحات",
+            2000
+          );
+
+    const isDefault =
+      body.isDefault === undefined
+        ? false
+        : body.isDefault;
+
+    if (typeof isDefault !== "boolean") {
+      throw new ShiftError(
+        "وضعیت شیفت پیش‌فرض معتبر نیست."
+      );
+    }
+
+    const days = parseDays(body.days);
+
+    const created = await runShiftWrite(
+      async (tx) => {
+        // فقط یک شیفت پیش‌فرض فعال باشد.
+        if (isDefault) {
+          await tx.workShift.updateMany({
+            where: {
+              isDefault: true,
+            },
+            data: {
+              isDefault: false,
+            },
+          });
+        }
+
+        const shift = await tx.workShift.create({
+          data: {
+            code,
+            name,
+            description,
+            isDefault,
+            isActive: true,
+            version: 1,
+
+            days: {
+              create: days,
+            },
+          },
+
+          include: {
+            days: {
+              orderBy: [
+                { dayOfWeek: "asc" },
+                { dayType: "asc" },
+                { segmentOrder: "asc" },
+              ],
+            },
+          },
+        });
+
+        await tx.organizationAuditLog.create({
+          data: {
+            actorUserId: actor.id,
+            entityType: "WorkShift",
+            entityId: shift.id,
+            action: "WORK_SHIFT_CREATED",
+            ipAddress:
+              request.headers
+                .get("x-forwarded-for")
+                ?.split(",")[0]
+                ?.trim() ??
+              request.headers.get("x-real-ip"),
+            afterData: {
+              code,
+              name,
+              version: shift.version,
+              isDefault,
+              daysCount: days.length,
+            },
+          },
+        });
+
+        return shift;
+      }
+    );
+
+    return successResponse(
+      {
+        shift: created,
+        message: "شیفت کاری با موفقیت ثبت شد.",
+      },
+      201
+    );
+
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "P2034") return errorResponse("اطلاعات هم‌زمان تغییر کرده است. دوباره تلاش کنید.", 409);
+    return getErrorResponse(error);
+  }
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\default-shift-policy.ts
+========================================
+/** Default company schedule in Asia/Tehran, used only when no approved week exists. */
+export const DEFAULT_SHIFT = Object.freeze({ startHour: 7, endHour: 15, minutes: 480 });
+
+export type DefaultDayInput = {
+  workDate: string;
+  isHoliday?: boolean;
+  isWorkingDayOverride?: boolean | null;
+};
+
+export function defaultDayIsWorking(input: DefaultDayInput): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.workDate)) throw new Error("Invalid Gregorian work date");
+  const date = new Date(`${input.workDate}T00:00:00.000Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== input.workDate) throw new Error("Invalid Gregorian work date");
+  if (input.isWorkingDayOverride !== null && input.isWorkingDayOverride !== undefined) return input.isWorkingDayOverride;
+  return date.getUTCDay() !== 5 && !input.isHoliday;
+}
+
+export function defaultShiftInterval(input: DefaultDayInput): { startAt: string; endAt: string } | null {
+  if (!defaultDayIsWorking(input)) return null;
+  // Iran has used UTC+03:30 year-round since 2023. This fallback is for
+  // contemporary operational dates, not historical dates with DST.
+  const start = Date.parse(`${input.workDate}T03:30:00.000Z`);
+  return { startAt: new Date(start).toISOString(), endAt: new Date(start + DEFAULT_SHIFT.minutes * 60000).toISOString() };
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\holiday-attendance-split.ts
+========================================
+/** Split actual presence by Asia/Tehran calendar day, independently of attendance record workDate. */
+export type PresenceInterval = { startAt: string; endAt: string };
+const formatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit",
+});
+function dateKey(ms: number): string {
+  const parts = formatter.formatToParts(new Date(ms));
+  const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+/** This module supports minute-aligned attendance, matching the monthly work engine. */
+export function splitPresenceByTehranDate(intervals: PresenceInterval[]): Map<string, PresenceInterval[]> {
+  const result = new Map<string, PresenceInterval[]>();
+  for (const interval of intervals) {
+    const start = Date.parse(interval.startAt);
+    const end = Date.parse(interval.endAt);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start ||
+        start % 60000 !== 0 || end % 60000 !== 0 ||
+        !/(Z|[+-]\d\d:\d\d)$/.test(interval.startAt) ||
+        !/(Z|[+-]\d\d:\d\d)$/.test(interval.endAt)) {
+      throw new Error("Invalid minute-aligned attendance interval");
+    }
+    // Find the first instant on the next Tehran calendar day using a bounded binary search.
+    let cursor = start;
+    while (cursor < end) {
+      const key = dateKey(cursor);
+      let lo = cursor + 60000;
+      let hi = Math.min(end, cursor + 27 * 3600000);
+      // A single Tehran calendar day is at most 25 hours; 27 is a safe bound.
+      if (dateKey(hi - 1) === key) {
+        const values = result.get(key) ?? [];
+        values.push({ startAt: new Date(cursor).toISOString(), endAt: new Date(hi).toISOString() });
+        result.set(key, values);
+        cursor = hi;
+        continue;
+      }
+      while (lo < hi) {
+        const mid = Math.floor((lo + hi) / 120000) * 60000;
+        if (mid <= cursor) { lo = cursor + 60000; continue; }
+        if (dateKey(mid) === key) lo = mid + 60000;
+        else hi = mid;
+      }
+      const boundary = lo;
+      const values = result.get(key) ?? [];
+      values.push({ startAt: new Date(cursor).toISOString(), endAt: new Date(boundary).toISOString() });
+      result.set(key, values);
+      cursor = boundary;
+    }
+  }
+  return result;
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\holiday-editor-policy.ts
+========================================
+import { jalaliToGregorian } from './jalali-date';
+
+export type HolidayEditorDay = {
+  date: string;
+  jalaliDate: string;
+  title: string;
+  holidayType: 'OFFICIAL' | 'NATIONAL' | 'RELIGIOUS' | 'COMPANY' | 'OTHER';
+  isHoliday: boolean;
+  isWorkingDayOverride: boolean | null;
+};
+
+export function prepareHolidayDay(input: Omit<HolidayEditorDay, 'date'>, year: number): HolidayEditorDay {
+  const date = jalaliToGregorian(input.jalaliDate);
+  if (!date || !/^\d{4}\/\d{2}\/\d{2}$/.test(input.jalaliDate) || Number(input.jalaliDate.slice(0, 4)) !== year) {
+    throw new Error('تاریخ شمسی با سال تقویم مطابقت ندارد.');
+  }
+  if (!input.title.trim() || input.title.trim().length > 200) throw new Error('عنوان مناسبت معتبر نیست.');
+  if (!['OFFICIAL', 'NATIONAL', 'RELIGIOUS', 'COMPANY', 'OTHER'].includes(input.holidayType)) throw new Error('نوع تعطیلی معتبر نیست.');
+  if (typeof input.isHoliday !== 'boolean' || (input.isWorkingDayOverride !== null && typeof input.isWorkingDayOverride !== 'boolean')) throw new Error('وضعیت روز معتبر نیست.');
+  return { ...input, date, title: input.title.trim() };
+}
+
+export function upsertHolidayDay(days: HolidayEditorDay[], day: HolidayEditorDay): HolidayEditorDay[] {
+  return [...days.filter(item => item.date !== day.date), day].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\holiday-work-policy.ts
+========================================
+export type WorkInterval = { startAt: string; endAt: string };
+export type DayKind = "REGULAR" | "FRIDAY" | "OFFICIAL_HOLIDAY";
+export function classifyDayKind(input: {workDate: string; isHoliday?: boolean; isWorkingDayOverride?: boolean | null}): DayKind {
+  const date = new Date(`${input.workDate}T00:00:00.000Z`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.workDate) || !Number.isFinite(date.getTime()) || date.toISOString().slice(0,10) !== input.workDate) throw new Error("Invalid work date");
+  if (input.isWorkingDayOverride === true) return "REGULAR";
+  if (input.isHoliday) return "OFFICIAL_HOLIDAY";
+  return date.getUTCDay() === 5 ? "FRIDAY" : "REGULAR";
+}
+export function uniquePresenceMinutes(intervals: WorkInterval[]): number {
+  const sorted = intervals.map(({startAt,endAt}) => {
+    const a=Date.parse(startAt), b=Date.parse(endAt);
+    if (!Number.isFinite(a)||!Number.isFinite(b)||b<=a||a%60000!==0||b%60000!==0||!/(Z|[+-]\d\d:\d\d)$/.test(startAt)||!/(Z|[+-]\d\d:\d\d)$/.test(endAt)) throw new Error("Invalid attendance interval");
+    return [a,b] as [number,number];
+  }).sort((a,b)=>a[0]-b[0]);
+  let total=0, end=-Infinity;
+  for (const [a,b] of sorted) {total += Math.max(0,b-Math.max(a,end)); end=Math.max(end,b);}
+  return total/60000;
+}
+export function classifySpecialWork(dayKind: DayKind, attendance: WorkInterval[]) {
+  const minutes=uniquePresenceMinutes(attendance);
+  return { holidayWorkMinutes: dayKind === "REGULAR" ? 0 : minutes };
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\jalali-monthly-period.ts
+========================================
+/** Tehran civil dates use UTC+03:30 (Iran has not observed DST since 2022).
+ * This module supports modern Jalali payroll periods (years 1402 onward).
+ * UTC instants are stored in PostgreSQL; month keys use the Persian calendar.
+ */
+export interface JalaliMonthBounds {
+  jalaliYear: number;
+  jalaliMonth: number;
+  startsAt: Date;
+  endsAt: Date;
+}
+
+const formatter = new Intl.DateTimeFormat('en-US-u-ca-persian', {
+  timeZone: 'Asia/Tehran', year: 'numeric', month: 'numeric', day: 'numeric',
+});
+
+function jalaliParts(date: Date): { year: number; month: number; day: number } {
+  const parts = formatter.formatToParts(date);
+  const number = (type: string): number => {
+    const value = Number(parts.find((p) => p.type === type)?.value);
+    if (!Number.isInteger(value)) throw new Error(`Cannot read Persian ${type}`);
+    return value;
+  };
+  return { year: number('year'), month: number('month'), day: number('day') };
+}
+
+function utcTehranMidnight(gregorianDate: Date): Date {
+  return new Date(gregorianDate.getTime() - 3.5 * 60 * 60 * 1000);
+}
+
+function dayAtUtcMidnight(year: number, month: number, day: number): Date {
+  return new Date(Date.UTC(year, month - 1, day));
+}
+
+export function getJalaliMonthBounds(year: number, month: number): JalaliMonthBounds {
+  if (!Number.isInteger(year) || year < 1402 || year > 1600 ||
+      !Number.isInteger(month) || month < 1 || month > 12) {
+    throw new Error('Unsupported Jalali payroll month');
+  }
+  // Persian new year occurs around March 20/21 of Gregorian year + 621.
+  const march = dayAtUtcMidnight(year + 621, 3, 1);
+  let first: Date | undefined;
+  let after: Date | undefined;
+  for (let day = 0; day < 390; day++) {
+    const candidate = new Date(march.getTime() + day * 86400000);
+    // 12:00 UTC is 15:30 Tehran, unambiguously inside the civil day.
+    const p = jalaliParts(new Date(candidate.getTime() + 12 * 3600000));
+    if (p.year === year && p.month === month && p.day === 1) first = candidate;
+    if (first && (p.year > year || (p.year === year && p.month > month))) {
+      after = candidate;
+      break;
+    }
+  }
+  if (!first || !after) throw new Error('Unable to resolve Jalali month boundaries');
+  return { jalaliYear: year, jalaliMonth: month,
+    startsAt: utcTehranMidnight(first), endsAt: utcTehranMidnight(after) };
+}
+
+export function currentJalaliMonth(at: Date = new Date()): { year: number; month: number } {
+  if (!Number.isFinite(at.getTime())) throw new Error('Invalid timestamp');
+  const p = jalaliParts(at);
+  return { year: p.year, month: p.month };
+}
+
+export interface PeriodStore {
+  attendanceMonthlyPeriod: {
+    upsert(args: {
+      where: { jalaliYear_jalaliMonth: { jalaliYear: number; jalaliMonth: number } };
+      create: { jalaliYear: number; jalaliMonth: number; startsAt: Date; endsAt: Date };
+      update: Record<string, never>;
+    }): Promise<{ id: string; status: string; startsAt: Date; endsAt: Date }>;
+  };
+}
+
+/** Safe to retry. Existing periods (including CLOSED) are never reset or modified. */
+export async function ensureMonthlyPeriod<T extends PeriodStore>(db: T, year: number, month: number) {
+  const bounds = getJalaliMonthBounds(year, month);
+  return db.attendanceMonthlyPeriod.upsert({
+    where: { jalaliYear_jalaliMonth: { jalaliYear: year, jalaliMonth: month } },
+    create: bounds,
+    update: {},
+  });
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\leave-monthly-credit.ts
+========================================
+import type { PrismaClient } from "../../generated/prisma/client";
+import { calculateProratedLeaveCredit } from "./leave-credit-policy";
+import { isBeforeLeaveCutover } from "./leave-cutover-policy";
+
+export interface MonthlyCreditInput {
+  jalaliYear: number;
+  jalaliMonth: number;
+  leaveTypeKey: string;
+  creditMinutes: number;
+  employeeUserIds: string[];
+  createdByUserId?: string;
+}
+
+export type ProratedMonthlyCreditInput = Omit<MonthlyCreditInput, "creditMinutes">;
+
+export function monthlyCreditKey(userId: string, type: string, year: number, month: number): string {
+  if (!userId.trim() || !type.trim()) throw new Error("Employee and leave type are required");
+  if (!Number.isSafeInteger(year) || year < 1 || !Number.isSafeInteger(month) || month < 1 || month > 12)
+    throw new Error("Invalid Jalali period");
+  return `monthly:${userId}:${type}:${year}-${String(month).padStart(2, "0")}`;
+}
+
+function validateEmployees(input: ProratedMonthlyCreditInput): void {
+  monthlyCreditKey("validation", input.leaveTypeKey, input.jalaliYear, input.jalaliMonth);
+  if (!Array.isArray(input.employeeUserIds) ||
+      new Set(input.employeeUserIds).size !== input.employeeUserIds.length ||
+      input.employeeUserIds.some((id) => typeof id !== "string" || !id.trim())) {
+    throw new Error("Invalid or duplicate employee IDs");
+  }
+  if (input.createdByUserId !== undefined && !input.createdByUserId.trim()) {
+    throw new Error("Invalid creator ID");
+  }
+}
+
+export function validateMonthlyCredit(input: MonthlyCreditInput): void {
+  validateEmployees(input);
+  if (!Number.isSafeInteger(input.creditMinutes) || input.creditMinutes < 0)
+    throw new Error("Credit must be non-negative integer minutes");
+}
+
+/** Persian calendar date parts in UTC, suitable for Prisma @db.Date values. */
+const persianFormatter = new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn", {
+  timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric",
+});
+
+function jalaliParts(date: Date): { year: number; month: number; day: number } {
+  const parts = persianFormatter.formatToParts(date);
+  const number = (type: string): number => {
+    const part = parts.find((p) => p.type === type);
+    if (!part) throw new Error(`Missing Persian calendar ${type}`);
+    const value = Number(part.value);
+    if (!Number.isSafeInteger(value)) throw new Error(`Invalid Persian calendar ${type}`);
+    return value;
+  };
+  return { year: number("year"), month: number("month"), day: number("day") };
+}
+
+function utcDay(date: Date): number {
+  if (!(date instanceof Date) || !Number.isFinite(date.getTime())) throw new Error("Invalid employment date");
+  return Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+}
+
+/** Finds the exact UTC day boundaries of a Jalali month without assuming Esfand length. */
+export function jalaliMonthBounds(year: number, month: number): { startDayUtc: number; endDayUtc: number; daysInMonth: 29 | 30 | 31 } {
+  monthlyCreditKey("validation", "validation", year, month);
+  // The Persian year starts in March of Gregorian year (Jalali year + 621).
+  const firstCandidate = Date.UTC(year + 621, 2, 15);
+  let start: number | undefined;
+  let end: number | undefined;
+  for (let offset = 0; offset < 375; offset++) {
+    const day = firstCandidate + offset * 86400000;
+    const p = jalaliParts(new Date(day));
+    if (p.year === year && p.month === month && p.day === 1) start = day;
+    if (start !== undefined && p.year === year && p.month === month && p.day >= 1) end = day;
+    if (start !== undefined && end !== undefined && (p.year !== year || p.month !== month)) break;
+  }
+  if (start === undefined || end === undefined) throw new Error("Could not resolve Jalali month");
+  const days = Math.round((end - start) / 86400000) + 1;
+  if (days !== 29 && days !== 30 && days !== 31) throw new Error("Invalid Jalali month length");
+  return { startDayUtc: start, endDayUtc: end, daysInMonth: days };
+}
+
+/** Date-only inclusive employment interval; returns zero for non-overlapping months. */
+export function creditForEmploymentDates(
+  bounds: ReturnType<typeof jalaliMonthBounds>,
+  hireDate: Date,
+  terminationDate: Date | null,
+): number {
+  const hired = utcDay(hireDate);
+  const terminated = terminationDate === null ? Number.POSITIVE_INFINITY : utcDay(terminationDate);
+  if (terminated < hired) throw new Error("Termination date precedes hire date");
+  const first = Math.max(hired, bounds.startDayUtc);
+  const last = Math.min(terminated, bounds.endDayUtc);
+  if (first > last) return 0;
+  const employedFromDay = Math.round((first - bounds.startDayUtc) / 86400000) + 1;
+  const employedThroughDay = Math.round((last - bounds.startDayUtc) / 86400000) + 1;
+  return calculateProratedLeaveCredit({
+    daysInMonth: bounds.daysInMonth, employedFromDay, employedThroughDay,
+  }).creditedMinutes;
+}
+
+/** Existing explicit-credit API retained for backwards compatibility. */
+export async function applyMonthlyLeaveCredits(prisma: PrismaClient, input: MonthlyCreditInput):
+  Promise<{ inserted: number; alreadyApplied: number }> {
+  validateMonthlyCredit(input);
+  return postMonthlyCredits(prisma, input, input.employeeUserIds.map((employeeUserId) => ({
+    employeeUserId, minutes: input.creditMinutes,
+  })));
+}
+
+/**
+ * Preferred employment-aware API. Missing profiles fail closed. Zero-credit months
+ * are skipped. Previously posted credits are never silently overwritten: changed
+ * employment dates require a separate, audited adjustment workflow.
+ * Caller must perform trusted authorization before invoking this write service.
+ */
+export async function applyProratedMonthlyLeaveCredits(prisma: PrismaClient, input: ProratedMonthlyCreditInput):
+  Promise<{ inserted: number; alreadyApplied: number; ineligible: number }> {
+  validateEmployees(input);
+  if (input.employeeUserIds.length === 0) return { inserted: 0, alreadyApplied: 0, ineligible: 0 };
+  const bounds = jalaliMonthBounds(input.jalaliYear, input.jalaliMonth);
+  const profiles = await prisma.employeeProfile.findMany({
+    where: { userId: { in: input.employeeUserIds } },
+    select: { userId: true, hireDate: true, terminationDate: true },
+  });
+  const openings = await prisma.leaveOpeningBalance.findMany({
+    where: { employeeUserId: { in: input.employeeUserIds }, leaveTypeKey: input.leaveTypeKey },
+    select: { employeeUserId: true, startJalaliYear: true, startJalaliMonth: true },
+  });
+  const openingById = new Map(openings.map((o) => [o.employeeUserId, o]));
+  const byId = new Map(profiles.map((p) => [p.userId, p]));
+  const credits = input.employeeUserIds.map((employeeUserId) => {
+    const profile = byId.get(employeeUserId);
+    if (!profile) throw new Error(`Missing employee profile: ${employeeUserId}`);
+    const opening = openingById.get(employeeUserId);
+    const beforeCutover = isBeforeLeaveCutover(input.jalaliYear, input.jalaliMonth, opening);
+    return { employeeUserId, minutes: beforeCutover ? 0 : creditForEmploymentDates(bounds, profile.hireDate, profile.terminationDate) };
+  });
+  const eligible = credits.filter((c) => c.minutes > 0);
+  const result = await postMonthlyCredits(prisma, input, eligible);
+  return { ...result, ineligible: credits.length - eligible.length };
+}
+
+async function postMonthlyCredits(
+  prisma: PrismaClient,
+  input: ProratedMonthlyCreditInput,
+  credits: Array<{ employeeUserId: string; minutes: number }>,
+): Promise<{ inserted: number; alreadyApplied: number }> {
+  if (credits.length === 0) return { inserted: 0, alreadyApplied: 0 };
+  const entries = credits.map(({ employeeUserId, minutes }) => ({
+    employeeUserId, leaveTypeKey: input.leaveTypeKey,
+    jalaliYear: input.jalaliYear, jalaliMonth: input.jalaliMonth,
+    entryType: "MONTHLY_CREDIT" as const, minutes,
+    idempotencyKey: monthlyCreditKey(employeeUserId, input.leaveTypeKey, input.jalaliYear, input.jalaliMonth),
+    createdByUserId: input.createdByUserId,
+  }));
+  return prisma.$transaction(async (tx) => {
+    const openings = await tx.leaveOpeningBalance.findMany({
+      where: { employeeUserId: { in: entries.map((e) => e.employeeUserId) }, leaveTypeKey: input.leaveTypeKey },
+      select: { employeeUserId: true, startJalaliYear: true, startJalaliMonth: true },
+    });
+    for (const opening of openings) {
+      if (isBeforeLeaveCutover(input.jalaliYear, input.jalaliMonth, opening)) {
+        throw new Error(`Monthly credit predates opening cutover: ${opening.employeeUserId}`);
+      }
+    }
+    const existing = await tx.leaveLedgerEntry.findMany({
+      where: { idempotencyKey: { in: entries.map((e) => e.idempotencyKey) } },
+      select: { idempotencyKey: true, minutes: true, entryType: true, employeeUserId: true, leaveTypeKey: true },
+    });
+    const byKey = new Map(existing.map((e) => [e.idempotencyKey, e]));
+    for (const entry of entries) {
+      const old = byKey.get(entry.idempotencyKey);
+      if (old && (old.minutes !== entry.minutes || old.entryType !== entry.entryType ||
+          old.employeeUserId !== entry.employeeUserId || old.leaveTypeKey !== entry.leaveTypeKey)) {
+        throw new Error(`Conflicting monthly credit: ${entry.idempotencyKey}`);
+      }
+    }
+    const result = await tx.leaveLedgerEntry.createMany({ data: entries, skipDuplicates: true });
+    return { inserted: result.count, alreadyApplied: entries.length - result.count };
+  });
+}
+
+export async function getLeaveBalanceMinutes(prisma: PrismaClient, employeeUserId: string,
+  leaveTypeKey: string): Promise<number> {
+  if (!employeeUserId.trim() || !leaveTypeKey.trim()) throw new Error("Invalid balance query");
+  const result = await prisma.leaveLedgerEntry.aggregate({
+    where: { employeeUserId, leaveTypeKey }, _sum: { minutes: true },
+  });
+  return result._sum.minutes ?? 0;
+}
+
+/**
+ * Reconcile an already-posted monthly credit after an audited employment-date change.
+ * This does not create the original monthly credit and never edits prior ledger rows.
+ * The caller MUST authorize this business action before calling this function.
+ * Run only after the EmployeeProfile dates have been committed.
+ */
+export async function reconcileMonthlyLeaveCredit(
+  prisma: PrismaClient,
+  input: {
+    employeeUserId: string;
+    leaveTypeKey: string;
+    jalaliYear: number;
+    jalaliMonth: number;
+    createdByUserId: string;
+    reason: string;
+  },
+): Promise<{ expectedMinutes: number; postedMinutes: number; adjustmentMinutes: number; adjusted: boolean }> {
+  const { employeeUserId, leaveTypeKey, jalaliYear, jalaliMonth, createdByUserId, reason } = input;
+  const baseKey = monthlyCreditKey(employeeUserId, leaveTypeKey, jalaliYear, jalaliMonth);
+  if (typeof createdByUserId !== "string" || !createdByUserId.trim())
+    throw new Error("An adjustment actor is required");
+  if (typeof reason !== "string" || !reason.trim())
+    throw new Error("An adjustment reason is required");
+  const bounds = jalaliMonthBounds(jalaliYear, jalaliMonth);
+
+  return prisma.$transaction(async (tx) => {
+    const profile = await tx.employeeProfile.findUnique({
+      where: { userId: employeeUserId },
+      select: { hireDate: true, terminationDate: true },
+    });
+    if (!profile) throw new Error(`Missing employee profile: ${employeeUserId}`);
+    const expectedMinutes = creditForEmploymentDates(bounds, profile.hireDate, profile.terminationDate);
+
+    const ledger = await tx.leaveLedgerEntry.findMany({
+      where: {
+        employeeUserId, leaveTypeKey, jalaliYear, jalaliMonth,
+        OR: [
+          { idempotencyKey: baseKey },
+          { idempotencyKey: { startsWith: `adjust:${baseKey}:` } },
+        ],
+      },
+      select: { idempotencyKey: true, entryType: true, minutes: true },
+    });
+    const original = ledger.find((row) => row.idempotencyKey === baseKey);
+    if (!original || original.entryType !== "MONTHLY_CREDIT")
+      throw new Error("Original monthly credit is missing; reconciliation cannot create it");
+    if (ledger.some((row) => row.idempotencyKey !== baseKey && row.entryType !== "MANUAL_ADJUSTMENT"))
+      throw new Error("Unexpected monthly credit adjustment entry type");
+
+    const postedMinutes = ledger.reduce((sum, row) => sum + row.minutes, 0);
+    if (!Number.isSafeInteger(postedMinutes)) throw new Error("Invalid posted credit total");
+    const adjustmentMinutes = expectedMinutes - postedMinutes;
+    if (!Number.isSafeInteger(adjustmentMinutes)) throw new Error("Invalid adjustment amount");
+    if (adjustmentMinutes === 0)
+      return { expectedMinutes, postedMinutes, adjustmentMinutes: 0, adjusted: false };
+
+    const revisions = ledger.filter((row) => row.idempotencyKey.startsWith(`adjust:${baseKey}:`));
+    const revision = revisions.reduce((max, row) => {
+      const suffix = row.idempotencyKey.slice(`adjust:${baseKey}:`.length);
+      const n = Number(suffix);
+      if (!Number.isSafeInteger(n) || n < 1) throw new Error("Invalid adjustment revision");
+      return Math.max(max, n);
+    }, 0) + 1;
+
+    await tx.leaveLedgerEntry.create({
+      data: {
+        employeeUserId, leaveTypeKey, jalaliYear, jalaliMonth,
+        entryType: "MANUAL_ADJUSTMENT",
+        minutes: adjustmentMinutes,
+        idempotencyKey: `adjust:${baseKey}:${revision}`,
+        createdByUserId,
+        note: `Monthly employment proration correction: ${reason.trim()}`,
+      },
+    });
+    return { expectedMinutes, postedMinutes, adjustmentMinutes, adjusted: true };
+  }, { isolationLevel: "Serializable", timeout: 30000 });
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\monthly-period-lock-policy.ts
+========================================
+/** Pure policy for guarding changes that affect persisted monthly payroll inputs.
+ * This is deliberately independent of Prisma and authorization. The caller must
+ * acquire the matching period row lock in its write transaction BEFORE using it.
+ */
+import { getJalaliMonthBounds } from "./jalali-monthly-period";
+import type { MonthlyPeriodState } from "./monthly-work-save-policy";
+
+export type PeriodLockState = MonthlyPeriodState | null;
+
+export class ClosedMonthlyPeriodError extends Error {
+  readonly statusCode = 409;
+  constructor() {
+    super("دوره حضور و غیاب بسته شده است و تغییر اطلاعات مؤثر بر آن مجاز نیست.");
+    this.name = "ClosedMonthlyPeriodError";
+  }
+}
+
+export function assertMonthlyPeriodWritable(status: PeriodLockState): void {
+  if (status === "CLOSED") throw new ClosedMonthlyPeriodError();
+}
+
+/** Half-open UTC interval overlap; adjacent intervals are not overlapping. */
+export function overlapsMonthlyPeriod(
+  changeStart: Date,
+  changeEnd: Date,
+  periodStart: Date,
+  periodEnd: Date,
+): boolean {
+  const values = [changeStart, changeEnd, periodStart, periodEnd].map((d) => d.getTime());
+  if (values.some((n) => !Number.isFinite(n))) throw new Error("Invalid interval date");
+  if (values[0] >= values[1] || values[2] >= values[3]) throw new Error("Invalid interval bounds");
+  return values[0] < values[3] && values[2] < values[1];
+}
+
+/** Used by callers that already know the Jalali year/month of the affected date. */
+export function periodContainsInstant(year: number, month: number, at: Date): boolean {
+  const { startsAt, endsAt } = getJalaliMonthBounds(year, month);
+  const value = at.getTime();
+  if (!Number.isFinite(value)) throw new Error("Invalid instant");
+  return value >= startsAt.getTime() && value < endsAt.getTime();
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\monthly-period-write-guard.ts
+========================================
+import "server-only";
+
+import type { Prisma } from "@/generated/prisma/client";
+import {
+  assertMonthlyPeriodWritable,
+  overlapsMonthlyPeriod,
+} from "./monthly-period-lock-policy";
+
+/**
+ * Call inside the SAME transaction as the protected write.
+ * Locks existing overlapping monthly period rows until commit, so a close
+ * transaction using the same row locks cannot overtake this write.
+ *
+ * This does not create missing periods and is not a substitute for protecting
+ * all other write paths before enabling period closing.
+ */
+export async function assertAttendanceIntervalWritable(
+  tx: Prisma.TransactionClient,
+  startsAt: Date,
+  endsAt: Date,
+): Promise<void> {
+  if (!Number.isFinite(startsAt.getTime()) ||
+      !Number.isFinite(endsAt.getTime()) ||
+      startsAt >= endsAt) {
+    throw new Error("Invalid attendance interval");
+  }
+
+  const periods = await tx.$queryRaw<
+    Array<{ id: string; status: string; startsAt: Date; endsAt: Date }>
+  >`
+    SELECT "id", "status", "startsAt", "endsAt"
+    FROM "AttendanceMonthlyPeriod"
+    WHERE "startsAt" < ${endsAt}
+      AND "endsAt" > ${startsAt}
+    ORDER BY "startsAt", "id"
+    FOR UPDATE
+  `;
+
+  for (const period of periods) {
+    if (overlapsMonthlyPeriod(startsAt, endsAt, period.startsAt, period.endsAt)) {
+      assertMonthlyPeriodWritable(period.status as Parameters<typeof assertMonthlyPeriodWritable>[0]);
+    }
+  }
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\monthly-work-aggregation.ts
+========================================
+import {classifySpecialWork, type DayKind} from "./holiday-work-policy";
+import { calculateDailyWork, type DailyWorkInput } from "./monthly-work-policy";
+
+export interface MonthlyWorkDay {
+  workDate: string;
+  dayKind?: DayKind;
+  required: DailyWorkInput["required"];
+  attendance: DailyWorkInput["attendance"];
+  /** Actual presence split by Tehran calendar day; used only for holiday-work classification. */
+  holidayAttendance?: DailyWorkInput["attendance"];
+  approvedLeave: DailyWorkInput["approvedLeave"];
+  /** A missing/unapproved schedule, open punch, or pending correction blocks finalization. */
+  unresolvedReasons?: string[];
+}
+
+export interface MonthlyWorkTotals {
+  requiredMinutes: number;
+  holidayWorkMinutes: number;
+  workedMinutes: number;
+  approvedLeaveMinutes: number;
+  uncoveredMinutes: number;
+  /** Overtime is deliberately not inferred from time outside the scheduled segments. */
+  overtimeMinutes: number;
+  unresolvedCount: number;
+  issues: Array<{ workDate: string; reason: string }>;
+}
+
+/**
+ * Pure monthly reducer. Caller must provide the complete, HR-approved schedule,
+ * validated attendance intervals, and FINAL-approved leave for each day.
+ * Never turn absent source data into a zero-hour approved schedule.
+ */
+export function aggregateMonthlyWork(days: MonthlyWorkDay[]): MonthlyWorkTotals {
+  const seen = new Set<string>();
+  const totals: MonthlyWorkTotals = {
+    requiredMinutes: 0,
+    holidayWorkMinutes: 0,
+    workedMinutes: 0,
+    approvedLeaveMinutes: 0,
+    uncoveredMinutes: 0,
+    overtimeMinutes: 0,
+    unresolvedCount: 0,
+    issues: [],
+  };
+
+  for (const day of days) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day.workDate)) {
+      throw new Error(`Invalid workDate: ${day.workDate}`);
+    }
+    if (seen.has(day.workDate)) {
+      throw new Error(`Duplicate workDate: ${day.workDate}`);
+    }
+    seen.add(day.workDate);
+
+    const result = calculateDailyWork({
+      required: day.required,
+      attendance: day.attendance,
+      approvedLeave: day.approvedLeave,
+    });
+    const special = classifySpecialWork(day.dayKind ?? "REGULAR", day.holidayAttendance ?? day.attendance);
+    totals.holidayWorkMinutes += special.holidayWorkMinutes;
+    totals.requiredMinutes += result.requiredMinutes;
+    totals.workedMinutes += result.workedMinutes;
+    totals.approvedLeaveMinutes += result.leaveCoveredMinutes;
+    totals.uncoveredMinutes += result.uncoveredMinutes;
+
+    for (const reason of day.unresolvedReasons ?? []) {
+      if (!reason.trim()) throw new Error("Unresolved reason cannot be blank");
+      totals.issues.push({ workDate: day.workDate, reason });
+    }
+  }
+  totals.unresolvedCount = totals.issues.length;
+  for (const n of [totals.requiredMinutes, totals.workedMinutes,
+    totals.approvedLeaveMinutes, totals.uncoveredMinutes, totals.holidayWorkMinutes]) {
+    if (!Number.isSafeInteger(n) || n < 0) {
+      throw new Error("Monthly minutes must be non-negative safe integers");
+    }
+  }
+  return totals;
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\monthly-work-db.ts
+========================================
+import "server-only";
+
+import { prisma } from "@/libs/prisma";
+import type { Prisma } from "@/generated/prisma/client";
+import { attendanceStatusIssue } from "./attendance-status-policy";
+import { aggregateMonthlyWork, type MonthlyWorkDay } from "./monthly-work-aggregation";
+import { defaultShiftInterval } from "./default-shift-policy";
+import {classifyDayKind} from "./holiday-work-policy";
+import { splitPresenceByTehranDate } from "./holiday-attendance-split";
+
+type Interval = { startAt: string; endAt: string };
+type Punch = { eventType: string; occurredAt: Date };
+
+function intervalsFromPunches(punches: Punch[]): { intervals: Interval[]; issues: string[] } {
+  const intervals: Interval[] = [];
+  const issues: string[] = [];
+  let active: Date | null = null;
+  let breakStart: Date | null = null;
+  for (const punch of [...punches].sort((a, b) => a.occurredAt.getTime() - b.occurredAt.getTime())) {
+    if (punch.eventType === "CHECK_IN") {
+      if (active) issues.push("Duplicate CHECK_IN");
+      else active = punch.occurredAt;
+    } else if (punch.eventType === "BREAK_START") {
+      if (!active || breakStart) issues.push("Invalid BREAK_START");
+      else {
+        if (punch.occurredAt > active) intervals.push({ startAt: active.toISOString(), endAt: punch.occurredAt.toISOString() });
+        active = null;
+        breakStart = punch.occurredAt;
+      }
+    } else if (punch.eventType === "BREAK_END") {
+      if (!breakStart || active) issues.push("Invalid BREAK_END");
+      else { active = punch.occurredAt; breakStart = null; }
+    } else if (punch.eventType === "CHECK_OUT" || punch.eventType === "AUTO_CHECK_OUT") {
+      if (!active || breakStart) issues.push("Unpaired CHECK_OUT");
+      else {
+        if (punch.occurredAt > active) intervals.push({ startAt: active.toISOString(), endAt: punch.occurredAt.toISOString() });
+        else issues.push("Nonpositive attendance interval");
+        active = null;
+      }
+    }
+  }
+  if (active || breakStart) issues.push("Unclosed attendance interval");
+  return { intervals, issues };
+}
+
+function isoDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+function tehranDateKey(instant: Date): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(instant);
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+function dateDays(start: Date, end: Date): Date[] {
+  const first = new Date(`${tehranDateKey(start)}T00:00:00.000Z`);
+  const exclusive = new Date(`${tehranDateKey(end)}T00:00:00.000Z`);
+  const result: Date[] = [];
+  for (let t = first.getTime(); t < exclusive.getTime(); t += 86400000) {
+    result.push(new Date(t));
+    if (result.length > 35) throw new Error("Monthly period exceeds 35 days");
+  }
+  return result;
+}
+
+/**
+ * Read-only database-backed preview. It deliberately does not modify
+ * MonthlyWorkSummary or monthly period state before HR reviews issues.
+ * This service requires a full closed period and finalized attendance.
+ */
+export async function previewMonthlyWorkFromDatabase(
+  periodId: string,
+  employeeUserId: string,
+  db: Prisma.TransactionClient = prisma,
+) {
+  if (!periodId.trim() || !employeeUserId.trim()) throw new Error("Invalid identifiers");
+  const period = await db.attendanceMonthlyPeriod.findUnique({
+    where: { id: periodId },
+    select: { id: true, startsAt: true, endsAt: true, status: true },
+  });
+  if (!period) throw new Error("Monthly period not found");
+  if (period.endsAt <= period.startsAt) throw new Error("Invalid period boundaries");
+
+  const assignments = await db.employeeAssignment.findMany({
+    where: { userId: employeeUserId },
+    select: { id: true },
+  });
+  const assignmentIds = assignments.map((a) => a.id);
+
+  // A day can begin before the period's first instant and end inside it.
+  // Include a one-day buffer to catch overnight shifts.
+  const startBuffer = new Date(period.startsAt.getTime() - 86400000);
+  const endBuffer = new Date(period.endsAt.getTime() + 86400000);
+  const [schedules, records, leaves, holidayDays] = await Promise.all([
+    db.employeeShiftSchedule.findMany({
+      where: {
+        employeeUserId,
+        status: "APPROVED",
+        weekStartDate: { gte: new Date(Date.UTC(startBuffer.getUTCFullYear(), startBuffer.getUTCMonth(), startBuffer.getUTCDate() - 7)),
+                         lte: new Date(Date.UTC(endBuffer.getUTCFullYear(), endBuffer.getUTCMonth(), endBuffer.getUTCDate())) },
+      },
+      select: {
+        id: true, version: true, weekStartDate: true,
+        segments: { select: { workDate: true, startsAt: true, endsAt: true, requiredMinutes: true } },
+      },
+    }),
+    db.attendanceRecord.findMany({
+      where: {
+        employeeAssignmentId: { in: assignmentIds },
+        workDate: { gte: new Date(Date.UTC(startBuffer.getUTCFullYear(), startBuffer.getUTCMonth(), startBuffer.getUTCDate())),
+                    lt: new Date(Date.UTC(endBuffer.getUTCFullYear(), endBuffer.getUTCMonth(), endBuffer.getUTCDate() + 1)) },
+      },
+      select: {
+        workDate: true, status: true, events: {
+          select: { eventType: true, occurredAt: true },
+          orderBy: { occurredAt: "asc" },
+        },
+        adjustments: { select: { status: true } },
+      },
+    }),
+    db.leaveRequest.findMany({
+      where: { employeeUserId, status: "APPROVED", startAt: { lt: endBuffer }, endAt: { gt: startBuffer } },
+      select: { startAt: true, endAt: true },
+    }),
+    db.holidayCalendarDay.findMany({
+      where: {
+        date: { gte: new Date(`${tehranDateKey(period.startsAt)}T00:00:00.000Z`), lt: new Date(`${tehranDateKey(period.endsAt)}T00:00:00.000Z`) },
+        calendar: { isActive: true },
+      },
+      select: { date: true, isHoliday: true, isWorkingDayOverride: true },
+    }),
+  ]);
+
+  const byDate = new Map<string, MonthlyWorkDay>();
+  for (const date of dateDays(period.startsAt, period.endsAt)) {
+    const key = isoDate(date);
+    byDate.set(key, { workDate: key, required: [], attendance: [], approvedLeave: [], unresolvedReasons: [] });
+  }
+
+  const scheduleDays = new Set<string>();
+  const scheduleVersion = new Map<string, number>();
+  for (const schedule of schedules) {
+    for (const seg of schedule.segments) {
+      const key = isoDate(seg.workDate);
+      const day = byDate.get(key);
+      if (!day) continue;
+      scheduleDays.add(key);
+      if (seg.endsAt <= seg.startsAt || seg.requiredMinutes < 0) {
+        day.unresolvedReasons!.push("Invalid approved schedule segment");
+        continue;
+      }
+      const previousVersion = scheduleVersion.get(key);
+      if (previousVersion !== undefined && previousVersion !== schedule.version) {
+        day.unresolvedReasons!.push("Multiple approved schedule versions");
+      }
+      scheduleVersion.set(key, schedule.version);
+      day.required.push({ startAt: seg.startsAt.toISOString(), endAt: seg.endsAt.toISOString() });
+      const duration = (seg.endsAt.getTime() - seg.startsAt.getTime()) / 60000;
+      if (duration !== seg.requiredMinutes) day.unresolvedReasons!.push("Segment duration differs from required minutes");
+    }
+  }
+
+  // An approved week with no segment is an explicit day off; never overwrite it.
+  // Only a genuinely absent approved week receives the company fallback.
+  const holidayByDate = new Map(holidayDays.map((h) => [isoDate(h.date), h]));
+  for (const day of byDate.values()) {
+    const workDate = new Date(`${day.workDate}T00:00:00.000Z`);
+    const saturdayOffset = (workDate.getUTCDay() + 1) % 7;
+    const weekStart = new Date(workDate.getTime() - saturdayOffset * 86400000);
+    const hasApprovedWeek = schedules.some((s) => isoDate(s.weekStartDate) === isoDate(weekStart));
+    const holiday = holidayByDate.get(day.workDate);
+    day.dayKind = classifyDayKind({workDate:day.workDate,isHoliday:holiday?.isHoliday ?? false,isWorkingDayOverride:holiday?.isWorkingDayOverride ?? null});
+    if (hasApprovedWeek) {
+      scheduleDays.add(day.workDate);
+      continue;
+    }
+    const fallback = defaultShiftInterval({
+      workDate: day.workDate,
+      isHoliday: holiday?.isHoliday ?? false,
+      isWorkingDayOverride: holiday?.isWorkingDayOverride ?? null,
+    });
+    if (fallback) day.required.push(fallback);
+  }
+
+  // Each attendance record is paired independently; an overnight checkout
+  // remains in the record belonging to the original work date.
+  for (const record of records) {
+    const key = isoDate(record.workDate);
+    const day = byDate.get(key);
+    if (!day) continue;
+    const statusIssue = attendanceStatusIssue(record.status);
+    if (statusIssue) day.unresolvedReasons!.push(statusIssue);
+    if (record.adjustments.some((a) => a.status === "PENDING")) day.unresolvedReasons!.push("Pending attendance correction");
+    const parsed = intervalsFromPunches(record.events);
+    day.attendance.push(...parsed.intervals);
+    // Preserve the existing worked/required calculation, but classify holiday
+    // presence by the actual Tehran calendar date, including overnight punches.
+    for (const [calendarDate, pieces] of splitPresenceByTehranDate(parsed.intervals)) {
+      const target = byDate.get(calendarDate);
+      if (target) (target.holidayAttendance ??= []).push(...pieces);
+    }
+    day.unresolvedReasons!.push(...parsed.issues);
+  }
+
+  // Leave may span several work dates. Clip it to each day's approved
+  // scheduled segments; overlap is resolved by calculateDailyWork.
+  for (const day of byDate.values()) {
+    for (const leave of leaves) {
+      for (const segment of day.required) {
+        const start = Math.max(new Date(segment.startAt).getTime(), leave.startAt.getTime());
+        const end = Math.min(new Date(segment.endAt).getTime(), leave.endAt.getTime());
+        if (start < end) day.approvedLeave.push({ startAt: new Date(start).toISOString(), endAt: new Date(end).toISOString() });
+      }
+    }
+  }
+
+  // Explicit empty arrays prevent fallback to origin-day attendance on days
+  // with no calendar-day presence, avoiding double counting overnight work.
+  for (const day of byDate.values()) day.holidayAttendance ??= [];
+  const totals = aggregateMonthlyWork([...byDate.values()]);
+  return { periodId, employeeUserId, totals };
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\monthly-work-policy.ts
+========================================
+/** Pure monthly attendance policy. No database writes or side effects. */
+export type MinuteInterval = { startAt: string; endAt: string };
+export type MonthlyPeriodStatus = "OPEN" | "CALCULATING" | "PENDING_REVIEW" | "CLOSED" | "REOPENED";
+export type DailyWorkInput = {
+  required: MinuteInterval[];
+  attendance: MinuteInterval[];
+  approvedLeave: MinuteInterval[];
+};
+export type DailyWorkResult = {
+  requiredMinutes: number;
+  workedMinutes: number;
+  leaveCoveredMinutes: number;
+  coveredMinutes: number;
+  uncoveredMinutes: number;
+};
+function parsed(value: string): number {
+  const n = Date.parse(value);
+  if (!Number.isFinite(n) || !/(Z|[+-]\d\d:\d\d)$/.test(value)) {
+    throw new Error("Intervals require valid ISO timestamps with an explicit timezone");
+  }
+  return n;
+}
+function normalized(items: MinuteInterval[]): Array<[number, number]> {
+  const sorted = items.map(({startAt,endAt}) => {
+    const start = parsed(startAt), end = parsed(endAt);
+    if (end <= start || start % 60000 !== 0 || end % 60000 !== 0) {
+      throw new Error("Intervals must be positive and minute-aligned");
+    }
+    return [start,end] as [number,number];
+  }).sort((a,b)=>a[0]-b[0]);
+  const result: Array<[number,number]> = [];
+  for (const [start,end] of sorted) {
+    const last = result[result.length-1];
+    if (last && start <= last[1]) last[1] = Math.max(last[1],end);
+    else result.push([start,end]);
+  }
+  return result;
+}
+function intersection(a: Array<[number,number]>, b: Array<[number,number]>): number {
+  let i=0,j=0,total=0;
+  while (i<a.length && j<b.length) {
+    total += Math.max(0,Math.min(a[i][1],b[j][1])-Math.max(a[i][0],b[j][0]));
+    if(a[i][1]<b[j][1]) i++; else j++;
+  }
+  return total/60000;
+}
+export function calculateDailyWork(input: DailyWorkInput): DailyWorkResult {
+  const required=normalized(input.required);
+  const attendance=normalized(input.attendance);
+  const leave=normalized(input.approvedLeave);
+  const workedMinutes=intersection(required,attendance);
+  // Presence takes precedence over approved leave in overlapping intervals.
+  const leaveCoveredMinutes=intersection(required,leave)-intersection(required, normalized([
+    ...input.approvedLeave.flatMap(l => {
+      const ls=parsed(l.startAt),le=parsed(l.endAt);
+      return input.attendance.flatMap(a => {
+        const s=Math.max(ls,parsed(a.startAt)),e=Math.min(le,parsed(a.endAt));
+        return s<e?[{startAt:new Date(s).toISOString(),endAt:new Date(e).toISOString()}]:[];
+      });
+    })
+  ]));
+  const requiredMinutes=required.reduce((s,[a,b])=>s+(b-a)/60000,0);
+  const coveredMinutes=workedMinutes+leaveCoveredMinutes;
+  return {requiredMinutes,workedMinutes,leaveCoveredMinutes,coveredMinutes,
+    uncoveredMinutes:Math.max(0,requiredMinutes-coveredMinutes)};
+}
+export function monthlyLeaveBalance(openingMinutes:number,creditMinutes:number,usedMinutes:number):number {
+  for(const n of [openingMinutes,creditMinutes,usedMinutes]) if(!Number.isSafeInteger(n)) throw new Error("Minute amounts must be safe integers");
+  if(creditMinutes<0||usedMinutes<0) throw new Error("Credit and usage cannot be negative");
+  return openingMinutes+creditMinutes-usedMinutes;
+}
+export function mayCloseMonthlyPeriod(input:{status:MonthlyPeriodStatus;actorIsHrApprover:boolean;unresolvedCount:number;calculationComplete:boolean}):boolean {
+  return input.status==="PENDING_REVIEW" && input.actorIsHrApprover &&
+    Number.isSafeInteger(input.unresolvedCount) && input.unresolvedCount===0 && input.calculationComplete;
+}
+/** The period is named by Jalali year and month, not Gregorian month. */
+export function jalaliMonthKey(year:number,month:number):string {
+  if(!Number.isInteger(year)||year<1||!Number.isInteger(month)||month<1||month>12) throw new Error("Invalid Jalali period");
+  return `${year}-${String(month).padStart(2,"0")}`;
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\monthly-work-save.ts
+========================================
+import "server-only";
+
+import { prisma } from "@/libs/prisma";
+import { previewMonthlyWorkFromDatabase } from "./monthly-work-db";
+import {
+  assertMonthlyCalculationAllowed,
+  assertMonthlyTotalsValid,
+} from "./monthly-work-save-policy";
+
+/**
+ * Internal write service, not an API route. The caller MUST supply a trusted
+ * server-side permission check. Never pass a client-controlled boolean or
+ * treat system_admin as a business approver.
+ *
+ * Saves one employee's preview atomically. Does not close or approve a month.
+ * Calculation and write use the same Prisma transaction snapshot.
+ */
+export async function saveEmployeeMonthlyCalculation(input: {
+  periodId: string;
+  employeeUserId: string;
+  actorUserId: string;
+  authorizeCalculation: (actorUserId: string) => Promise<void>;
+}) {
+  const { periodId, employeeUserId, actorUserId, authorizeCalculation } = input;
+  if (![periodId, employeeUserId, actorUserId].every((id) => typeof id === "string" && id.trim())) {
+    throw new Error("Invalid monthly calculation identifiers");
+  }
+  if (typeof authorizeCalculation !== "function") {
+    throw new Error("Trusted authorization callback is required");
+  }
+  await authorizeCalculation(actorUserId);
+
+  return prisma.$transaction(async (tx) => {
+    const period = await tx.attendanceMonthlyPeriod.findUnique({
+      where: { id: periodId },
+      select: { id: true, status: true, revision: true },
+    });
+    if (!period) throw new Error("Monthly period not found");
+    assertMonthlyCalculationAllowed(period.status);
+
+    // Lock the period row through a conditional update. Concurrent closing or
+    // reopening must not silently overwrite a calculation.
+    const lock = await tx.attendanceMonthlyPeriod.updateMany({
+      where: { id: periodId, status: period.status, revision: period.revision },
+      data: { calculatedAt: new Date() },
+    });
+    if (lock.count !== 1) throw new Error("Monthly period changed during calculation");
+
+    const preview = await previewMonthlyWorkFromDatabase(periodId, employeeUserId, tx);
+    assertMonthlyTotalsValid(preview.totals);
+
+    const saved = await tx.monthlyWorkSummary.upsert({
+      where: { periodId_employeeUserId: { periodId, employeeUserId } },
+      create: {
+        periodId,
+        employeeUserId,
+        requiredMinutes: preview.totals.requiredMinutes,
+        workedMinutes: preview.totals.workedMinutes,
+        holidayWorkMinutes: preview.totals.holidayWorkMinutes,
+        approvedLeaveMinutes: preview.totals.approvedLeaveMinutes,
+        overtimeMinutes: preview.totals.overtimeMinutes,
+        uncoveredMinutes: preview.totals.uncoveredMinutes,
+        unresolvedCount: preview.totals.unresolvedCount,
+        calculatedAt: new Date(),
+      },
+      update: {
+        requiredMinutes: preview.totals.requiredMinutes,
+        workedMinutes: preview.totals.workedMinutes,
+        holidayWorkMinutes: preview.totals.holidayWorkMinutes,
+        approvedLeaveMinutes: preview.totals.approvedLeaveMinutes,
+        overtimeMinutes: preview.totals.overtimeMinutes,
+        uncoveredMinutes: preview.totals.uncoveredMinutes,
+        unresolvedCount: preview.totals.unresolvedCount,
+        calculationVersion: { increment: 1 },
+        calculatedAt: new Date(),
+      },
+      select: {
+        id: true, periodId: true, employeeUserId: true,
+        requiredMinutes: true, workedMinutes: true, holidayWorkMinutes: true,
+        approvedLeaveMinutes: true, overtimeMinutes: true,
+        uncoveredMinutes: true, unresolvedCount: true,
+        calculationVersion: true, calculatedAt: true,
+      },
+    });
+
+    // Deliberately remain OPEN / REOPENED. A separate, fully authorized HR
+    // review workflow must verify completeness and transition the whole period.
+    return { summary: saved, issues: preview.totals.issues, periodStatus: period.status };
+  }, { timeout: 30000 });
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\monthly-work-save-policy.ts
+========================================
+/** Pure guards for monthly calculation persistence. No authorization is implied. */
+export type MonthlyPeriodState =
+  | "OPEN" | "CALCULATING" | "PENDING_REVIEW" | "CLOSED" | "REOPENED";
+
+export function assertMonthlyCalculationAllowed(status: MonthlyPeriodState): void {
+  if (status !== "OPEN" && status !== "REOPENED") {
+    throw new Error(`Monthly calculation is blocked in status ${status}`);
+  }
+}
+
+export interface MonthlyCalculatedTotals {
+  requiredMinutes: number;
+  workedMinutes: number;
+  approvedLeaveMinutes: number;
+  overtimeMinutes: number;
+  uncoveredMinutes: number;
+  unresolvedCount: number;
+  issues?: unknown;
+}
+
+export function assertMonthlyTotalsValid(totals: MonthlyCalculatedTotals): void {
+  const numericFields = [
+    "requiredMinutes", "workedMinutes", "approvedLeaveMinutes",
+    "overtimeMinutes", "uncoveredMinutes", "unresolvedCount",
+  ] as const;
+  for (const key of numericFields) {
+    const value = totals[key];
+    if (!Number.isSafeInteger(value) || value < 0) {
+      throw new Error(`Invalid monthly total: ${key}`);
+    }
+  }
+}
+
+export function assertMonthlyCloseAllowed(
+  status: MonthlyPeriodState,
+  summaries: Array<{ unresolvedCount: number }>,
+  expectedEmployeeCount: number,
+): void {
+  if (status !== "PENDING_REVIEW") {
+    throw new Error("Only a period pending HR review may be closed");
+  }
+  if (!Number.isSafeInteger(expectedEmployeeCount) || expectedEmployeeCount < 1) {
+    throw new Error("Expected employee count must be positive");
+  }
+  if (summaries.length !== expectedEmployeeCount) {
+    throw new Error("Monthly summaries are incomplete");
+  }
+  if (summaries.some((s) => s.unresolvedCount !== 0)) {
+    throw new Error("Unresolved monthly issues prevent closing");
+  }
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\tehran-work-date-bounds.ts
+========================================
+/**
+ * Converts a PostgreSQL @db.Date workDate (represented by Prisma as UTC
+ * midnight) to the real UTC interval of that Tehran civil day.
+ * Iran's current fixed offset is UTC+03:30; supported modern payroll dates
+ * begin in 1402, after daylight saving was abolished.
+ */
+export function getTehranWorkDateBounds(workDate: Date): {
+  startsAt: Date;
+  endsAt: Date;
+} {
+  if (!(workDate instanceof Date) || !Number.isFinite(workDate.getTime()) ||
+      workDate.getUTCHours() !== 0 || workDate.getUTCMinutes() !== 0 ||
+      workDate.getUTCSeconds() !== 0 || workDate.getUTCMilliseconds() !== 0) {
+    throw new Error("Expected a valid UTC-midnight @db.Date workDate");
+  }
+  const offsetMs = 210 * 60_000;
+  const startsAt = new Date(workDate.getTime() - offsetMs);
+  return { startsAt, endsAt: new Date(startsAt.getTime() + 86_400_000) };
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\attendance\weekly-shift-time.ts
+========================================
+/** Converts a Tehran-local shift interval to server-validated ISO instants.
+ * Supports shifts ending on the following calendar day.
+ * Iran currently uses UTC+03:30 without DST.
+ */
+export function buildTehranShiftInterval(workDate: string, from: string, to: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(workDate)) throw new Error('تاریخ کاری نامعتبر است.');
+  const base = new Date(`${workDate}T00:00:00.000Z`);
+  if (Number.isNaN(base.getTime()) || base.toISOString().slice(0, 10) !== workDate) throw new Error('تاریخ کاری نامعتبر است.');
+  const parse = (time: string) => {
+    if (!/^\d{2}:\d{2}$/.test(time)) throw new Error('ساعت باید به شکل HH:mm باشد.');
+    const [h, m] = time.split(':').map(Number);
+    if (h > 23 || m > 59) throw new Error('ساعت معتبر نیست.');
+    return h * 60 + m;
+  };
+  const start = parse(from);
+  const end = parse(to);
+  if (start === end) throw new Error('شروع و پایان شیفت نمی‌توانند برابر باشند.');
+  const duration = (end - start + 1440) % 1440;
+  const startUtc = base.getTime() + (start - 210) * 60000;
+  return {
+    startsAt: new Date(startUtc).toISOString(),
+    endsAt: new Date(startUtc + duration * 60000).toISOString(),
+    requiredMinutes: duration,
+    crossesMidnight: end < start,
+  };
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\shifts\assignment-conflict-db.ts
+========================================
+import type { Prisma, ShiftAssignmentTarget } from "@/generated/prisma/client";
+import { findRecurringShiftConflict, type RecurringAssignment } from "./recurring-shift-conflict";
+import { findRecurringVsWeeklyConflict } from "./recurring-vs-weekly";
+
+type Candidate = {
+  shiftId: string;
+  targetType: ShiftAssignmentTarget;
+  organizationUnitId: string | null;
+  employeeAssignmentId: string | null;
+  validFrom: Date;
+  validTo: Date | null;
+};
+
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+
+/** A transaction-scoped lock serializes writers using this guard. */
+export async function lockShiftAssignments(tx: Prisma.TransactionClient): Promise<void> {
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(742019, 61001)`;
+}
+
+export async function findShiftAssignmentConflict(
+  tx: Prisma.TransactionClient,
+  candidate: Candidate,
+  excludeId?: string,
+  onlyUserId?: string,
+): Promise<{ assignmentId: string; employeeUserId: string; workDate: string; overlapMinutes: number } | null> {
+  const employees = await tx.employeeAssignment.findMany({
+    where: { status: "ACTIVE", user: { isActive: true }, ...(onlyUserId ? { userId: onlyUserId } : {}) },
+    select: { id: true, userId: true, organizationUnitId: true, startDate: true, endDate: true },
+  });
+  const targetUsers = (target: Pick<Candidate, "targetType" | "employeeAssignmentId" | "organizationUnitId">) =>
+    new Set(employees.filter(e =>
+      target.targetType === "COMPANY" ||
+      (target.targetType === "UNIT" && e.organizationUnitId === target.organizationUnitId) ||
+      (target.targetType === "EMPLOYEE" && e.id === target.employeeAssignmentId)
+    ).map(e => e.userId));
+  const candidateUsers = targetUsers(candidate);
+  if (!candidateUsers.size) return null;
+
+  const candidateShift = await tx.workShift.findUnique({
+    where: { id: candidate.shiftId }, include: { days: true },
+  });
+  if (!candidateShift) throw new Error("Shift not found");
+  const makeRecurring = (id: string, from: Date, to: Date | null, days: typeof candidateShift.days): RecurringAssignment => ({
+    id, validFrom: iso(from), validTo: to ? iso(to) : null,
+    days: days.map(d => ({ dayOfWeek: d.dayOfWeek, isWorkingDay: d.isWorkingDay,
+      startMinute: d.startMinute, endMinute: d.endMinute, dayType: d.dayType })),
+  });
+  const proposed = makeRecurring("PROPOSED", candidate.validFrom, candidate.validTo, candidateShift.days);
+  // Include adjacent origin dates in both directions for overnight shifts.
+  // The exact policy below still rejects false positives.
+  const dayMs = 86_400_000;
+  const earliestEnd = new Date(candidate.validFrom.getTime() - dayMs);
+  const latestStart = candidate.validTo
+    ? new Date(candidate.validTo.getTime() + dayMs)
+    : null;
+  const existing = await tx.shiftAssignment.findMany({
+    where: {
+      isActive: true,
+      ...(excludeId ? { id: { not: excludeId } } : {}),
+      ...(latestStart ? { validFrom: { lte: latestStart } } : {}),
+      OR: [{ validTo: null }, { validTo: { gte: earliestEnd } }],
+    },
+    include: { shift: { include: { days: true } } },
+  });
+  for (const assignment of existing) {
+    const otherUsers = targetUsers(assignment);
+    const sharedUser = [...candidateUsers].find(userId => otherUsers.has(userId));
+    if (!sharedUser) continue;
+    const other = makeRecurring(assignment.id, assignment.validFrom, assignment.validTo, assignment.shift.days);
+    const conflict = findRecurringShiftConflict(proposed, other);
+    if (conflict) return {
+      assignmentId: assignment.id, employeeUserId: sharedUser,
+      workDate: conflict.workDate, overlapMinutes: conflict.overlapMinutes,
+    };
+  }
+  // Approved weekly schedules are absolute-time assignments and must also be
+  // checked before creating or updating a recurring assignment.
+  const weeklySegments = await tx.employeeShiftScheduleSegment.findMany({
+    where: {
+      schedule: { status: "APPROVED", employeeUserId: { in: [...candidateUsers] } },
+    },
+    select: {
+      id: true, startsAt: true, endsAt: true,
+      schedule: { select: { employeeUserId: true } },
+    },
+  });
+  for (const segment of weeklySegments) {
+    const conflict = findRecurringVsWeeklyConflict(proposed, segment);
+    if (conflict) return {
+      assignmentId: `WEEKLY:${segment.id}`,
+      employeeUserId: segment.schedule.employeeUserId,
+      workDate: conflict.workDate,
+      overlapMinutes: conflict.overlapMinutes,
+    };
+  }
+  return null;
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\shifts\employee-shift-overlap.ts
+========================================
+/** Employee-level interval conflict detection. Shift templates may overlap. */
+export type ShiftInterval = { startsAt: Date; endsAt: Date; id?: string; label?: string };
+export type ShiftConflict = { proposed: ShiftInterval; existing: ShiftInterval; overlapMinutes: number };
+
+function valid(i: ShiftInterval): void {
+  if (!(i.startsAt instanceof Date) || !(i.endsAt instanceof Date) ||
+      !Number.isFinite(i.startsAt.getTime()) || !Number.isFinite(i.endsAt.getTime()) ||
+      i.startsAt >= i.endsAt) throw new Error('Invalid shift interval');
+}
+
+/** Half-open intervals [start,end): ending exactly when another starts is allowed. */
+export function shiftOverlapMinutes(a: ShiftInterval, b: ShiftInterval): number {
+  valid(a); valid(b);
+  return Math.max(0, Math.min(+a.endsAt, +b.endsAt) - Math.max(+a.startsAt, +b.startsAt)) / 60000;
+}
+
+export function findEmployeeShiftConflicts(proposed: ShiftInterval[], existing: ShiftInterval[]): ShiftConflict[] {
+  const conflicts: ShiftConflict[] = [];
+  for (const p of proposed) valid(p);
+  for (const e of existing) valid(e);
+  for (let i = 0; i < proposed.length; i++) {
+    for (const e of existing) {
+      const overlapMinutes = shiftOverlapMinutes(proposed[i], e);
+      if (overlapMinutes > 0) conflicts.push({ proposed: proposed[i], existing: e, overlapMinutes });
+    }
+    for (let j = 0; j < i; j++) {
+      const overlapMinutes = shiftOverlapMinutes(proposed[i], proposed[j]);
+      if (overlapMinutes > 0) conflicts.push({ proposed: proposed[i], existing: proposed[j], overlapMinutes });
+    }
+  }
+  return conflicts;
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\shifts\jalali-date-field.tsx
+========================================
+"use client";
+
+import { useMemo } from "react";
+
+type JalaliParts = { year: number; month: number; day: number };
+const formatter = new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn", {
+  timeZone: "UTC", year: "numeric", month: "numeric", day: "numeric",
+});
+const monthNames = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+const numberFa = new Intl.NumberFormat("fa-IR", { useGrouping: false });
+
+function parseJalali(iso: string): JalaliParts | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const date = new Date(`${iso}T00:00:00.000Z`);
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== iso) return null;
+  const parts = formatter.formatToParts(date);
+  const value = (type: Intl.DateTimeFormatPartTypes) => Number(parts.find(p => p.type === type)?.value);
+  return { year: value("year"), month: value("month"), day: value("day") };
+}
+
+function toGregorian(year: number, month: number, day: number): string | null {
+  if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return null;
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  // Search Gregorian dates around Nowruz. Intl is the calendar authority,
+  // including leap-year behavior; no external date library is required.
+  const start = Date.UTC(year + 621, 2, 18);
+  for (let offset = 0; offset < 370; offset++) {
+    const date = new Date(start + offset * 86400000);
+    const iso = date.toISOString().slice(0, 10);
+    const p = parseJalali(iso);
+    if (p?.year === year && p.month === month && p.day === day) return iso;
+  }
+  return null;
+}
+
+export function JalaliDateField({ value, onChange, disabled, className = "" }: {
+  value: string;
+  onChange: (value: string) => void;
+  disabled?: boolean;
+  className?: string;
+}) {
+  const current = useMemo(() => parseJalali(value), [value]);
+  const fallbackYear = parseJalali(new Date().toISOString().slice(0, 10))?.year ?? 1405;
+  const year = current?.year ?? fallbackYear;
+  const month = current?.month ?? 1;
+  const day = current?.day ?? 1;
+  const years = Array.from({ length: 21 }, (_, i) => year - 10 + i);
+  function update(y: number, m: number, d: number) {
+    // Clamp to the last valid day when switching months/years.
+    for (let candidate = d; candidate >= 1; candidate--) {
+      const iso = toGregorian(y, m, candidate);
+      if (iso) { onChange(iso); return; }
+    }
+  }
+  return (
+    <div className="grid grid-cols-[1fr_1.3fr_0.9fr] gap-2" dir="rtl">
+      <select aria-label="سال شمسی" disabled={disabled} className={className} value={year}
+        onChange={e => update(Number(e.target.value), month, day)}>
+        {years.map(y => <option key={y} value={y}>{numberFa.format(y)}</option>)}
+      </select>
+      <select aria-label="ماه شمسی" disabled={disabled} className={className} value={month}
+        onChange={e => update(year, Number(e.target.value), day)}>
+        {monthNames.map((name, i) => <option key={name} value={i + 1}>{name}</option>)}
+      </select>
+      <select aria-label="روز شمسی" disabled={disabled} className={className} value={day}
+        onChange={e => update(year, month, Number(e.target.value))}>
+        {Array.from({ length: 31 }, (_, i) => i + 1).filter(d => Boolean(toGregorian(year, month, d))).map(d =>
+          <option key={d} value={d}>{numberFa.format(d)}</option>)}
+      </select>
+    </div>
+  );
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\shifts\organization-shift-guard.ts
+========================================
+import type { Prisma } from "@/generated/prisma/client";
+import { findShiftAssignmentConflict } from "./assignment-conflict-db";
+
+export class OrganizationShiftConflictError extends Error {}
+
+// Call after changing organization membership, inside runShiftWrite.
+export async function assertEmployeeShiftCompatibility(tx: Prisma.TransactionClient, userId: string): Promise<void> {
+  const memberships = await tx.employeeAssignment.findMany({
+    where: { userId, status: "ACTIVE", user: { isActive: true } },
+    select: { id: true, organizationUnitId: true },
+  });
+  if (!memberships.length) return;
+  const assignments = await tx.shiftAssignment.findMany({
+    where: { isActive: true, OR: [
+      { targetType: "COMPANY" },
+      { targetType: "UNIT", organizationUnitId: { in: memberships.map(m => m.organizationUnitId) } },
+      { targetType: "EMPLOYEE", employeeAssignmentId: { in: memberships.map(m => m.id) } },
+    ] },
+  });
+  for (const assignment of assignments) {
+    const conflict = await findShiftAssignmentConflict(tx, assignment, assignment.id, userId);
+    if (conflict) throw new OrganizationShiftConflictError(`تداخل شیفت در تاریخ ${conflict.workDate} به مدت ${conflict.overlapMinutes} دقیقه. ابتدا تخصیص شیفت را تعیین تکلیف کنید.`);
+  }
+}
+
+// Transfer creates a new membership ID. Do not silently discard a personal shift.
+export async function assertTransferShiftResolved(tx: Prisma.TransactionClient, id: string, startDate: Date): Promise<void> {
+  const boundary = new Date(startDate.toISOString().slice(0, 10) + "T00:00:00.000Z");
+  boundary.setUTCDate(boundary.getUTCDate() - 1);
+  const personal = await tx.shiftAssignment.findFirst({ where: {
+    isActive: true, targetType: "EMPLOYEE", employeeAssignmentId: id,
+    OR: [{ validTo: null }, { validTo: { gte: boundary } }],
+  }, select: { id: true } });
+  if (personal) throw new OrganizationShiftConflictError("انتصاب قبلی دارای تخصیص شیفت فردی است. پیش از انتقال، تکلیف تخصیص شیفت را مشخص کنید.");
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\shifts\recurring-assignment-period-guard.ts
+========================================
+import "server-only";
+
+import type { Prisma } from "@/generated/prisma/client";
+import { ClosedMonthlyPeriodError } from "@/modules/attendance/monthly-period-lock-policy";
+import {
+  recurringAssignmentAffectedInterval,
+  type RecurringAssignmentDates,
+} from "./recurring-assignment-period-policy";
+
+export { recurringAssignmentAffectedInterval } from "./recurring-assignment-period-policy";
+
+/** Must run inside the same transaction as the assignment mutation. */
+export async function assertRecurringAssignmentWritable(
+  tx: Prisma.TransactionClient,
+  dates: RecurringAssignmentDates,
+): Promise<void> {
+  const { startsAt, endsAt } = recurringAssignmentAffectedInterval(dates);
+  const periods = endsAt === null
+    ? await tx.$queryRaw<Array<{ status: string }>>`
+        SELECT "status" FROM "AttendanceMonthlyPeriod"
+        WHERE "endsAt" > ${startsAt}
+        ORDER BY "startsAt", "id" FOR UPDATE
+      `
+    : await tx.$queryRaw<Array<{ status: string }>>`
+        SELECT "status" FROM "AttendanceMonthlyPeriod"
+        WHERE "endsAt" > ${startsAt} AND "startsAt" < ${endsAt}
+        ORDER BY "startsAt", "id" FOR UPDATE
+      `;
+  if (periods.some((period) => period.status === "CLOSED")) {
+    throw new ClosedMonthlyPeriodError();
+  }
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\shifts\recurring-assignment-period-policy.ts
+========================================
+/** Pure date policy for recurring shift assignments. No database access. */
+const DAY_MS = 86_400_000;
+const TEHRAN_OFFSET_MS = 210 * 60_000;
+
+export type RecurringAssignmentDates = {
+  validFrom: Date;
+  validTo: Date | null;
+};
+
+/**
+ * Validity dates are inclusive Tehran civil dates represented at UTC midnight.
+ * Include the following civil day because a final-day shift may run overnight.
+ * The resulting instant interval is half-open.
+ */
+export function recurringAssignmentAffectedInterval(dates: RecurringAssignmentDates): {
+  startsAt: Date;
+  endsAt: Date | null;
+} {
+  const from = dates.validFrom.getTime();
+  const to = dates.validTo?.getTime() ?? null;
+  if (!Number.isFinite(from) || (to !== null && (!Number.isFinite(to) || to < from))) {
+    throw new Error("Invalid recurring assignment dates");
+  }
+  return {
+    startsAt: new Date(from - TEHRAN_OFFSET_MS),
+    endsAt: to === null ? null : new Date(to + 2 * DAY_MS - TEHRAN_OFFSET_MS),
+  };
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\shifts\recurring-shift-conflict.ts
+========================================
+/** Pure policy for comparing recurring shift templates assigned to the SAME employee.
+ * Calendar dates are ISO Gregorian dates in the Tehran local calendar.
+ * Saturday=0 ... Friday=6. Intervals are half-open, so touching is allowed.
+ * No database reads or writes occur here.
+ */
+export type RecurringShiftDay = {
+  dayOfWeek: number;
+  isWorkingDay: boolean;
+  startMinute: number | null;
+  endMinute: number | null;
+  dayType?: string;
+};
+export type RecurringAssignment = {
+  id: string;
+  validFrom: string;
+  validTo: string | null;
+  days: RecurringShiftDay[];
+};
+export type RecurringConflict = {
+  firstAssignmentId: string;
+  secondAssignmentId: string;
+  workDate: string;
+  overlapMinutes: number;
+};
+const DAY = 86_400_000;
+const TEHRAN_OFFSET = 210 * 60_000;
+function parseDate(value: string): number {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error('Invalid ISO date');
+  const n = Date.parse(`${value}T00:00:00.000Z`);
+  if (!Number.isFinite(n) || new Date(n).toISOString().slice(0, 10) !== value) throw new Error('Invalid ISO date');
+  return n;
+}
+function validate(a: RecurringAssignment): void {
+  const from = parseDate(a.validFrom);
+  if (a.validTo !== null && parseDate(a.validTo) < from) throw new Error('Invalid assignment dates');
+  for (const d of a.days) {
+    if (!Number.isInteger(d.dayOfWeek) || d.dayOfWeek < 0 || d.dayOfWeek > 6) throw new Error('Invalid weekday');
+    if (!d.isWorkingDay) continue;
+    if (!Number.isInteger(d.startMinute) || !Number.isInteger(d.endMinute) ||
+        d.startMinute === null || d.endMinute === null ||
+        d.startMinute < 0 || d.startMinute > 1439 || d.endMinute < 0 || d.endMinute > 1439 ||
+        d.startMinute === d.endMinute) throw new Error('Invalid working hours');
+  }
+}
+function weekday(day: number): number { return (new Date(day).getUTCDay() + 1) % 7; }
+function segments(a: RecurringAssignment, date: number): Array<[number, number]> {
+  const dow = weekday(date);
+  return a.days.filter(d => d.isWorkingDay && d.dayOfWeek === dow).map(d => {
+    const start = date + d.startMinute! * 60_000 - TEHRAN_OFFSET;
+    const end = date + (d.endMinute! <= d.startMinute! ? d.endMinute! + 1440 : d.endMinute!) * 60_000 - TEHRAN_OFFSET;
+    return [start, end];
+  });
+}
+/**
+ * Compare the two recurring assignments over their shared validity dates.
+ * A 7-day cycle repeats, so testing one full week plus the preceding day is
+ * sufficient even for assignments without an end date. The preceding day
+ * catches overnight shifts entering the first shared day.
+ * If the assignments are for different employees, do NOT call this function.
+ */
+export function findRecurringShiftConflict(a: RecurringAssignment, b: RecurringAssignment): RecurringConflict | null {
+  validate(a); validate(b);
+  const from = Math.max(parseDate(a.validFrom), parseDate(b.validFrom));
+  const to = Math.min(a.validTo === null ? Infinity : parseDate(a.validTo), b.validTo === null ? Infinity : parseDate(b.validTo));
+  if (from > to + DAY) return null;
+  // Include previous origin date for overnight shifts; only active origin days count.
+  for (let day = from - DAY; day <= Math.min(to + DAY, from + 8 * DAY); day += DAY) {
+    const aActive = day >= parseDate(a.validFrom) && (a.validTo === null || day <= parseDate(a.validTo));
+    const bActive = day >= parseDate(b.validFrom) && (b.validTo === null || day <= parseDate(b.validTo));
+    const aToday = aActive ? segments(a, day) : [];
+    const bToday = bActive ? segments(b, day) : [];
+    const bPrevActive = day - DAY >= parseDate(b.validFrom) && (b.validTo === null || day - DAY <= parseDate(b.validTo));
+    const aPrevActive = day - DAY >= parseDate(a.validFrom) && (a.validTo === null || day - DAY <= parseDate(a.validTo));
+    const aAll = [...aToday, ...(aPrevActive ? segments(a, day - DAY) : [])];
+    const bAll = [...bToday, ...(bPrevActive ? segments(b, day - DAY) : [])];
+    for (const [as, ae] of aAll) for (const [bs, be] of bAll) {
+      const overlapMinutes = Math.max(0, Math.min(ae, be) - Math.max(as, bs)) / 60_000;
+      if (overlapMinutes > 0) return {
+        firstAssignmentId: a.id, secondAssignmentId: b.id,
+        workDate: new Date(day).toISOString().slice(0, 10), overlapMinutes,
+      };
+    }
+  }
+  return null;
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\shifts\recurring-vs-weekly.ts
+========================================
+import type { RecurringAssignment } from "./recurring-shift-conflict";
+
+/** Compare an approved, absolute-time weekly segment against a recurring shift.
+ * Both validity dates and weekdays refer to Tehran-local Gregorian dates.
+ * The segment's actual timestamps are authoritative; it may cross midnight.
+ */
+export function findRecurringVsWeeklyConflict(
+  recurring: RecurringAssignment,
+  segment: { startsAt: Date; endsAt: Date },
+): { workDate: string; overlapMinutes: number } | null {
+  const start = segment.startsAt.getTime();
+  const end = segment.endsAt.getTime();
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) {
+    throw new Error("Invalid weekly segment interval");
+  }
+  const dayMs = 86_400_000;
+  const offsetMs = 210 * 60_000;
+  const dateMs = (s: string) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) throw new Error("Invalid recurring date");
+    const n = Date.parse(`${s}T00:00:00.000Z`);
+    if (!Number.isFinite(n) || new Date(n).toISOString().slice(0, 10) !== s) throw new Error("Invalid recurring date");
+    return n;
+  };
+  const validFrom = dateMs(recurring.validFrom);
+  const validTo = recurring.validTo === null ? Infinity : dateMs(recurring.validTo);
+  if (validTo < validFrom) throw new Error("Invalid recurring validity range");
+
+  // Each occurrence lasts at most 24 hours. Inspect origin dates starting
+  // the day before the segment's local start, through its local end.
+  const firstDay = Math.floor((start + offsetMs) / dayMs) * dayMs - dayMs;
+  const lastDay = Math.floor((end + offsetMs) / dayMs) * dayMs;
+  for (let day = Math.max(firstDay, validFrom); day <= Math.min(lastDay, validTo); day += dayMs) {
+    const weekday = (new Date(day).getUTCDay() + 1) % 7; // Saturday=0
+    for (const shiftDay of recurring.days) {
+      if (!shiftDay.isWorkingDay || shiftDay.dayOfWeek !== weekday) continue;
+      const s = shiftDay.startMinute;
+      const e = shiftDay.endMinute;
+      if (s === null || e === null || !Number.isInteger(s) || !Number.isInteger(e) ||
+          s < 0 || s > 1439 || e < 0 || e > 1439 || s === e) {
+        throw new Error("Invalid recurring shift hours");
+      }
+      const occurrenceStart = day - offsetMs + s * 60_000;
+      const occurrenceEnd = day - offsetMs + (e <= s ? e + 1440 : e) * 60_000;
+      const overlapMinutes = Math.max(0, Math.min(end, occurrenceEnd) - Math.max(start, occurrenceStart)) / 60_000;
+      if (overlapMinutes > 0) {
+        return { workDate: new Date(day).toISOString().slice(0, 10), overlapMinutes };
+      }
+    }
+  }
+  return null;
+}
+
+
+========================================
+FILE: C:\Users\Ehsan\Desktop\sahand\modules\shifts\shift-write-transaction.ts
+========================================
+import { Prisma } from "@/generated/prisma/client";
+import { prisma } from "@/libs/prisma";
+import { lockShiftAssignments } from "./assignment-conflict-db";
+
+export async function runShiftWrite<T>(work: (tx: Prisma.TransactionClient) => Promise<T>): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await prisma.$transaction(async tx => {
+        await lockShiftAssignments(tx);
+        return work(tx);
+      }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, timeout: 30000 });
+    } catch (error) {
+      if (attempt >= 3 || typeof error !== "object" || error === null || !("code" in error) || error.code !== "P2034") throw error;
+      await new Promise(resolve => setTimeout(resolve, attempt * 50));
+    }
+  }
+}
+
+

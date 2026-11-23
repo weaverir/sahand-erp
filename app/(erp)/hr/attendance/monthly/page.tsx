@@ -25,7 +25,7 @@ type Row = {
   personnelCode: string | null;
   employmentStatus: string | null;
   requiredMinutes: number;
-  workedMinutes: number; holidayWorkMinutes: number;
+  workedMinutes: number; holidayWorkMinutes: number; holidayOvertimeMinutes: number; nightWorkMinutes: number;
   approvedLeaveMinutes: number;
   overtimeMinutes: number;
   uncoveredMinutes: number;
@@ -116,6 +116,9 @@ function periodStatusLabel(status: string | undefined) {
   if (!status) return "ثبت نشده";
   const labels: Record<string, string> = {
     OPEN: "باز",
+    CALCULATING: "در حال محاسبه",
+    PENDING_REVIEW: "در انتظار بررسی",
+    REOPENED: "بازگشایی‌شده",
     CALCULATED: "محاسبه‌شده",
     CLOSED: "بسته‌شده",
     FINALIZED: "نهایی‌شده",
@@ -253,6 +256,24 @@ export default function MonthlyAttendancePage() {
       controller.abort();
     };
   }, [load, reload]);
+  const [acting, setActing] = useState(false);
+  const [actionMessage, setActionMessage] = useState("");
+  const changePeriodStatus = useCallback(async (action: "review" | "close" | "reopen") => {
+    if (!data?.period || acting) return;
+    if (!window.confirm(action === "close" ? "دوره بسته شود؟ پس از بستن امکان ویرایش اطلاعات این ماه نباید وجود داشته باشد." : action === "reopen" ? "دوره برای اصلاح مجدد بازگشایی شود؟" : "دوره برای بررسی ارسال شود؟")) return;
+    setActing(true); setActionMessage("");
+    try {
+      const response = await fetch("/api/attendance/hr/monthly/status", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ year, month, revision: data.period.revision, action }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "عملیات ناموفق بود");
+      setReload(value => value + 1);
+    } catch (error) {
+      setActionMessage(error instanceof Error ? error.message : "خطای نامشخص");
+    } finally { setActing(false); }
+  }, [data, acting, year, month]);
   const summary = useMemo(() => {
     const rows = data?.rows ?? [];
     return {
@@ -429,6 +450,23 @@ export default function MonthlyAttendancePage() {
                 </p>
               </div>
             </div>
+            {data.period && (data.period.status === "OPEN" || data.period.status === "REOPENED" || data.period.status === "PENDING_REVIEW" || data.period.status === "CLOSED") && (
+              <div className="relative mt-4 flex flex-wrap items-center gap-3">
+                {(data.period.status === "OPEN" || data.period.status === "REOPENED") && (
+                  <button type="button" className={buttonStyle} disabled={acting} onClick={() => void changePeriodStatus("review")}>
+                    {acting ? "در حال بررسی..." : "ارسال دوره برای بررسی"}
+                  </button>
+                )}
+                {data.period?.status === "PENDING_REVIEW" && (
+                  <button type="button" className={buttonStyle} disabled={acting} onClick={() => void changePeriodStatus("close")}>بستن دوره</button>
+                )}
+                {data.period?.status === "CLOSED" && (
+                  <button type="button" className={buttonStyle} disabled={acting} onClick={() => void changePeriodStatus("reopen")}>بازگشایی دوره</button>
+                )}
+
+              </div>
+            )}
+            {actionMessage && <p role="alert" className="relative mt-3 text-sm text-red-600">{actionMessage}</p>}
             {data.note && (
               <div className="relative mt-4 flex items-start gap-3 rounded-xl border border-amber-400/15 bg-amber-50/80 group-data-[theme=dark]/theme:bg-amber-400/[0.06] p-3">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 group-data-[theme=dark]/theme:text-amber-300" />
@@ -494,14 +532,14 @@ export default function MonthlyAttendancePage() {
               </span>
             </div>
             <div className="relative overflow-x-auto">
-              <table className="w-full min-w-[1050px] border-collapse text-right text-sm">
+              <table className="w-full min-w-[1320px] border-collapse text-right text-sm">
                 <thead>
                   <tr className="border-b border-slate-200/80 group-data-[theme=dark]/theme:border-white/[0.09] bg-slate-100/80 group-data-[theme=dark]/theme:bg-white/[0.06] text-xs text-slate-600 group-data-[theme=dark]/theme:text-slate-300">
                     {[
                       "کارمند",
                       "کد پرسنلی",
                       "موظفی",
-                      "کارکرد", "تعطیل‌کاری (شامل جمعه)",
+                      "کارکرد", "تعطیل‌کاری (شامل جمعه)", "اضافه‌کاری تعطیل", "شب‌کاری (۲۲ تا ۰۶)",
                       "مرخصی تأییدشده",
                       "اضافه‌کاری",
                       "کسری پوشش‌داده‌نشده",
@@ -550,6 +588,16 @@ export default function MonthlyAttendancePage() {
                       <td className="px-4 py-4 font-medium text-amber-700 group-data-[theme=dark]/theme:text-amber-300">
                         <span dir="ltr" className="inline-block tabular-nums">
                           {minuteLabel(row.holidayWorkMinutes)}
+                        </span>
+                      </td>
+                      <td className="px-4 py-4 font-medium text-amber-700 group-data-[theme=dark]/theme:text-amber-300">
+                        <span dir="ltr" className="inline-block tabular-nums">
+                          {minuteLabel(row.holidayOvertimeMinutes)}
+                        </span>
+                      </td>
+                      <td className="px-4 py-4 font-medium text-indigo-700 group-data-[theme=dark]/theme:text-indigo-300">
+                        <span dir="ltr" className="inline-block tabular-nums">
+                          {minuteLabel(row.nightWorkMinutes)}
                         </span>
                       </td>
                       <td className="px-4 py-4 text-slate-600 group-data-[theme=dark]/theme:text-slate-300">

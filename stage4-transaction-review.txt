@@ -1,0 +1,3241 @@
+﻿SAHAND ERP - STAGE 4 TRANSACTION REVIEW
+
+==================================================
+FILE: app/api/attendance/challenges/[challengeId]/verify/route.ts
+==================================================
+
+
+import { NextRequest } from "next/server";
+
+import {
+  AttendanceChallengeStatus,
+  AttendanceEventType,
+  AttendanceVerificationStatus,
+  AttendanceVerificationType,
+  EmployeeShiftScheduleStatus,
+  Prisma,
+} from "@/generated/prisma/client";
+
+import { decideAttendancePunch } from "@/modules/attendance/attendance-punch-policy";
+import { prisma } from "@/libs/prisma";
+import { decryptReferenceImage } from "@/libs/attendance/biometric-crypto";
+
+import {
+  FaceProviderUnavailableError,
+  FaceVerificationRejectedError,
+  verifyLiveFace,
+} from "@/libs/attendance/face-verification";
+
+import {
+  errorResponse,
+  successResponse,
+} from "@/libs/api-response";
+
+import {
+  assertSameOriginRequest,
+  authorizeRequest,
+  RequestOriginError,
+} from "@/modules/auth/auth.middleware";
+
+import { AuthError } from "@/modules/auth/auth.service";
+import { PermissionDeniedError } from "@/modules/permissions/access-control";
+
+import {
+  calculateDistanceMeters,
+  getApiError,
+  getRequestIp,
+  getSaturdayBasedDayOfWeek,
+  getWorkDate,
+  isPlainObject,
+  safeHexEqual,
+  sha256,
+} from "@/modules/attendance/attendance-utils";
+
+import {
+  calculateAttendance,
+  type AttendancePunch,
+} from "@/modules/attendance/attendance-calculator";
+
+class VerifyError extends Error {
+  constructor(
+    message: string,
+    public statusCode = 400
+  ) {
+    super(message);
+    this.name = "VerifyError";
+  }
+}
+
+type VerifyBody = {
+  nonce: string;
+  latitude: number;
+  longitude: number;
+  accuracyMeters: number;
+  liveSessionToken: string;
+};
+
+type Transaction = Prisma.TransactionClient;
+
+function parseBody(value: unknown): VerifyBody {
+  if (!isPlainObject(value)) {
+    throw new VerifyError("اطلاعات درخواست معتبر نیست.");
+  }
+
+  const {
+    nonce,
+    latitude,
+    longitude,
+    accuracyMeters,
+    liveSessionToken,
+  } = value;
+
+  if (
+    typeof nonce !== "string" ||
+    nonce.length < 30 ||
+    nonce.length > 100
+  ) {
+    throw new VerifyError("چالش امنیتی معتبر نیست.");
+  }
+
+  if (
+    typeof latitude !== "number" ||
+    !Number.isFinite(latitude) ||
+    latitude < -90 ||
+    latitude > 90 ||
+    typeof longitude !== "number" ||
+    !Number.isFinite(longitude) ||
+    longitude < -180 ||
+    longitude > 180
+  ) {
+    throw new VerifyError("مختصات GPS معتبر نیست.");
+  }
+
+  if (
+    typeof accuracyMeters !== "number" ||
+    !Number.isFinite(accuracyMeters) ||
+    accuracyMeters <= 0 ||
+    accuracyMeters > 30
+  ) {
+    throw new VerifyError(
+      "دقت GPS کافی نیست؛ دقت باید حداکثر ۳۰ متر باشد.",
+      422
+    );
+  }
+
+  if (
+    typeof liveSessionToken !== "string" ||
+    liveSessionToken.length < 20 ||
+    liveSessionToken.length > 5000
+  ) {
+    throw new VerifyError(
+      "توکن نشست زنده چهره معتبر نیست."
+    );
+  }
+
+  return {
+    nonce,
+    latitude,
+    longitude,
+    accuracyMeters,
+    liveSessionToken,
+  };
+}
+
+async function failChallenge(
+  id: string,
+  reason: string
+) {
+  await prisma.attendanceChallenge.updateMany({
+    where: {
+      id,
+      status: AttendanceChallengeStatus.OPEN,
+      consumedAt: null,
+    },
+    data: {
+      status: AttendanceChallengeStatus.FAILED,
+      failedAt: new Date(),
+      failureReason: reason.slice(0, 200),
+    },
+  });
+}
+
+function getWeekStart(workDate: Date): Date {
+  const result = new Date(workDate);
+  result.setUTCDate(
+    result.getUTCDate() -
+      getSaturdayBasedDayOfWeek(result)
+  );
+  return result;
+}
+
+function previousDate(workDate: Date): Date {
+  const result = new Date(workDate);
+  result.setUTCDate(result.getUTCDate() - 1);
+  return result;
+}
+
+async function getScheduleSnapshot(
+  tx: Transaction,
+  userId: string,
+  workDate: Date
+) {
+  const schedule =
+    await tx.employeeShiftSchedule.findFirst({
+      where: {
+        employeeUserId: userId,
+        weekStartDate: getWeekStart(workDate),
+        status: EmployeeShiftScheduleStatus.APPROVED,
+      },
+      orderBy: {
+        version: "desc",
+      },
+      select: {
+        id: true,
+        version: true,
+        segments: {
+          where: { workDate },
+          orderBy: [
+            { startsAt: "asc" },
+            { segmentOrder: "asc" },
+          ],
+          select: {
+            startsAt: true,
+            endsAt: true,
+            requiredMinutes: true,
+          },
+        },
+      },
+    });
+
+  if (!schedule) {
+    return null;
+  }
+
+  const segments = schedule.segments;
+
+  return {
+    scheduleId: schedule.id,
+    scheduleVersion: schedule.version,
+    requiredMinutes: segments.reduce(
+      (sum, segment) =>
+        sum + segment.requiredMinutes,
+      0
+    ),
+    scheduledStartAt:
+      segments.length > 0
+        ? segments[0].startsAt
+        : null,
+    scheduledEndAt:
+      segments.length > 0
+        ? segments.reduce(
+            (latest, segment) =>
+              segment.endsAt > latest
+                ? segment.endsAt
+                : latest,
+            segments[0].endsAt
+          )
+        : null,
+  };
+}
+
+async function getLegacyRequiredMinutes(
+  tx: Transaction,
+  assignmentId: string,
+  organizationUnitId: string,
+  workDate: Date
+) {
+  const dayOfWeek =
+    getSaturdayBasedDayOfWeek(workDate);
+
+  const shiftAssignments =
+    await tx.shiftAssignment.findMany({
+      where: {
+        isActive: true,
+        validFrom: { lte: workDate },
+        AND: [
+          {
+            OR: [
+              { validTo: null },
+              { validTo: { gte: workDate } },
+            ],
+          },
+        ],
+        OR: [
+          {
+            targetType: "EMPLOYEE",
+            employeeAssignmentId: assignmentId,
+          },
+          {
+            targetType: "UNIT",
+            organizationUnitId,
+          },
+          {
+            targetType: "COMPANY",
+          },
+        ],
+      },
+      include: {
+        shift: {
+          include: {
+            days: true,
+          },
+        },
+      },
+    });
+
+  const rank = (target: string) => {
+    switch (target) {
+      case "EMPLOYEE":
+        return 3;
+      case "UNIT":
+        return 2;
+      case "COMPANY":
+        return 1;
+      default:
+        return 0;
+    }
+  };
+
+  shiftAssignments.sort(
+    (a, b) =>
+      rank(b.targetType) - rank(a.targetType)
+  );
+
+  const selectedShift =
+    shiftAssignments[0] ?? null;
+
+  const days =
+    selectedShift?.shift.days.filter(
+      (day) =>
+        day.dayOfWeek === dayOfWeek &&
+        day.dayType === "NORMAL"
+    ) ?? [];
+
+  return {
+    shiftAssignmentId: selectedShift?.id ?? null,
+    requiredMinutes:
+      days.length > 0
+        ? days.reduce(
+            (sum, day) =>
+              sum +
+              (day.isWorkingDay
+                ? day.requiredMinutes
+                : 0),
+            0
+          )
+        : 480,
+  };
+}
+
+function handleError(error: unknown) {
+  if (
+    error instanceof VerifyError ||
+    error instanceof RequestOriginError ||
+    error instanceof AuthError ||
+    error instanceof PermissionDeniedError ||
+    error instanceof FaceProviderUnavailableError ||
+    error instanceof FaceVerificationRejectedError
+  ) {
+    return errorResponse(
+      error.message,
+      error.statusCode
+    );
+  }
+
+  if (
+    error instanceof Prisma.PrismaClientKnownRequestError &&
+    (error.code === "P2034" ||
+      error.code === "P2002")
+  ) {
+    return errorResponse(
+      "اطلاعات تردد هم‌زمان تغییر کرده است. دوباره تلاش کنید.",
+      409
+    );
+  }
+
+  const parsed = getApiError(error);
+
+  console.error("[ATTENDANCE_VERIFY]", error);
+
+  return errorResponse(
+    parsed.message,
+    parsed.statusCode
+  );
+}
+
+export async function POST(
+  request: NextRequest,
+  context: {
+    params: Promise<{ challengeId: string }>;
+  }
+) {
+  let challengeId = "";
+
+  try {
+    assertSameOriginRequest(request);
+
+    challengeId =
+      (await context.params).challengeId;
+
+    if (
+      !challengeId ||
+      challengeId.length > 100
+    ) {
+      throw new VerifyError(
+        "شناسه چالش معتبر نیست.",
+        404
+      );
+    }
+
+    const challenge =
+      await prisma.attendanceChallenge.findUnique({
+        where: { id: challengeId },
+      });
+
+    if (!challenge) {
+      throw new VerifyError(
+        "چالش پیدا نشد.",
+        404
+      );
+    }
+
+    const auth = await authorizeRequest(
+      request,
+      "attendance.attendance.create",
+      challenge.employeeAssignmentId
+    );
+
+    if (challenge.userId !== auth.user.id) {
+      throw new VerifyError(
+        "چالش پیدا نشد.",
+        404
+      );
+    }
+
+    if (
+      challenge.status !==
+        AttendanceChallengeStatus.OPEN ||
+      challenge.consumedAt
+    ) {
+      throw new VerifyError(
+        "چالش قبلاً استفاده شده یا معتبر نیست.",
+        409
+      );
+    }
+
+    const now = new Date();
+
+    if (challenge.expiresAt <= now) {
+      await prisma.attendanceChallenge.updateMany({
+        where: {
+          id: challenge.id,
+          status: AttendanceChallengeStatus.OPEN,
+        },
+        data: {
+          status: AttendanceChallengeStatus.EXPIRED,
+          failureReason: "CHALLENGE_EXPIRED",
+        },
+      });
+
+      throw new VerifyError(
+        "مهلت درخواست تمام شده است؛ دوباره شروع کنید.",
+        410
+      );
+    }
+
+    const body = parseBody(
+      await request.json().catch(() => null)
+    );
+
+    if (
+      !safeHexEqual(
+        challenge.nonceHash,
+        sha256(body.nonce)
+      )
+    ) {
+      await failChallenge(
+        challenge.id,
+        "INVALID_NONCE"
+      );
+
+      throw new VerifyError(
+        "اعتبار چالش امنیتی تأیید نشد.",
+        403
+      );
+    }
+
+    const assignment =
+      await prisma.employeeAssignment.findFirst({
+        where: {
+          id: challenge.employeeAssignmentId,
+          userId: auth.user.id,
+          status: "ACTIVE",
+          startDate: { lte: now },
+          OR: [
+            { endDate: null },
+            { endDate: { gt: now } },
+          ],
+        },
+        include: {
+          location: true,
+          organizationUnit: {
+            include: {
+              location: true,
+            },
+          },
+        },
+      });
+
+    if (!assignment) {
+      await failChallenge(
+        challenge.id,
+        "ASSIGNMENT_INACTIVE"
+      );
+
+      throw new VerifyError(
+        "مسئولیت سازمانی فعال نیست.",
+        403
+      );
+    }
+
+    const location =
+      assignment.location ??
+      assignment.organizationUnit.location;
+
+    if (
+      !location ||
+      location.status !== "ACTIVE" ||
+      !location.geofenceEnabled ||
+      location.latitude === null ||
+      location.longitude === null
+    ) {
+      await failChallenge(
+        challenge.id,
+        "LOCATION_NOT_CONFIGURED"
+      );
+
+      throw new VerifyError(
+        "محدوده حضور معتبر پیکربندی نشده است.",
+        409
+      );
+    }
+
+    const distance = calculateDistanceMeters(
+      body.latitude,
+      body.longitude,
+      Number(location.latitude),
+      Number(location.longitude)
+    );
+
+    if (
+      distance + body.accuracyMeters >
+      location.geofenceRadiusMeters
+    ) {
+      await failChallenge(
+        challenge.id,
+        "OUTSIDE_OR_UNCERTAIN_GEOFENCE"
+      );
+
+      throw new VerifyError(
+        `موقعیت مکانی معتبر نیست؛ فاصله ${Math.round(
+          distance
+        )} متر و خطای GPS برابر ${Math.round(
+          body.accuracyMeters
+        )} متر است.`,
+        403
+      );
+    }
+
+    const faceProfile =
+      await prisma.faceIdentityProfile.findUnique({
+        where: {
+          userId: auth.user.id,
+        },
+      });
+
+    if (
+      !faceProfile ||
+      !faceProfile.isActive ||
+      !faceProfile.consentAcceptedAt
+    ) {
+      throw new VerifyError(
+        "تصویر مرجع یا رضایت ثبت‌شده برای احراز چهره وجود ندارد.",
+        409
+      );
+    }
+
+    let referenceImage: Buffer;
+
+    try {
+      referenceImage = decryptReferenceImage({
+        encrypted:
+          faceProfile.referenceImageEncrypted,
+        iv: faceProfile.referenceImageIv,
+        authTag:
+          faceProfile.referenceImageAuthTag,
+        keyVersion:
+          faceProfile.encryptionKeyVersion,
+      });
+    } catch {
+      throw new VerifyError(
+        "بازیابی امن تصویر مرجع ممکن نیست.",
+        503
+      );
+    }
+
+    const face = await verifyLiveFace({
+      challengeId: challenge.id,
+      challengeNonce: body.nonce,
+      userId: auth.user.id,
+      action: challenge.action,
+      liveSessionToken:
+        body.liveSessionToken,
+      referenceImage,
+      referenceImageMimeType:
+        faceProfile.referenceImageMimeType,
+    });
+
+    const today = getWorkDate(now);
+
+    const eventType =
+      challenge.action === "CHECK_IN"
+        ? AttendanceEventType.CHECK_IN
+        : AttendanceEventType.CHECK_OUT;
+
+    const saved = await prisma.$transaction(
+      async (tx) => {
+        // Lock the employee, not merely one assignment.
+        // All attendance requests for the same user
+        // are serialized across organizational roles.
+        const lockedUsers =
+          await tx.$queryRaw<
+            Array<{ id: string }>
+          >`
+            SELECT id
+            FROM "User"
+            WHERE id = ${auth.user.id}
+            FOR UPDATE
+          `;
+
+        if (lockedUsers.length !== 1) {
+          throw new VerifyError(
+            "حساب کارمند یافت نشد.",
+            404
+          );
+        }
+
+        const consumed =
+          await tx.attendanceChallenge.updateMany({
+            where: {
+              id: challenge.id,
+              userId: auth.user.id,
+              status:
+                AttendanceChallengeStatus.OPEN,
+              consumedAt: null,
+              expiresAt: { gt: now },
+            },
+            data: {
+              status:
+                AttendanceChallengeStatus.CONSUMED,
+              consumedAt: now,
+            },
+          });
+
+        if (consumed.count !== 1) {
+          throw new VerifyError(
+            "چالش قبلاً مصرف شده یا منقضی شده است.",
+            409
+          );
+        }
+
+        // Search across ALL assignments belonging
+        // to this employee, including historical ones.
+        // This allows a checkout after a role change.
+        const candidateRecords =
+          await tx.attendanceRecord.findMany({
+            where: {
+              employeeAssignment: {
+                userId: auth.user.id,
+              },
+              workDate: {
+                gte: previousDate(today),
+                lte: today,
+              },
+            },
+            include: {
+              events: {
+                orderBy: [
+                  { occurredAt: "asc" },
+                  { createdAt: "asc" },
+                ],
+                select: {
+                  eventType: true,
+                  occurredAt: true,
+                },
+              },
+            },
+            orderBy: {
+              createdAt: "desc",
+            },
+          });
+
+        const decision = decideAttendancePunch({
+          action: challenge.action,
+          today,
+          records: candidateRecords.map((candidate) => ({
+            id: candidate.id,
+            workDate: candidate.workDate,
+            status: candidate.status,
+            approvedAt: candidate.approvedAt,
+            approvedByUserId: candidate.approvedByUserId,
+            lastEventType: candidate.events.at(-1)?.eventType ?? null,
+          })),
+        });
+
+        if (!decision.allowed) {
+          throw new VerifyError(decision.message, 409);
+        }
+
+        let record: Prisma.AttendanceRecordGetPayload<object> | null =
+          decision.recordId
+            ? candidateRecords.find((item) => item.id === decision.recordId) ?? null
+            : null;
+
+        let scheduleSource:
+          | "APPROVED_WEEKLY_SCHEDULE"
+          | "LEGACY_SHIFT"
+          | "EXISTING_RECORD";
+
+        if (record === null) {
+          if (challenge.action === "CHECK_OUT") {
+            throw new VerifyError(
+              "رکورد ورود معتبر پیدا نشد.",
+              409
+            );
+          }
+
+          const approved = await getScheduleSnapshot(
+            tx,
+            auth.user.id,
+            today
+          );
+
+          const legacy = approved
+            ? null
+            : await getLegacyRequiredMinutes(
+                tx,
+                assignment.id,
+                assignment.organizationUnitId,
+                today
+              );
+
+          scheduleSource = approved
+            ? "APPROVED_WEEKLY_SCHEDULE"
+            : "LEGACY_SHIFT";
+
+          record = await tx.attendanceRecord.create({
+            data: {
+              employeeAssignmentId: assignment.id,
+              shiftAssignmentId: legacy?.shiftAssignmentId ?? null,
+              checkpointLocationId: location.id,
+              workDate: today,
+              timeZone: "Asia/Tehran",
+              requiredMinutes:
+                approved?.requiredMinutes ?? legacy!.requiredMinutes,
+              scheduledStartAt: approved?.scheduledStartAt ?? null,
+              scheduledEndAt: approved?.scheduledEndAt ?? null,
+              status: "OPEN",
+            },
+          });
+        } else {
+          scheduleSource = "EXISTING_RECORD";
+        }
+
+        if (record === null) {
+          throw new VerifyError(
+            "رکورد حضور و غیاب ایجاد یا بازیابی نشد.",
+            500
+          );
+        }
+
+        // Never modify an approved or otherwise locked record
+        // through the employee's ordinary punch endpoint.
+        if (
+          record.approvedAt !== null ||
+          record.approvedByUserId !== null ||
+          (record.status !== "OPEN" && record.status !== "COMPLETED")
+        ) {
+          throw new VerifyError(
+            "این رکورد حضور تأیید یا قفل شده است و فقط از مسیر اصلاحات مجاز قابل تغییر است.",
+            409
+          );
+        }
+
+        const latest =
+          await tx.attendanceEvent.findFirst({
+            where: {
+              attendanceRecordId: record.id,
+            },
+            orderBy: [
+              { occurredAt: "desc" },
+              { createdAt: "desc" },
+            ],
+          });
+
+        if (
+          challenge.action === "CHECK_IN" &&
+          latest &&
+          latest.eventType !==
+            AttendanceEventType.CHECK_OUT &&
+          latest.eventType !==
+            AttendanceEventType.AUTO_CHECK_OUT
+        ) {
+          throw new VerifyError(
+            "ورود قبلی هنوز بسته نشده است.",
+            409
+          );
+        }
+
+        if (
+          challenge.action === "CHECK_OUT" &&
+          (!latest ||
+            (latest.eventType !==
+              AttendanceEventType.CHECK_IN &&
+              latest.eventType !==
+                AttendanceEventType.BREAK_END))
+        ) {
+          throw new VerifyError(
+            "برای خروج، ورود باز معتبر لازم است.",
+            409
+          );
+        }
+
+        const event =
+          await tx.attendanceEvent.create({
+            data: {
+              attendanceRecordId:
+                record.id,
+              eventType,
+              occurredAt: now,
+              latitude: body.latitude,
+              longitude: body.longitude,
+              accuracyMeters:
+                body.accuracyMeters,
+              distanceFromCheckpointMeters:
+                distance,
+              geofencePassed: true,
+              source: "PWA",
+              ipAddress:
+                getRequestIp(request),
+              userAgent:
+                request.headers.get(
+                  "user-agent"
+                ),
+              idempotencyKey:
+                challenge.id,
+              notes:
+                `Face provider: ${face.provider}; ` +
+                `verification: ${face.verificationId}`,
+            },
+          });
+
+        await tx.attendanceVerification.createMany({
+          data: [
+            {
+              attendanceEventId: event.id,
+              verificationType:
+                AttendanceVerificationType.GPS,
+              status:
+                AttendanceVerificationStatus.PASSED,
+              provider:
+                "BROWSER_GEOLOCATION",
+              details: {
+                distanceMeters: distance,
+                accuracyMeters:
+                  body.accuracyMeters,
+                geofenceRadiusMeters:
+                  location.geofenceRadiusMeters,
+              },
+              verifiedAt: now,
+            },
+            {
+              attendanceEventId: event.id,
+              verificationType:
+                AttendanceVerificationType.FACE,
+              status:
+                AttendanceVerificationStatus.PASSED,
+              score:
+                face.similarityScore,
+              provider: face.provider,
+              details: {
+                verificationId:
+                  face.verificationId,
+              },
+              verifiedAt: now,
+            },
+            {
+              attendanceEventId: event.id,
+              verificationType:
+                AttendanceVerificationType.LIVENESS,
+              status:
+                AttendanceVerificationStatus.PASSED,
+              provider: face.provider,
+              details: {
+                verificationId:
+                  face.verificationId,
+              },
+              verifiedAt: now,
+            },
+          ],
+        });
+
+        const allEvents =
+          await tx.attendanceEvent.findMany({
+            where: {
+              attendanceRecordId:
+                record.id,
+            },
+            orderBy: [
+              { occurredAt: "asc" },
+              { createdAt: "asc" },
+            ],
+            select: {
+              eventType: true,
+              occurredAt: true,
+            },
+          });
+
+        const punches: AttendancePunch[] =
+          allEvents.map((item) => ({
+            type: item.eventType,
+            occurredAt: item.occurredAt,
+          }));
+
+        const calculation =
+          calculateAttendance({
+            punches,
+            requiredMinutes:
+              record.requiredMinutes,
+            scheduledStartAt:
+              record.scheduledStartAt,
+            scheduledEndAt:
+              record.scheduledEndAt,
+          });
+
+        const updatedRecord =
+          await tx.attendanceRecord.update({
+            where: {
+              id: record.id,
+            },
+            data: {
+              firstCheckInAt:
+                calculation.firstCheckInAt,
+              lastCheckOutAt:
+                calculation.lastCheckOutAt,
+              workedMinutes:
+                calculation.workedMinutes,
+              breakMinutes:
+                calculation.breakMinutes,
+              overtimeMinutes:
+                calculation.overtimeMinutes,
+              lateMinutes:
+                calculation.lateMinutes,
+              earlyLeaveMinutes:
+                calculation.earlyLeaveMinutes,
+              status:
+                calculation.isComplete &&
+                !calculation.requiresReview
+                  ? "COMPLETED"
+                  : "OPEN",
+            },
+          });
+
+        return {
+          event,
+          record: updatedRecord,
+          calculation: {
+            requiredMinutes:
+              calculation.requiredMinutes,
+            workedMinutes:
+              calculation.workedMinutes,
+            breakMinutes:
+              calculation.breakMinutes,
+            deficitMinutes:
+              calculation.deficitMinutes,
+            proposedOvertimeMinutes:
+              calculation.overtimeMinutes,
+            lateMinutes:
+              calculation.lateMinutes,
+            earlyLeaveMinutes:
+              calculation.earlyLeaveMinutes,
+            isComplete:
+              calculation.isComplete,
+            requiresReview:
+              calculation.requiresReview,
+            warnings:
+              calculation.warnings,
+          },
+          scheduleSource,
+        };
+      },
+      {
+        isolationLevel:
+          Prisma.TransactionIsolationLevel.Serializable,
+        maxWait: 5000,
+        timeout: 15000,
+      }
+    );
+
+    const response = successResponse({
+      event: saved.event,
+      record: saved.record,
+      calculation: saved.calculation,
+      scheduleSource:
+        saved.scheduleSource,
+      message:
+        challenge.action === "CHECK_IN"
+          ? "ورود با موفقیت ثبت شد."
+          : "خروج با موفقیت ثبت شد.",
+    });
+
+    response.headers.set(
+      "Cache-Control",
+      "no-store, private"
+    );
+
+    return response;
+  } catch (error) {
+    if (
+      challengeId &&
+      (error instanceof
+        FaceVerificationRejectedError ||
+        error instanceof VerifyError)
+    ) {
+      await failChallenge(
+        challengeId,
+        error.message
+      ).catch(() => undefined);
+    }
+
+    return handleError(error);
+  }
+}
+
+
+
+==================================================
+FILE: app/api/attendance/weekly-schedules/route.ts
+==================================================
+
+
+import { NextRequest } from "next/server";
+
+import {
+  DataScope,
+  EmployeeShiftScheduleStatus,
+  Prisma,
+} from "@/generated/prisma/client";
+
+import { prisma } from "@/libs/prisma";
+import {
+  successResponse,
+  errorResponse,
+} from "@/libs/api-response";
+
+import {
+  assertSameOriginRequest,
+  authorizeRequest,
+  RequestOriginError,
+} from "@/modules/auth/auth.middleware";
+
+import { AuthError } from "@/modules/auth/auth.service";
+import { PermissionDeniedError } from "@/modules/permissions/access-control";
+
+class WeeklyScheduleError extends Error {
+  constructor(
+    message: string,
+    public statusCode = 400
+  ) {
+    super(message);
+    this.name = "WeeklyScheduleError";
+  }
+}
+
+type SegmentInput = {
+  workDate: Date;
+  segmentOrder: number;
+  startsAt: Date;
+  endsAt: Date;
+  requiredMinutes: number;
+  workShiftId: string | null;
+  notes: string | null;
+};
+
+function isObject(
+  value: unknown
+): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
+}
+
+function readText(
+  value: unknown,
+  field: string,
+  maxLength: number
+): string {
+  if (typeof value !== "string") {
+    throw new WeeklyScheduleError(
+      `${field} الزامی است.`
+    );
+  }
+
+  const text = value.trim();
+
+  if (!text || text.length > maxLength) {
+    throw new WeeklyScheduleError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  return text;
+}
+
+function optionalText(
+  value: unknown,
+  field: string,
+  maxLength: number
+): string | null {
+  if (
+    value === undefined ||
+    value === null ||
+    value === ""
+  ) {
+    return null;
+  }
+
+  return readText(value, field, maxLength);
+}
+
+function readInteger(
+  value: unknown,
+  field: string,
+  min: number,
+  max: number
+): number {
+  if (
+    typeof value !== "number" ||
+    !Number.isInteger(value) ||
+    value < min ||
+    value > max
+  ) {
+    throw new WeeklyScheduleError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  return value;
+}
+
+function readDate(
+  value: unknown,
+  field: string
+): Date {
+  if (
+    typeof value !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(value)
+  ) {
+    throw new WeeklyScheduleError(
+      `${field} باید به شکل YYYY-MM-DD باشد.`
+    );
+  }
+
+  const date = new Date(`${value}T00:00:00.000Z`);
+
+  if (
+    Number.isNaN(date.getTime()) ||
+    date.toISOString().slice(0, 10) !== value
+  ) {
+    throw new WeeklyScheduleError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  return date;
+}
+
+function readInstant(
+  value: unknown,
+  field: string
+): Date {
+  if (
+    typeof value !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(
+      value
+    )
+  ) {
+    throw new WeeklyScheduleError(
+      `${field} باید دارای منطقه زمانی باشد.`
+    );
+  }
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    throw new WeeklyScheduleError(
+      `${field} معتبر نیست.`
+    );
+  }
+
+  return date;
+}
+
+function tehranDate(date: Date): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Tehran",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+
+  const part = (type: string) =>
+    parts.find((item) => item.type === type)?.value;
+
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+function parseSegments(
+  value: unknown,
+  weekStart: Date
+): SegmentInput[] {
+  if (!Array.isArray(value) || value.length > 28) {
+    throw new WeeklyScheduleError(
+      "تعداد بازه‌های هفتگی باید بین صفر تا ۲۸ باشد."
+    );
+  }
+
+  const weekEnd = new Date(weekStart);
+  weekEnd.setUTCDate(weekEnd.getUTCDate() + 6);
+
+  const segments: SegmentInput[] = value.map(
+    (item) => {
+      if (!isObject(item)) {
+        throw new WeeklyScheduleError(
+          "ساختار بازه کاری معتبر نیست."
+        );
+      }
+
+      const workDate = readDate(
+        item.workDate,
+        "تاریخ کار"
+      );
+
+      if (
+        workDate < weekStart ||
+        workDate > weekEnd
+      ) {
+        throw new WeeklyScheduleError(
+          "تاریخ هر بازه باید در هفته انتخاب‌شده باشد."
+        );
+      }
+
+      const startsAt = readInstant(
+        item.startsAt,
+        "زمان شروع"
+      );
+
+      const endsAt = readInstant(
+        item.endsAt,
+        "زمان پایان"
+      );
+
+      if (endsAt <= startsAt) {
+        throw new WeeklyScheduleError(
+          "پایان بازه باید بعد از شروع آن باشد."
+        );
+      }
+
+      const durationMinutes =
+        (endsAt.getTime() - startsAt.getTime()) /
+        60000;
+
+      if (durationMinutes > 1440) {
+        throw new WeeklyScheduleError(
+          "مدت یک بازه نمی‌تواند بیشتر از ۲۴ ساعت باشد."
+        );
+      }
+
+      if (
+        tehranDate(startsAt) !==
+        workDate.toISOString().slice(0, 10)
+      ) {
+        throw new WeeklyScheduleError(
+          "تاریخ شروع بازه با تاریخ کاری تهران مطابقت ندارد."
+        );
+      }
+
+      const requiredMinutes = readInteger(
+        item.requiredMinutes,
+        "دقایق موظفی",
+        0,
+        1440
+      );
+
+      if (requiredMinutes > durationMinutes) {
+        throw new WeeklyScheduleError(
+          "موظفی نمی‌تواند از مدت بازه بیشتر باشد."
+        );
+      }
+
+      return {
+        workDate,
+        segmentOrder: readInteger(
+          item.segmentOrder,
+          "ترتیب بازه",
+          1,
+          100
+        ),
+        startsAt,
+        endsAt,
+        requiredMinutes,
+        workShiftId: optionalText(
+          item.workShiftId,
+          "شناسه الگوی شیفت",
+          100
+        ),
+        notes: optionalText(
+          item.notes,
+          "توضیحات بازه",
+          1000
+        ),
+      };
+    }
+  );
+
+  const keys = new Set<string>();
+
+  for (const segment of segments) {
+    const key =
+      `${segment.workDate.toISOString().slice(0, 10)}` +
+      `:${segment.segmentOrder}`;
+
+    if (keys.has(key)) {
+      throw new WeeklyScheduleError(
+        "ترتیب بازه در یک روز تکراری است."
+      );
+    }
+
+    keys.add(key);
+  }
+
+  const sorted = [...segments].sort(
+    (a, b) =>
+      a.startsAt.getTime() - b.startsAt.getTime()
+  );
+
+  for (let i = 1; i < sorted.length; i++) {
+    if (
+      sorted[i].startsAt <
+      sorted[i - 1].endsAt
+    ) {
+      throw new WeeklyScheduleError(
+        "بازه‌های کاری با یکدیگر تداخل دارند."
+      );
+    }
+  }
+
+  return segments;
+}
+
+function handleError(error: unknown) {
+  if (
+    error instanceof WeeklyScheduleError ||
+    error instanceof AuthError ||
+    error instanceof RequestOriginError ||
+    error instanceof PermissionDeniedError
+  ) {
+    return errorResponse(
+      error.message,
+      error.statusCode
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2002"
+  ) {
+    return errorResponse(
+      "نسخه برنامه هفتگی قبلاً ثبت شده است.",
+      409
+    );
+  }
+
+  if (
+    isObject(error) &&
+    error.code === "P2003"
+  ) {
+    return errorResponse(
+      "یکی از شناسه‌های مرتبط معتبر نیست.",
+      400
+    );
+  }
+
+  console.error("[WEEKLY_SCHEDULE_ERROR]", error);
+
+  return errorResponse(
+    "خطا در پردازش برنامه هفتگی.",
+    500
+  );
+}
+
+// GET: list weekly schedules
+export async function GET(request: NextRequest) {
+  try {
+    const authorization = await authorizeRequest(
+      request,
+      "attendance.shift.view"
+    );
+
+    const employeeUserId = request.nextUrl.searchParams
+      .get("employeeUserId")
+      ?.trim();
+
+    const weekStartParam = request.nextUrl.searchParams
+      .get("weekStartDate");
+
+    const statusParam = request.nextUrl.searchParams
+      .get("status");
+
+    const hasAllScope =
+      authorization.permission.scopes.includes(
+        DataScope.ALL
+      );
+
+    if (
+      !hasAllScope &&
+      employeeUserId !== authorization.user.id
+    ) {
+      throw new PermissionDeniedError(
+        "مشاهده برنامه دیگر کارکنان به مجوز سراسری نیاز دارد."
+      );
+    }
+
+    let status: EmployeeShiftScheduleStatus | undefined;
+
+    if (statusParam) {
+      if (
+        !Object.values(
+          EmployeeShiftScheduleStatus
+        ).includes(
+          statusParam as EmployeeShiftScheduleStatus
+        )
+      ) {
+        throw new WeeklyScheduleError(
+          "وضعیت برنامه معتبر نیست."
+        );
+      }
+
+      status =
+        statusParam as EmployeeShiftScheduleStatus;
+    }
+
+    const where: Prisma.EmployeeShiftScheduleWhereInput = {
+      employeeUserId: hasAllScope
+        ? employeeUserId || undefined
+        : authorization.user.id,
+      weekStartDate: weekStartParam
+        ? readDate(weekStartParam, "شروع هفته")
+        : undefined,
+      status,
+    };
+
+    const schedules =
+      await prisma.employeeShiftSchedule.findMany({
+        where,
+        include: {
+          employee: {
+            select: {
+              id: true,
+              fullName: true,
+              username: true,
+            },
+          },
+          segments: {
+            orderBy: [
+              { workDate: "asc" },
+              { segmentOrder: "asc" },
+            ],
+          },
+        },
+        orderBy: [
+          { weekStartDate: "desc" },
+          { version: "desc" },
+        ],
+        take: 100,
+      });
+
+    return successResponse({
+      schedules,
+      count: schedules.length,
+    });
+  } catch (error) {
+    return handleError(error);
+  }
+}
+
+// POST: create a weekly draft
+export async function POST(request: NextRequest) {
+  try {
+    assertSameOriginRequest(request);
+
+    const authorization = await authorizeRequest(
+      request,
+      "attendance.shift.create"
+    );
+
+    // Temporary strict boundary:
+    // departmental creation will be added after
+    // manager-to-employee scope verification.
+    if (
+      !authorization.permission.scopes.includes(
+        DataScope.ALL
+      )
+    ) {
+      throw new PermissionDeniedError(
+        "در این مرحله ایجاد برنامه به مجوز سراسری نیاز دارد."
+      );
+    }
+
+    let body: unknown;
+
+    try {
+      body = await request.json();
+    } catch {
+      throw new WeeklyScheduleError(
+        "ساختار JSON درخواست معتبر نیست."
+      );
+    }
+
+    if (!isObject(body)) {
+      throw new WeeklyScheduleError(
+        "اطلاعات برنامه معتبر نیست."
+      );
+    }
+
+    const employeeUserId = readText(
+      body.employeeUserId,
+      "شناسه کارمند",
+      100
+    );
+
+    const weekStartDate = readDate(
+      body.weekStartDate,
+      "شروع هفته"
+    );
+
+    // Saturday = 6 in JavaScript UTC weekday.
+    if (weekStartDate.getUTCDay() !== 6) {
+      throw new WeeklyScheduleError(
+        "شروع هفته باید روز شنبه باشد."
+      );
+    }
+
+    const notes = optionalText(
+      body.notes,
+      "توضیحات برنامه",
+      2000
+    );
+
+    const segments = parseSegments(
+      body.segments,
+      weekStartDate
+    );
+
+    const employee = await prisma.user.findFirst({
+      where: {
+        id: employeeUserId,
+        isActive: true,
+        accessLevel: "ERP",
+        employeeProfile: {
+          is: {
+            employmentStatus: "ACTIVE",
+          },
+        },
+      },
+      select: { id: true },
+    });
+
+    if (!employee) {
+      throw new WeeklyScheduleError(
+        "کارمند فعال و دارای پرونده پرسنلی یافت نشد.",
+        404
+      );
+    }
+
+    const templateIds = [
+      ...new Set(
+        segments
+          .map((item) => item.workShiftId)
+          .filter((id): id is string => id !== null)
+      ),
+    ];
+
+    if (templateIds.length > 0) {
+      const count = await prisma.workShift.count({
+        where: {
+          id: { in: templateIds },
+          isActive: true,
+        },
+      });
+
+      if (count !== templateIds.length) {
+        throw new WeeklyScheduleError(
+          "یکی از الگوهای شیفت معتبر یا فعال نیست."
+        );
+      }
+    }
+
+    const result = await prisma.$transaction(
+      async (tx) => {
+        // Serialize schedule creation for this employee.
+        await tx.$queryRaw`
+          SELECT id FROM "User"
+          WHERE id = ${employeeUserId}
+          FOR UPDATE
+        `;
+
+        const latest =
+          await tx.employeeShiftSchedule.findFirst({
+            where: {
+              employeeUserId,
+              weekStartDate,
+            },
+            orderBy: {
+              version: "desc",
+            },
+            select: {
+              version: true,
+              status: true,
+            },
+          });
+
+        if (
+          latest &&
+          (
+            latest.status ===
+              EmployeeShiftScheduleStatus.DRAFT ||
+            latest.status ===
+              EmployeeShiftScheduleStatus.SUBMITTED
+          )
+        ) {
+          throw new WeeklyScheduleError(
+            "برای این کارمند و هفته، پیش‌نویس یا برنامه در انتظار بررسی وجود دارد.",
+            409
+          );
+        }
+
+        const version = (latest?.version ?? 0) + 1;
+
+        const schedule =
+          await tx.employeeShiftSchedule.create({
+            data: {
+              employeeUserId,
+              weekStartDate,
+              version,
+              status:
+                EmployeeShiftScheduleStatus.DRAFT,
+              createdByUserId: authorization.user.id,
+              notes,
+              segments: {
+                create: segments.map((item) => ({
+                  workDate: item.workDate,
+                  segmentOrder: item.segmentOrder,
+                  startsAt: item.startsAt,
+                  endsAt: item.endsAt,
+                  requiredMinutes: item.requiredMinutes,
+                  workShiftId: item.workShiftId,
+                  notes: item.notes,
+                })),
+              },
+            },
+            include: {
+              segments: {
+                orderBy: [
+                  { workDate: "asc" },
+                  { segmentOrder: "asc" },
+                ],
+              },
+            },
+          });
+
+        await tx.employeeShiftScheduleRevision.create({
+          data: {
+            scheduleId: schedule.id,
+            actorUserId: authorization.user.id,
+            action: "CREATED",
+            afterData: {
+              employeeUserId,
+              weekStartDate:
+                weekStartDate.toISOString().slice(0, 10),
+              version,
+              status: "DRAFT",
+              segments: segments.map((item) => ({
+                workDate:
+                  item.workDate.toISOString().slice(0, 10),
+                segmentOrder: item.segmentOrder,
+                startsAt: item.startsAt.toISOString(),
+                endsAt: item.endsAt.toISOString(),
+                requiredMinutes: item.requiredMinutes,
+                workShiftId: item.workShiftId,
+                notes: item.notes,
+              })),
+            },
+          },
+        });
+
+        return schedule;
+      },
+      {
+        isolationLevel:
+          Prisma.TransactionIsolationLevel.Serializable,
+        maxWait: 5000,
+        timeout: 10000,
+      }
+    );
+
+    return successResponse(
+      {
+        schedule: result,
+        message:
+          "پیش‌نویس برنامه هفتگی ثبت شد و هنوز تأیید نشده است.",
+      },
+      201
+    );
+  } catch (error) {
+    return handleError(error);
+  }
+}
+
+
+==================================================
+FILE: app/api/attendance/weekly-schedules/[id]/route.ts
+==================================================
+
+
+import { NextRequest } from "next/server";
+import {
+  DataScope,
+  EmployeeShiftScheduleStatus as Status,
+  Prisma,
+} from "@/generated/prisma/client";
+import { prisma } from "@/libs/prisma";
+import { successResponse, errorResponse } from "@/libs/api-response";
+import {
+  assertSameOriginRequest,
+  authorizeRequest,
+} from "@/modules/auth/auth.middleware";
+
+type Context = {
+  params: Promise<{ id: string }>;
+};
+
+class ScheduleError extends Error {
+  constructor(
+    message: string,
+    public statusCode = 400
+  ) {
+    super(message);
+  }
+}
+
+function object(value: unknown): Record<string, unknown> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new ScheduleError("ساختار درخواست معتبر نیست.");
+  }
+  return value as Record<string, unknown>;
+}
+
+function dateOnly(value: unknown): Date {
+  if (typeof value !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new ScheduleError("تاریخ کاری معتبر نیست.");
+  }
+  const date = new Date(`${value}T00:00:00.000Z`);
+  if (Number.isNaN(date.getTime()) ||
+      date.toISOString().slice(0, 10) !== value) {
+    throw new ScheduleError("تاریخ کاری معتبر نیست.");
+  }
+  return date;
+}
+
+function instant(value: unknown): Date {
+  if (typeof value !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) {
+    throw new ScheduleError("زمان باید دارای منطقه زمانی باشد.");
+  }
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    throw new ScheduleError("زمان معتبر نیست.");
+  }
+  return date;
+}
+
+function localDate(value: Date): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Tehran",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(value);
+
+  const get = (type: string) =>
+    parts.find((p) => p.type === type)?.value;
+
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+function parseSegments(value: unknown, weekStart: Date) {
+  if (!Array.isArray(value) || value.length > 28) {
+    throw new ScheduleError("حداکثر ۲۸ بازه کاری مجاز است.");
+  }
+
+  const weekEnd = new Date(weekStart);
+  weekEnd.setUTCDate(weekEnd.getUTCDate() + 6);
+
+  const segments = value.map((raw) => {
+    const item = object(raw);
+    const workDate = dateOnly(item.workDate);
+    const startsAt = instant(item.startsAt);
+    const endsAt = instant(item.endsAt);
+
+    if (workDate < weekStart || workDate > weekEnd) {
+      throw new ScheduleError("تاریخ خارج از هفته برنامه است.");
+    }
+
+    if (localDate(startsAt) !==
+        workDate.toISOString().slice(0, 10)) {
+      throw new ScheduleError("تاریخ شروع با روز کاری مطابقت ندارد.");
+    }
+
+    const duration = (endsAt.getTime() - startsAt.getTime()) / 60000;
+
+    if (duration <= 0 || duration > 1440) {
+      throw new ScheduleError("مدت بازه باید بین صفر و ۲۴ ساعت باشد.");
+    }
+
+    const segmentOrder = item.segmentOrder;
+    const requiredMinutes = item.requiredMinutes;
+
+    if (typeof segmentOrder !== "number" ||
+        !Number.isInteger(segmentOrder) ||
+        segmentOrder < 1 || segmentOrder > 100) {
+      throw new ScheduleError("ترتیب بازه معتبر نیست.");
+    }
+
+    if (typeof requiredMinutes !== "number" ||
+        !Number.isInteger(requiredMinutes) ||
+        requiredMinutes < 0 ||
+        requiredMinutes > duration) {
+      throw new ScheduleError("دقایق موظفی معتبر نیست.");
+    }
+
+    if (item.workShiftId != null &&
+        (typeof item.workShiftId !== "string" ||
+         !item.workShiftId.trim())) {
+      throw new ScheduleError("شناسه الگوی شیفت معتبر نیست.");
+    }
+
+    if (item.notes != null &&
+        (typeof item.notes !== "string" ||
+         item.notes.length > 1000)) {
+      throw new ScheduleError("توضیحات بازه معتبر نیست.");
+    }
+
+    return {
+      workDate,
+      startsAt,
+      endsAt,
+      segmentOrder,
+      requiredMinutes,
+      workShiftId: (item.workShiftId as string | null) || null,
+      notes: (item.notes as string | null) || null,
+    };
+  });
+
+  const keys = new Set<string>();
+  const sorted = [...segments].sort(
+    (a, b) => a.startsAt.getTime() - b.startsAt.getTime()
+  );
+
+  for (const segment of sorted) {
+    const key = `${segment.workDate.toISOString()}:${segment.segmentOrder}`;
+    if (keys.has(key)) {
+      throw new ScheduleError("ترتیب بازه در یک روز تکراری است.");
+    }
+    keys.add(key);
+  }
+
+  for (let i = 1; i < sorted.length; i++) {
+    if (sorted[i].startsAt < sorted[i - 1].endsAt) {
+      throw new ScheduleError("بازه‌های کاری تداخل دارند.");
+    }
+  }
+
+  return segments;
+}
+
+function respondError(error: unknown) {
+  if (error instanceof ScheduleError) {
+    return errorResponse(error.message, error.statusCode);
+  }
+
+  if (error instanceof Error &&
+      "statusCode" in error &&
+      typeof error.statusCode === "number") {
+    return errorResponse(error.message, error.statusCode);
+  }
+
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    if (error.code === "P2003") {
+      return errorResponse("شناسه الگوی شیفت معتبر نیست.", 400);
+    }
+    if (error.code === "P2034") {
+      return errorResponse("تداخل هم‌زمان رخ داد؛ دوباره تلاش کنید.", 409);
+    }
+  }
+
+  console.error("[WEEKLY_SCHEDULE_EDIT]", error);
+  return errorResponse("خطا در ویرایش برنامه هفتگی.", 500);
+}
+
+export async function PATCH(request: NextRequest, context: Context) {
+  try {
+    assertSameOriginRequest(request);
+
+    const auth = await authorizeRequest(
+      request,
+      "attendance.shift.update"
+    );
+
+    if (!auth.permission.scopes.includes(DataScope.ALL)) {
+      throw new ScheduleError("مجوز ویرایش سراسری لازم است.", 403);
+    }
+
+    const { id } = await context.params;
+    if (!id) {
+      throw new ScheduleError("شناسه برنامه الزامی است.");
+    }
+
+    let body: Record<string, unknown>;
+    try {
+      body = object(await request.json());
+    } catch {
+      throw new ScheduleError("JSON درخواست معتبر نیست.");
+    }
+
+    if (!Array.isArray(body.segments)) {
+      throw new ScheduleError("فهرست بازه‌های کاری الزامی است.");
+    }
+
+    if (body.notes != null &&
+        (typeof body.notes !== "string" ||
+         body.notes.length > 2000)) {
+      throw new ScheduleError("توضیحات برنامه معتبر نیست.");
+    }
+
+    const result = await prisma.$transaction(
+      async (tx) => {
+        const locked = await tx.$queryRaw<Array<{ id: string }>>`
+          SELECT id FROM "EmployeeShiftSchedule"
+          WHERE id = ${id}
+          FOR UPDATE
+        `;
+
+        if (locked.length === 0) {
+          throw new ScheduleError("برنامه پیدا نشد.", 404);
+        }
+
+        const current = await tx.employeeShiftSchedule.findUnique({
+          where: { id },
+          include: { segments: true },
+        });
+
+        if (!current) {
+          throw new ScheduleError("برنامه پیدا نشد.", 404);
+        }
+
+        if (current.status !== Status.DRAFT) {
+          throw new ScheduleError(
+            "فقط پیش‌نویس قابل ویرایش است.",
+            409
+          );
+        }
+
+        if (current.createdByUserId !== auth.user.id) {
+          throw new ScheduleError(
+            "فقط ایجادکننده برنامه می‌تواند آن را ویرایش کند.",
+            403
+          );
+        }
+
+        const segments = parseSegments(
+          body.segments,
+          current.weekStartDate
+        );
+
+        const templateIds = [
+          ...new Set(
+            segments.map((s) => s.workShiftId)
+              .filter((v): v is string => v !== null)
+          ),
+        ];
+
+        if (templateIds.length) {
+          const count = await tx.workShift.count({
+            where: {
+              id: { in: templateIds },
+              isActive: true,
+            },
+          });
+
+          if (count !== templateIds.length) {
+            throw new ScheduleError("الگوی شیفت نامعتبر یا غیرفعال است.");
+          }
+        }
+
+        const beforeData = {
+          notes: current.notes,
+          segments: current.segments,
+        };
+
+        await tx.employeeShiftScheduleSegment.deleteMany({
+          where: { scheduleId: id },
+        });
+
+        const updated = await tx.employeeShiftSchedule.update({
+          where: { id },
+          data: {
+            notes: body.notes === undefined
+              ? current.notes
+              : (body.notes as string | null),
+            segments: {
+              create: segments,
+            },
+          },
+          include: {
+            segments: {
+              orderBy: [
+                { workDate: "asc" },
+                { segmentOrder: "asc" },
+              ],
+            },
+          },
+        });
+
+        await tx.employeeShiftScheduleRevision.create({
+          data: {
+            scheduleId: id,
+            actorUserId: auth.user.id,
+            action: "UPDATED",
+            beforeData: JSON.parse(JSON.stringify(beforeData)),
+            afterData: JSON.parse(JSON.stringify({
+              notes: updated.notes,
+              segments: updated.segments,
+            })),
+          },
+        });
+
+        return updated;
+      },
+      {
+        isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+        timeout: 10000,
+      }
+    );
+
+    return successResponse({
+      schedule: result,
+      message: "پیش‌نویس با موفقیت ویرایش شد.",
+    });
+  } catch (error) {
+    return respondError(error);
+  }
+}
+
+
+==================================================
+FILE: app/api/attendance/weekly-schedules/[id]/submit/route.ts
+==================================================
+
+
+import { NextRequest } from "next/server";
+
+import {
+  DataScope,
+  EmployeeShiftScheduleStatus as Status,
+  Prisma,
+} from "@/generated/prisma/client";
+
+import { prisma } from "@/libs/prisma";
+import { successResponse, errorResponse } from "@/libs/api-response";
+
+import {
+  assertSameOriginRequest,
+  authorizeRequest,
+} from "@/modules/auth/auth.middleware";
+
+type Context = {
+  params: Promise<{ id: string }>;
+};
+
+class SubmitError extends Error {
+  constructor(
+    message: string,
+    public statusCode = 400
+  ) {
+    super(message);
+  }
+}
+
+function respondError(error: unknown) {
+  if (error instanceof SubmitError) {
+    return errorResponse(error.message, error.statusCode);
+  }
+
+  if (error instanceof Error &&
+      "statusCode" in error &&
+      typeof error.statusCode === "number") {
+    return errorResponse(error.message, error.statusCode);
+  }
+
+  if (error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2034") {
+    return errorResponse(
+      "درخواست هم‌زمان دیگری ثبت شده است. دوباره تلاش کنید.",
+      409
+    );
+  }
+
+  console.error("[WEEKLY_SCHEDULE_SUBMIT]", error);
+  return errorResponse("خطا در ارسال برنامه برای بررسی.", 500);
+}
+
+export async function POST(request: NextRequest, context: Context) {
+  try {
+    assertSameOriginRequest(request);
+
+    const auth = await authorizeRequest(
+      request,
+      "attendance.shift.update"
+    );
+
+    if (!auth.permission.scopes.includes(DataScope.ALL)) {
+      throw new SubmitError(
+        "برای ارسال برنامه مجوز سراسری لازم است.",
+        403
+      );
+    }
+
+    const { id } = await context.params;
+
+    if (!id) {
+      throw new SubmitError("شناسه برنامه الزامی است.");
+    }
+
+    const result = await prisma.$transaction(
+      async (tx) => {
+        const locked = await tx.$queryRaw<Array<{ id: string }>>`
+          SELECT id FROM "EmployeeShiftSchedule"
+          WHERE id = ${id}
+          FOR UPDATE
+        `;
+
+        if (locked.length === 0) {
+          throw new SubmitError("برنامه پیدا نشد.", 404);
+        }
+
+        const current = await tx.employeeShiftSchedule.findUnique({
+          where: { id },
+          include: {
+            segments: true,
+          },
+        });
+
+        if (!current) {
+          throw new SubmitError("برنامه پیدا نشد.", 404);
+        }
+
+        if (current.createdByUserId !== auth.user.id) {
+          throw new SubmitError(
+            "فقط ایجادکننده برنامه می‌تواند آن را ارسال کند.",
+            403
+          );
+        }
+
+        if (current.status !== Status.DRAFT) {
+          throw new SubmitError(
+            "فقط برنامه پیش‌نویس قابل ارسال است.",
+            409
+          );
+        }
+
+        const latest = await tx.employeeShiftSchedule.findFirst({
+          where: {
+            employeeUserId: current.employeeUserId,
+            weekStartDate: current.weekStartDate,
+          },
+          orderBy: { version: "desc" },
+          select: { id: true },
+        });
+
+        if (latest?.id !== id) {
+          throw new SubmitError(
+            "این برنامه آخرین نسخه نیست.",
+            409
+          );
+        }
+
+        if (current.segments.length === 0) {
+          throw new SubmitError(
+            "برنامه بدون بازه کاری قابل ارسال نیست."
+          );
+        }
+
+        const updated = await tx.employeeShiftSchedule.update({
+          where: { id },
+          data: {
+            status: Status.SUBMITTED,
+            submittedByUserId: auth.user.id,
+            submittedAt: new Date(),
+          },
+          include: {
+            segments: {
+              orderBy: [
+                { workDate: "asc" },
+                { segmentOrder: "asc" },
+              ],
+            },
+          },
+        });
+
+        await tx.employeeShiftScheduleRevision.create({
+          data: {
+            scheduleId: id,
+            actorUserId: auth.user.id,
+            action: "SUBMITTED",
+            beforeData: {
+              status: current.status,
+            },
+            afterData: {
+              status: updated.status,
+              submittedByUserId: auth.user.id,
+              submittedAt: updated.submittedAt?.toISOString(),
+              segmentCount: updated.segments.length,
+            },
+          },
+        });
+
+        return updated;
+      },
+      {
+        isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
+        timeout: 10000,
+      }
+    );
+
+    return successResponse({
+      schedule: result,
+      message: "برنامه برای بررسی منابع انسانی ارسال شد.",
+    });
+  } catch (error) {
+    return respondError(error);
+  }
+}
+
+
+==================================================
+FILE: app/api/attendance/weekly-schedules/[id]/review/route.ts
+==================================================
+
+
+import { NextRequest } from "next/server";
+
+import {
+  EmployeeShiftScheduleStatus as Status,
+  Prisma,
+} from "@/generated/prisma/client";
+
+import { prisma } from "@/libs/prisma";
+import { findEmployeeShiftConflicts } from "@/modules/shifts/employee-shift-overlap";
+import { lockShiftAssignments } from "@/modules/shifts/assignment-conflict-db";
+import { findRecurringVsWeeklyConflict } from "@/modules/shifts/recurring-vs-weekly";
+import type { RecurringAssignment } from "@/modules/shifts/recurring-shift-conflict";
+
+import {
+  successResponse,
+  errorResponse,
+} from "@/libs/api-response";
+
+import {
+  assertSameOriginRequest,
+  authenticateRequest,
+} from "@/modules/auth/auth.middleware";
+
+type Context = {
+  params: Promise<{ id: string }>;
+};
+
+type ReviewAction = "APPROVE" | "REJECT";
+
+class ReviewError extends Error {
+  constructor(
+    message: string,
+    public statusCode = 400
+  ) {
+    super(message);
+    this.name = "ReviewError";
+  }
+}
+
+function isObject(
+  value: unknown
+): value is Record<string, unknown> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    !Array.isArray(value)
+  );
+}
+
+function handleError(error: unknown) {
+  if (error instanceof ReviewError) {
+    return errorResponse(
+      error.message,
+      error.statusCode
+    );
+  }
+
+  if (
+    error instanceof Error &&
+    "statusCode" in error &&
+    typeof error.statusCode === "number"
+  ) {
+    return errorResponse(
+      error.message,
+      error.statusCode
+    );
+  }
+
+  if (
+    error instanceof Prisma.PrismaClientKnownRequestError &&
+    error.code === "P2034"
+  ) {
+    return errorResponse(
+      "تداخل در ثبت تصمیم رخ داد. دوباره تلاش کنید.",
+      409
+    );
+  }
+
+  console.error("[WEEKLY_SCHEDULE_REVIEW]", error);
+
+  return errorResponse(
+    "خطا در بررسی برنامه هفتگی.",
+    500
+  );
+}
+
+/**
+ * بررسی نقش واقعی مدیر منابع انسانی.
+ *
+ * نقش عمومی یا نقش مربوط به یک مسئولیت سازمانی
+ * باید فعال و منقضی‌نشده باشد.
+ *
+ * system_admin به‌تنهایی اجازه تأیید ندارد.
+ */
+async function assertHrManager(
+  userId: string
+): Promise<void> {
+  const now = new Date();
+
+  const user = await prisma.user.findFirst({
+    where: {
+      id: userId,
+      isActive: true,
+      accessLevel: "ERP",
+    },
+    select: {
+      roles: {
+        where: {
+          isActive: true,
+          OR: [
+            { expiresAt: null },
+            { expiresAt: { gt: now } },
+          ],
+          role: {
+            key: "hr_manager",
+            isActive: true,
+          },
+        },
+        select: {
+          id: true,
+        },
+        take: 1,
+      },
+      employeeAssignments: {
+        where: {
+          status: "ACTIVE",
+          startDate: { lte: now },
+          OR: [
+            { endDate: null },
+            { endDate: { gt: now } },
+          ],
+        },
+        select: {
+          roles: {
+            where: {
+              isActive: true,
+              OR: [
+                { expiresAt: null },
+                { expiresAt: { gt: now } },
+              ],
+              role: {
+                key: "hr_manager",
+                isActive: true,
+              },
+            },
+            select: {
+              id: true,
+            },
+            take: 1,
+          },
+        },
+      },
+    },
+  });
+
+  const hasGlobalRole =
+    (user?.roles.length ?? 0) > 0;
+
+  const hasAssignmentRole =
+    user?.employeeAssignments.some(
+      (assignment) => assignment.roles.length > 0
+    ) ?? false;
+
+  if (!hasGlobalRole && !hasAssignmentRole) {
+    throw new ReviewError(
+      "فقط مدیر منابع انسانی مجاز به تأیید یا رد برنامه هفتگی است.",
+      403
+    );
+  }
+}
+
+/**
+ * POST /api/attendance/weekly-schedules/:id/review
+ *
+ * {
+ *   "action": "APPROVE" | "REJECT",
+ *   "comment": "..."
+ * }
+ */
+export async function POST(
+  request: NextRequest,
+  context: Context
+) {
+  try {
+    assertSameOriginRequest(request);
+
+    const actor = await authenticateRequest(request);
+
+    await assertHrManager(actor.id);
+
+    const { id } = await context.params;
+
+    if (!id || id.length > 100) {
+      throw new ReviewError(
+        "شناسه برنامه معتبر نیست."
+      );
+    }
+
+    let body: unknown;
+
+    try {
+      body = await request.json();
+    } catch {
+      throw new ReviewError(
+        "ساختار JSON درخواست معتبر نیست."
+      );
+    }
+
+    if (!isObject(body)) {
+      throw new ReviewError(
+        "اطلاعات بررسی معتبر نیست."
+      );
+    }
+
+    const action = body.action;
+
+    if (action !== "APPROVE" && action !== "REJECT") {
+      throw new ReviewError(
+        "عملیات باید APPROVE یا REJECT باشد."
+      );
+    }
+
+    const reviewAction: ReviewAction = action;
+
+    const rawComment = body.comment;
+
+    if (
+      rawComment !== undefined &&
+      rawComment !== null &&
+      typeof rawComment !== "string"
+    ) {
+      throw new ReviewError(
+        "توضیحات بررسی معتبر نیست."
+      );
+    }
+
+    const comment =
+      typeof rawComment === "string"
+        ? rawComment.trim()
+        : "";
+
+    if (comment.length > 2000) {
+      throw new ReviewError(
+        "توضیحات نباید بیشتر از ۲۰۰۰ کاراکتر باشد."
+      );
+    }
+
+    if (
+      reviewAction === "REJECT" &&
+      comment.length === 0
+    ) {
+      throw new ReviewError(
+        "برای رد برنامه، ثبت دلیل الزامی است."
+      );
+    }
+
+    const result = await prisma.$transaction(
+      async (tx) => {
+        // Shared transaction lock with direct shift-assignment writers.
+        await lockShiftAssignments(tx);
+        // Read employee ID before taking the per-employee lock.
+        const reference =
+          await tx.employeeShiftSchedule.findUnique({
+            where: { id },
+            select: {
+              employeeUserId: true,
+            },
+          });
+
+        if (!reference) {
+          throw new ReviewError(
+            "برنامه هفتگی یافت نشد.",
+            404
+          );
+        }
+
+        // Serialize decisions for all schedules of this employee.
+        const lockedUsers = await tx.$queryRaw<
+          Array<{ id: string }>
+        >`
+          SELECT id
+          FROM "User"
+          WHERE id = ${reference.employeeUserId}
+          FOR UPDATE
+        `;
+
+        if (lockedUsers.length === 0) {
+          throw new ReviewError(
+            "کارمند مربوط به برنامه یافت نشد.",
+            404
+          );
+        }
+
+        const current =
+          await tx.employeeShiftSchedule.findUnique({
+            where: { id },
+            include: {
+              segments: {
+                orderBy: [
+                  { workDate: "asc" },
+                  { segmentOrder: "asc" },
+                ],
+              },
+            },
+          });
+
+        if (!current) {
+          throw new ReviewError(
+            "برنامه هفتگی یافت نشد.",
+            404
+          );
+        }
+
+        if (current.status !== Status.SUBMITTED) {
+          throw new ReviewError(
+            "فقط برنامه ارسال‌شده و در انتظار بررسی قابل تأیید یا رد است.",
+            409
+          );
+        }
+
+        const latest =
+          await tx.employeeShiftSchedule.findFirst({
+            where: {
+              employeeUserId: current.employeeUserId,
+              weekStartDate: current.weekStartDate,
+            },
+            orderBy: {
+              version: "desc",
+            },
+            select: {
+              id: true,
+            },
+          });
+
+        if (latest?.id !== current.id) {
+          throw new ReviewError(
+            "این برنامه آخرین نسخه نیست.",
+            409
+          );
+        }
+
+        if (
+          reviewAction === "APPROVE" &&
+          current.segments.length === 0
+        ) {
+          throw new ReviewError(
+            "برنامه بدون بازه کاری قابل تأیید نیست."
+          );
+        }
+
+        // An approved schedule must not overlap another approved week for this employee.
+        // The employee row is already locked above, so competing review requests
+        // using this endpoint are serialized for the same employee.
+        if (reviewAction === "APPROVE") {
+          const proposed = current.segments.map((segment) => ({
+            startsAt: segment.startsAt,
+            endsAt: segment.endsAt,
+            id: segment.id,
+          }));
+
+          const internalConflicts = findEmployeeShiftConflicts(proposed, []);
+          if (internalConflicts.length > 0) {
+            throw new ReviewError(
+              "بازه‌های همین برنامه با یکدیگر تداخل دارند.",
+              409
+            );
+          }
+
+          // Reject weekly approval if an active recurring assignment (individual,
+          // unit or company) covers the same employee and overlaps any segment.
+          const employeeAssignments = await tx.employeeAssignment.findMany({
+            where: { userId: current.employeeUserId, status: "ACTIVE" },
+            select: { id: true, organizationUnitId: true },
+          });
+          const assignmentIds = employeeAssignments.map((a) => a.id);
+          const unitIds = employeeAssignments.map((a) => a.organizationUnitId);
+          const recurringAssignments = await tx.shiftAssignment.findMany({
+            where: {
+              isActive: true,
+              OR: [
+                { targetType: "COMPANY" },
+                { targetType: "UNIT", organizationUnitId: { in: unitIds } },
+                { targetType: "EMPLOYEE", employeeAssignmentId: { in: assignmentIds } },
+              ],
+            },
+            include: { shift: { include: { days: true } } },
+          });
+          for (const assignment of recurringAssignments) {
+            const recurring: RecurringAssignment = {
+              id: assignment.id,
+              validFrom: assignment.validFrom.toISOString().slice(0, 10),
+              validTo: assignment.validTo?.toISOString().slice(0, 10) ?? null,
+              days: assignment.shift.days.map((d) => ({
+                dayOfWeek: d.dayOfWeek,
+                isWorkingDay: d.isWorkingDay,
+                startMinute: d.startMinute,
+                endMinute: d.endMinute,
+                dayType: d.dayType,
+              })),
+            };
+            for (const segment of proposed) {
+              const conflict = findRecurringVsWeeklyConflict(recurring, segment);
+              if (conflict) {
+                throw new ReviewError(
+                  `این برنامه با تخصیص شیفت ${assignment.shift.name} تداخل دارد (${conflict.overlapMinutes} دقیقه).`,
+                  409
+                );
+              }
+            }
+          }
+
+          const minStart = new Date(Math.min(...proposed.map((s) => s.startsAt.getTime())));
+          const maxEnd = new Date(Math.max(...proposed.map((s) => s.endsAt.getTime())));
+
+          const otherApproved = await tx.employeeShiftScheduleSegment.findMany({
+            where: {
+              startsAt: { lt: maxEnd },
+              endsAt: { gt: minStart },
+              schedule: {
+                employeeUserId: current.employeeUserId,
+                status: Status.APPROVED,
+                // Revisions of this same week are superseded during approval.
+                weekStartDate: { not: current.weekStartDate },
+              },
+            },
+            select: { id: true, startsAt: true, endsAt: true },
+          });
+
+          const conflicts = findEmployeeShiftConflicts(proposed, otherApproved);
+          if (conflicts.length > 0) {
+            const first = conflicts[0];
+            throw new ReviewError(
+              `این برنامه با شیفت تأییدشده دیگری برای همین کارمند تداخل دارد (${first.overlapMinutes} دقیقه).`,
+              409
+            );
+          }
+        }
+
+        const reviewedAt = new Date();
+
+        // Supersede previous approved versions atomically.
+        const previousApproved =
+          reviewAction === "APPROVE"
+            ? await tx.employeeShiftSchedule.findMany({
+                where: {
+                  employeeUserId: current.employeeUserId,
+                  weekStartDate: current.weekStartDate,
+                  status: Status.APPROVED,
+                  id: { not: current.id },
+                },
+                select: {
+                  id: true,
+                  version: true,
+                  status: true,
+                },
+              })
+            : [];
+
+        if (reviewAction === "APPROVE") {
+          for (const previous of previousApproved) {
+            await tx.employeeShiftSchedule.update({
+              where: { id: previous.id },
+              data: {
+                status: Status.SUPERSEDED,
+              },
+            });
+
+            await tx.employeeShiftScheduleRevision.create({
+              data: {
+                scheduleId: previous.id,
+                actorUserId: actor.id,
+                action: "SUPERSEDED",
+                beforeData: {
+                  status: previous.status,
+                  version: previous.version,
+                },
+                afterData: {
+                  status: Status.SUPERSEDED,
+                  supersededByScheduleId: current.id,
+                },
+                comment:
+                  "نسخه جدید برنامه هفتگی تأیید شد.",
+              },
+            });
+          }
+        }
+
+        const nextStatus =
+          reviewAction === "APPROVE"
+            ? Status.APPROVED
+            : Status.REJECTED;
+
+        const updated =
+          await tx.employeeShiftSchedule.update({
+            where: { id: current.id },
+            data: {
+              status: nextStatus,
+              reviewedByUserId: actor.id,
+              reviewedAt,
+              reviewComment: comment || null,
+              publishedAt:
+                reviewAction === "APPROVE"
+                  ? reviewedAt
+                  : null,
+            },
+            include: {
+              segments: {
+                orderBy: [
+                  { workDate: "asc" },
+                  { segmentOrder: "asc" },
+                ],
+              },
+            },
+          });
+
+        await tx.employeeShiftScheduleRevision.create({
+          data: {
+            scheduleId: updated.id,
+            actorUserId: actor.id,
+            action:
+              reviewAction === "APPROVE"
+                ? "APPROVED"
+                : "REJECTED",
+            beforeData: {
+              status: current.status,
+              reviewedByUserId: current.reviewedByUserId,
+              reviewedAt:
+                current.reviewedAt?.toISOString() ?? null,
+              publishedAt:
+                current.publishedAt?.toISOString() ?? null,
+            },
+            afterData: {
+              status: updated.status,
+              reviewedByUserId: actor.id,
+              reviewedAt: reviewedAt.toISOString(),
+              publishedAt:
+                updated.publishedAt?.toISOString() ?? null,
+              previousApprovedVersions:
+                previousApproved.map((item) => item.version),
+            },
+            comment: comment || null,
+          },
+        });
+
+        return updated;
+      },
+      {
+        isolationLevel:
+          Prisma.TransactionIsolationLevel.Serializable,
+        maxWait: 5000,
+        timeout: 10000,
+      }
+    );
+
+    return successResponse({
+      schedule: result,
+      message:
+        reviewAction === "APPROVE"
+          ? "برنامه هفتگی تأیید و منتشر شد."
+          : "برنامه هفتگی رد شد.",
+    });
+  } catch (error) {
+    return handleError(error);
+  }
+}
+
+
+==================================================
+FILE: modules/attendance/monthly-work-db.ts
+==================================================
+
+import "server-only";
+
+import { prisma } from "@/libs/prisma";
+import type { Prisma } from "@/generated/prisma/client";
+import { attendanceStatusIssue } from "./attendance-status-policy";
+import { aggregateMonthlyWork, type MonthlyWorkDay } from "./monthly-work-aggregation";
+import { defaultShiftInterval } from "./default-shift-policy";
+import {classifyDayKind} from "./holiday-work-policy";
+import { splitPresenceByTehranDate } from "./holiday-attendance-split";
+
+type Interval = { startAt: string; endAt: string };
+type Punch = { eventType: string; occurredAt: Date };
+
+function intervalsFromPunches(punches: Punch[]): { intervals: Interval[]; issues: string[] } {
+  const intervals: Interval[] = [];
+  const issues: string[] = [];
+  let active: Date | null = null;
+  let breakStart: Date | null = null;
+  for (const punch of [...punches].sort((a, b) => a.occurredAt.getTime() - b.occurredAt.getTime())) {
+    if (punch.eventType === "CHECK_IN") {
+      if (active) issues.push("Duplicate CHECK_IN");
+      else active = punch.occurredAt;
+    } else if (punch.eventType === "BREAK_START") {
+      if (!active || breakStart) issues.push("Invalid BREAK_START");
+      else {
+        if (punch.occurredAt > active) intervals.push({ startAt: active.toISOString(), endAt: punch.occurredAt.toISOString() });
+        active = null;
+        breakStart = punch.occurredAt;
+      }
+    } else if (punch.eventType === "BREAK_END") {
+      if (!breakStart || active) issues.push("Invalid BREAK_END");
+      else { active = punch.occurredAt; breakStart = null; }
+    } else if (punch.eventType === "CHECK_OUT" || punch.eventType === "AUTO_CHECK_OUT") {
+      if (!active || breakStart) issues.push("Unpaired CHECK_OUT");
+      else {
+        if (punch.occurredAt > active) intervals.push({ startAt: active.toISOString(), endAt: punch.occurredAt.toISOString() });
+        else issues.push("Nonpositive attendance interval");
+        active = null;
+      }
+    }
+  }
+  if (active || breakStart) issues.push("Unclosed attendance interval");
+  return { intervals, issues };
+}
+
+function isoDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+function tehranDateKey(instant: Date): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Tehran", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(instant);
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+function dateDays(start: Date, end: Date): Date[] {
+  const first = new Date(`${tehranDateKey(start)}T00:00:00.000Z`);
+  const exclusive = new Date(`${tehranDateKey(end)}T00:00:00.000Z`);
+  const result: Date[] = [];
+  for (let t = first.getTime(); t < exclusive.getTime(); t += 86400000) {
+    result.push(new Date(t));
+    if (result.length > 35) throw new Error("Monthly period exceeds 35 days");
+  }
+  return result;
+}
+
+/**
+ * Read-only database-backed preview. It deliberately does not modify
+ * MonthlyWorkSummary or monthly period state before HR reviews issues.
+ * This service requires a full closed period and finalized attendance.
+ */
+export async function previewMonthlyWorkFromDatabase(
+  periodId: string,
+  employeeUserId: string,
+  db: Prisma.TransactionClient = prisma,
+) {
+  if (!periodId.trim() || !employeeUserId.trim()) throw new Error("Invalid identifiers");
+  const period = await db.attendanceMonthlyPeriod.findUnique({
+    where: { id: periodId },
+    select: { id: true, startsAt: true, endsAt: true, status: true },
+  });
+  if (!period) throw new Error("Monthly period not found");
+  if (period.endsAt <= period.startsAt) throw new Error("Invalid period boundaries");
+
+  const assignments = await db.employeeAssignment.findMany({
+    where: { userId: employeeUserId },
+    select: { id: true },
+  });
+  const assignmentIds = assignments.map((a) => a.id);
+
+  // A day can begin before the period's first instant and end inside it.
+  // Include a one-day buffer to catch overnight shifts.
+  const startBuffer = new Date(period.startsAt.getTime() - 86400000);
+  const endBuffer = new Date(period.endsAt.getTime() + 86400000);
+  const [schedules, records, leaves, holidayDays] = await Promise.all([
+    db.employeeShiftSchedule.findMany({
+      where: {
+        employeeUserId,
+        status: "APPROVED",
+        weekStartDate: { gte: new Date(Date.UTC(startBuffer.getUTCFullYear(), startBuffer.getUTCMonth(), startBuffer.getUTCDate() - 7)),
+                         lte: new Date(Date.UTC(endBuffer.getUTCFullYear(), endBuffer.getUTCMonth(), endBuffer.getUTCDate())) },
+      },
+      select: {
+        id: true, version: true, weekStartDate: true,
+        segments: { select: { workDate: true, startsAt: true, endsAt: true, requiredMinutes: true } },
+      },
+    }),
+    db.attendanceRecord.findMany({
+      where: {
+        employeeAssignmentId: { in: assignmentIds },
+        workDate: { gte: new Date(Date.UTC(startBuffer.getUTCFullYear(), startBuffer.getUTCMonth(), startBuffer.getUTCDate())),
+                    lt: new Date(Date.UTC(endBuffer.getUTCFullYear(), endBuffer.getUTCMonth(), endBuffer.getUTCDate() + 1)) },
+      },
+      select: {
+        workDate: true, status: true, events: {
+          select: { eventType: true, occurredAt: true },
+          orderBy: { occurredAt: "asc" },
+        },
+        adjustments: { select: { status: true } },
+      },
+    }),
+    db.leaveRequest.findMany({
+      where: { employeeUserId, status: "APPROVED", startAt: { lt: endBuffer }, endAt: { gt: startBuffer } },
+      select: { startAt: true, endAt: true },
+    }),
+    db.holidayCalendarDay.findMany({
+      where: {
+        date: { gte: new Date(`${tehranDateKey(period.startsAt)}T00:00:00.000Z`), lt: new Date(`${tehranDateKey(period.endsAt)}T00:00:00.000Z`) },
+        calendar: { isActive: true },
+      },
+      select: { date: true, isHoliday: true, isWorkingDayOverride: true },
+    }),
+  ]);
+
+  const byDate = new Map<string, MonthlyWorkDay>();
+  for (const date of dateDays(period.startsAt, period.endsAt)) {
+    const key = isoDate(date);
+    byDate.set(key, { workDate: key, required: [], attendance: [], approvedLeave: [], unresolvedReasons: [] });
+  }
+
+  const scheduleDays = new Set<string>();
+  const scheduleVersion = new Map<string, number>();
+  for (const schedule of schedules) {
+    for (const seg of schedule.segments) {
+      const key = isoDate(seg.workDate);
+      const day = byDate.get(key);
+      if (!day) continue;
+      scheduleDays.add(key);
+      if (seg.endsAt <= seg.startsAt || seg.requiredMinutes < 0) {
+        day.unresolvedReasons!.push("Invalid approved schedule segment");
+        continue;
+      }
+      const previousVersion = scheduleVersion.get(key);
+      if (previousVersion !== undefined && previousVersion !== schedule.version) {
+        day.unresolvedReasons!.push("Multiple approved schedule versions");
+      }
+      scheduleVersion.set(key, schedule.version);
+      day.required.push({ startAt: seg.startsAt.toISOString(), endAt: seg.endsAt.toISOString() });
+      const duration = (seg.endsAt.getTime() - seg.startsAt.getTime()) / 60000;
+      if (duration !== seg.requiredMinutes) day.unresolvedReasons!.push("Segment duration differs from required minutes");
+    }
+  }
+
+  // An approved week with no segment is an explicit day off; never overwrite it.
+  // Only a genuinely absent approved week receives the company fallback.
+  const holidayByDate = new Map(holidayDays.map((h) => [isoDate(h.date), h]));
+  for (const day of byDate.values()) {
+    const workDate = new Date(`${day.workDate}T00:00:00.000Z`);
+    const saturdayOffset = (workDate.getUTCDay() + 1) % 7;
+    const weekStart = new Date(workDate.getTime() - saturdayOffset * 86400000);
+    const hasApprovedWeek = schedules.some((s) => isoDate(s.weekStartDate) === isoDate(weekStart));
+    const holiday = holidayByDate.get(day.workDate);
+    day.dayKind = classifyDayKind({workDate:day.workDate,isHoliday:holiday?.isHoliday ?? false,isWorkingDayOverride:holiday?.isWorkingDayOverride ?? null});
+    if (hasApprovedWeek) {
+      scheduleDays.add(day.workDate);
+      continue;
+    }
+    const fallback = defaultShiftInterval({
+      workDate: day.workDate,
+      isHoliday: holiday?.isHoliday ?? false,
+      isWorkingDayOverride: holiday?.isWorkingDayOverride ?? null,
+    });
+    if (fallback) day.required.push(fallback);
+  }
+
+  // Each attendance record is paired independently; an overnight checkout
+  // remains in the record belonging to the original work date.
+  for (const record of records) {
+    const key = isoDate(record.workDate);
+    const day = byDate.get(key);
+    if (!day) continue;
+    const statusIssue = attendanceStatusIssue(record.status);
+    if (statusIssue) day.unresolvedReasons!.push(statusIssue);
+    if (record.adjustments.some((a) => a.status === "PENDING")) day.unresolvedReasons!.push("Pending attendance correction");
+    const parsed = intervalsFromPunches(record.events);
+    day.attendance.push(...parsed.intervals);
+    // Preserve the existing worked/required calculation, but classify holiday
+    // presence by the actual Tehran calendar date, including overnight punches.
+    for (const [calendarDate, pieces] of splitPresenceByTehranDate(parsed.intervals)) {
+      const target = byDate.get(calendarDate);
+      if (target) (target.holidayAttendance ??= []).push(...pieces);
+    }
+    day.unresolvedReasons!.push(...parsed.issues);
+  }
+
+  // Leave may span several work dates. Clip it to each day's approved
+  // scheduled segments; overlap is resolved by calculateDailyWork.
+  for (const day of byDate.values()) {
+    for (const leave of leaves) {
+      for (const segment of day.required) {
+        const start = Math.max(new Date(segment.startAt).getTime(), leave.startAt.getTime());
+        const end = Math.min(new Date(segment.endAt).getTime(), leave.endAt.getTime());
+        if (start < end) day.approvedLeave.push({ startAt: new Date(start).toISOString(), endAt: new Date(end).toISOString() });
+      }
+    }
+  }
+
+  // Explicit empty arrays prevent fallback to origin-day attendance on days
+  // with no calendar-day presence, avoiding double counting overnight work.
+  for (const day of byDate.values()) day.holidayAttendance ??= [];
+  const totals = aggregateMonthlyWork([...byDate.values()]);
+  return { periodId, employeeUserId, totals };
+}
+
+
+==================================================
+FILE: modules/attendance/monthly-work-save.ts
+==================================================
+
+import "server-only";
+
+import { prisma } from "@/libs/prisma";
+import { previewMonthlyWorkFromDatabase } from "./monthly-work-db";
+import {
+  assertMonthlyCalculationAllowed,
+  assertMonthlyTotalsValid,
+} from "./monthly-work-save-policy";
+
+/**
+ * Internal write service, not an API route. The caller MUST supply a trusted
+ * server-side permission check. Never pass a client-controlled boolean or
+ * treat system_admin as a business approver.
+ *
+ * Saves one employee's preview atomically. Does not close or approve a month.
+ * Calculation and write use the same Prisma transaction snapshot.
+ */
+export async function saveEmployeeMonthlyCalculation(input: {
+  periodId: string;
+  employeeUserId: string;
+  actorUserId: string;
+  authorizeCalculation: (actorUserId: string) => Promise<void>;
+}) {
+  const { periodId, employeeUserId, actorUserId, authorizeCalculation } = input;
+  if (![periodId, employeeUserId, actorUserId].every((id) => typeof id === "string" && id.trim())) {
+    throw new Error("Invalid monthly calculation identifiers");
+  }
+  if (typeof authorizeCalculation !== "function") {
+    throw new Error("Trusted authorization callback is required");
+  }
+  await authorizeCalculation(actorUserId);
+
+  return prisma.$transaction(async (tx) => {
+    const period = await tx.attendanceMonthlyPeriod.findUnique({
+      where: { id: periodId },
+      select: { id: true, status: true, revision: true },
+    });
+    if (!period) throw new Error("Monthly period not found");
+    assertMonthlyCalculationAllowed(period.status);
+
+    // Lock the period row through a conditional update. Concurrent closing or
+    // reopening must not silently overwrite a calculation.
+    const lock = await tx.attendanceMonthlyPeriod.updateMany({
+      where: { id: periodId, status: period.status, revision: period.revision },
+      data: { calculatedAt: new Date() },
+    });
+    if (lock.count !== 1) throw new Error("Monthly period changed during calculation");
+
+    const preview = await previewMonthlyWorkFromDatabase(periodId, employeeUserId, tx);
+    assertMonthlyTotalsValid(preview.totals);
+
+    const saved = await tx.monthlyWorkSummary.upsert({
+      where: { periodId_employeeUserId: { periodId, employeeUserId } },
+      create: {
+        periodId,
+        employeeUserId,
+        requiredMinutes: preview.totals.requiredMinutes,
+        workedMinutes: preview.totals.workedMinutes,
+        holidayWorkMinutes: preview.totals.holidayWorkMinutes,
+        approvedLeaveMinutes: preview.totals.approvedLeaveMinutes,
+        overtimeMinutes: preview.totals.overtimeMinutes,
+        uncoveredMinutes: preview.totals.uncoveredMinutes,
+        unresolvedCount: preview.totals.unresolvedCount,
+        calculatedAt: new Date(),
+      },
+      update: {
+        requiredMinutes: preview.totals.requiredMinutes,
+        workedMinutes: preview.totals.workedMinutes,
+        holidayWorkMinutes: preview.totals.holidayWorkMinutes,
+        approvedLeaveMinutes: preview.totals.approvedLeaveMinutes,
+        overtimeMinutes: preview.totals.overtimeMinutes,
+        uncoveredMinutes: preview.totals.uncoveredMinutes,
+        unresolvedCount: preview.totals.unresolvedCount,
+        calculationVersion: { increment: 1 },
+        calculatedAt: new Date(),
+      },
+      select: {
+        id: true, periodId: true, employeeUserId: true,
+        requiredMinutes: true, workedMinutes: true, holidayWorkMinutes: true,
+        approvedLeaveMinutes: true, overtimeMinutes: true,
+        uncoveredMinutes: true, unresolvedCount: true,
+        calculationVersion: true, calculatedAt: true,
+      },
+    });
+
+    // Deliberately remain OPEN / REOPENED. A separate, fully authorized HR
+    // review workflow must verify completeness and transition the whole period.
+    return { summary: saved, issues: preview.totals.issues, periodStatus: period.status };
+  }, { timeout: 30000 });
+}
+
+
+==================================================
+FILE: modules/attendance/monthly-period-write-guard.ts
+==================================================
+
+import "server-only";
+
+import type { Prisma } from "@/generated/prisma/client";
+import {
+  assertMonthlyPeriodWritable,
+  overlapsMonthlyPeriod,
+} from "./monthly-period-lock-policy";
+
+/**
+ * Call inside the SAME transaction as the protected write.
+ * Locks existing overlapping monthly period rows until commit, so a close
+ * transaction using the same row locks cannot overtake this write.
+ *
+ * This does not create missing periods and is not a substitute for protecting
+ * all other write paths before enabling period closing.
+ */
+export async function assertAttendanceIntervalWritable(
+  tx: Prisma.TransactionClient,
+  startsAt: Date,
+  endsAt: Date,
+): Promise<void> {
+  if (!Number.isFinite(startsAt.getTime()) ||
+      !Number.isFinite(endsAt.getTime()) ||
+      startsAt >= endsAt) {
+    throw new Error("Invalid attendance interval");
+  }
+
+  const periods = await tx.$queryRaw<
+    Array<{ id: string; status: string; startsAt: Date; endsAt: Date }>
+  >`
+    SELECT "id", "status", "startsAt", "endsAt"
+    FROM "AttendanceMonthlyPeriod"
+    WHERE "startsAt" < ${endsAt}
+      AND "endsAt" > ${startsAt}
+    ORDER BY "startsAt", "id"
+    FOR UPDATE
+  `;
+
+  for (const period of periods) {
+    if (overlapsMonthlyPeriod(startsAt, endsAt, period.startsAt, period.endsAt)) {
+      assertMonthlyPeriodWritable(period.status as Parameters<typeof assertMonthlyPeriodWritable>[0]);
+    }
+  }
+}
+
+
+==================================================
+FILE: modules/shifts/recurring-assignment-period-guard.ts
+==================================================
+
+import "server-only";
+
+import type { Prisma } from "@/generated/prisma/client";
+import { ClosedMonthlyPeriodError } from "@/modules/attendance/monthly-period-lock-policy";
+import {
+  recurringAssignmentAffectedInterval,
+  type RecurringAssignmentDates,
+} from "./recurring-assignment-period-policy";
+
+export { recurringAssignmentAffectedInterval } from "./recurring-assignment-period-policy";
+
+/** Must run inside the same transaction as the assignment mutation. */
+export async function assertRecurringAssignmentWritable(
+  tx: Prisma.TransactionClient,
+  dates: RecurringAssignmentDates,
+): Promise<void> {
+  const { startsAt, endsAt } = recurringAssignmentAffectedInterval(dates);
+  const periods = endsAt === null
+    ? await tx.$queryRaw<Array<{ status: string }>>`
+        SELECT "status" FROM "AttendanceMonthlyPeriod"
+        WHERE "endsAt" > ${startsAt}
+        ORDER BY "startsAt", "id" FOR UPDATE
+      `
+    : await tx.$queryRaw<Array<{ status: string }>>`
+        SELECT "status" FROM "AttendanceMonthlyPeriod"
+        WHERE "endsAt" > ${startsAt} AND "startsAt" < ${endsAt}
+        ORDER BY "startsAt", "id" FOR UPDATE
+      `;
+  if (periods.some((period) => period.status === "CLOSED")) {
+    throw new ClosedMonthlyPeriodError();
+  }
+}
+

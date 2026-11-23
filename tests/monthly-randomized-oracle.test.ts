@@ -23,15 +23,20 @@ function minutes(intervals:Interval[]):Set<number>{
  return result;
 }
 function expected(days:MonthlyWorkDay[]){
- let requiredMinutes=0,workedMinutes=0,approvedLeaveMinutes=0,uncoveredMinutes=0,holidayWorkMinutes=0,unresolvedCount=0;
+ let requiredMinutes=0,workedMinutes=0,approvedLeaveMinutes=0,uncoveredMinutes=0,holidayWorkMinutes=0,holidayOvertimeMinutes=0,unresolvedCount=0;
  for(const day of days){
   const req=minutes(day.required),att=minutes(day.attendance),leave=minutes(day.approvedLeave);
   requiredMinutes+=req.size;
   for(const t of req){if(att.has(t))workedMinutes++;else if(leave.has(t))approvedLeaveMinutes++;else uncoveredMinutes++;}
-  if(day.dayKind==='FRIDAY'||day.dayKind==='OFFICIAL_HOLIDAY')holidayWorkMinutes+=att.size;
+  if(day.dayKind==='FRIDAY'||day.dayKind==='OFFICIAL_HOLIDAY') {
+   const scheduled=minutes(day.holidayScheduled??day.required);
+   const present=minutes(day.holidayAttendance??day.attendance);
+   holidayWorkMinutes+=Math.min(present.size,scheduled.size);
+   holidayOvertimeMinutes+=Math.max(0,present.size-scheduled.size);
+  }
   unresolvedCount+=(day.unresolvedReasons??[]).length;
  }
- return {requiredMinutes,workedMinutes,approvedLeaveMinutes,uncoveredMinutes,holidayWorkMinutes,unresolvedCount,overtimeMinutes:0};
+ return {requiredMinutes,workedMinutes,approvedLeaveMinutes,uncoveredMinutes,holidayWorkMinutes,holidayOvertimeMinutes,unresolvedCount,overtimeMinutes:0};
 }
 function check(days:MonthlyWorkDay[]){
  const actual=aggregateMonthlyWork(days),oracle=expected(days);
@@ -63,7 +68,7 @@ test('Friday and official holiday overlap: count once',()=>{
  const day='2026-01-23'; // Friday
  const attendance=[interval(2,480,780)];
  check([{workDate:day,dayKind:classifyDayKind({workDate:day,isHoliday:true}),required:[],attendance,approvedLeave:[]}]);
- assert.equal(aggregateMonthlyWork([{workDate:day,dayKind:'OFFICIAL_HOLIDAY',required:[],attendance,approvedLeave:[]}]).holidayWorkMinutes,300);
+ assert.equal(aggregateMonthlyWork([{workDate:day,dayKind:'OFFICIAL_HOLIDAY',required:[],attendance,approvedLeave:[]}]).holidayOvertimeMinutes,300);
 });
 
 test('Thursday night to Friday: existing day-key attribution is a known limitation',()=>{

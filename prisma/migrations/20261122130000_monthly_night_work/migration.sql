@@ -1,0 +1,1 @@
+ALTER TABLE "MonthlyWorkSummary" ADD COLUMN "nightWorkMinutes" INTEGER NOT NULL DEFAULT 0;

@@ -1,0 +1,12 @@
+import { test } from 'node:test';
+import { strict as assert } from 'node:assert';
+import { assessMonthlyCloseReadiness } from '../modules/attendance/monthly-close-readiness';
+const t = new Date('2026-11-01T00:00:00.000Z');
+const valid = () => ({ status: 'PENDING_REVIEW', periodRevision: 1, calculatedAt: t, expectedEmployeeUserIds: ['a','b'], summaries: ['a','b'].map(employeeUserId => ({ employeeUserId, unresolvedCount: 0, calculationVersion: 1, calculatedAt: t })) });
+test('complete reviewed period is eligible for further transactional checks', () => assert.equal(assessMonthlyCloseReadiness(valid()).ready, true));
+test('closed period is rejected', () => assert.ok(assessMonthlyCloseReadiness({...valid(),status:'CLOSED'}).reasons.includes('PERIOD_NOT_PENDING_REVIEW')));
+test('missing employee is rejected', () => assert.ok(assessMonthlyCloseReadiness({...valid(),summaries:valid().summaries.slice(0,1)}).reasons.includes('INCOMPLETE_EMPLOYEE_SCOPE')));
+test('different employee with same count is rejected', () => assert.ok(assessMonthlyCloseReadiness({...valid(),summaries:valid().summaries.map((s,i)=>i?{...s,employeeUserId:'c'}:s)}).reasons.includes('INCOMPLETE_EMPLOYEE_SCOPE')));
+test('unresolved issues are rejected', () => assert.ok(assessMonthlyCloseReadiness({...valid(),summaries:valid().summaries.map((s,i)=>i?{...s,unresolvedCount:1}:s)}).reasons.includes('UNRESOLVED_ISSUES')));
+test('stale summary is rejected', () => assert.ok(assessMonthlyCloseReadiness({...valid(),summaries:valid().summaries.map((s,i)=>i?{...s,calculatedAt:new Date(t.getTime()-1000)}:s)}).reasons.includes('STALE_SUMMARY')));
+test('duplicate employee summaries rejected', () => assert.ok(assessMonthlyCloseReadiness({...valid(),summaries:[valid().summaries[0],valid().summaries[0]]}).reasons.includes('DUPLICATE_OR_INVALID_SUMMARY')));

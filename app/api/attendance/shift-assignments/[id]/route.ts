@@ -7,6 +7,8 @@ import {
 import { prisma } from "@/libs/prisma";
 import { runShiftWrite } from "@/modules/shifts/shift-write-transaction";
 import { findShiftAssignmentConflict } from "@/modules/shifts/assignment-conflict-db";
+import { assertRecurringAssignmentWritable } from "@/modules/shifts/recurring-assignment-period-guard";
+import { ClosedMonthlyPeriodError } from "@/modules/attendance/monthly-period-lock-policy";
 
 import {
   successResponse,
@@ -156,6 +158,9 @@ function getClientIp(request: NextRequest) {
 }
 
 function getErrorResponse(error: unknown) {
+  if (error instanceof ClosedMonthlyPeriodError) {
+    return errorResponse(error.message, 409);
+  }
   if (error instanceof ShiftAssignmentError) {
     return errorResponse(
       error.message,
@@ -492,6 +497,9 @@ export async function PATCH(
           );
         }
 
+        await assertRecurringAssignmentWritable(tx, existing);
+        await assertRecurringAssignmentWritable(tx, { validFrom, validTo });
+
         // ------------------------------
         // Update
         // ------------------------------
@@ -613,6 +621,8 @@ export async function DELETE(
             "این انتصاب قبلاً غیرفعال شده است."
           );
         }
+
+        await assertRecurringAssignmentWritable(tx, existing);
 
         const updated =
           await tx.shiftAssignment.update({

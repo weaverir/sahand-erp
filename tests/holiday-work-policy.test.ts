@@ -22,7 +22,8 @@ test("working-day override removes holiday classification", () => {
 });
 test("attendance on a holiday without scheduled hours counts", () => {
   const result = aggregateMonthlyWork([{ workDate: "2026-02-20", dayKind: "FRIDAY", required: [], attendance: [interval], approvedLeave: [] }]);
-  assert.equal(result.holidayWorkMinutes, 480);
+  assert.equal(result.holidayWorkMinutes, 0);
+  assert.equal(result.holidayOvertimeMinutes, 480);
   assert.equal(result.requiredMinutes, 0);
   assert.equal(result.uncoveredMinutes, 0);
   assert.equal("fridayWorkMinutes" in result, false);
@@ -31,4 +32,5 @@ test("approved holiday shift retains worked hours without doubling holiday minut
   const result = aggregateMonthlyWork([{ workDate: "2026-02-20", dayKind: "OFFICIAL_HOLIDAY", required: [interval], attendance: [interval], approvedLeave: [] }]);
   assert.equal(result.workedMinutes, 480);
   assert.equal(result.holidayWorkMinutes, 480);
+  assert.equal(result.holidayOvertimeMinutes, 0);
 });

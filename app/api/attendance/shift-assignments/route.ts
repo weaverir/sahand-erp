@@ -8,6 +8,8 @@ import {
 import { prisma } from "@/libs/prisma";
 import { runShiftWrite } from "@/modules/shifts/shift-write-transaction";
 import { findShiftAssignmentConflict } from "@/modules/shifts/assignment-conflict-db";
+import { assertRecurringAssignmentWritable } from "@/modules/shifts/recurring-assignment-period-guard";
+import { ClosedMonthlyPeriodError } from "@/modules/attendance/monthly-period-lock-policy";
 
 import {
   successResponse,
@@ -261,6 +263,9 @@ function parseAssignment(
 }
 
 function getErrorResponse(error: unknown) {
+  if (error instanceof ClosedMonthlyPeriodError) {
+    return errorResponse(error.message, 409);
+  }
   if (error instanceof ShiftAssignmentError) {
     return errorResponse(
       error.message,
@@ -700,6 +705,8 @@ export async function POST(
             409
           );
         }
+
+        await assertRecurringAssignmentWritable(tx, input);
 
         // ----------------------------------
         // 5. Create assignment

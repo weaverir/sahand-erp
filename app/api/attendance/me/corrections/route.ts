@@ -3,6 +3,9 @@ import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/libs/prisma";
 import { assertSameOriginRequest, authenticateRequest } from "@/modules/auth/auth.middleware";
 import { validateCorrectionRequest, type CorrectionEventType } from "@/modules/attendance/attendance-correction-policy";
+import { assertAttendanceIntervalWritable } from "@/modules/attendance/monthly-period-write-guard";
+import { ClosedMonthlyPeriodError } from "@/modules/attendance/monthly-period-lock-policy";
+import { getTehranWorkDateBounds } from "@/modules/attendance/tehran-work-date-bounds";
 
 const eventTypes = new Set(["CHECK_IN", "CHECK_OUT", "BREAK_START", "BREAK_END", "AUTO_CHECK_OUT"]);
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -44,7 +47,7 @@ export async function POST(request: NextRequest) {
     const record = await prisma.attendanceRecord.findFirst({
       where: { id: recordId, employeeAssignment: { userId: actor.id } },
       select: {
-        id: true, events: { select: { id: true, eventType: true, occurredAt: true } },
+        id: true, workDate: true, events: { select: { id: true, eventType: true, occurredAt: true } },
         adjustments: { select: { status: true, attendanceEventId: true } },
       },
     });
@@ -62,6 +65,14 @@ export async function POST(request: NextRequest) {
     // Transaction-level duplicate check serializes concurrent requests against the same record.
     const result = await prisma.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT id FROM "AttendanceRecord" WHERE id = ${record.id} FOR UPDATE`;
+      // Re-read after the record lock: the date could have changed while waiting.
+      const lockedRecord = await tx.attendanceRecord.findUnique({
+        where: { id: record.id },
+        select: { workDate: true },
+      });
+      if (!lockedRecord) return null;
+      const { startsAt, endsAt } = getTehranWorkDateBounds(lockedRecord.workDate);
+      await assertAttendanceIntervalWritable(tx, startsAt, endsAt);
       const duplicate = await tx.attendanceAdjustment.findFirst({
         where: { attendanceRecordId: record.id, attendanceEventId, status: "PENDING" },
         select: { id: true },
@@ -79,6 +90,9 @@ export async function POST(request: NextRequest) {
     if (!result) return NextResponse.json({ error: "برای این رویداد درخواست باز وجود دارد." }, { status: 409 });
     return NextResponse.json({ request: result, message: "درخواست برای بررسی منابع انسانی ثبت شد." }, { status: 201 });
   } catch (error) {
+    if (error instanceof ClosedMonthlyPeriodError) {
+      return NextResponse.json({ error: error.message }, { status: 409 });
+    }
     console.error("attendance/me/corrections POST", error);
     return NextResponse.json({ error: "ثبت درخواست انجام نشد." }, { status: 500 });
   }

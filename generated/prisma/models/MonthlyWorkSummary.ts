@@ -30,6 +30,8 @@ export type MonthlyWorkSummaryAvgAggregateOutputType = {
   requiredMinutes: number | null
   workedMinutes: number | null
   holidayWorkMinutes: number | null
+  holidayOvertimeMinutes: number | null
+  nightWorkMinutes: number | null
   approvedLeaveMinutes: number | null
   overtimeMinutes: number | null
   uncoveredMinutes: number | null
@@ -41,6 +43,8 @@ export type MonthlyWorkSummarySumAggregateOutputType = {
   requiredMinutes: number | null
   workedMinutes: number | null
   holidayWorkMinutes: number | null
+  holidayOvertimeMinutes: number | null
+  nightWorkMinutes: number | null
   approvedLeaveMinutes: number | null
   overtimeMinutes: number | null
   uncoveredMinutes: number | null
@@ -55,6 +59,8 @@ export type MonthlyWorkSummaryMinAggregateOutputType = {
   requiredMinutes: number | null
   workedMinutes: number | null
   holidayWorkMinutes: number | null
+  holidayOvertimeMinutes: number | null
+  nightWorkMinutes: number | null
   approvedLeaveMinutes: number | null
   overtimeMinutes: number | null
   uncoveredMinutes: number | null
@@ -72,6 +78,8 @@ export type MonthlyWorkSummaryMaxAggregateOutputType = {
   requiredMinutes: number | null
   workedMinutes: number | null
   holidayWorkMinutes: number | null
+  holidayOvertimeMinutes: number | null
+  nightWorkMinutes: number | null
   approvedLeaveMinutes: number | null
   overtimeMinutes: number | null
   uncoveredMinutes: number | null
@@ -89,6 +97,8 @@ export type MonthlyWorkSummaryCountAggregateOutputType = {
   requiredMinutes: number
   workedMinutes: number
   holidayWorkMinutes: number
+  holidayOvertimeMinutes: number
+  nightWorkMinutes: number
   approvedLeaveMinutes: number
   overtimeMinutes: number
   uncoveredMinutes: number
@@ -105,6 +115,8 @@ export type MonthlyWorkSummaryAvgAggregateInputType = {
   requiredMinutes?: true
   workedMinutes?: true
   holidayWorkMinutes?: true
+  holidayOvertimeMinutes?: true
+  nightWorkMinutes?: true
   approvedLeaveMinutes?: true
   overtimeMinutes?: true
   uncoveredMinutes?: true
@@ -116,6 +128,8 @@ export type MonthlyWorkSummarySumAggregateInputType = {
   requiredMinutes?: true
   workedMinutes?: true
   holidayWorkMinutes?: true
+  holidayOvertimeMinutes?: true
+  nightWorkMinutes?: true
   approvedLeaveMinutes?: true
   overtimeMinutes?: true
   uncoveredMinutes?: true
@@ -130,6 +144,8 @@ export type MonthlyWorkSummaryMinAggregateInputType = {
   requiredMinutes?: true
   workedMinutes?: true
   holidayWorkMinutes?: true
+  holidayOvertimeMinutes?: true
+  nightWorkMinutes?: true
   approvedLeaveMinutes?: true
   overtimeMinutes?: true
   uncoveredMinutes?: true
@@ -147,6 +163,8 @@ export type MonthlyWorkSummaryMaxAggregateInputType = {
   requiredMinutes?: true
   workedMinutes?: true
   holidayWorkMinutes?: true
+  holidayOvertimeMinutes?: true
+  nightWorkMinutes?: true
   approvedLeaveMinutes?: true
   overtimeMinutes?: true
   uncoveredMinutes?: true
@@ -164,6 +182,8 @@ export type MonthlyWorkSummaryCountAggregateInputType = {
   requiredMinutes?: true
   workedMinutes?: true
   holidayWorkMinutes?: true
+  holidayOvertimeMinutes?: true
+  nightWorkMinutes?: true
   approvedLeaveMinutes?: true
   overtimeMinutes?: true
   uncoveredMinutes?: true
@@ -268,6 +288,8 @@ export type MonthlyWorkSummaryGroupByOutputType = {
   requiredMinutes: number
   workedMinutes: number
   holidayWorkMinutes: number
+  holidayOvertimeMinutes: number
+  nightWorkMinutes: number
   approvedLeaveMinutes: number
   overtimeMinutes: number
   uncoveredMinutes: number
@@ -308,6 +330,8 @@ export type MonthlyWorkSummaryWhereInput = {
   requiredMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   workedMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   holidayWorkMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
+  holidayOvertimeMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
+  nightWorkMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   approvedLeaveMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   overtimeMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   uncoveredMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
@@ -327,6 +351,8 @@ export type MonthlyWorkSummaryOrderByWithRelationInput = {
   requiredMinutes?: Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   holidayWorkMinutes?: Prisma.SortOrder
+  holidayOvertimeMinutes?: Prisma.SortOrder
+  nightWorkMinutes?: Prisma.SortOrder
   approvedLeaveMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
   uncoveredMinutes?: Prisma.SortOrder
@@ -350,6 +376,8 @@ export type MonthlyWorkSummaryWhereUniqueInput = Prisma.AtLeast<{
   requiredMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   workedMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   holidayWorkMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
+  holidayOvertimeMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
+  nightWorkMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   approvedLeaveMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   overtimeMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   uncoveredMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
@@ -369,6 +397,8 @@ export type MonthlyWorkSummaryOrderByWithAggregationInput = {
   requiredMinutes?: Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   holidayWorkMinutes?: Prisma.SortOrder
+  holidayOvertimeMinutes?: Prisma.SortOrder
+  nightWorkMinutes?: Prisma.SortOrder
   approvedLeaveMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
   uncoveredMinutes?: Prisma.SortOrder
@@ -394,6 +424,8 @@ export type MonthlyWorkSummaryScalarWhereWithAggregatesInput = {
   requiredMinutes?: Prisma.IntWithAggregatesFilter<"MonthlyWorkSummary"> | number
   workedMinutes?: Prisma.IntWithAggregatesFilter<"MonthlyWorkSummary"> | number
   holidayWorkMinutes?: Prisma.IntWithAggregatesFilter<"MonthlyWorkSummary"> | number
+  holidayOvertimeMinutes?: Prisma.IntWithAggregatesFilter<"MonthlyWorkSummary"> | number
+  nightWorkMinutes?: Prisma.IntWithAggregatesFilter<"MonthlyWorkSummary"> | number
   approvedLeaveMinutes?: Prisma.IntWithAggregatesFilter<"MonthlyWorkSummary"> | number
   overtimeMinutes?: Prisma.IntWithAggregatesFilter<"MonthlyWorkSummary"> | number
   uncoveredMinutes?: Prisma.IntWithAggregatesFilter<"MonthlyWorkSummary"> | number
@@ -409,6 +441,8 @@ export type MonthlyWorkSummaryCreateInput = {
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
+  holidayOvertimeMinutes?: number
+  nightWorkMinutes?: number
   approvedLeaveMinutes?: number
   overtimeMinutes?: number
   uncoveredMinutes?: number
@@ -428,6 +462,8 @@ export type MonthlyWorkSummaryUncheckedCreateInput = {
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
+  holidayOvertimeMinutes?: number
+  nightWorkMinutes?: number
   approvedLeaveMinutes?: number
   overtimeMinutes?: number
   uncoveredMinutes?: number
@@ -443,6 +479,8 @@ export type MonthlyWorkSummaryUpdateInput = {
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  holidayOvertimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  nightWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   uncoveredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -462,6 +500,8 @@ export type MonthlyWorkSummaryUncheckedUpdateInput = {
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  holidayOvertimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  nightWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   uncoveredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -479,6 +519,8 @@ export type MonthlyWorkSummaryCreateManyInput = {
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
+  holidayOvertimeMinutes?: number
+  nightWorkMinutes?: number
   approvedLeaveMinutes?: number
   overtimeMinutes?: number
   uncoveredMinutes?: number
@@ -494,6 +536,8 @@ export type MonthlyWorkSummaryUpdateManyMutationInput = {
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  holidayOvertimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  nightWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   uncoveredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -511,6 +555,8 @@ export type MonthlyWorkSummaryUncheckedUpdateManyInput = {
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  holidayOvertimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  nightWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   uncoveredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -543,6 +589,8 @@ export type MonthlyWorkSummaryCountOrderByAggregateInput = {
   requiredMinutes?: Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   holidayWorkMinutes?: Prisma.SortOrder
+  holidayOvertimeMinutes?: Prisma.SortOrder
+  nightWorkMinutes?: Prisma.SortOrder
   approvedLeaveMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
   uncoveredMinutes?: Prisma.SortOrder
@@ -557,6 +605,8 @@ export type MonthlyWorkSummaryAvgOrderByAggregateInput = {
   requiredMinutes?: Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   holidayWorkMinutes?: Prisma.SortOrder
+  holidayOvertimeMinutes?: Prisma.SortOrder
+  nightWorkMinutes?: Prisma.SortOrder
   approvedLeaveMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
   uncoveredMinutes?: Prisma.SortOrder
@@ -571,6 +621,8 @@ export type MonthlyWorkSummaryMaxOrderByAggregateInput = {
   requiredMinutes?: Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   holidayWorkMinutes?: Prisma.SortOrder
+  holidayOvertimeMinutes?: Prisma.SortOrder
+  nightWorkMinutes?: Prisma.SortOrder
   approvedLeaveMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
   uncoveredMinutes?: Prisma.SortOrder
@@ -588,6 +640,8 @@ export type MonthlyWorkSummaryMinOrderByAggregateInput = {
   requiredMinutes?: Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   holidayWorkMinutes?: Prisma.SortOrder
+  holidayOvertimeMinutes?: Prisma.SortOrder
+  nightWorkMinutes?: Prisma.SortOrder
   approvedLeaveMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
   uncoveredMinutes?: Prisma.SortOrder
@@ -602,6 +656,8 @@ export type MonthlyWorkSummarySumOrderByAggregateInput = {
   requiredMinutes?: Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   holidayWorkMinutes?: Prisma.SortOrder
+  holidayOvertimeMinutes?: Prisma.SortOrder
+  nightWorkMinutes?: Prisma.SortOrder
   approvedLeaveMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
   uncoveredMinutes?: Prisma.SortOrder
@@ -698,6 +754,8 @@ export type MonthlyWorkSummaryCreateWithoutEmployeeInput = {
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
+  holidayOvertimeMinutes?: number
+  nightWorkMinutes?: number
   approvedLeaveMinutes?: number
   overtimeMinutes?: number
   uncoveredMinutes?: number
@@ -715,6 +773,8 @@ export type MonthlyWorkSummaryUncheckedCreateWithoutEmployeeInput = {
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
+  holidayOvertimeMinutes?: number
+  nightWorkMinutes?: number
   approvedLeaveMinutes?: number
   overtimeMinutes?: number
   uncoveredMinutes?: number
@@ -761,6 +821,8 @@ export type MonthlyWorkSummaryScalarWhereInput = {
   requiredMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   workedMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   holidayWorkMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
+  holidayOvertimeMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
+  nightWorkMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   approvedLeaveMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   overtimeMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   uncoveredMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
@@ -776,6 +838,8 @@ export type MonthlyWorkSummaryCreateWithoutPeriodInput = {
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
+  holidayOvertimeMinutes?: number
+  nightWorkMinutes?: number
   approvedLeaveMinutes?: number
   overtimeMinutes?: number
   uncoveredMinutes?: number
@@ -793,6 +857,8 @@ export type MonthlyWorkSummaryUncheckedCreateWithoutPeriodInput = {
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
+  holidayOvertimeMinutes?: number
+  nightWorkMinutes?: number
   approvedLeaveMinutes?: number
   overtimeMinutes?: number
   uncoveredMinutes?: number
@@ -835,6 +901,8 @@ export type MonthlyWorkSummaryCreateManyEmployeeInput = {
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
+  holidayOvertimeMinutes?: number
+  nightWorkMinutes?: number
   approvedLeaveMinutes?: number
   overtimeMinutes?: number
   uncoveredMinutes?: number
@@ -850,6 +918,8 @@ export type MonthlyWorkSummaryUpdateWithoutEmployeeInput = {
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  holidayOvertimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  nightWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   uncoveredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -867,6 +937,8 @@ export type MonthlyWorkSummaryUncheckedUpdateWithoutEmployeeInput = {
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  holidayOvertimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  nightWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   uncoveredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -883,6 +955,8 @@ export type MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeInput = {
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  holidayOvertimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  nightWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   uncoveredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -899,6 +973,8 @@ export type MonthlyWorkSummaryCreateManyPeriodInput = {
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
+  holidayOvertimeMinutes?: number
+  nightWorkMinutes?: number
   approvedLeaveMinutes?: number
   overtimeMinutes?: number
   uncoveredMinutes?: number
@@ -914,6 +990,8 @@ export type MonthlyWorkSummaryUpdateWithoutPeriodInput = {
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  holidayOvertimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  nightWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   uncoveredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -931,6 +1009,8 @@ export type MonthlyWorkSummaryUncheckedUpdateWithoutPeriodInput = {
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  holidayOvertimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  nightWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   uncoveredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -947,6 +1027,8 @@ export type MonthlyWorkSummaryUncheckedUpdateManyWithoutPeriodInput = {
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  holidayOvertimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  nightWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   uncoveredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -966,6 +1048,8 @@ export type MonthlyWorkSummarySelect<ExtArgs extends runtime.Types.Extensions.In
   requiredMinutes?: boolean
   workedMinutes?: boolean
   holidayWorkMinutes?: boolean
+  holidayOvertimeMinutes?: boolean
+  nightWorkMinutes?: boolean
   approvedLeaveMinutes?: boolean
   overtimeMinutes?: boolean
   uncoveredMinutes?: boolean
@@ -985,6 +1069,8 @@ export type MonthlyWorkSummarySelectCreateManyAndReturn<ExtArgs extends runtime.
   requiredMinutes?: boolean
   workedMinutes?: boolean
   holidayWorkMinutes?: boolean
+  holidayOvertimeMinutes?: boolean
+  nightWorkMinutes?: boolean
   approvedLeaveMinutes?: boolean
   overtimeMinutes?: boolean
   uncoveredMinutes?: boolean
@@ -1004,6 +1090,8 @@ export type MonthlyWorkSummarySelectUpdateManyAndReturn<ExtArgs extends runtime.
   requiredMinutes?: boolean
   workedMinutes?: boolean
   holidayWorkMinutes?: boolean
+  holidayOvertimeMinutes?: boolean
+  nightWorkMinutes?: boolean
   approvedLeaveMinutes?: boolean
   overtimeMinutes?: boolean
   uncoveredMinutes?: boolean
@@ -1023,6 +1111,8 @@ export type MonthlyWorkSummarySelectScalar = {
   requiredMinutes?: boolean
   workedMinutes?: boolean
   holidayWorkMinutes?: boolean
+  holidayOvertimeMinutes?: boolean
+  nightWorkMinutes?: boolean
   approvedLeaveMinutes?: boolean
   overtimeMinutes?: boolean
   uncoveredMinutes?: boolean
@@ -1033,7 +1123,7 @@ export type MonthlyWorkSummarySelectScalar = {
   updatedAt?: boolean
 }
 
-export type MonthlyWorkSummaryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "periodId" | "employeeUserId" | "requiredMinutes" | "workedMinutes" | "holidayWorkMinutes" | "approvedLeaveMinutes" | "overtimeMinutes" | "uncoveredMinutes" | "unresolvedCount" | "calculationVersion" | "calculatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["monthlyWorkSummary"]>
+export type MonthlyWorkSummaryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "periodId" | "employeeUserId" | "requiredMinutes" | "workedMinutes" | "holidayWorkMinutes" | "holidayOvertimeMinutes" | "nightWorkMinutes" | "approvedLeaveMinutes" | "overtimeMinutes" | "uncoveredMinutes" | "unresolvedCount" | "calculationVersion" | "calculatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["monthlyWorkSummary"]>
 export type MonthlyWorkSummaryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   period?: boolean | Prisma.AttendanceMonthlyPeriodDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1060,6 +1150,8 @@ export type $MonthlyWorkSummaryPayload<ExtArgs extends runtime.Types.Extensions.
     requiredMinutes: number
     workedMinutes: number
     holidayWorkMinutes: number
+    holidayOvertimeMinutes: number
+    nightWorkMinutes: number
     approvedLeaveMinutes: number
     overtimeMinutes: number
     uncoveredMinutes: number
@@ -1499,6 +1591,8 @@ export interface MonthlyWorkSummaryFieldRefs {
   readonly requiredMinutes: Prisma.FieldRef<"MonthlyWorkSummary", 'Int'>
   readonly workedMinutes: Prisma.FieldRef<"MonthlyWorkSummary", 'Int'>
   readonly holidayWorkMinutes: Prisma.FieldRef<"MonthlyWorkSummary", 'Int'>
+  readonly holidayOvertimeMinutes: Prisma.FieldRef<"MonthlyWorkSummary", 'Int'>
+  readonly nightWorkMinutes: Prisma.FieldRef<"MonthlyWorkSummary", 'Int'>
   readonly approvedLeaveMinutes: Prisma.FieldRef<"MonthlyWorkSummary", 'Int'>
   readonly overtimeMinutes: Prisma.FieldRef<"MonthlyWorkSummary", 'Int'>
   readonly uncoveredMinutes: Prisma.FieldRef<"MonthlyWorkSummary", 'Int'>

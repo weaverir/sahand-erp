@@ -1,4 +1,3 @@
-
 import { NextRequest } from "next/server";
 
 import {
@@ -9,6 +8,7 @@ import {
 import { prisma } from "@/libs/prisma";
 import { findEmployeeShiftConflicts } from "@/modules/shifts/employee-shift-overlap";
 import { lockShiftAssignments } from "@/modules/shifts/assignment-conflict-db";
+import { assertAttendanceIntervalWritable } from "@/modules/attendance/monthly-period-write-guard";
 import { findRecurringVsWeeklyConflict } from "@/modules/shifts/recurring-vs-weekly";
 import type { RecurringAssignment } from "@/modules/shifts/recurring-shift-conflict";
 
@@ -359,6 +359,12 @@ export async function POST(
             id: segment.id,
           }));
 
+          // Protect every proposed interval before approval publishes it.
+          // The same transaction holds these period row locks until commit.
+          for (const segment of proposed) {
+            await assertAttendanceIntervalWritable(tx, segment.startsAt, segment.endsAt);
+          }
+
           const internalConflicts = findEmployeeShiftConflicts(proposed, []);
           if (internalConflicts.length > 0) {
             throw new ReviewError(
@@ -453,9 +459,22 @@ export async function POST(
                   id: true,
                   version: true,
                   status: true,
+                  segments: {
+                    select: { startsAt: true, endsAt: true },
+                  },
                 },
               })
             : [];
+
+        // Superseding an approved version changes the effective schedule too.
+        // Protect its previous segments before any status mutation.
+        if (reviewAction === "APPROVE") {
+          for (const previous of previousApproved) {
+            for (const segment of previous.segments) {
+              await assertAttendanceIntervalWritable(tx, segment.startsAt, segment.endsAt);
+            }
+          }
+        }
 
         if (reviewAction === "APPROVE") {
           for (const previous of previousApproved) {

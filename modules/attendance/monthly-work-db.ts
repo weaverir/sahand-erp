@@ -144,20 +144,29 @@ export async function previewMonthlyWorkFromDatabase(
     for (const seg of schedule.segments) {
       const key = isoDate(seg.workDate);
       const day = byDate.get(key);
-      if (!day) continue;
-      scheduleDays.add(key);
+      if (day) scheduleDays.add(key);
       if (seg.endsAt <= seg.startsAt || seg.requiredMinutes < 0) {
-        day.unresolvedReasons!.push("Invalid approved schedule segment");
+        if (day) day.unresolvedReasons!.push("Invalid approved schedule segment");
         continue;
       }
-      const previousVersion = scheduleVersion.get(key);
-      if (previousVersion !== undefined && previousVersion !== schedule.version) {
-        day.unresolvedReasons!.push("Multiple approved schedule versions");
+      if (day) {
+        const previousVersion = scheduleVersion.get(key);
+        if (previousVersion !== undefined && previousVersion !== schedule.version) {
+          day.unresolvedReasons!.push("Multiple approved schedule versions");
+        }
+        scheduleVersion.set(key, schedule.version);
+        day.required.push({ startAt: seg.startsAt.toISOString(), endAt: seg.endsAt.toISOString() });
       }
-      scheduleVersion.set(key, schedule.version);
-      day.required.push({ startAt: seg.startsAt.toISOString(), endAt: seg.endsAt.toISOString() });
+      for (const [calendarDate, pieces] of splitPresenceByTehranDate([{
+        startAt: seg.startsAt.toISOString(), endAt: seg.endsAt.toISOString(),
+      }])) {
+        const target = byDate.get(calendarDate);
+        if (target) (target.holidayScheduled ??= []).push(...pieces);
+      }
       const duration = (seg.endsAt.getTime() - seg.startsAt.getTime()) / 60000;
-      if (duration !== seg.requiredMinutes) day.unresolvedReasons!.push("Segment duration differs from required minutes");
+      if (duration !== seg.requiredMinutes && day) {
+        day.unresolvedReasons!.push("Segment duration differs from required minutes");
+      }
     }
   }
 
@@ -180,27 +189,37 @@ export async function previewMonthlyWorkFromDatabase(
       isHoliday: holiday?.isHoliday ?? false,
       isWorkingDayOverride: holiday?.isWorkingDayOverride ?? null,
     });
-    if (fallback) day.required.push(fallback);
+    if (fallback) {
+      day.required.push(fallback);
+      for (const [calendarDate, pieces] of splitPresenceByTehranDate([fallback])) {
+        const target = byDate.get(calendarDate);
+        if (target) (target.holidayScheduled ??= []).push(...pieces);
+      }
+    }
   }
 
-  // Each attendance record is paired independently; an overnight checkout
-  // remains in the record belonging to the original work date.
+  // Parse buffered records as well: a shift beginning on the previous
+  // month's last day can contribute holiday presence inside this month.
+  // Keep origin-date worked-minute attribution unchanged.
   for (const record of records) {
     const key = isoDate(record.workDate);
     const day = byDate.get(key);
-    if (!day) continue;
-    const statusIssue = attendanceStatusIssue(record.status);
-    if (statusIssue) day.unresolvedReasons!.push(statusIssue);
-    if (record.adjustments.some((a) => a.status === "PENDING")) day.unresolvedReasons!.push("Pending attendance correction");
     const parsed = intervalsFromPunches(record.events);
-    day.attendance.push(...parsed.intervals);
-    // Preserve the existing worked/required calculation, but classify holiday
-    // presence by the actual Tehran calendar date, including overnight punches.
-    for (const [calendarDate, pieces] of splitPresenceByTehranDate(parsed.intervals)) {
+    const calendarPieces = splitPresenceByTehranDate(parsed.intervals);
+    const firstInPeriod = [...calendarPieces.keys()].find((date) => byDate.has(date));
+    const issueDay = day ?? (firstInPeriod ? byDate.get(firstInPeriod) : undefined);
+    if (!issueDay) continue;
+    const statusIssue = attendanceStatusIssue(record.status);
+    if (statusIssue) issueDay.unresolvedReasons!.push(statusIssue);
+    if (record.adjustments.some((a) => a.status === "PENDING")) {
+      issueDay.unresolvedReasons!.push("Pending attendance correction");
+    }
+    if (day) day.attendance.push(...parsed.intervals);
+    for (const [calendarDate, pieces] of calendarPieces) {
       const target = byDate.get(calendarDate);
       if (target) (target.holidayAttendance ??= []).push(...pieces);
     }
-    day.unresolvedReasons!.push(...parsed.issues);
+    issueDay.unresolvedReasons!.push(...parsed.issues);
   }
 
   // Leave may span several work dates. Clip it to each day's approved
@@ -217,7 +236,10 @@ export async function previewMonthlyWorkFromDatabase(
 
   // Explicit empty arrays prevent fallback to origin-day attendance on days
   // with no calendar-day presence, avoiding double counting overnight work.
-  for (const day of byDate.values()) day.holidayAttendance ??= [];
+  for (const day of byDate.values()) {
+    day.holidayAttendance ??= [];
+    day.holidayScheduled ??= [];
+  }
   const totals = aggregateMonthlyWork([...byDate.values()]);
   return { periodId, employeeUserId, totals };
 }

@@ -1,4 +1,6 @@
-import {classifySpecialWork, type DayKind} from "./holiday-work-policy";
+import {type DayKind} from "./holiday-work-policy";
+import { calculateNightWorkMinutes } from "./night-work-policy";
+import { calculateHolidayOvertime } from "./holiday-overtime-policy";
 import { calculateDailyWork, type DailyWorkInput } from "./monthly-work-policy";
 
 export interface MonthlyWorkDay {
@@ -8,6 +10,8 @@ export interface MonthlyWorkDay {
   attendance: DailyWorkInput["attendance"];
   /** Actual presence split by Tehran calendar day; used only for holiday-work classification. */
   holidayAttendance?: DailyWorkInput["attendance"];
+  /** Scheduled intervals split by Tehran calendar day for holiday classification. */
+  holidayScheduled?: DailyWorkInput["required"];
   approvedLeave: DailyWorkInput["approvedLeave"];
   /** A missing/unapproved schedule, open punch, or pending correction blocks finalization. */
   unresolvedReasons?: string[];
@@ -16,6 +20,8 @@ export interface MonthlyWorkDay {
 export interface MonthlyWorkTotals {
   requiredMinutes: number;
   holidayWorkMinutes: number;
+  holidayOvertimeMinutes: number;
+  nightWorkMinutes: number;
   workedMinutes: number;
   approvedLeaveMinutes: number;
   uncoveredMinutes: number;
@@ -35,6 +41,8 @@ export function aggregateMonthlyWork(days: MonthlyWorkDay[]): MonthlyWorkTotals 
   const totals: MonthlyWorkTotals = {
     requiredMinutes: 0,
     holidayWorkMinutes: 0,
+    holidayOvertimeMinutes: 0,
+    nightWorkMinutes: 0,
     workedMinutes: 0,
     approvedLeaveMinutes: 0,
     uncoveredMinutes: 0,
@@ -57,8 +65,15 @@ export function aggregateMonthlyWork(days: MonthlyWorkDay[]): MonthlyWorkTotals 
       attendance: day.attendance,
       approvedLeave: day.approvedLeave,
     });
-    const special = classifySpecialWork(day.dayKind ?? "REGULAR", day.holidayAttendance ?? day.attendance);
-    totals.holidayWorkMinutes += special.holidayWorkMinutes;
+    if ((day.dayKind ?? "REGULAR") !== "REGULAR") {
+      const special = calculateHolidayOvertime({
+        attendance: day.holidayAttendance ?? day.attendance,
+        scheduled: day.holidayScheduled ?? day.required,
+      });
+      totals.holidayWorkMinutes += special.holidayWorkMinutes;
+      totals.holidayOvertimeMinutes += special.holidayOvertimeMinutes;
+    }
+    totals.nightWorkMinutes += calculateNightWorkMinutes(day.holidayAttendance ?? day.attendance);
     totals.requiredMinutes += result.requiredMinutes;
     totals.workedMinutes += result.workedMinutes;
     totals.approvedLeaveMinutes += result.leaveCoveredMinutes;
@@ -71,7 +86,7 @@ export function aggregateMonthlyWork(days: MonthlyWorkDay[]): MonthlyWorkTotals 
   }
   totals.unresolvedCount = totals.issues.length;
   for (const n of [totals.requiredMinutes, totals.workedMinutes,
-    totals.approvedLeaveMinutes, totals.uncoveredMinutes, totals.holidayWorkMinutes]) {
+    totals.approvedLeaveMinutes, totals.uncoveredMinutes, totals.holidayWorkMinutes, totals.holidayOvertimeMinutes, totals.nightWorkMinutes]) {
     if (!Number.isSafeInteger(n) || n < 0) {
       throw new Error("Monthly minutes must be non-negative safe integers");
     }

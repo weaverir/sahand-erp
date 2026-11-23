@@ -7631,6 +7631,8 @@ export const MonthlyWorkSummaryScalarFieldEnum = {
   requiredMinutes: 'requiredMinutes',
   workedMinutes: 'workedMinutes',
   holidayWorkMinutes: 'holidayWorkMinutes',
+  holidayOvertimeMinutes: 'holidayOvertimeMinutes',
+  nightWorkMinutes: 'nightWorkMinutes',
   approvedLeaveMinutes: 'approvedLeaveMinutes',
   overtimeMinutes: 'overtimeMinutes',
   uncoveredMinutes: 'uncoveredMinutes',

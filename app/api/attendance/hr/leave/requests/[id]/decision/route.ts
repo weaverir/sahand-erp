@@ -3,6 +3,8 @@ import { Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/libs/prisma';
 import { authenticateRequest, assertSameOriginRequest } from '@/modules/auth/auth.middleware';
 import { nextUndecidedStep, canReviewLeaveStep } from '@/modules/attendance/leave-request-policy';
+import { assertAttendanceIntervalWritable } from '@/modules/attendance/monthly-period-write-guard';
+import { ClosedMonthlyPeriodError } from '@/modules/attendance/monthly-period-lock-policy';
 const send=(body:object,status=200)=>NextResponse.json(body,{status,headers:{'Cache-Control':'no-store'}});
 export async function POST(request:NextRequest,context:{params:Promise<{id:string}>}) {
   let actorId:string;
@@ -35,6 +37,9 @@ export async function POST(request:NextRequest,context:{params:Promise<{id:strin
         employeeOrganizationUnitId:leave.employeeAssignment.organizationUnitId,
       });
       if(!allowed)throw Error('NO_PERMISSION');
+      // Lock every monthly period overlapping this leave before changing approval or ledger.
+      const guardedEnd = leave.endAt > leave.startAt ? leave.endAt : new Date(leave.startAt.getTime() + 1);
+      await assertAttendanceIntervalWritable(tx, leave.startAt, guardedEnd);
       await tx.leaveApprovalStep.update({where:{id:step.id},data:{decision,reviewerUserId:actorId,decidedAt:new Date(),note:note||null}});
       const final=decision==='REJECTED' || leave.approvalSteps.every(s=>s.id===step.id||s.decision==='APPROVED');
       const status=decision==='REJECTED'?'REJECTED':final?'APPROVED':'PARTIALLY_APPROVED';
@@ -48,6 +53,7 @@ export async function POST(request:NextRequest,context:{params:Promise<{id:strin
     },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});
     return send({request:result});
   }catch(e){
+    if(e instanceof ClosedMonthlyPeriodError)return send({error:e.message},409);
     if(e instanceof Error){if(e.message==='NOT_FOUND')return send({error:'درخواست یافت نشد.'},404);if(e.message==='NO_PERMISSION'||e.message==='SELF_APPROVAL')return send({error:'مجوز تأیید این مرحله را ندارید.'},403);if(e.message==='ALREADY_DECIDED')return send({error:'درخواست قبلاً تعیین تکلیف شده است.'},409);}
     if(e instanceof Prisma.PrismaClientKnownRequestError&&(e.code==='P2002'||e.code==='P2034'))return send({error:'درخواست همزمان یا تکراری است.'},409);
     console.error('leave decision',e);return send({error:'ثبت تصمیم ناموفق بود.'},500);

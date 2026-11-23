@@ -13,6 +13,9 @@ export interface MonthlyCalculatedTotals {
   workedMinutes: number;
   approvedLeaveMinutes: number;
   overtimeMinutes: number;
+  holidayWorkMinutes?: number;
+  holidayOvertimeMinutes?: number;
+  nightWorkMinutes?: number;
   uncoveredMinutes: number;
   unresolvedCount: number;
   issues?: unknown;
@@ -23,6 +26,12 @@ export function assertMonthlyTotalsValid(totals: MonthlyCalculatedTotals): void 
     "requiredMinutes", "workedMinutes", "approvedLeaveMinutes",
     "overtimeMinutes", "uncoveredMinutes", "unresolvedCount",
   ] as const;
+  for (const key of ["holidayWorkMinutes", "holidayOvertimeMinutes", "nightWorkMinutes"] as const) {
+    const value = totals[key];
+    if (value !== undefined && (!Number.isSafeInteger(value) || value < 0)) {
+      throw new Error(`Invalid monthly total: ${key}`);
+    }
+  }
   for (const key of numericFields) {
     const value = totals[key];
     if (!Number.isSafeInteger(value) || value < 0) {
