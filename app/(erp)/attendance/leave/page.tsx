@@ -4,6 +4,7 @@
 import {
   useCallback,
   useEffect,
+  useRef,
   useState,
   type FormEvent,
 } from "react";
@@ -326,39 +327,43 @@ export default function MyLeavePage() {
   const [endTime, setEndTime] = useState("15:00");
   const [reason, setReason] = useState("");
 
-  const refresh = useCallback(async () => {
-    setLoading(true);
+  const activeRead = useRef<AbortController | null>(null);
 
-    try {
-      const response = await fetch(
-        "/api/attendance/me/leave",
-        {
-          cache: "no-store",
-        }
-      );
+  const fetchLeave = useCallback(() => {
+    activeRead.current?.abort();
+    const controller = new AbortController();
+    activeRead.current = controller;
+    const { signal } = controller;
 
+    return fetch("/api/attendance/me/leave", {
+      cache: "no-store",
+      signal,
+    }).then(async (response) => {
       const body = await response.json();
-
       if (!response.ok) {
-        throw new Error(
-          body.error || "خطا در دریافت اطلاعات مرخصی"
-        );
+        throw new Error(body.error || "خطا در دریافت اطلاعات مرخصی");
       }
-
+      if (signal.aborted) return;
       setData(body);
       setError("");
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "خطا در دریافت اطلاعات"
-      );
-    } finally {
-      setLoading(false);
-    }
+    }).catch((err: unknown) => {
+      if (!signal.aborted) {
+        setError(err instanceof Error ? err.message : "خطا در دریافت اطلاعات");
+      }
+    }).finally(() => {
+      if (!signal.aborted) setLoading(false);
+    });
   }, []);
 
+  const refresh = useCallback(() => {
+    setLoading(true);
+    return fetchLeave();
+  }, [fetchLeave]);
+
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    void fetchLeave();
+    return () => activeRead.current?.abort();
+  }, [fetchLeave]);
 
   const availableTypes = Array.from(
     new Set([

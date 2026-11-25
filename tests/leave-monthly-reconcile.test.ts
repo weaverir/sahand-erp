@@ -26,7 +26,7 @@ function harness(hireDate: Date, terminationDate: Date | null, initialMinutes = 
       },
     },
   };
-  const prisma = { $transaction: async (callback: (client: any) => Promise<unknown>) => callback(tx) } as unknown as PrismaClient;
+  const prisma = { $transaction: async (callback: (client: typeof tx) => Promise<unknown>) => callback(tx) } as unknown as PrismaClient;
   return { prisma, rows, getCreates: () => creates, setTermination: (value: Date | null) => { tx.employeeProfile.findUnique = async () => ({ hireDate, terminationDate: value }); } };
 }
 const input = { employeeUserId, leaveTypeKey, jalaliYear: year, jalaliMonth: month, createdByUserId: "hr-manager", reason: "employment date correction" };

@@ -17,8 +17,8 @@
 
 import * as runtime from "@prisma/client/runtime/index-browser"
 
-export type * from '../models'
-export type * from './prismaNamespace'
+export type * from '../models.ts'
+export type * from './prismaNamespace.ts'
 
 export const Decimal = runtime.Decimal
 
@@ -127,7 +127,21 @@ export const ModelName = {
   LeaveRequest: 'LeaveRequest',
   LeaveApprovalStep: 'LeaveApprovalStep',
   LeaveLedgerEntry: 'LeaveLedgerEntry',
-  LeaveOpeningBalance: 'LeaveOpeningBalance'
+  LeaveOpeningBalance: 'LeaveOpeningBalance',
+  StockMeasurement: 'StockMeasurement',
+  MaterialIssueKit: 'MaterialIssueKit',
+  MaterialIssueKitLine: 'MaterialIssueKitLine',
+  ProductionMachine: 'ProductionMachine',
+  ProductionOperationStandard: 'ProductionOperationStandard',
+  ProductionShiftSession: 'ProductionShiftSession',
+  ProductionMachineAssignment: 'ProductionMachineAssignment',
+  ProductionMachineDowntime: 'ProductionMachineDowntime',
+  ProductionStationHandoff: 'ProductionStationHandoff',
+  ProductionMaterialReport: 'ProductionMaterialReport',
+  ProductionMaterialReportLine: 'ProductionMaterialReportLine',
+  ProductionMaterialReturn: 'ProductionMaterialReturn',
+  ProductionMaterialReturnLine: 'ProductionMaterialReturnLine',
+  ProductionScrapCase: 'ProductionScrapCase'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -353,6 +367,9 @@ export const RoutingVersionScalarFieldEnum = {
   versionNumber: 'versionNumber',
   status: 'status',
   notes: 'notes',
+  createdByUserId: 'createdByUserId',
+  approvedByUserId: 'approvedByUserId',
+  approvedAt: 'approvedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -367,10 +384,14 @@ export const RoutingStepScalarFieldEnum = {
   operationCode: 'operationCode',
   operationName: 'operationName',
   workCenterCode: 'workCenterCode',
+  inputUnit: 'inputUnit',
+  outputUnit: 'outputUnit',
+  incomingMultiplier: 'incomingMultiplier',
   setupTimeMinutes: 'setupTimeMinutes',
   standardTimeMinutes: 'standardTimeMinutes',
   instructions: 'instructions',
-  requiresQC: 'requiresQC'
+  requiresQC: 'requiresQC',
+  operatorReview: 'operatorReview'
 } as const
 
 export type RoutingStepScalarFieldEnum = (typeof RoutingStepScalarFieldEnum)[keyof typeof RoutingStepScalarFieldEnum]
@@ -1486,6 +1507,250 @@ export const LeaveOpeningBalanceScalarFieldEnum = {
 } as const
 
 export type LeaveOpeningBalanceScalarFieldEnum = (typeof LeaveOpeningBalanceScalarFieldEnum)[keyof typeof LeaveOpeningBalanceScalarFieldEnum]
+
+
+export const StockMeasurementScalarFieldEnum = {
+  id: 'id',
+  stockBalanceId: 'stockBalanceId',
+  itemId: 'itemId',
+  batchId: 'batchId',
+  locationId: 'locationId',
+  unit: 'unit',
+  status: 'status',
+  measuredQuantity: 'measuredQuantity',
+  ledgerAtMeasurement: 'ledgerAtMeasurement',
+  balanceUpdatedAt: 'balanceUpdatedAt',
+  verifiedRemaining: 'verifiedRemaining',
+  unverifiedBookQuantity: 'unverifiedBookQuantity',
+  method: 'method',
+  instrumentCode: 'instrumentCode',
+  evidenceReference: 'evidenceReference',
+  notes: 'notes',
+  reviewNote: 'reviewNote',
+  measuredByUserId: 'measuredByUserId',
+  reviewedByUserId: 'reviewedByUserId',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockMeasurementScalarFieldEnum = (typeof StockMeasurementScalarFieldEnum)[keyof typeof StockMeasurementScalarFieldEnum]
+
+
+export const MaterialIssueKitScalarFieldEnum = {
+  id: 'id',
+  qrCode: 'qrCode',
+  workOrderId: 'workOrderId',
+  sequence: 'sequence',
+  targetFinishedPieces: 'targetFinishedPieces',
+  sourceLocationId: 'sourceLocationId',
+  receiverUserId: 'receiverUserId',
+  preparedByUserId: 'preparedByUserId',
+  issuedByUserId: 'issuedByUserId',
+  status: 'status',
+  issuedAt: 'issuedAt',
+  acceptedAt: 'acceptedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MaterialIssueKitScalarFieldEnum = (typeof MaterialIssueKitScalarFieldEnum)[keyof typeof MaterialIssueKitScalarFieldEnum]
+
+
+export const MaterialIssueKitLineScalarFieldEnum = {
+  id: 'id',
+  kitId: 'kitId',
+  itemId: 'itemId',
+  batchId: 'batchId',
+  reservationId: 'reservationId',
+  quantity: 'quantity',
+  lineNumber: 'lineNumber'
+} as const
+
+export type MaterialIssueKitLineScalarFieldEnum = (typeof MaterialIssueKitLineScalarFieldEnum)[keyof typeof MaterialIssueKitLineScalarFieldEnum]
+
+
+export const ProductionMachineScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  workCenterCode: 'workCenterCode',
+  status: 'status',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductionMachineScalarFieldEnum = (typeof ProductionMachineScalarFieldEnum)[keyof typeof ProductionMachineScalarFieldEnum]
+
+
+export const ProductionOperationStandardScalarFieldEnum = {
+  id: 'id',
+  machineId: 'machineId',
+  routingStepId: 'routingStepId',
+  version: 'version',
+  status: 'status',
+  outputUnit: 'outputUnit',
+  goodPerHour: 'goodPerHour',
+  notes: 'notes',
+  createdByUserId: 'createdByUserId',
+  approvedByUserId: 'approvedByUserId',
+  activatedAt: 'activatedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductionOperationStandardScalarFieldEnum = (typeof ProductionOperationStandardScalarFieldEnum)[keyof typeof ProductionOperationStandardScalarFieldEnum]
+
+
+export const ProductionShiftSessionScalarFieldEnum = {
+  id: 'id',
+  workOrderId: 'workOrderId',
+  workShiftId: 'workShiftId',
+  workDate: 'workDate',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  supervisorUserId: 'supervisorUserId',
+  createdByUserId: 'createdByUserId',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductionShiftSessionScalarFieldEnum = (typeof ProductionShiftSessionScalarFieldEnum)[keyof typeof ProductionShiftSessionScalarFieldEnum]
+
+
+export const ProductionMachineAssignmentScalarFieldEnum = {
+  id: 'id',
+  sessionId: 'sessionId',
+  machineId: 'machineId',
+  operatorUserId: 'operatorUserId',
+  assignedByUserId: 'assignedByUserId',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductionMachineAssignmentScalarFieldEnum = (typeof ProductionMachineAssignmentScalarFieldEnum)[keyof typeof ProductionMachineAssignmentScalarFieldEnum]
+
+
+export const ProductionMachineDowntimeScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  reason: 'reason',
+  status: 'status',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  notes: 'notes',
+  reportedByUserId: 'reportedByUserId',
+  decidedByUserId: 'decidedByUserId',
+  decidedAt: 'decidedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductionMachineDowntimeScalarFieldEnum = (typeof ProductionMachineDowntimeScalarFieldEnum)[keyof typeof ProductionMachineDowntimeScalarFieldEnum]
+
+
+export const ProductionStationHandoffScalarFieldEnum = {
+  id: 'id',
+  qrCode: 'qrCode',
+  kitId: 'kitId',
+  routingStepId: 'routingStepId',
+  assignmentId: 'assignmentId',
+  sequence: 'sequence',
+  status: 'status',
+  inputUnit: 'inputUnit',
+  inputQuantity: 'inputQuantity',
+  outputUnit: 'outputUnit',
+  goodQuantity: 'goodQuantity',
+  rejectedQuantity: 'rejectedQuantity',
+  notes: 'notes',
+  offeredByUserId: 'offeredByUserId',
+  acceptedByUserId: 'acceptedByUserId',
+  submittedByUserId: 'submittedByUserId',
+  verifiedByUserId: 'verifiedByUserId',
+  acceptedAt: 'acceptedAt',
+  submittedAt: 'submittedAt',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductionStationHandoffScalarFieldEnum = (typeof ProductionStationHandoffScalarFieldEnum)[keyof typeof ProductionStationHandoffScalarFieldEnum]
+
+
+export const ProductionMaterialReportScalarFieldEnum = {
+  id: 'id',
+  handoffId: 'handoffId',
+  revision: 'revision',
+  status: 'status',
+  notes: 'notes',
+  reviewNotes: 'reviewNotes',
+  reportedByUserId: 'reportedByUserId',
+  reviewedByUserId: 'reviewedByUserId',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductionMaterialReportScalarFieldEnum = (typeof ProductionMaterialReportScalarFieldEnum)[keyof typeof ProductionMaterialReportScalarFieldEnum]
+
+
+export const ProductionMaterialReportLineScalarFieldEnum = {
+  id: 'id',
+  reportId: 'reportId',
+  kitLineId: 'kitLineId',
+  consumedQuantity: 'consumedQuantity',
+  scrapQuantity: 'scrapQuantity',
+  observedRemaining: 'observedRemaining'
+} as const
+
+export type ProductionMaterialReportLineScalarFieldEnum = (typeof ProductionMaterialReportLineScalarFieldEnum)[keyof typeof ProductionMaterialReportLineScalarFieldEnum]
+
+
+export const ProductionMaterialReturnScalarFieldEnum = {
+  id: 'id',
+  qrCode: 'qrCode',
+  kitId: 'kitId',
+  revision: 'revision',
+  status: 'status',
+  destinationLocationId: 'destinationLocationId',
+  requestedByUserId: 'requestedByUserId',
+  receivedByUserId: 'receivedByUserId',
+  requestedAt: 'requestedAt',
+  receivedAt: 'receivedAt',
+  reviewNote: 'reviewNote',
+  requestNote: 'requestNote'
+} as const
+
+export type ProductionMaterialReturnScalarFieldEnum = (typeof ProductionMaterialReturnScalarFieldEnum)[keyof typeof ProductionMaterialReturnScalarFieldEnum]
+
+
+export const ProductionMaterialReturnLineScalarFieldEnum = {
+  id: 'id',
+  returnId: 'returnId',
+  kitLineId: 'kitLineId',
+  sourceBatchId: 'sourceBatchId',
+  receivedBatchId: 'receivedBatchId',
+  quantity: 'quantity'
+} as const
+
+export type ProductionMaterialReturnLineScalarFieldEnum = (typeof ProductionMaterialReturnLineScalarFieldEnum)[keyof typeof ProductionMaterialReturnLineScalarFieldEnum]
+
+
+export const ProductionScrapCaseScalarFieldEnum = {
+  id: 'id',
+  handoffId: 'handoffId',
+  sourceType: 'sourceType',
+  sourceId: 'sourceId',
+  revision: 'revision',
+  quantity: 'quantity',
+  unit: 'unit',
+  cause: 'cause',
+  status: 'status',
+  note: 'note',
+  reviewNote: 'reviewNote',
+  reportedByUserId: 'reportedByUserId',
+  reviewedByUserId: 'reviewedByUserId',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ProductionScrapCaseScalarFieldEnum = (typeof ProductionScrapCaseScalarFieldEnum)[keyof typeof ProductionScrapCaseScalarFieldEnum]
 
 
 export const SortOrder = {

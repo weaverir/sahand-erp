@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 type Challenge = { challengeId: string; nonce: string; expiresAt: string };
 type Position = { latitude: number; longitude: number; accuracyMeters: number; timestamp: number };
@@ -12,7 +12,25 @@ async function post<T>(path: string, body: object): Promise<T> {
   return (data.data ?? data) as T;
 }
 
+// GPS availability is browser state, not a value derived from a React effect.
+function subscribeToGpsSupport() {
+  return () => {};
+}
+
+function getGpsSupport(): boolean | null {
+  return typeof navigator !== "undefined" && Boolean(navigator.geolocation);
+}
+
+function getServerGpsSupport(): boolean | null {
+  return null;
+}
+
 export default function LocalMobileAttendance() {
+  const gpsSupported = useSyncExternalStore(
+    subscribeToGpsSupport,
+    getGpsSupport,
+    getServerGpsSupport
+  );
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
   const location = useRef<Position | null>(null);
@@ -20,7 +38,7 @@ export default function LocalMobileAttendance() {
   const [status, setStatus] = useState("آماده شروع");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    if (!navigator.geolocation) { setGps("GPS پشتیبانی نمی‌شود"); return; }
+    if (!navigator.geolocation) return;
     const id = navigator.geolocation.watchPosition(p => {
       location.current = { latitude: p.coords.latitude, longitude: p.coords.longitude,
         accuracyMeters: p.coords.accuracy, timestamp: p.timestamp };
@@ -68,7 +86,7 @@ export default function LocalMobileAttendance() {
   }
   return <main dir="rtl" style={{ maxWidth: 480, margin: "auto", padding: 24 }}>
     <h1>سهند | حضور و غیاب داخلی</h1>
-    <p role="status">{status}</p><p>{gps}</p>
+    <p role="status">{status}</p><p>{gpsSupported === false ? "GPS پشتیبانی نمی‌شود" : gps}</p>
     <video ref={video} playsInline muted style={{ width: "100%", borderRadius: 12, background: "#222" }} />
     <div style={{ display: "flex", gap: 12 }}>
       <button disabled={busy} onClick={() => void capture("CHECK_IN")}>ثبت ورود</button>

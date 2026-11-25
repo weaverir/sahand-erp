@@ -56,21 +56,36 @@ export default function PersonnelDashboardPage() {
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const loadDashboard = useCallback(async () => {
+  const [reload, setReload] = useState(0);
+  const fetchDashboard = useCallback((signal: AbortSignal) => {
+    return fetch("/api/hr/personnel?status=ALL&page=1&limit=8", { credentials: "same-origin", cache: "no-store", signal })
+      .then(async (response) => {
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(body.message || body.error || "دریافت اطلاعات داشبورد ناموفق بود.");
+        if (signal.aborted) return;
+        const result = body.data ?? body;
+        setEmployees(Array.isArray(result.employees) ? result.employees : []);
+        setStatistics({ active: result.statistics?.active ?? 0, onLeave: result.statistics?.onLeave ?? 0, suspended: result.statistics?.suspended ?? 0, terminated: result.statistics?.terminated ?? 0, current: result.statistics?.current ?? 0, total: result.statistics?.total ?? 0 });
+      })
+      .catch((err: unknown) => {
+        if (!signal.aborted) {
+          setError(err instanceof Error ? err.message : "خطا در دریافت داشبورد پرونده پرسنلی.");
+        }
+      })
+      .finally(() => {
+        if (!signal.aborted) setLoading(false);
+      });
+  }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchDashboard(controller.signal);
+    return () => controller.abort();
+  }, [fetchDashboard, reload]);
+  function loadDashboard() {
     setLoading(true);
     setError("");
-    try {
-      const response = await fetch("/api/hr/personnel?status=ALL&page=1&limit=8", { credentials: "same-origin", cache: "no-store" });
-      const body = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(body.message || body.error || "دریافت اطلاعات داشبورد ناموفق بود.");
-      const result = body.data ?? body;
-      setEmployees(Array.isArray(result.employees) ? result.employees : []);
-      setStatistics({ active: result.statistics?.active ?? 0, onLeave: result.statistics?.onLeave ?? 0, suspended: result.statistics?.suspended ?? 0, terminated: result.statistics?.terminated ?? 0, current: result.statistics?.current ?? 0, total: result.statistics?.total ?? 0 });
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "خطا در دریافت داشبورد پرونده پرسنلی.");
-    } finally { setLoading(false); }
-  }, []);
-  useEffect(() => { void loadDashboard(); }, [loadDashboard]);
+    setReload(value => value + 1);
+  }
   function handleSearch() {
     const value = query.trim();
     router.push(value ? `/hr/personnel/current?q=${encodeURIComponent(value)}` : "/hr/personnel/current");

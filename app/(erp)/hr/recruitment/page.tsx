@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AlertCircle, BriefcaseBusiness, CheckCircle2, ChevronLeft, ClipboardCheck, FileText, FolderOpen, GraduationCap, HeartPulse, History, IdCard, Loader2, Phone, RefreshCw, Search, ShieldCheck, Sparkles, UserRound, Users, XCircle } from "lucide-react";
 type Stage = "INITIAL" | "DOCUMENTS";
@@ -204,11 +204,14 @@ export default function RecruitmentReviewPage() {
   const [approvals, setApprovals] =
     useState<Approval[]>([]);
   const [comment, setComment] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [detailLoading, setDetailLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [revision, setRevision] = useState(0);
+  const detailRequest = useRef<AbortController | null>(null);
+  const queueRequest = useRef<AbortController | null>(null);
   const apiError = async (response: Response) => {
     const body = await response.json().catch(() => ({}));
     return (
@@ -217,21 +220,32 @@ export default function RecruitmentReviewPage() {
       "عملیات انجام نشد."
     );
   };
-  const loadApplications = useCallback(async () => {
+  function resetQueue() {
+    queueRequest.current?.abort();
+    detailRequest.current?.abort();
     setLoading(true);
     setError("");
     setSelectedId(null);
     setDetail(null);
     setApprovals([]);
+    setDetailLoading(false);
+  }
+  function loadApplications() {
+    resetQueue();
+    setRevision(value => value + 1);
+  }
+  const fetchApplications = useCallback((signal: AbortSignal) => {
     const query =
       `/api/hr/recruitment/applications` +
       `?stage=${stage}` +
       `&reviewerType=${reviewerType}`;
-    try {
-      let response = await fetch(query, {
-        credentials: "same-origin",
-        cache: "no-store",
-      });
+    let switchedRole = false;
+    return fetch(query, {
+      credentials: "same-origin",
+      cache: "no-store",
+      signal,
+    }).then(async (response) => {
+      if (signal.aborted) return;
       // اگر کاربر فقط مجوز جایگاه دیگر را دارد،**
       // همان جایگاه را به‌صورت خودکار انتخاب می‌کنیم.**
       if (response.status === 403) {
@@ -246,31 +260,38 @@ export default function RecruitmentReviewPage() {
           {
             credentials: "same-origin",
             cache: "no-store",
+            signal,
           }
         );
+        if (signal.aborted) return;
         if (alternativeResponse.ok) {
-          response = alternativeResponse;
+          // The alternate role has access. Keep the queue pending until its own request resolves.
+          switchedRole = true;
           setReviewerType(alternative);
+          return;
         }
       }
       if (!response.ok) {
         throw new Error(await apiError(response));
       }
       const body = await response.json();
-      setApplications(body.data.applications || []);
-    } catch (err) {
+      if (!signal.aborted) setApplications(body.data.applications || []);
+    }).catch((err: unknown) => {
+      if (signal.aborted) return;
       setApplications([]);
-      setError(
-        err instanceof Error
-          ? err.message
-          : "خطا در دریافت پرونده‌ها."
-      );
-    } finally {
-      setLoading(false);
-    }
+      setError(err instanceof Error ? err.message : "خطا در دریافت پرونده‌ها.");
+    }).finally(() => {
+      if (!signal.aborted && !switchedRole) setLoading(false);
+    });
   }, [stage, reviewerType]);
   const loadDetail = useCallback(
     async (id: string) => {
+      detailRequest.current?.abort();
+      const controller = new AbortController();
+      detailRequest.current = controller;
+      setSelectedId(null);
+      setDetail(null);
+      setApprovals([]);
       setDetailLoading(true);
       setError("");
       setNotice("");
@@ -281,16 +302,19 @@ export default function RecruitmentReviewPage() {
           {
             credentials: "same-origin",
             cache: "no-store",
+            signal: controller.signal,
           }
         );
         if (!response.ok) {
           throw new Error(await apiError(response));
         }
         const body = await response.json();
+        if (controller.signal.aborted) return;
         setDetail(body.data.application);
         setApprovals(body.data.approvals || []);
         setSelectedId(id);
       } catch (err) {
+        if (controller.signal.aborted) return;
         setDetail(null);
         setError(
           err instanceof Error
@@ -298,18 +322,22 @@ export default function RecruitmentReviewPage() {
             : "خطا در دریافت پرونده."
         );
       } finally {
-        setDetailLoading(false);
+        if (!controller.signal.aborted) setDetailLoading(false);
       }
     },
     [stage, reviewerType]
   );
   useEffect(() => {
-    void loadApplications();
-  }, [loadApplications]);
+    const controller = new AbortController();
+    queueRequest.current = controller;
+    void fetchApplications(controller.signal);
+    return () => controller.abort();
+  }, [fetchApplications, revision]);
+  useEffect(() => () => { detailRequest.current?.abort(); }, []);
   const submitDecision = async (
     decision: "APPROVED" | "REJECTED" | "NEEDS_CORRECTION"
   ) => {
-    if (!selectedId || saving) return;
+    if (!selectedId || saving || loading || detailLoading) return;
     if (
       decision !== "APPROVED" &&
       !comment.trim()
@@ -358,7 +386,7 @@ export default function RecruitmentReviewPage() {
       setComment("");
       setDetail(null);
       setSelectedId(null);
-      await loadApplications();
+      loadApplications();
     } catch (err) {
       setError(
         err instanceof Error
@@ -382,8 +410,8 @@ export default function RecruitmentReviewPage() {
         </div>
       </header>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className={`${surface} p-4 sm:p-5`}><p className={`mb-3 text-xs font-bold ${muted}`}>مرحله بررسی</p><div className="grid grid-cols-2 gap-2">{(["INITIAL","DOCUMENTS"] as Stage[]).map(v=><button key={v} type="button" onClick={()=>setStage(v)} className={`rounded-2xl px-3 py-3 text-sm font-bold transition ${stage===v?"bg-indigo-600 text-white shadow-lg shadow-indigo-500/20":"bg-slate-100 text-slate-600 hover:bg-indigo-500/10 [[data-theme=dark]_&]:bg-white/5 [[data-theme=dark]_&]:text-slate-300"}`}>{v==="INITIAL"?"۱. ثبت‌نام اولیه":"۲. مدارک تکمیلی"}</button>)}</div></div>
-        <div className={`${surface} p-4 sm:p-5`}><p className={`mb-3 text-xs font-bold ${muted}`}>جایگاه بررسی‌کننده</p><div className="grid grid-cols-2 gap-2">{(["HR","EXECUTIVE"] as ReviewerType[]).map(v=><button key={v} type="button" onClick={()=>setReviewerType(v)} className={`rounded-2xl px-3 py-3 text-sm font-bold transition ${reviewerType===v?"bg-indigo-600 text-white shadow-lg shadow-indigo-500/20":"bg-slate-100 text-slate-600 hover:bg-indigo-500/10 [[data-theme=dark]_&]:bg-white/5 [[data-theme=dark]_&]:text-slate-300"}`}>{v==="HR"?"منابع انسانی":"مدیرعامل / قائم‌مقام"}</button>)}</div></div>
+        <div className={`${surface} p-4 sm:p-5`}><p className={`mb-3 text-xs font-bold ${muted}`}>مرحله بررسی</p><div className="grid grid-cols-2 gap-2">{(["INITIAL","DOCUMENTS"] as Stage[]).map(v=><button key={v} type="button" onClick={()=>{if(v!==stage){resetQueue();setStage(v)}}} className={`rounded-2xl px-3 py-3 text-sm font-bold transition ${stage===v?"bg-indigo-600 text-white shadow-lg shadow-indigo-500/20":"bg-slate-100 text-slate-600 hover:bg-indigo-500/10 [[data-theme=dark]_&]:bg-white/5 [[data-theme=dark]_&]:text-slate-300"}`}>{v==="INITIAL"?"۱. ثبت‌نام اولیه":"۲. مدارک تکمیلی"}</button>)}</div></div>
+        <div className={`${surface} p-4 sm:p-5`}><p className={`mb-3 text-xs font-bold ${muted}`}>جایگاه بررسی‌کننده</p><div className="grid grid-cols-2 gap-2">{(["HR","EXECUTIVE"] as ReviewerType[]).map(v=><button key={v} type="button" onClick={()=>{if(v!==reviewerType){resetQueue();setReviewerType(v)}}} className={`rounded-2xl px-3 py-3 text-sm font-bold transition ${reviewerType===v?"bg-indigo-600 text-white shadow-lg shadow-indigo-500/20":"bg-slate-100 text-slate-600 hover:bg-indigo-500/10 [[data-theme=dark]_&]:bg-white/5 [[data-theme=dark]_&]:text-slate-300"}`}>{v==="HR"?"منابع انسانی":"مدیرعامل / قائم‌مقام"}</button>)}</div></div>
       </div>
       {error && <div role="alert" className="flex items-start gap-2 rounded-2xl border border-rose-500/20 bg-rose-500/10 p-4 text-sm text-rose-700 [[data-theme=dark]_&]:text-rose-300"><AlertCircle size={19}/>{error}</div>}
       {notice && <div role="status" className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-700 [[data-theme=dark]_&]:text-emerald-300">{notice}</div>}

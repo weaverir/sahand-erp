@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/library"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model RoutingVersion
@@ -40,6 +40,9 @@ export type RoutingVersionMinAggregateOutputType = {
   versionNumber: number | null
   status: $Enums.VersionStatus | null
   notes: string | null
+  createdByUserId: string | null
+  approvedByUserId: string | null
+  approvedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +53,9 @@ export type RoutingVersionMaxAggregateOutputType = {
   versionNumber: number | null
   status: $Enums.VersionStatus | null
   notes: string | null
+  createdByUserId: string | null
+  approvedByUserId: string | null
+  approvedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -60,6 +66,9 @@ export type RoutingVersionCountAggregateOutputType = {
   versionNumber: number
   status: number
   notes: number
+  createdByUserId: number
+  approvedByUserId: number
+  approvedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -80,6 +89,9 @@ export type RoutingVersionMinAggregateInputType = {
   versionNumber?: true
   status?: true
   notes?: true
+  createdByUserId?: true
+  approvedByUserId?: true
+  approvedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -90,6 +102,9 @@ export type RoutingVersionMaxAggregateInputType = {
   versionNumber?: true
   status?: true
   notes?: true
+  createdByUserId?: true
+  approvedByUserId?: true
+  approvedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +115,9 @@ export type RoutingVersionCountAggregateInputType = {
   versionNumber?: true
   status?: true
   notes?: true
+  createdByUserId?: true
+  approvedByUserId?: true
+  approvedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -197,6 +215,9 @@ export type RoutingVersionGroupByOutputType = {
   versionNumber: number
   status: $Enums.VersionStatus
   notes: string | null
+  createdByUserId: string | null
+  approvedByUserId: string | null
+  approvedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: RoutingVersionCountAggregateOutputType | null
@@ -230,6 +251,9 @@ export type RoutingVersionWhereInput = {
   versionNumber?: Prisma.IntFilter<"RoutingVersion"> | number
   status?: Prisma.EnumVersionStatusFilter<"RoutingVersion"> | $Enums.VersionStatus
   notes?: Prisma.StringNullableFilter<"RoutingVersion"> | string | null
+  createdByUserId?: Prisma.StringNullableFilter<"RoutingVersion"> | string | null
+  approvedByUserId?: Prisma.StringNullableFilter<"RoutingVersion"> | string | null
+  approvedAt?: Prisma.DateTimeNullableFilter<"RoutingVersion"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"RoutingVersion"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RoutingVersion"> | Date | string
   productProfile?: Prisma.XOR<Prisma.ProductProfileScalarRelationFilter, Prisma.ProductProfileWhereInput>
@@ -243,6 +267,9 @@ export type RoutingVersionOrderByWithRelationInput = {
   versionNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   productProfile?: Prisma.ProductProfileOrderByWithRelationInput
@@ -260,6 +287,9 @@ export type RoutingVersionWhereUniqueInput = Prisma.AtLeast<{
   versionNumber?: Prisma.IntFilter<"RoutingVersion"> | number
   status?: Prisma.EnumVersionStatusFilter<"RoutingVersion"> | $Enums.VersionStatus
   notes?: Prisma.StringNullableFilter<"RoutingVersion"> | string | null
+  createdByUserId?: Prisma.StringNullableFilter<"RoutingVersion"> | string | null
+  approvedByUserId?: Prisma.StringNullableFilter<"RoutingVersion"> | string | null
+  approvedAt?: Prisma.DateTimeNullableFilter<"RoutingVersion"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"RoutingVersion"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RoutingVersion"> | Date | string
   productProfile?: Prisma.XOR<Prisma.ProductProfileScalarRelationFilter, Prisma.ProductProfileWhereInput>
@@ -273,6 +303,9 @@ export type RoutingVersionOrderByWithAggregationInput = {
   versionNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  createdByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.RoutingVersionCountOrderByAggregateInput
@@ -291,6 +324,9 @@ export type RoutingVersionScalarWhereWithAggregatesInput = {
   versionNumber?: Prisma.IntWithAggregatesFilter<"RoutingVersion"> | number
   status?: Prisma.EnumVersionStatusWithAggregatesFilter<"RoutingVersion"> | $Enums.VersionStatus
   notes?: Prisma.StringNullableWithAggregatesFilter<"RoutingVersion"> | string | null
+  createdByUserId?: Prisma.StringNullableWithAggregatesFilter<"RoutingVersion"> | string | null
+  approvedByUserId?: Prisma.StringNullableWithAggregatesFilter<"RoutingVersion"> | string | null
+  approvedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"RoutingVersion"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RoutingVersion"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"RoutingVersion"> | Date | string
 }
@@ -300,6 +336,9 @@ export type RoutingVersionCreateInput = {
   versionNumber: number
   status?: $Enums.VersionStatus
   notes?: string | null
+  createdByUserId?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutRoutingVersionsInput
@@ -313,6 +352,9 @@ export type RoutingVersionUncheckedCreateInput = {
   versionNumber: number
   status?: $Enums.VersionStatus
   notes?: string | null
+  createdByUserId?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   steps?: Prisma.RoutingStepUncheckedCreateNestedManyWithoutRoutingVersionInput
@@ -324,6 +366,9 @@ export type RoutingVersionUpdateInput = {
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutRoutingVersionsNestedInput
@@ -337,6 +382,9 @@ export type RoutingVersionUncheckedUpdateInput = {
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   steps?: Prisma.RoutingStepUncheckedUpdateManyWithoutRoutingVersionNestedInput
@@ -349,6 +397,9 @@ export type RoutingVersionCreateManyInput = {
   versionNumber: number
   status?: $Enums.VersionStatus
   notes?: string | null
+  createdByUserId?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -358,6 +409,9 @@ export type RoutingVersionUpdateManyMutationInput = {
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -368,6 +422,9 @@ export type RoutingVersionUncheckedUpdateManyInput = {
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -393,6 +450,9 @@ export type RoutingVersionCountOrderByAggregateInput = {
   versionNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  createdByUserId?: Prisma.SortOrder
+  approvedByUserId?: Prisma.SortOrder
+  approvedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -407,6 +467,9 @@ export type RoutingVersionMaxOrderByAggregateInput = {
   versionNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  createdByUserId?: Prisma.SortOrder
+  approvedByUserId?: Prisma.SortOrder
+  approvedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -417,6 +480,9 @@ export type RoutingVersionMinOrderByAggregateInput = {
   versionNumber?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  createdByUserId?: Prisma.SortOrder
+  approvedByUserId?: Prisma.SortOrder
+  approvedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -505,6 +571,9 @@ export type RoutingVersionCreateWithoutProductProfileInput = {
   versionNumber: number
   status?: $Enums.VersionStatus
   notes?: string | null
+  createdByUserId?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   steps?: Prisma.RoutingStepCreateNestedManyWithoutRoutingVersionInput
@@ -516,6 +585,9 @@ export type RoutingVersionUncheckedCreateWithoutProductProfileInput = {
   versionNumber: number
   status?: $Enums.VersionStatus
   notes?: string | null
+  createdByUserId?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   steps?: Prisma.RoutingStepUncheckedCreateNestedManyWithoutRoutingVersionInput
@@ -557,6 +629,9 @@ export type RoutingVersionScalarWhereInput = {
   versionNumber?: Prisma.IntFilter<"RoutingVersion"> | number
   status?: Prisma.EnumVersionStatusFilter<"RoutingVersion"> | $Enums.VersionStatus
   notes?: Prisma.StringNullableFilter<"RoutingVersion"> | string | null
+  createdByUserId?: Prisma.StringNullableFilter<"RoutingVersion"> | string | null
+  approvedByUserId?: Prisma.StringNullableFilter<"RoutingVersion"> | string | null
+  approvedAt?: Prisma.DateTimeNullableFilter<"RoutingVersion"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"RoutingVersion"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"RoutingVersion"> | Date | string
 }
@@ -566,6 +641,9 @@ export type RoutingVersionCreateWithoutStepsInput = {
   versionNumber: number
   status?: $Enums.VersionStatus
   notes?: string | null
+  createdByUserId?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutRoutingVersionsInput
@@ -578,6 +656,9 @@ export type RoutingVersionUncheckedCreateWithoutStepsInput = {
   versionNumber: number
   status?: $Enums.VersionStatus
   notes?: string | null
+  createdByUserId?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutRoutingVersionInput
@@ -604,6 +685,9 @@ export type RoutingVersionUpdateWithoutStepsInput = {
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutRoutingVersionsNestedInput
@@ -616,6 +700,9 @@ export type RoutingVersionUncheckedUpdateWithoutStepsInput = {
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutRoutingVersionNestedInput
@@ -626,6 +713,9 @@ export type RoutingVersionCreateWithoutWorkOrdersInput = {
   versionNumber: number
   status?: $Enums.VersionStatus
   notes?: string | null
+  createdByUserId?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutRoutingVersionsInput
@@ -638,6 +728,9 @@ export type RoutingVersionUncheckedCreateWithoutWorkOrdersInput = {
   versionNumber: number
   status?: $Enums.VersionStatus
   notes?: string | null
+  createdByUserId?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   steps?: Prisma.RoutingStepUncheckedCreateNestedManyWithoutRoutingVersionInput
@@ -664,6 +757,9 @@ export type RoutingVersionUpdateWithoutWorkOrdersInput = {
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutRoutingVersionsNestedInput
@@ -676,6 +772,9 @@ export type RoutingVersionUncheckedUpdateWithoutWorkOrdersInput = {
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   steps?: Prisma.RoutingStepUncheckedUpdateManyWithoutRoutingVersionNestedInput
@@ -686,6 +785,9 @@ export type RoutingVersionCreateManyProductProfileInput = {
   versionNumber: number
   status?: $Enums.VersionStatus
   notes?: string | null
+  createdByUserId?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -695,6 +797,9 @@ export type RoutingVersionUpdateWithoutProductProfileInput = {
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   steps?: Prisma.RoutingStepUpdateManyWithoutRoutingVersionNestedInput
@@ -706,6 +811,9 @@ export type RoutingVersionUncheckedUpdateWithoutProductProfileInput = {
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   steps?: Prisma.RoutingStepUncheckedUpdateManyWithoutRoutingVersionNestedInput
@@ -717,6 +825,9 @@ export type RoutingVersionUncheckedUpdateManyWithoutProductProfileInput = {
   versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -767,6 +878,9 @@ export type RoutingVersionSelect<ExtArgs extends runtime.Types.Extensions.Intern
   versionNumber?: boolean
   status?: boolean
   notes?: boolean
+  createdByUserId?: boolean
+  approvedByUserId?: boolean
+  approvedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   productProfile?: boolean | Prisma.ProductProfileDefaultArgs<ExtArgs>
@@ -781,6 +895,9 @@ export type RoutingVersionSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   versionNumber?: boolean
   status?: boolean
   notes?: boolean
+  createdByUserId?: boolean
+  approvedByUserId?: boolean
+  approvedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   productProfile?: boolean | Prisma.ProductProfileDefaultArgs<ExtArgs>
@@ -792,6 +909,9 @@ export type RoutingVersionSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   versionNumber?: boolean
   status?: boolean
   notes?: boolean
+  createdByUserId?: boolean
+  approvedByUserId?: boolean
+  approvedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   productProfile?: boolean | Prisma.ProductProfileDefaultArgs<ExtArgs>
@@ -803,11 +923,14 @@ export type RoutingVersionSelectScalar = {
   versionNumber?: boolean
   status?: boolean
   notes?: boolean
+  createdByUserId?: boolean
+  approvedByUserId?: boolean
+  approvedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type RoutingVersionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productProfileId" | "versionNumber" | "status" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["routingVersion"]>
+export type RoutingVersionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productProfileId" | "versionNumber" | "status" | "notes" | "createdByUserId" | "approvedByUserId" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["routingVersion"]>
 export type RoutingVersionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productProfile?: boolean | Prisma.ProductProfileDefaultArgs<ExtArgs>
   steps?: boolean | Prisma.RoutingVersion$stepsArgs<ExtArgs>
@@ -834,6 +957,9 @@ export type $RoutingVersionPayload<ExtArgs extends runtime.Types.Extensions.Inte
     versionNumber: number
     status: $Enums.VersionStatus
     notes: string | null
+    createdByUserId: string | null
+    approvedByUserId: string | null
+    approvedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["routingVersion"]>
@@ -1267,6 +1393,9 @@ export interface RoutingVersionFieldRefs {
   readonly versionNumber: Prisma.FieldRef<"RoutingVersion", 'Int'>
   readonly status: Prisma.FieldRef<"RoutingVersion", 'VersionStatus'>
   readonly notes: Prisma.FieldRef<"RoutingVersion", 'String'>
+  readonly createdByUserId: Prisma.FieldRef<"RoutingVersion", 'String'>
+  readonly approvedByUserId: Prisma.FieldRef<"RoutingVersion", 'String'>
+  readonly approvedAt: Prisma.FieldRef<"RoutingVersion", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"RoutingVersion", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"RoutingVersion", 'DateTime'>
 }

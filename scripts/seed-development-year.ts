@@ -1,5 +1,6 @@
 /** One-year synthetic HR history for dev.staff.01..10. Development DB only. */
 import { prisma } from '../libs/prisma';
+import type { Prisma } from '../generated/prisma/client';
 
 const PREFIX='DEV-YEAR-2025-2026';
 const START='2025-11-19';
@@ -63,7 +64,7 @@ async function main(){
      await prisma.leaveRequest.create({data:{employeeUserId:e.id,employeeAssignmentId:assignment.id,leaveTypeKey:type,startAt:start,endAt:end,requestedMinutes:type==='hourly'?120:360,status,reason:`${PREFIX} درخواست مرخصی ساختگی ${type}`,submittedAt:status==='DRAFT'?null:start,decidedAt:['REJECTED','CANCELLED'].includes(status)?end:null,cancelledAt:status==='CANCELLED'?end:null}});
      leaveCount++;
    }
-   const batch=[] as any[];
+   const batch: Prisma.AttendanceRecordUncheckedCreateInput[] = [];
    for(let d=dateUTC(START);dateKey(d)<=END;d=new Date(d.getTime()+86400000)){
      const key=dateKey(d),dow=(d.getUTCDay()+1)%7;
      if(!p.days.includes(dow))continue;

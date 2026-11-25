@@ -13,10 +13,10 @@
  * 🟢 You can import this file directly.
  */
 
-import * as Prisma from './internal/prismaNamespaceBrowser'
+import * as Prisma from './internal/prismaNamespaceBrowser.ts'
 export { Prisma }
-export * as $Enums from './enums'
-export * from './enums';
+export * as $Enums from './enums.ts'
+export * from './enums.ts';
 /**
  * Model Item
  * 
@@ -412,3 +412,73 @@ export type LeaveLedgerEntry = Prisma.LeaveLedgerEntryModel
  * 
  */
 export type LeaveOpeningBalance = Prisma.LeaveOpeningBalanceModel
+/**
+ * Model StockMeasurement
+ * 
+ */
+export type StockMeasurement = Prisma.StockMeasurementModel
+/**
+ * Model MaterialIssueKit
+ * 
+ */
+export type MaterialIssueKit = Prisma.MaterialIssueKitModel
+/**
+ * Model MaterialIssueKitLine
+ * 
+ */
+export type MaterialIssueKitLine = Prisma.MaterialIssueKitLineModel
+/**
+ * Model ProductionMachine
+ * 
+ */
+export type ProductionMachine = Prisma.ProductionMachineModel
+/**
+ * Model ProductionOperationStandard
+ * 
+ */
+export type ProductionOperationStandard = Prisma.ProductionOperationStandardModel
+/**
+ * Model ProductionShiftSession
+ * 
+ */
+export type ProductionShiftSession = Prisma.ProductionShiftSessionModel
+/**
+ * Model ProductionMachineAssignment
+ * 
+ */
+export type ProductionMachineAssignment = Prisma.ProductionMachineAssignmentModel
+/**
+ * Model ProductionMachineDowntime
+ * 
+ */
+export type ProductionMachineDowntime = Prisma.ProductionMachineDowntimeModel
+/**
+ * Model ProductionStationHandoff
+ * 
+ */
+export type ProductionStationHandoff = Prisma.ProductionStationHandoffModel
+/**
+ * Model ProductionMaterialReport
+ * 
+ */
+export type ProductionMaterialReport = Prisma.ProductionMaterialReportModel
+/**
+ * Model ProductionMaterialReportLine
+ * 
+ */
+export type ProductionMaterialReportLine = Prisma.ProductionMaterialReportLineModel
+/**
+ * Model ProductionMaterialReturn
+ * 
+ */
+export type ProductionMaterialReturn = Prisma.ProductionMaterialReturnModel
+/**
+ * Model ProductionMaterialReturnLine
+ * 
+ */
+export type ProductionMaterialReturnLine = Prisma.ProductionMaterialReturnLineModel
+/**
+ * Model ProductionScrapCase
+ * 
+ */
+export type ProductionScrapCase = Prisma.ProductionScrapCaseModel

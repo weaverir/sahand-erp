@@ -2,24 +2,24 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 test("offline storage module exposes browser-only storage factory", async () => {
-  const module = await import(
+  const storageModule = await import(
     "../modules/attendance/attendance-offline-storage"
   );
 
   assert.equal(
-    typeof module.createAttendanceOfflineStorage,
+    typeof storageModule.createAttendanceOfflineStorage,
     "function"
   );
 });
 
 test("offline storage does not execute IndexedDB during module import", async () => {
-  const module = await import(
+  const storageModule = await import(
     "../modules/attendance/attendance-offline-storage"
   );
 
   assert.doesNotThrow(() => {
     assert.equal(
-      typeof module.createAttendanceOfflineStorage,
+      typeof storageModule.createAttendanceOfflineStorage,
       "function"
     );
   });

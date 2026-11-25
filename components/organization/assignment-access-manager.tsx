@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Search, ShieldCheck, ShieldBan, KeyRound, UsersRound, ChevronDown, ChevronUp, CheckCheck, X, RefreshCw, Clock3, LockKeyhole, Trash2, Save, LoaderCircle } from "lucide-react";
 
 import type { Assignment } from "./types";
@@ -179,6 +179,11 @@ export default function AssignmentAccessManager({
   assignment: Assignment;
   close: () => void;
 }) {
+  return <AssignmentAccessContent key={assignment.id} assignment={assignment} close={close} />;
+}
+
+function AssignmentAccessContent({ assignment, close }: { assignment: Assignment; close: () => void }) {
+  const assignmentId = assignment.id;
   const [catalog, setCatalog] = useState<Catalog>({
     roles: [],
     modules: [],
@@ -209,17 +214,15 @@ export default function AssignmentAccessManager({
   const [expanded, setExpanded] = useState<string[]>([]);
   const [revoking, setRevoking] = useState<string | null>(null);
 
-  async function load() {
-    setLoading(true);
-    try {
-      const [cat, grants] = await Promise.all([
-        api<Catalog>("/api/organization/access-catalog"),
+  const fetchAccess = useCallback((signal?: AbortSignal) => {
+    return Promise.all([
+        api<Catalog>("/api/organization/access-catalog", { signal }),
 
-        api<any>(
-          `/api/organization/assignments/${assignment.id}/access`
+        api<{ roles: Grant[]; permissions: Grant[] }>(
+          `/api/organization/assignments/${assignmentId}/access`, { signal }
         ),
-      ]);
-
+    ]).then(([cat, grants]) => {
+      if (signal?.aborted) return;
       setCatalog({
         roles: cat.roles || [],
         modules: cat.modules || [],
@@ -230,20 +233,28 @@ export default function AssignmentAccessManager({
       setPerms(grants.permissions || []);
 
       setErr("");
-    } catch (error) {
+    }).catch((error: unknown) => {
+      if (signal?.aborted) return;
       setErr(
         error instanceof Error
           ? error.message
           : "دریافت اطلاعات دسترسی‌ها ناموفق بود."
       );
-    } finally {
-      setLoading(false);
-    }
+    }).finally(() => {
+      if (!signal?.aborted) setLoading(false);
+    });
+  }, [assignmentId]);
+
+  async function load() {
+    setLoading(true);
+    await fetchAccess();
   }
 
   useEffect(() => {
-    void load();
-  }, [assignment.id]);
+    const controller = new AbortController();
+    void fetchAccess(controller.signal);
+    return () => controller.abort();
+  }, [fetchAccess]);
 
   const groupedPermissions = catalog.permissions.reduce<
     Record<string, Catalog["permissions"]>

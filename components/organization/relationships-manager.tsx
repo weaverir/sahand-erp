@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useCallback,useEffect,useState} from "react";
 import {Plus,RefreshCw,Power} from "lucide-react";
 import type {Assignment,Relationship} from "./types";
 import {api,req,list} from "./api";
@@ -19,11 +19,17 @@ export default function RelationshipsManager({assignments}:{assignments:Assignme
  const [open,O]=useState(false),[src,S]=useState(""),[dst,D]=useState("");
  const [kind,K]=useState(kinds[0][0]),[start,ST]=useState(new Date().toISOString().slice(0,10));
  const [end,EN]=useState(""),[desc,DS]=useState(""),[error,E]=useState("");
- async function load(){
-  try{const data=await api<any>("/api/organization/relationships?status=ACTIVE");R(list<Relationship>(data,"relationships"));E("")}
-  catch(e){E(e instanceof Error?e.message:"دریافت روابط سازمانی ناموفق بود.")}
- }
- useEffect(()=>{void load()},[]);
+ const load = useCallback((signal?: AbortSignal) => {
+  return api<{ relationships: Relationship[]; count: number }>("/api/organization/relationships?status=ACTIVE", { signal }).then((data) => {
+   if (signal?.aborted) return;
+   R(list<Relationship>(data, "relationships")); E("");
+  }).catch((e: unknown) => { if (!signal?.aborted) E(e instanceof Error?e.message:"دریافت روابط سازمانی ناموفق بود."); });
+ }, []);
+ useEffect(() => {
+  const controller = new AbortController();
+  void load(controller.signal);
+  return () => controller.abort();
+ }, [load]);
  async function create(){
   if(!src||!dst||src===dst){E("دو انتصاب متفاوت انتخاب کنید.");return}
   try{

@@ -45,7 +45,7 @@ function AssignmentForm({ units, positions, locations, assignments, close, saved
   const [error, setError] = useState("");
   useEffect(() => {
     const q = employeeQuery.trim();
-    if (selected || q.length < 2) { setResults([]); setSearching(false); setSearchError(""); return; }
+    if (selected || q.length < 2) return;
     let active = true;
     const controller = new AbortController();
     const timer = setTimeout(async () => {
@@ -85,11 +85,11 @@ function AssignmentForm({ units, positions, locations, assignments, close, saved
     <form dir="rtl" onSubmit={submit} className="grid gap-5 pb-2">
       <div className="rounded-2xl bg-[var(--primary)]/10 p-4"><div className="flex items-center gap-3"><div className="rounded-xl bg-[var(--primary)]/15 p-3 text-[var(--primary)]"><Users size={22}/></div><div><p className="font-bold">تعریف مسئولیت سازمانی</p><p className="mt-1 text-xs text-[var(--muted)]">کارمند، سمت، واحد و بازه زمانی مسئولیت را مشخص کنید.</p></div></div></div>
       <section className={soft}><h3 className="mb-4 flex items-center gap-2 font-bold"><UserRound size={18} className="text-[var(--primary)]"/> ۱. انتخاب کارمند</h3>
-        {!selected ? <><Field label="جست‌وجوی کارمند"><div className="relative"><Search size={17} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)]"/><input className={`${input} pr-10`} value={employeeQuery} onChange={e=>setEmployeeQuery(e.target.value)} placeholder="نام، نام خانوادگی یا نام کاربری..." autoComplete="off" disabled={saving}/></div></Field>
+        {!selected ? <><Field label="جست‌وجوی کارمند"><div className="relative"><Search size={17} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)]"/><input className={`${input} pr-10`} value={employeeQuery} onChange={e=>{const value=e.target.value;setEmployeeQuery(value);if(value.trim().length<2){setResults([]);setSearching(false);setSearchError("");}}} placeholder="نام، نام خانوادگی یا نام کاربری..." autoComplete="off" disabled={saving}/></div></Field>
           {searching && <p className="mt-3 text-xs text-[var(--muted)]">در حال جست‌وجو...</p>}{searchError && <p className="mt-3 text-xs text-red-500">{searchError}</p>}
-          {!!results.length && <div className="mt-3 max-h-56 overflow-y-auto rounded-xl border border-[var(--border)]">{results.map(employee=><button type="button" key={employee.id} onClick={()=>{setSelected(employee);setEmployeeQuery(employee.fullName);setResults([]);setError("");}} className="flex w-full items-center gap-3 border-b border-[var(--border)] p-3 text-right last:border-0 hover:bg-[var(--primary)]/10"><span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)]/10 text-xs font-bold text-[var(--primary)]">{initials(employee.fullName)}</span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{employee.fullName}</span><span className="block truncate text-xs text-[var(--muted)]">{employee.username}</span></span><span className="text-xs text-[var(--primary)]">انتخاب</span></button>)}</div>}
+          {!!results.length && <div className="mt-3 max-h-56 overflow-y-auto rounded-xl border border-[var(--border)]">{results.map(employee=><button type="button" key={employee.id} onClick={()=>{setSelected(employee);setEmployeeQuery(employee.fullName);setResults([]);setSearching(false);setSearchError("");setError("");}} className="flex w-full items-center gap-3 border-b border-[var(--border)] p-3 text-right last:border-0 hover:bg-[var(--primary)]/10"><span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)]/10 text-xs font-bold text-[var(--primary)]">{initials(employee.fullName)}</span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{employee.fullName}</span><span className="block truncate text-xs text-[var(--muted)]">{employee.username}</span></span><span className="text-xs text-[var(--primary)]">انتخاب</span></button>)}</div>}
           {!searching && !searchError && employeeQuery.trim().length >= 2 && results.length === 0 && <p className="mt-3 text-xs text-[var(--muted)]">نتیجه‌ای پیدا نشد.</p>}
-          <p className="mt-3 text-xs text-[var(--muted)]">حداقل دو حرف وارد کنید.</p></> : <div className="flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3"><span className="flex size-11 items-center justify-center rounded-xl bg-emerald-500/10 font-bold text-emerald-600">{initials(selected.fullName)}</span><div className="min-w-0 flex-1"><p className="truncate font-semibold">{selected.fullName}</p><p className="text-xs text-[var(--muted)]">{selected.username}</p></div><CheckCircle2 size={18} className="text-emerald-600"/><button type="button" title="تغییر کارمند" onClick={()=>{setSelected(null);setEmployeeQuery("");setManagerAssignmentId("");}} disabled={saving} className="rounded-lg p-2 hover:bg-black/5 dark:hover:bg-white/5"><X size={17}/></button></div>}
+          <p className="mt-3 text-xs text-[var(--muted)]">حداقل دو حرف وارد کنید.</p></> : <div className="flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3"><span className="flex size-11 items-center justify-center rounded-xl bg-emerald-500/10 font-bold text-emerald-600">{initials(selected.fullName)}</span><div className="min-w-0 flex-1"><p className="truncate font-semibold">{selected.fullName}</p><p className="text-xs text-[var(--muted)]">{selected.username}</p></div><CheckCircle2 size={18} className="text-emerald-600"/><button type="button" title="تغییر کارمند" onClick={()=>{setSelected(null);setEmployeeQuery("");setResults([]);setSearching(false);setSearchError("");setManagerAssignmentId("");}} disabled={saving} className="rounded-lg p-2 hover:bg-black/5 dark:hover:bg-white/5"><X size={17}/></button></div>}
       </section>
       <section className={soft}><h3 className="mb-4 flex items-center gap-2 font-bold"><Building2 size={18} className="text-[var(--primary)]"/> ۲. جایگاه و مسئولیت</h3>
         <div className="grid gap-4"><Field label="واحد سازمانی"><select required className={input} value={unitId} onChange={e=>setUnitId(e.target.value)}><option value="">انتخاب واحد سازمانی</option>{units.filter(u=>u.status==="ACTIVE").map(u=><option key={u.id} value={u.id}>{u.name}</option>)}</select></Field>
@@ -114,8 +114,26 @@ export default function AssignmentsManager({ units, positions, locations }: Prop
   const [endingId, setEndingId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("ALL");
-  const load = useCallback(async () => { setLoading(true); try { const response = await api("/api/organization/assignments"); setRows(list<AssignmentRow>(response,"assignments")); setError(""); } catch(e) { setError(e instanceof Error?e.message:"دریافت انتصاب‌ها ناموفق بود."); } finally { setLoading(false); } }, []);
-  useEffect(()=>{void load();},[load]);
+  const fetchAssignments = useCallback((signal?: AbortSignal) => {
+    return api("/api/organization/assignments", { signal }).then((response) => {
+      if (signal?.aborted) return;
+      setRows(list<AssignmentRow>(response, "assignments"));
+      setError("");
+    }).catch((e: unknown) => {
+      if (!signal?.aborted) setError(e instanceof Error ? e.message : "دریافت انتصاب‌ها ناموفق بود.");
+    }).finally(() => {
+      if (!signal?.aborted) setLoading(false);
+    });
+  }, []);
+  async function load() {
+    setLoading(true);
+    await fetchAssignments();
+  }
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchAssignments(controller.signal);
+    return () => controller.abort();
+  }, [fetchAssignments]);
   const active = rows.filter(r=>r.status==="ACTIVE");
   const stats = [{label:"انتصاب‌های فعال",value:active.length,icon:Users},{label:"مسئولیت‌های اصلی",value:active.filter(r=>r.isPrimary).length,icon:BriefcaseBusiness},{label:"مسئولیت‌های دیگر",value:active.filter(r=>!r.isPrimary).length,icon:Building2},{label:"کل سوابق انتصاب",value:rows.length,icon:CalendarDays}];
   const filtered = useMemo(()=>rows.filter(r=>{

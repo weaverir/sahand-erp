@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/library"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model StockLocation
@@ -211,6 +211,8 @@ export type StockLocationWhereInput = {
   movementsFrom?: Prisma.StockMovementListRelationFilter
   movementsTo?: Prisma.StockMovementListRelationFilter
   reservations?: Prisma.StockReservationListRelationFilter
+  materialKits?: Prisma.MaterialIssueKitListRelationFilter
+  materialReturns?: Prisma.ProductionMaterialReturnListRelationFilter
 }
 
 export type StockLocationOrderByWithRelationInput = {
@@ -227,6 +229,8 @@ export type StockLocationOrderByWithRelationInput = {
   movementsFrom?: Prisma.StockMovementOrderByRelationAggregateInput
   movementsTo?: Prisma.StockMovementOrderByRelationAggregateInput
   reservations?: Prisma.StockReservationOrderByRelationAggregateInput
+  materialKits?: Prisma.MaterialIssueKitOrderByRelationAggregateInput
+  materialReturns?: Prisma.ProductionMaterialReturnOrderByRelationAggregateInput
 }
 
 export type StockLocationWhereUniqueInput = Prisma.AtLeast<{
@@ -247,6 +251,8 @@ export type StockLocationWhereUniqueInput = Prisma.AtLeast<{
   movementsFrom?: Prisma.StockMovementListRelationFilter
   movementsTo?: Prisma.StockMovementListRelationFilter
   reservations?: Prisma.StockReservationListRelationFilter
+  materialKits?: Prisma.MaterialIssueKitListRelationFilter
+  materialReturns?: Prisma.ProductionMaterialReturnListRelationFilter
 }, "id" | "warehouseId_code">
 
 export type StockLocationOrderByWithAggregationInput = {
@@ -290,6 +296,8 @@ export type StockLocationCreateInput = {
   movementsFrom?: Prisma.StockMovementCreateNestedManyWithoutSourceLocationInput
   movementsTo?: Prisma.StockMovementCreateNestedManyWithoutDestinationLocationInput
   reservations?: Prisma.StockReservationCreateNestedManyWithoutLocationInput
+  materialKits?: Prisma.MaterialIssueKitCreateNestedManyWithoutSourceLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutDestinationLocationInput
 }
 
 export type StockLocationUncheckedCreateInput = {
@@ -305,6 +313,8 @@ export type StockLocationUncheckedCreateInput = {
   movementsFrom?: Prisma.StockMovementUncheckedCreateNestedManyWithoutSourceLocationInput
   movementsTo?: Prisma.StockMovementUncheckedCreateNestedManyWithoutDestinationLocationInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutLocationInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutSourceLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutDestinationLocationInput
 }
 
 export type StockLocationUpdateInput = {
@@ -320,6 +330,8 @@ export type StockLocationUpdateInput = {
   movementsFrom?: Prisma.StockMovementUpdateManyWithoutSourceLocationNestedInput
   movementsTo?: Prisma.StockMovementUpdateManyWithoutDestinationLocationNestedInput
   reservations?: Prisma.StockReservationUpdateManyWithoutLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUpdateManyWithoutSourceLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUpdateManyWithoutDestinationLocationNestedInput
 }
 
 export type StockLocationUncheckedUpdateInput = {
@@ -335,6 +347,8 @@ export type StockLocationUncheckedUpdateInput = {
   movementsFrom?: Prisma.StockMovementUncheckedUpdateManyWithoutSourceLocationNestedInput
   movementsTo?: Prisma.StockMovementUncheckedUpdateManyWithoutDestinationLocationNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutSourceLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutDestinationLocationNestedInput
 }
 
 export type StockLocationCreateManyInput = {
@@ -529,6 +543,34 @@ export type StockLocationUpdateOneRequiredWithoutReservationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StockLocationUpdateToOneWithWhereWithoutReservationsInput, Prisma.StockLocationUpdateWithoutReservationsInput>, Prisma.StockLocationUncheckedUpdateWithoutReservationsInput>
 }
 
+export type StockLocationCreateNestedOneWithoutMaterialKitsInput = {
+  create?: Prisma.XOR<Prisma.StockLocationCreateWithoutMaterialKitsInput, Prisma.StockLocationUncheckedCreateWithoutMaterialKitsInput>
+  connectOrCreate?: Prisma.StockLocationCreateOrConnectWithoutMaterialKitsInput
+  connect?: Prisma.StockLocationWhereUniqueInput
+}
+
+export type StockLocationUpdateOneRequiredWithoutMaterialKitsNestedInput = {
+  create?: Prisma.XOR<Prisma.StockLocationCreateWithoutMaterialKitsInput, Prisma.StockLocationUncheckedCreateWithoutMaterialKitsInput>
+  connectOrCreate?: Prisma.StockLocationCreateOrConnectWithoutMaterialKitsInput
+  upsert?: Prisma.StockLocationUpsertWithoutMaterialKitsInput
+  connect?: Prisma.StockLocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StockLocationUpdateToOneWithWhereWithoutMaterialKitsInput, Prisma.StockLocationUpdateWithoutMaterialKitsInput>, Prisma.StockLocationUncheckedUpdateWithoutMaterialKitsInput>
+}
+
+export type StockLocationCreateNestedOneWithoutMaterialReturnsInput = {
+  create?: Prisma.XOR<Prisma.StockLocationCreateWithoutMaterialReturnsInput, Prisma.StockLocationUncheckedCreateWithoutMaterialReturnsInput>
+  connectOrCreate?: Prisma.StockLocationCreateOrConnectWithoutMaterialReturnsInput
+  connect?: Prisma.StockLocationWhereUniqueInput
+}
+
+export type StockLocationUpdateOneRequiredWithoutMaterialReturnsNestedInput = {
+  create?: Prisma.XOR<Prisma.StockLocationCreateWithoutMaterialReturnsInput, Prisma.StockLocationUncheckedCreateWithoutMaterialReturnsInput>
+  connectOrCreate?: Prisma.StockLocationCreateOrConnectWithoutMaterialReturnsInput
+  upsert?: Prisma.StockLocationUpsertWithoutMaterialReturnsInput
+  connect?: Prisma.StockLocationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StockLocationUpdateToOneWithWhereWithoutMaterialReturnsInput, Prisma.StockLocationUpdateWithoutMaterialReturnsInput>, Prisma.StockLocationUncheckedUpdateWithoutMaterialReturnsInput>
+}
+
 export type StockLocationCreateWithoutWarehouseInput = {
   id?: string
   code: string
@@ -541,6 +583,8 @@ export type StockLocationCreateWithoutWarehouseInput = {
   movementsFrom?: Prisma.StockMovementCreateNestedManyWithoutSourceLocationInput
   movementsTo?: Prisma.StockMovementCreateNestedManyWithoutDestinationLocationInput
   reservations?: Prisma.StockReservationCreateNestedManyWithoutLocationInput
+  materialKits?: Prisma.MaterialIssueKitCreateNestedManyWithoutSourceLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutDestinationLocationInput
 }
 
 export type StockLocationUncheckedCreateWithoutWarehouseInput = {
@@ -555,6 +599,8 @@ export type StockLocationUncheckedCreateWithoutWarehouseInput = {
   movementsFrom?: Prisma.StockMovementUncheckedCreateNestedManyWithoutSourceLocationInput
   movementsTo?: Prisma.StockMovementUncheckedCreateNestedManyWithoutDestinationLocationInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutLocationInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutSourceLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutDestinationLocationInput
 }
 
 export type StockLocationCreateOrConnectWithoutWarehouseInput = {
@@ -609,6 +655,8 @@ export type StockLocationCreateWithoutBalancesInput = {
   movementsFrom?: Prisma.StockMovementCreateNestedManyWithoutSourceLocationInput
   movementsTo?: Prisma.StockMovementCreateNestedManyWithoutDestinationLocationInput
   reservations?: Prisma.StockReservationCreateNestedManyWithoutLocationInput
+  materialKits?: Prisma.MaterialIssueKitCreateNestedManyWithoutSourceLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutDestinationLocationInput
 }
 
 export type StockLocationUncheckedCreateWithoutBalancesInput = {
@@ -623,6 +671,8 @@ export type StockLocationUncheckedCreateWithoutBalancesInput = {
   movementsFrom?: Prisma.StockMovementUncheckedCreateNestedManyWithoutSourceLocationInput
   movementsTo?: Prisma.StockMovementUncheckedCreateNestedManyWithoutDestinationLocationInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutLocationInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutSourceLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutDestinationLocationInput
 }
 
 export type StockLocationCreateOrConnectWithoutBalancesInput = {
@@ -653,6 +703,8 @@ export type StockLocationUpdateWithoutBalancesInput = {
   movementsFrom?: Prisma.StockMovementUpdateManyWithoutSourceLocationNestedInput
   movementsTo?: Prisma.StockMovementUpdateManyWithoutDestinationLocationNestedInput
   reservations?: Prisma.StockReservationUpdateManyWithoutLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUpdateManyWithoutSourceLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUpdateManyWithoutDestinationLocationNestedInput
 }
 
 export type StockLocationUncheckedUpdateWithoutBalancesInput = {
@@ -667,6 +719,8 @@ export type StockLocationUncheckedUpdateWithoutBalancesInput = {
   movementsFrom?: Prisma.StockMovementUncheckedUpdateManyWithoutSourceLocationNestedInput
   movementsTo?: Prisma.StockMovementUncheckedUpdateManyWithoutDestinationLocationNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutSourceLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutDestinationLocationNestedInput
 }
 
 export type StockLocationCreateWithoutMovementsFromInput = {
@@ -681,6 +735,8 @@ export type StockLocationCreateWithoutMovementsFromInput = {
   balances?: Prisma.StockBalanceCreateNestedManyWithoutLocationInput
   movementsTo?: Prisma.StockMovementCreateNestedManyWithoutDestinationLocationInput
   reservations?: Prisma.StockReservationCreateNestedManyWithoutLocationInput
+  materialKits?: Prisma.MaterialIssueKitCreateNestedManyWithoutSourceLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutDestinationLocationInput
 }
 
 export type StockLocationUncheckedCreateWithoutMovementsFromInput = {
@@ -695,6 +751,8 @@ export type StockLocationUncheckedCreateWithoutMovementsFromInput = {
   balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutLocationInput
   movementsTo?: Prisma.StockMovementUncheckedCreateNestedManyWithoutDestinationLocationInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutLocationInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutSourceLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutDestinationLocationInput
 }
 
 export type StockLocationCreateOrConnectWithoutMovementsFromInput = {
@@ -714,6 +772,8 @@ export type StockLocationCreateWithoutMovementsToInput = {
   balances?: Prisma.StockBalanceCreateNestedManyWithoutLocationInput
   movementsFrom?: Prisma.StockMovementCreateNestedManyWithoutSourceLocationInput
   reservations?: Prisma.StockReservationCreateNestedManyWithoutLocationInput
+  materialKits?: Prisma.MaterialIssueKitCreateNestedManyWithoutSourceLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutDestinationLocationInput
 }
 
 export type StockLocationUncheckedCreateWithoutMovementsToInput = {
@@ -728,6 +788,8 @@ export type StockLocationUncheckedCreateWithoutMovementsToInput = {
   balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutLocationInput
   movementsFrom?: Prisma.StockMovementUncheckedCreateNestedManyWithoutSourceLocationInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutLocationInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutSourceLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutDestinationLocationInput
 }
 
 export type StockLocationCreateOrConnectWithoutMovementsToInput = {
@@ -758,6 +820,8 @@ export type StockLocationUpdateWithoutMovementsFromInput = {
   balances?: Prisma.StockBalanceUpdateManyWithoutLocationNestedInput
   movementsTo?: Prisma.StockMovementUpdateManyWithoutDestinationLocationNestedInput
   reservations?: Prisma.StockReservationUpdateManyWithoutLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUpdateManyWithoutSourceLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUpdateManyWithoutDestinationLocationNestedInput
 }
 
 export type StockLocationUncheckedUpdateWithoutMovementsFromInput = {
@@ -772,6 +836,8 @@ export type StockLocationUncheckedUpdateWithoutMovementsFromInput = {
   balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutLocationNestedInput
   movementsTo?: Prisma.StockMovementUncheckedUpdateManyWithoutDestinationLocationNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutSourceLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutDestinationLocationNestedInput
 }
 
 export type StockLocationUpsertWithoutMovementsToInput = {
@@ -797,6 +863,8 @@ export type StockLocationUpdateWithoutMovementsToInput = {
   balances?: Prisma.StockBalanceUpdateManyWithoutLocationNestedInput
   movementsFrom?: Prisma.StockMovementUpdateManyWithoutSourceLocationNestedInput
   reservations?: Prisma.StockReservationUpdateManyWithoutLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUpdateManyWithoutSourceLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUpdateManyWithoutDestinationLocationNestedInput
 }
 
 export type StockLocationUncheckedUpdateWithoutMovementsToInput = {
@@ -811,6 +879,8 @@ export type StockLocationUncheckedUpdateWithoutMovementsToInput = {
   balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutLocationNestedInput
   movementsFrom?: Prisma.StockMovementUncheckedUpdateManyWithoutSourceLocationNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutSourceLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutDestinationLocationNestedInput
 }
 
 export type StockLocationCreateWithoutReservationsInput = {
@@ -825,6 +895,8 @@ export type StockLocationCreateWithoutReservationsInput = {
   balances?: Prisma.StockBalanceCreateNestedManyWithoutLocationInput
   movementsFrom?: Prisma.StockMovementCreateNestedManyWithoutSourceLocationInput
   movementsTo?: Prisma.StockMovementCreateNestedManyWithoutDestinationLocationInput
+  materialKits?: Prisma.MaterialIssueKitCreateNestedManyWithoutSourceLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutDestinationLocationInput
 }
 
 export type StockLocationUncheckedCreateWithoutReservationsInput = {
@@ -839,6 +911,8 @@ export type StockLocationUncheckedCreateWithoutReservationsInput = {
   balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutLocationInput
   movementsFrom?: Prisma.StockMovementUncheckedCreateNestedManyWithoutSourceLocationInput
   movementsTo?: Prisma.StockMovementUncheckedCreateNestedManyWithoutDestinationLocationInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutSourceLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutDestinationLocationInput
 }
 
 export type StockLocationCreateOrConnectWithoutReservationsInput = {
@@ -869,6 +943,8 @@ export type StockLocationUpdateWithoutReservationsInput = {
   balances?: Prisma.StockBalanceUpdateManyWithoutLocationNestedInput
   movementsFrom?: Prisma.StockMovementUpdateManyWithoutSourceLocationNestedInput
   movementsTo?: Prisma.StockMovementUpdateManyWithoutDestinationLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUpdateManyWithoutSourceLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUpdateManyWithoutDestinationLocationNestedInput
 }
 
 export type StockLocationUncheckedUpdateWithoutReservationsInput = {
@@ -883,6 +959,168 @@ export type StockLocationUncheckedUpdateWithoutReservationsInput = {
   balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutLocationNestedInput
   movementsFrom?: Prisma.StockMovementUncheckedUpdateManyWithoutSourceLocationNestedInput
   movementsTo?: Prisma.StockMovementUncheckedUpdateManyWithoutDestinationLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutSourceLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutDestinationLocationNestedInput
+}
+
+export type StockLocationCreateWithoutMaterialKitsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutLocationsInput
+  balances?: Prisma.StockBalanceCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementCreateNestedManyWithoutSourceLocationInput
+  movementsTo?: Prisma.StockMovementCreateNestedManyWithoutDestinationLocationInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutDestinationLocationInput
+}
+
+export type StockLocationUncheckedCreateWithoutMaterialKitsInput = {
+  id?: string
+  warehouseId: string
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementUncheckedCreateNestedManyWithoutSourceLocationInput
+  movementsTo?: Prisma.StockMovementUncheckedCreateNestedManyWithoutDestinationLocationInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutLocationInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutDestinationLocationInput
+}
+
+export type StockLocationCreateOrConnectWithoutMaterialKitsInput = {
+  where: Prisma.StockLocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockLocationCreateWithoutMaterialKitsInput, Prisma.StockLocationUncheckedCreateWithoutMaterialKitsInput>
+}
+
+export type StockLocationUpsertWithoutMaterialKitsInput = {
+  update: Prisma.XOR<Prisma.StockLocationUpdateWithoutMaterialKitsInput, Prisma.StockLocationUncheckedUpdateWithoutMaterialKitsInput>
+  create: Prisma.XOR<Prisma.StockLocationCreateWithoutMaterialKitsInput, Prisma.StockLocationUncheckedCreateWithoutMaterialKitsInput>
+  where?: Prisma.StockLocationWhereInput
+}
+
+export type StockLocationUpdateToOneWithWhereWithoutMaterialKitsInput = {
+  where?: Prisma.StockLocationWhereInput
+  data: Prisma.XOR<Prisma.StockLocationUpdateWithoutMaterialKitsInput, Prisma.StockLocationUncheckedUpdateWithoutMaterialKitsInput>
+}
+
+export type StockLocationUpdateWithoutMaterialKitsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutLocationsNestedInput
+  balances?: Prisma.StockBalanceUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUpdateManyWithoutSourceLocationNestedInput
+  movementsTo?: Prisma.StockMovementUpdateManyWithoutDestinationLocationNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUpdateManyWithoutDestinationLocationNestedInput
+}
+
+export type StockLocationUncheckedUpdateWithoutMaterialKitsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUncheckedUpdateManyWithoutSourceLocationNestedInput
+  movementsTo?: Prisma.StockMovementUncheckedUpdateManyWithoutDestinationLocationNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutDestinationLocationNestedInput
+}
+
+export type StockLocationCreateWithoutMaterialReturnsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  warehouse: Prisma.WarehouseCreateNestedOneWithoutLocationsInput
+  balances?: Prisma.StockBalanceCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementCreateNestedManyWithoutSourceLocationInput
+  movementsTo?: Prisma.StockMovementCreateNestedManyWithoutDestinationLocationInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutLocationInput
+  materialKits?: Prisma.MaterialIssueKitCreateNestedManyWithoutSourceLocationInput
+}
+
+export type StockLocationUncheckedCreateWithoutMaterialReturnsInput = {
+  id?: string
+  warehouseId: string
+  code: string
+  name: string
+  description?: string | null
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutLocationInput
+  movementsFrom?: Prisma.StockMovementUncheckedCreateNestedManyWithoutSourceLocationInput
+  movementsTo?: Prisma.StockMovementUncheckedCreateNestedManyWithoutDestinationLocationInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutLocationInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutSourceLocationInput
+}
+
+export type StockLocationCreateOrConnectWithoutMaterialReturnsInput = {
+  where: Prisma.StockLocationWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockLocationCreateWithoutMaterialReturnsInput, Prisma.StockLocationUncheckedCreateWithoutMaterialReturnsInput>
+}
+
+export type StockLocationUpsertWithoutMaterialReturnsInput = {
+  update: Prisma.XOR<Prisma.StockLocationUpdateWithoutMaterialReturnsInput, Prisma.StockLocationUncheckedUpdateWithoutMaterialReturnsInput>
+  create: Prisma.XOR<Prisma.StockLocationCreateWithoutMaterialReturnsInput, Prisma.StockLocationUncheckedCreateWithoutMaterialReturnsInput>
+  where?: Prisma.StockLocationWhereInput
+}
+
+export type StockLocationUpdateToOneWithWhereWithoutMaterialReturnsInput = {
+  where?: Prisma.StockLocationWhereInput
+  data: Prisma.XOR<Prisma.StockLocationUpdateWithoutMaterialReturnsInput, Prisma.StockLocationUncheckedUpdateWithoutMaterialReturnsInput>
+}
+
+export type StockLocationUpdateWithoutMaterialReturnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  warehouse?: Prisma.WarehouseUpdateOneRequiredWithoutLocationsNestedInput
+  balances?: Prisma.StockBalanceUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUpdateManyWithoutSourceLocationNestedInput
+  movementsTo?: Prisma.StockMovementUpdateManyWithoutDestinationLocationNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUpdateManyWithoutSourceLocationNestedInput
+}
+
+export type StockLocationUncheckedUpdateWithoutMaterialReturnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutLocationNestedInput
+  movementsFrom?: Prisma.StockMovementUncheckedUpdateManyWithoutSourceLocationNestedInput
+  movementsTo?: Prisma.StockMovementUncheckedUpdateManyWithoutDestinationLocationNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutSourceLocationNestedInput
 }
 
 export type StockLocationCreateManyWarehouseInput = {
@@ -907,6 +1145,8 @@ export type StockLocationUpdateWithoutWarehouseInput = {
   movementsFrom?: Prisma.StockMovementUpdateManyWithoutSourceLocationNestedInput
   movementsTo?: Prisma.StockMovementUpdateManyWithoutDestinationLocationNestedInput
   reservations?: Prisma.StockReservationUpdateManyWithoutLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUpdateManyWithoutSourceLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUpdateManyWithoutDestinationLocationNestedInput
 }
 
 export type StockLocationUncheckedUpdateWithoutWarehouseInput = {
@@ -921,6 +1161,8 @@ export type StockLocationUncheckedUpdateWithoutWarehouseInput = {
   movementsFrom?: Prisma.StockMovementUncheckedUpdateManyWithoutSourceLocationNestedInput
   movementsTo?: Prisma.StockMovementUncheckedUpdateManyWithoutDestinationLocationNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutLocationNestedInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutSourceLocationNestedInput
+  materialReturns?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutDestinationLocationNestedInput
 }
 
 export type StockLocationUncheckedUpdateManyWithoutWarehouseInput = {
@@ -943,6 +1185,8 @@ export type StockLocationCountOutputType = {
   movementsFrom: number
   movementsTo: number
   reservations: number
+  materialKits: number
+  materialReturns: number
 }
 
 export type StockLocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -950,6 +1194,8 @@ export type StockLocationCountOutputTypeSelect<ExtArgs extends runtime.Types.Ext
   movementsFrom?: boolean | StockLocationCountOutputTypeCountMovementsFromArgs
   movementsTo?: boolean | StockLocationCountOutputTypeCountMovementsToArgs
   reservations?: boolean | StockLocationCountOutputTypeCountReservationsArgs
+  materialKits?: boolean | StockLocationCountOutputTypeCountMaterialKitsArgs
+  materialReturns?: boolean | StockLocationCountOutputTypeCountMaterialReturnsArgs
 }
 
 /**
@@ -990,6 +1236,20 @@ export type StockLocationCountOutputTypeCountReservationsArgs<ExtArgs extends ru
   where?: Prisma.StockReservationWhereInput
 }
 
+/**
+ * StockLocationCountOutputType without action
+ */
+export type StockLocationCountOutputTypeCountMaterialKitsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MaterialIssueKitWhereInput
+}
+
+/**
+ * StockLocationCountOutputType without action
+ */
+export type StockLocationCountOutputTypeCountMaterialReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionMaterialReturnWhereInput
+}
+
 
 export type StockLocationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1005,6 +1265,8 @@ export type StockLocationSelect<ExtArgs extends runtime.Types.Extensions.Interna
   movementsFrom?: boolean | Prisma.StockLocation$movementsFromArgs<ExtArgs>
   movementsTo?: boolean | Prisma.StockLocation$movementsToArgs<ExtArgs>
   reservations?: boolean | Prisma.StockLocation$reservationsArgs<ExtArgs>
+  materialKits?: boolean | Prisma.StockLocation$materialKitsArgs<ExtArgs>
+  materialReturns?: boolean | Prisma.StockLocation$materialReturnsArgs<ExtArgs>
   _count?: boolean | Prisma.StockLocationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["stockLocation"]>
 
@@ -1050,6 +1312,8 @@ export type StockLocationInclude<ExtArgs extends runtime.Types.Extensions.Intern
   movementsFrom?: boolean | Prisma.StockLocation$movementsFromArgs<ExtArgs>
   movementsTo?: boolean | Prisma.StockLocation$movementsToArgs<ExtArgs>
   reservations?: boolean | Prisma.StockLocation$reservationsArgs<ExtArgs>
+  materialKits?: boolean | Prisma.StockLocation$materialKitsArgs<ExtArgs>
+  materialReturns?: boolean | Prisma.StockLocation$materialReturnsArgs<ExtArgs>
   _count?: boolean | Prisma.StockLocationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StockLocationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1067,6 +1331,8 @@ export type $StockLocationPayload<ExtArgs extends runtime.Types.Extensions.Inter
     movementsFrom: Prisma.$StockMovementPayload<ExtArgs>[]
     movementsTo: Prisma.$StockMovementPayload<ExtArgs>[]
     reservations: Prisma.$StockReservationPayload<ExtArgs>[]
+    materialKits: Prisma.$MaterialIssueKitPayload<ExtArgs>[]
+    materialReturns: Prisma.$ProductionMaterialReturnPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1476,6 +1742,8 @@ export interface Prisma__StockLocationClient<T, Null = never, ExtArgs extends ru
   movementsFrom<T extends Prisma.StockLocation$movementsFromArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLocation$movementsFromArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movementsTo<T extends Prisma.StockLocation$movementsToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLocation$movementsToArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reservations<T extends Prisma.StockLocation$reservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLocation$reservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  materialKits<T extends Prisma.StockLocation$materialKitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLocation$materialKitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaterialIssueKitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  materialReturns<T extends Prisma.StockLocation$materialReturnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLocation$materialReturnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionMaterialReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2002,6 +2270,54 @@ export type StockLocation$reservationsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.StockReservationScalarFieldEnum | Prisma.StockReservationScalarFieldEnum[]
+}
+
+/**
+ * StockLocation.materialKits
+ */
+export type StockLocation$materialKitsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MaterialIssueKit
+   */
+  select?: Prisma.MaterialIssueKitSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MaterialIssueKit
+   */
+  omit?: Prisma.MaterialIssueKitOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MaterialIssueKitInclude<ExtArgs> | null
+  where?: Prisma.MaterialIssueKitWhereInput
+  orderBy?: Prisma.MaterialIssueKitOrderByWithRelationInput | Prisma.MaterialIssueKitOrderByWithRelationInput[]
+  cursor?: Prisma.MaterialIssueKitWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MaterialIssueKitScalarFieldEnum | Prisma.MaterialIssueKitScalarFieldEnum[]
+}
+
+/**
+ * StockLocation.materialReturns
+ */
+export type StockLocation$materialReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionMaterialReturn
+   */
+  select?: Prisma.ProductionMaterialReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionMaterialReturn
+   */
+  omit?: Prisma.ProductionMaterialReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionMaterialReturnInclude<ExtArgs> | null
+  where?: Prisma.ProductionMaterialReturnWhereInput
+  orderBy?: Prisma.ProductionMaterialReturnOrderByWithRelationInput | Prisma.ProductionMaterialReturnOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionMaterialReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionMaterialReturnScalarFieldEnum | Prisma.ProductionMaterialReturnScalarFieldEnum[]
 }
 
 /**

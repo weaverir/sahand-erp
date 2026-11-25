@@ -178,47 +178,39 @@ export default function CandidatePortalPage() {
   const [error, setError] = useState("");
   const [loggingOut, setLoggingOut] = useState(false);
 
-  const loadData = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError("");
-
-      const response = await fetch(
-        "/api/recruitment/candidate-me",
-        {
-          credentials: "include",
-          cache: "no-store",
-        }
-      );
-
+  const [revision, setRevision] = useState(0);
+  const fetchData = useCallback((signal: AbortSignal) => {
+    return fetch("/api/recruitment/candidate-me", {
+      credentials: "include", cache: "no-store", signal,
+    }).then(async (response) => {
       const result = await response.json();
-
+      if (signal.aborted) return;
       if (response.status === 401) {
         router.replace("/");
         return;
       }
-
       if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "دریافت اطلاعات پرونده ناموفق بود."
-        );
+        throw new Error(result.message || "دریافت اطلاعات پرونده ناموفق بود.");
       }
-
       setData(result.data);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "خطا در دریافت اطلاعات"
-      );
-    } finally {
-      setLoading(false);
-    }
+    }).catch((err: unknown) => {
+      if (!signal.aborted) setError(err instanceof Error ? err.message : "خطا در دریافت اطلاعات");
+    }).finally(() => {
+      if (!signal.aborted) setLoading(false);
+    });
   }, [router]);
 
   useEffect(() => {
-    void loadData();
-  }, [loadData]);
+    const controller = new AbortController();
+    void fetchData(controller.signal);
+    return () => controller.abort();
+  }, [fetchData, revision]);
+
+  function loadData() {
+    setLoading(true);
+    setError("");
+    setRevision(value => value + 1);
+  }
 
   async function logout() {
     try {

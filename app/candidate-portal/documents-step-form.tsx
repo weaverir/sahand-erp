@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -60,6 +60,79 @@ function formatDocumentStatus(status: string) {
   return labels[status] || status;
 }
 
+function requiredDocuments(application: ApplicationInfo): Omit<UploadItem, "key" | "file">[] {
+  const list: Omit<UploadItem, "key" | "file">[] = [
+    {
+      documentType: "NATIONAL_CARD",
+      label: "تصویر کارت ملی",
+    },
+    {
+      documentType: "APPLICANT_BIRTH_CERTIFICATE_PAGE",
+      label: "تمام صفحات شناسنامه متقاضی (ترجیحاً یک PDF)",
+    },
+    {
+      documentType: "EDUCATION_CERTIFICATE",
+      label: "مدرک تحصیلی",
+    },
+    {
+      documentType: "SOCIAL_SECURITY_FORM",
+      label: "فرم تکمیل‌شده تأمین اجتماعی",
+    },
+  ];
+
+  if (application.hasInsuranceHistory) {
+    list.push({
+      documentType: "INSURANCE_HISTORY",
+      label: "سوابق بیمه",
+    });
+  }
+
+  if (application.gender === "MALE") {
+    list.push({
+      documentType: "MILITARY_SERVICE",
+      label: "مدرک وضعیت نظام وظیفه",
+    });
+  }
+
+  if (application.maritalStatus === "MARRIED") {
+    list.push(
+      {
+        documentType: "MARRIAGE_CERTIFICATE",
+        label: "سند ازدواج",
+      },
+      {
+        documentType: "SPOUSE_BIRTH_CERTIFICATE_PAGE",
+        label: "صفحه اول شناسنامه همسر",
+      }
+    );
+
+    // رضایت همسر فقط برای خانم متأهل
+    if (application.gender === "FEMALE") {
+      list.push({
+        documentType: "SPOUSE_CONSENT",
+        label: "رضایت‌نامه کتبی همسر",
+      });
+    }
+  }
+
+  // رضایت‌نامه والدین برای هیچ گروهی درخواست نمی‌شود.
+
+  for (
+    let index = 1;
+    index <= application.childrenCount;
+    index++
+  ) {
+    list.push({
+      documentType: "CHILD_BIRTH_CERTIFICATE_PAGE",
+      label: `صفحه اول شناسنامه فرزند ${index}`,
+      subjectIndex: index,
+    });
+  }
+
+  return list;
+}
+
+
 export default function DocumentsStepForm({
   enabled,
 }: {
@@ -76,22 +149,26 @@ export default function DocumentsStepForm({
   const [items, setItems] = useState<UploadItem[]>([]);
 
   const [loading, setLoading] = useState(true);
+  const [previousEnabled, setPreviousEnabled] = useState(enabled);
+  if (previousEnabled !== enabled) {
+    setPreviousEnabled(enabled);
+    if (enabled) setLoading(true);
+  }
   const [submitting, setSubmitting] = useState(false);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
   useEffect(() => {
-    if (!enabled) {
-      setLoading(false);
-      return;
-    }
+    if (!enabled) return;
 
     let active = true;
+    const controller = new AbortController();
 
     fetch("/api/recruitment/documents", {
       credentials: "include",
       cache: "no-store",
+      signal: controller.signal,
     })
       .then(async (response) => {
         const result = await response.json();
@@ -108,6 +185,14 @@ export default function DocumentsStepForm({
         const app =
           result.data.application as ApplicationInfo;
 
+        const requiredItems = requiredDocuments(app).map((required) => ({
+          ...required,
+          key: makeKey(),
+          file: null,
+        }));
+        setItems((current) => requiredItems.map((required) =>
+          current.find((item) => item.documentType === required.documentType && item.subjectIndex === required.subjectIndex) || required
+        ));
         setApplication(app);
         setExisting(result.data.documents || []);
         setIban(app.bankSinaIban || "");
@@ -115,6 +200,7 @@ export default function DocumentsStepForm({
       })
       .catch((err) => {
         if (active) {
+          setApplication(null);
           setError(
             err instanceof Error
               ? err.message
@@ -128,110 +214,9 @@ export default function DocumentsStepForm({
 
     return () => {
       active = false;
+      controller.abort();
     };
   }, [enabled]);
-
-  // ==========================================
-  // REQUIRED DOCUMENTS
-  // ==========================================
-
-  const requiredItems = useMemo(() => {
-    if (!application) {
-      return [] as Omit<UploadItem, "key" | "file">[];
-    }
-
-    const list: Omit<UploadItem, "key" | "file">[] = [
-      {
-        documentType: "NATIONAL_CARD",
-        label: "تصویر کارت ملی",
-      },
-      {
-        documentType: "APPLICANT_BIRTH_CERTIFICATE_PAGE",
-        label: "تمام صفحات شناسنامه متقاضی (ترجیحاً یک PDF)",
-      },
-      {
-        documentType: "EDUCATION_CERTIFICATE",
-        label: "مدرک تحصیلی",
-      },
-      {
-        documentType: "SOCIAL_SECURITY_FORM",
-        label: "فرم تکمیل‌شده تأمین اجتماعی",
-      },
-    ];
-
-    if (application.hasInsuranceHistory) {
-      list.push({
-        documentType: "INSURANCE_HISTORY",
-        label: "سوابق بیمه",
-      });
-    }
-
-    if (application.gender === "MALE") {
-      list.push({
-        documentType: "MILITARY_SERVICE",
-        label: "مدرک وضعیت نظام وظیفه",
-      });
-    }
-
-    if (application.maritalStatus === "MARRIED") {
-      list.push(
-        {
-          documentType: "MARRIAGE_CERTIFICATE",
-          label: "سند ازدواج",
-        },
-        {
-          documentType: "SPOUSE_BIRTH_CERTIFICATE_PAGE",
-          label: "صفحه اول شناسنامه همسر",
-        }
-      );
-
-      // رضایت همسر فقط برای خانم متأهل
-      if (application.gender === "FEMALE") {
-        list.push({
-          documentType: "SPOUSE_CONSENT",
-          label: "رضایت‌نامه کتبی همسر",
-        });
-      }
-    }
-
-    // رضایت‌نامه والدین برای هیچ گروهی درخواست نمی‌شود.
-
-    for (
-      let index = 1;
-      index <= application.childrenCount;
-      index++
-    ) {
-      list.push({
-        documentType: "CHILD_BIRTH_CERTIFICATE_PAGE",
-        label: `صفحه اول شناسنامه فرزند ${index}`,
-        subjectIndex: index,
-      });
-    }
-
-    return list;
-  }, [application]);
-
-  useEffect(() => {
-    if (!requiredItems.length) return;
-
-    setItems((current) =>
-      requiredItems.map((required) => {
-        const old = current.find(
-          (item) =>
-            item.documentType === required.documentType &&
-            item.subjectIndex === required.subjectIndex
-        );
-
-        return (
-          old || {
-            ...required,
-            key: makeKey(),
-            file: null,
-          }
-        );
-      })
-    );
-  }, [requiredItems]);
 
   function updateFile(
     key: string,

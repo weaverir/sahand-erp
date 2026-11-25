@@ -1,7 +1,9 @@
 
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { toBomWrite, toDisplayBom, type ApiBom } from "@/modules/mrp/items-bom-ui";
+import BomTreePreview from "./bom-tree-preview";
 import {
   Search,
   Plus,
@@ -18,18 +20,13 @@ import {
   Layers3,
   ClipboardList,
   Factory,
-  ArrowLeft,
   Save,
-  Settings2,
-  CheckCircle2,
   CircleDot,
   Cable,
   CircleHelp,
   Copy,
   Sparkles,
   Activity,
-  TrendingUp,
-  ShieldCheck,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -55,7 +52,7 @@ type Item = {
   id: string;
   sku: string;
   name: string;
-  description?: string;
+  description?: string | null;
   itemType: ItemType;
   baseUnit: UnitOfMeasure;
   isActive: boolean;
@@ -69,6 +66,8 @@ type BomComponent = {
   unit: UnitOfMeasure;
   wastePercent: number;
   description: string;
+  sku?: string;
+  name?: string;
 };
 
 type Bom = {
@@ -83,6 +82,7 @@ type Bom = {
   outputUnit: UnitOfMeasure;
   components: BomComponent[];
   createdAt: string;
+  updatedAt: string;
 };
 
 const itemTypeLabels: Record<ItemType, string> = {
@@ -120,112 +120,6 @@ const typeColors: Record<ItemType, string> = {
   CONSUMABLE: "bg-slate-500/10 text-slate-500",
 };
 
-const initialItems: Item[] = [
-  {
-    id: "1",
-    sku: "CBL-001",
-    name: "کابل USB-C",
-    itemType: "FINISHED_GOOD",
-    baseUnit: "PIECE",
-    isActive: true,
-    createdAt: "2026-11-01",
-  },
-  {
-    id: "2",
-    sku: "WR-001",
-    name: "سیم مسی",
-    itemType: "RAW_MATERIAL",
-    baseUnit: "METER",
-    isActive: true,
-    createdAt: "2026-11-01",
-  },
-  {
-    id: "3",
-    sku: "CON-001",
-    name: "کانکتور USB-C",
-    itemType: "COMPONENT",
-    baseUnit: "PIECE",
-    isActive: true,
-    createdAt: "2026-11-01",
-  },
-  {
-    id: "4",
-    sku: "PVC-001",
-    name: "روکش PVC",
-    itemType: "RAW_MATERIAL",
-    baseUnit: "METER",
-    isActive: true,
-    createdAt: "2026-11-01",
-  },
-  {
-    id: "5",
-    sku: "BOX-001",
-    name: "جعبه بسته‌بندی",
-    itemType: "PACKAGING",
-    baseUnit: "PIECE",
-    isActive: true,
-    createdAt: "2026-11-01",
-  },
-  {
-    id: "6",
-    sku: "CHP-001",
-    name: "چیپ هوشمند",
-    itemType: "COMPONENT",
-    baseUnit: "PIECE",
-    isActive: true,
-    createdAt: "2026-11-01",
-  },
-];
-
-const initialBoms: Bom[] = [
-  {
-    id: "BOM-001",
-    code: "BOM-CBL-001",
-    productId: "1",
-    version: 1,
-    name: "ساختار تولید کابل USB-C",
-    description: "ساختار استاندارد تولید کابل USB-C یک متری",
-    status: "ACTIVE",
-    outputQuantity: 1,
-    outputUnit: "PIECE",
-    createdAt: "2026-11-01",
-    components: [
-      {
-        id: "C1",
-        itemId: "2",
-        quantity: 1.05,
-        unit: "METER",
-        wastePercent: 5,
-        description: "سیم مسی داخلی",
-      },
-      {
-        id: "C2",
-        itemId: "3",
-        quantity: 2,
-        unit: "PIECE",
-        wastePercent: 0,
-        description: "کانکتور دو طرف کابل",
-      },
-      {
-        id: "C3",
-        itemId: "4",
-        quantity: 1.05,
-        unit: "METER",
-        wastePercent: 5,
-        description: "روکش خارجی",
-      },
-      {
-        id: "C4",
-        itemId: "5",
-        quantity: 1,
-        unit: "PIECE",
-        wastePercent: 0,
-        description: "بسته‌بندی محصول",
-      },
-    ],
-  },
-];
-
 const inputClass =
   "w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-500/10 [[data-theme=dark]_&]:border-slate-700 [[data-theme=dark]_&]:bg-slate-900/80 [[data-theme=dark]_&]:text-slate-100";
 
@@ -239,11 +133,121 @@ function uid() {
   return Math.random().toString(36).slice(2, 10);
 }
 
-export default function ItemsPage() {
-  const [activeTab, setActiveTab] = useState<"items" | "bom">("items");
+type ApiResult<T> = { success: boolean; data?: T; error?: string; message?: string };
+type ItemList = { items: Item[]; pagination: { page: number; totalPages: number } };
+type BomList = { boms: ApiBom[]; pagination: { page: number; totalPages: number } };
 
-  const [items, setItems] = useState<Item[]>(initialItems);
-  const [boms, setBoms] = useState<Bom[]>(initialBoms);
+async function apiRequest<T>(url: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(url, { credentials: "same-origin", cache: "no-store", ...init });
+  let json: ApiResult<T>;
+  try { json = (await response.json()) as ApiResult<T>; }
+  catch { throw new Error(`پاسخ API قابل خواندن نیست (HTTP ${response.status}).`); }
+  if (!response.ok || !json.success || json.data === undefined) {
+    throw new Error(json.error ?? json.message ?? `خطای سرور: ${response.status}`);
+  }
+  return json.data;
+}
+
+async function fetchItems(signal?: AbortSignal): Promise<Item[]> {
+  const result: Item[] = [];
+  for (let page = 1; page <= 50; page++) {
+    const response = await apiRequest<ItemList>(`/api/items?page=${page}&limit=100`, { signal });
+    if (!Array.isArray(response.items) || !Number.isInteger(response.pagination?.totalPages)) {
+      throw new Error("اطلاعات صفحه‌بندی کالاها معتبر نیست.");
+    }
+    result.push(...response.items);
+    if (page >= response.pagination.totalPages) return result;
+  }
+  throw new Error("تعداد کالاها از سقف ۵۰۰۰ قلم این صفحه بیشتر است؛ برای جلوگیری از فهرست ناقص، داده نمایش داده نشد.");
+}
+
+async function fetchBoms(signal?: AbortSignal): Promise<Bom[]> {
+  const result: Bom[] = [];
+  for (let page = 1; page <= 50; page++) {
+    const response = await apiRequest<BomList>(`/api/production/mrp/boms?page=${page}&limit=100`, { signal });
+    if (!Array.isArray(response.boms) || !Number.isInteger(response.pagination?.totalPages)) {
+      throw new Error("اطلاعات صفحه‌بندی BOM معتبر نیست.");
+    }
+    result.push(...response.boms.map(toDisplayBom));
+    if (page >= response.pagination.totalPages) return result;
+  }
+  throw new Error("تعداد BOMها از سقف ۵۰۰۰ نسخه این صفحه بیشتر است؛ برای جلوگیری از فهرست ناقص، داده نمایش داده نشد.");
+}
+
+type ItemsPageProps = {
+  canViewBom: boolean;
+  canCreateItem: boolean;
+  canEditItem: boolean;
+  canDeactivateItem: boolean;
+  canCreateBom: boolean;
+  canApproveBom: boolean;
+};
+
+export default function ItemsPage({
+  canViewBom, canCreateItem, canEditItem, canDeactivateItem, canCreateBom, canApproveBom,
+}: ItemsPageProps) {
+  const [activeTab, setActiveTab] = useState<"items" | "bom">("items");
+  const [items, setItems] = useState<Item[]>([]);
+  const [boms, setBoms] = useState<Bom[]>([]);
+  const [selectedBomId, setSelectedBomId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [loadError, setLoadError] = useState("");
+  const [bomLoadError, setBomLoadError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void Promise.allSettled([
+      fetchItems(controller.signal),
+      canViewBom ? fetchBoms(controller.signal) : Promise.resolve([]),
+    ]).then(([catalog, structures]) => {
+      if (controller.signal.aborted) return;
+      if (catalog.status === "fulfilled") {
+        setItems(catalog.value);
+        setLoadError("");
+      } else {
+        setItems([]);
+        setLoadError(catalog.reason instanceof Error ? catalog.reason.message : "دریافت کالاها ناموفق بود.");
+      }
+      if (structures.status === "fulfilled") {
+        setBoms(structures.value);
+        setBomLoadError("");
+        setSelectedBomId((selected) => structures.value.some((bom) => bom.id === selected) ? selected : (structures.value[0]?.id ?? null));
+      } else {
+        setBoms([]);
+        setBomLoadError(structures.reason instanceof Error ? structures.reason.message : "دریافت BOMها ناموفق بود.");
+      }
+    }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [canViewBom]);
+
+  async function reload() {
+    setLoading(true);
+    try {
+      const [catalog, structures] = await Promise.allSettled([
+        fetchItems(), canViewBom ? fetchBoms() : Promise.resolve([]),
+      ]);
+      if (catalog.status === "fulfilled") {
+        setItems(catalog.value);
+        setLoadError("");
+      } else {
+        setItems([]);
+        const message = catalog.reason instanceof Error ? catalog.reason.message : "دریافت کالاها ناموفق بود.";
+        setLoadError(message);
+        toast.error(message);
+      }
+      if (structures.status === "fulfilled") {
+        setBoms(structures.value);
+        setBomLoadError("");
+        setSelectedBomId((selected) => structures.value.some((bom) => bom.id === selected) ? selected : (structures.value[0]?.id ?? null));
+      } else {
+        setBoms([]);
+        const message = structures.reason instanceof Error ? structures.reason.message : "دریافت BOMها ناموفق بود.";
+        setBomLoadError(message);
+        toast.error(message);
+      }
+    } finally { setLoading(false); }
+  }
 
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("ALL");
@@ -252,6 +256,10 @@ export default function ItemsPage() {
 
   const [itemModal, setItemModal] = useState(false);
   const [editingItem, setEditingItem] = useState<Item | null>(null);
+  // Both entry points use the same catalog form and API; BOM form stays in memory.
+  const [itemModalOrigin, setItemModalOrigin] = useState<"catalog" | "bom-product" | "bom-component">("catalog");
+  const [productSearch, setProductSearch] = useState("");
+  const [componentSearch, setComponentSearch] = useState("");
 
   const [itemForm, setItemForm] = useState({
     sku: "",
@@ -263,10 +271,6 @@ export default function ItemsPage() {
 
   const [bomModal, setBomModal] = useState(false);
   const [editingBom, setEditingBom] = useState<Bom | null>(null);
-
-  const [selectedBomId, setSelectedBomId] = useState<string | null>(
-    initialBoms[0]?.id ?? null
-  );
 
   const [bomForm, setBomForm] = useState({
     productId: "",
@@ -305,21 +309,44 @@ export default function ItemsPage() {
 
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / pageSize));
 
+  const currentPage = Math.min(page, totalPages);
   const paginatedItems = filteredItems.slice(
-    (page - 1) * pageSize,
-    page * pageSize
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize
   );
 
   const selectedBom = boms.find((bom) => bom.id === selectedBomId);
 
   const products = items.filter(
-    (item) => item.itemType === "FINISHED_GOOD" && item.isActive
+    (item) => (item.itemType === "FINISHED_GOOD" || item.itemType === "SEMI_FINISHED") && item.isActive
   );
 
-  const componentItems = items.filter(
-    (item) =>
-      item.itemType !== "FINISHED_GOOD" &&
-      item.isActive
+  const componentItems = items.filter((item) => item.isActive && item.id !== bomForm.productId);
+  const availableComponentItems = componentItems.filter(
+    (item) => !bomForm.components.some((part) => part.itemId === item.id)
+  );
+  const componentMatches = availableComponentItems.filter((item) => {
+    const term = componentSearch.trim().toLocaleLowerCase();
+    return !term || `${item.sku} ${item.name}`.toLocaleLowerCase().includes(term);
+  });
+  // The selected option stays in the DOM even when the user filters the list.
+  const visibleComponents = componentMatches.slice(0, 100);
+  const selectedComponent = availableComponentItems.find((item) => item.id === componentForm.itemId);
+  const componentOptions = selectedComponent && !visibleComponents.some((item) => item.id === selectedComponent.id)
+    ? [selectedComponent, ...visibleComponents]
+    : visibleComponents;
+  const matchingProducts = products.filter((item) => {
+    const term = productSearch.trim().toLocaleLowerCase();
+    return !term || `${item.sku} ${item.name}`.toLocaleLowerCase().includes(term);
+  });
+  const visibleProducts = matchingProducts.slice(0, 100);
+  const selectedProductOption = products.find((item) => item.id === bomForm.productId);
+  const productOptions = selectedProductOption && !visibleProducts.some((item) => item.id === selectedProductOption.id)
+    ? [selectedProductOption, ...visibleProducts]
+    : visibleProducts;
+  const duplicateSku = items.find((item) =>
+    item.sku.toLocaleLowerCase() === itemForm.sku.trim().toLocaleLowerCase() &&
+    item.id !== editingItem?.id
   );
 
   const filteredBoms = boms.filter((bom) => {
@@ -334,117 +361,178 @@ export default function ItemsPage() {
 
   const activeBomCount = boms.filter((b) => b.status === "ACTIVE").length;
 
-  function openCreateItem() {
+  function openCreateItem(origin: "catalog" | "bom-product" | "bom-component" = "catalog") {
+    if (!canCreateItem) return toast.error("مجوز ثبت کالا ندارید.");
     setEditingItem(null);
+    setItemModalOrigin(origin);
     setItemForm({
-      sku: "",
-      name: "",
-      description: "",
-      itemType: "RAW_MATERIAL",
+      sku: "", name: "", description: "",
+      itemType: origin === "bom-product" ? "FINISHED_GOOD" : origin === "bom-component" ? "COMPONENT" : "RAW_MATERIAL",
       baseUnit: "PIECE",
     });
+    // Do not stack two dialogs: temporarily hide BOM while retaining its entire draft.
+    if (origin !== "catalog") setBomModal(false);
     setItemModal(true);
+  }
+
+  function closeItemModal() {
+    if (busy) return;
+    setItemModal(false);
+    if (itemModalOrigin !== "catalog") setBomModal(true);
+    setItemModalOrigin("catalog");
+  }
+
+  function chooseExistingItem(item: Item) {
+    if (itemModalOrigin === "bom-product") {
+      if (!item.isActive || !["FINISHED_GOOD", "SEMI_FINISHED"].includes(item.itemType)) {
+        return toast.error("این کالا برای محصول خروجی BOM مناسب نیست.");
+      }
+      setBomForm((prev) => ({ ...prev, productId: item.id, outputQuantity: 1, outputUnit: item.baseUnit }));
+    } else if (itemModalOrigin === "bom-component") {
+      if (!item.isActive || item.id === bomForm.productId || bomForm.components.some((part) => part.itemId === item.id)) {
+        return toast.error("این ماده غیرفعال، تکراری یا خود محصول خروجی است.");
+      }
+      setComponentForm((prev) => ({ ...prev, itemId: item.id, unit: item.baseUnit }));
+      setShowComponentForm(true);
+      setComponentSearch("");
+    } else return;
+    closeItemModal();
   }
 
   function openEditItem(item: Item) {
+    if (!canEditItem) return toast.error("مجوز ویرایش کالا ندارید.");
     setEditingItem(item);
+    setItemModalOrigin("catalog");
     setItemForm({
-      sku: item.sku,
-      name: item.name,
-      description: item.description || "",
-      itemType: item.itemType,
-      baseUnit: item.baseUnit,
+      sku: item.sku, name: item.name, description: item.description || "",
+      itemType: item.itemType, baseUnit: item.baseUnit,
     });
     setItemModal(true);
   }
 
-  function saveItem() {
+  async function saveItem() {
+    if (busy) return;
     if (!itemForm.sku.trim() || !itemForm.name.trim()) {
       toast.error("کد کالا و نام کالا الزامی است");
       return;
     }
-
-    if (editingItem) {
-      setItems((prev) =>
-        prev.map((item) =>
-          item.id === editingItem.id
-            ? { ...item, ...itemForm }
-            : item
-        )
-      );
-      toast.success("کالا ویرایش شد");
-    } else {
-      if (items.some((item) => item.sku === itemForm.sku)) {
-        toast.error("کد کالا تکراری است");
-        return;
-      }
-
-      const newItem: Item = {
-        id: uid(),
-        ...itemForm,
-        isActive: true,
-        createdAt: new Date().toISOString(),
-      };
-
-      setItems((prev) => [newItem, ...prev]);
-      toast.success("کالای جدید اضافه شد");
+    if (duplicateSku) {
+      toast.error("این کد کالا قبلاً ثبت شده است؛ از کالای موجود استفاده کنید.");
+      return;
     }
-
-    setItemModal(false);
+    const isInBom = Boolean(editingItem && boms.some((bom) =>
+      bom.productId === editingItem.id || bom.components.some((c) => c.itemId === editingItem.id)));
+    if (isInBom && editingItem &&
+        (editingItem.baseUnit !== itemForm.baseUnit || editingItem.itemType !== itemForm.itemType)) {
+      return toast.error("نوع و واحد کالای مرتبط با BOM قابل تغییر نیست.");
+    }
+    setBusy(true);
+    try {
+      const payload = {
+        sku: itemForm.sku.trim(), name: itemForm.name.trim(),
+        description: itemForm.description.trim() || null,
+        ...(!isInBom ? { itemType: itemForm.itemType, baseUnit: itemForm.baseUnit } : {}),
+      };
+      const savedItem = await apiRequest<Item>(editingItem ? `/api/items/${encodeURIComponent(editingItem.id)}` : "/api/items", {
+        method: editingItem ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      // Instantly update local catalog so the new item is selectable in an unsaved BOM.
+      setItems((prev) => {
+        const withoutSaved = prev.filter((item) => item.id !== savedItem.id);
+        return [...withoutSaved, savedItem];
+      });
+      if (!editingItem && itemModalOrigin === "bom-product") {
+        setBomForm((prev) => ({
+          ...prev, productId: savedItem.id, outputUnit: savedItem.baseUnit, outputQuantity: 1,
+        }));
+        setProductSearch("");
+      } else if (!editingItem && itemModalOrigin === "bom-component") {
+        setComponentForm((prev) => ({ ...prev, itemId: savedItem.id, unit: savedItem.baseUnit }));
+        setComponentSearch("");
+        setShowComponentForm(true);
+      }
+      setItemModal(false);
+      if (itemModalOrigin !== "catalog") {
+        setBomModal(true);
+        toast.success("کالا ثبت و در فرم BOM انتخاب شد؛ تغییرات BOM را جداگانه ذخیره کنید.");
+      } else {
+        toast.success(editingItem ? "کالا در دیتابیس ویرایش شد." : "کالا در دیتابیس ثبت شد.");
+        await reload();
+      }
+      setItemModalOrigin("catalog");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "ثبت کالا ناموفق بود.");
+    } finally { setBusy(false); }
   }
 
-  function deactivateItem(id: string) {
-    const usedInBom = boms.some((bom) =>
-      bom.components.some((component) => component.itemId === id)
-    );
-
-    if (usedInBom) {
-      toast.error("این کالا در ساختار BOM استفاده شده است");
+  async function deactivateItem(id: string) {
+    if (busy || !canDeactivateItem) return;
+    const used = boms.some((bom) =>
+      bom.productId === id || bom.components.some((component) => component.itemId === id));
+    if (!canViewBom || used) {
+      toast.error("برای غیرفعال‌سازی باید دسترسی BOM داشته باشید و کالا در هیچ ساختاری استفاده نشده باشد.");
       setConfirmDelete(null);
       return;
     }
-
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, isActive: false } : item
-      )
-    );
-
-    toast.success("کالا غیرفعال شد");
-    setConfirmDelete(null);
+    setBusy(true);
+    try {
+      await apiRequest<Item>(`/api/items/${encodeURIComponent(id)}`, { method: "DELETE" });
+      setConfirmDelete(null);
+      toast.success("کالا در دیتابیس غیرفعال شد.");
+      await reload();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "غیرفعال‌سازی ناموفق بود.");
+    } finally { setBusy(false); }
   }
 
   function openCreateBom() {
+    if (!canViewBom || !canCreateBom) return toast.error("مجوز ایجاد BOM ندارید.");
     setEditingBom(null);
     setBomForm({
-      productId: products[0]?.id || "",
-      name: "",
-      description: "",
-      version: 1,
-      outputQuantity: 1,
-      outputUnit: "PIECE",
+      productId: products[0]?.id || "", name: "", description: "",
+      version: 1, outputQuantity: 1, outputUnit: products[0]?.baseUnit || "PIECE",
       components: [],
     });
+    setShowComponentForm(false);
+    setProductSearch("");
+    setComponentSearch("");
     setBomModal(true);
   }
 
   function openEditBom(bom: Bom) {
+    if (!canCreateBom || bom.status !== "DRAFT") {
+      return toast.info("فقط پیش‌نویس قابل ویرایش است؛ نسخه تأییدشده تغییر نمی‌کند.");
+    }
     setEditingBom(bom);
     setBomForm({
-      productId: bom.productId,
-      name: bom.name,
-      description: bom.description,
-      version: bom.version,
-      outputQuantity: bom.outputQuantity,
-      outputUnit: bom.outputUnit,
-      components: [...bom.components],
+      productId: bom.productId, name: bom.name, description: bom.description,
+      version: bom.version, outputQuantity: 1, outputUnit: bom.outputUnit,
+      components: bom.components.map((component) => ({ ...component })),
     });
+    setShowComponentForm(false);
+    setProductSearch("");
+    setComponentSearch("");
     setBomModal(true);
   }
 
   function addComponent() {
-    if (!componentForm.itemId || componentForm.quantity <= 0) {
-      toast.error("قطعه و مقدار مصرف را مشخص کنید");
+    if (!componentForm.itemId || !Number.isFinite(componentForm.quantity) || componentForm.quantity <= 0) {
+      toast.error("قطعه و مقدار مصرف معتبر را مشخص کنید.");
+      return;
+    }
+    const pickedItem = getItem(componentForm.itemId);
+    if (!pickedItem?.isActive || pickedItem.id === bomForm.productId) {
+      toast.error("ماده انتخاب‌شده معتبر نیست.");
+      return;
+    }
+    if (["PIECE", "BOX", "ROLL", "SET"].includes(pickedItem.baseUnit) && !Number.isInteger(componentForm.quantity)) {
+      toast.error("مقدار مصرف اقلام شمارشی باید عدد صحیح باشد.");
+      return;
+    }
+    if (!Number.isFinite(componentForm.wastePercent) || componentForm.wastePercent < 0 || componentForm.wastePercent > 100) {
+      toast.error("درصد ضایعات باید بین صفر تا صد باشد.");
       return;
     }
 
@@ -477,6 +565,7 @@ export default function ItemsPage() {
     });
 
     setShowComponentForm(false);
+    setComponentSearch("");
     toast.success("ماده به ساختار اضافه شد");
   }
 
@@ -487,95 +576,86 @@ export default function ItemsPage() {
     }));
   }
 
-  function saveBom() {
-    if (!bomForm.productId || !bomForm.name.trim()) {
-      toast.error("محصول و نام ساختار الزامی است");
-      return;
-    }
-
-    if (bomForm.components.length === 0) {
-      toast.error("حداقل یک ماده یا قطعه باید اضافه شود");
-      return;
-    }
-
-    if (editingBom) {
-      const updated: Bom = {
-        ...editingBom,
-        ...bomForm,
-      };
-
-      setBoms((prev) =>
-        prev.map((bom) =>
-          bom.id === editingBom.id ? updated : bom
-        )
+  async function saveBom() {
+    if (busy || !canCreateBom) return;
+    setBusy(true);
+    try {
+      const body = toBomWrite(bomForm, items);
+      if (editingBom && editingBom.status !== "DRAFT") throw new Error("فقط پیش‌نویس قابل ویرایش است.");
+      const result = await apiRequest<{ id: string }>(
+        editingBom ? `/api/production/mrp/boms/${encodeURIComponent(editingBom.id)}` : "/api/production/mrp/boms",
+        {
+          method: editingBom ? "PATCH" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(editingBom ? { ...body, expectedUpdatedAt: editingBom.updatedAt } : body),
+        }
       );
+      setBomModal(false);
+      toast.success(editingBom ? "پیش‌نویس در دیتابیس ویرایش شد." : "پیش‌نویس BOM در دیتابیس ثبت شد.");
+      await reload();
+      setSelectedBomId(result.id);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "ذخیره BOM ناموفق بود.");
+    } finally { setBusy(false); }
+  }
 
-      setSelectedBomId(updated.id);
-      toast.success("ساختار BOM ویرایش شد");
-    } else {
-      const newBom: Bom = {
-        id: uid(),
-        code: `BOM-${Date.now().toString().slice(-6)}`,
-        ...bomForm,
-        status: "DRAFT",
-        createdAt: new Date().toISOString(),
-      };
+  async function changeBomStatus(bom: Bom) {
+    if (busy || !canApproveBom) return;
+    if (bom.status !== "DRAFT") return toast.info("نسخه تأییدشده قابل بازگشت به پیش‌نویس نیست.");
+    setBusy(true);
+    try {
+      await apiRequest<{ id: string }>(`/api/production/mrp/boms/${encodeURIComponent(bom.id)}/approve`, { method: "POST" });
+      toast.success("ساختار BOM تأیید و فعال شد.");
+      await reload();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "تأیید BOM ناموفق بود.");
+    } finally { setBusy(false); }
+  }
 
-      setBoms((prev) => [newBom, ...prev]);
-      setSelectedBomId(newBom.id);
-      toast.success("ساختار BOM ایجاد شد");
+  async function duplicateBom(bom: Bom) {
+    if (busy || !canCreateBom) return;
+    setBusy(true);
+    try {
+      const body = toBomWrite({
+        productId: bom.productId,
+        name: `${bom.name} - نسخه جدید`,
+        description: bom.description,
+        outputQuantity: 1,
+        outputUnit: bom.outputUnit,
+        components: bom.components,
+      }, items);
+      const result = await apiRequest<{ id: string }>("/api/production/mrp/boms", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      toast.success("نسخه جدید به‌صورت پیش‌نویس ثبت شد.");
+      await reload();
+      setSelectedBomId(result.id);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "تکثیر BOM ناموفق بود.");
+    } finally { setBusy(false); }
+  }
+
+  async function deleteBom(id: string) {
+    if (busy || !canCreateBom) return;
+    const bom = boms.find((item) => item.id === id);
+    if (!bom || bom.status !== "DRAFT") {
+      return toast.error("فقط پیش‌نویس را می‌توان بایگانی کرد؛ نسخه تأییدشده باید حفظ شود.");
     }
-
-    setBomModal(false);
-  }
-
-  function changeBomStatus(bom: Bom) {
-    const nextStatus = bom.status === "ACTIVE" ? "DRAFT" : "ACTIVE";
-
-    setBoms((prev) =>
-      prev.map((item) =>
-        item.id === bom.id
-          ? { ...item, status: nextStatus }
-          : item
-      )
-    );
-
-    toast.success(
-      nextStatus === "ACTIVE"
-        ? "ساختار فعال شد"
-        : "ساختار به پیش‌نویس تغییر کرد"
-    );
-  }
-
-  function duplicateBom(bom: Bom) {
-    const copy: Bom = {
-      ...bom,
-      id: uid(),
-      code: `BOM-${Date.now().toString().slice(-6)}`,
-      name: `${bom.name} - نسخه جدید`,
-      version: bom.version + 1,
-      status: "DRAFT",
-      components: bom.components.map((component) => ({
-        ...component,
-        id: uid(),
-      })),
-      createdAt: new Date().toISOString(),
-    };
-
-    setBoms((prev) => [copy, ...prev]);
-    setSelectedBomId(copy.id);
-    toast.success("نسخه جدید ساختار ایجاد شد");
-  }
-
-  function deleteBom(id: string) {
-    setBoms((prev) => prev.filter((bom) => bom.id !== id));
-
-    if (selectedBomId === id) {
-      setSelectedBomId(null);
-    }
-
-    setConfirmDelete(null);
-    toast.success("ساختار حذف شد");
+    setBusy(true);
+    try {
+      await apiRequest<{ id: string }>(`/api/production/mrp/boms/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ expectedUpdatedAt: bom.updatedAt }),
+      });
+      setConfirmDelete(null);
+      toast.success("پیش‌نویس بدون حذف سابقه بایگانی شد.");
+      await reload();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "بایگانی BOM ناموفق بود.");
+    } finally { setBusy(false); }
   }
 
   function getItem(id: string) {
@@ -607,16 +687,25 @@ export default function ItemsPage() {
             <div className="mt-5 flex flex-wrap gap-2 text-xs text-indigo-100">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><Activity size={14} /> {formatNumber(items.filter(x => x.isActive).length)} کالای فعال</span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-2"><Layers3 size={14} /> {formatNumber(boms.length)} ساختار ثبت‌شده</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-2 text-amber-100"><CircleHelp size={14} /> داده‌ها فعلاً نمایشی‌اند</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3 py-2 text-amber-100"><CircleHelp size={14} /> متصل به اطلاعات واقعی ERP</span>
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
-            <button type="button" onClick={() => toast.info("این صفحه فعلاً با داده‌های نمایشی کار می‌کند؛ اطلاعات از سرور بارگذاری نمی‌شود.")} className="inline-flex items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/20"><RefreshCw size={16} /> بروزرسانی</button>
-            <button type="button" onClick={activeTab === "items" ? openCreateItem : openCreateBom} className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-indigo-800 shadow-lg transition hover:bg-indigo-50"><Plus size={18} /> {activeTab === "items" ? "تعریف کالای جدید" : "ساختار BOM جدید"}</button>
+            <button type="button" onClick={() => void reload()} disabled={loading || busy} className="inline-flex items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/20"><RefreshCw size={16} /> بروزرسانی</button>
+            {canCreateItem && (
+              <button type="button" onClick={() => openCreateItem()} disabled={busy || loading || !!loadError} className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-indigo-800 shadow-lg transition hover:bg-indigo-50 disabled:opacity-50"><Plus size={18} /> افزودن کالا</button>
+            )}
+            {activeTab === "bom" && canCreateBom && (
+              <button type="button" onClick={openCreateBom} disabled={busy || loading || !!bomLoadError || !!loadError} className="inline-flex items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/20 disabled:opacity-50"><Layers3 size={17} /> ساختار BOM جدید</button>
+            )}
           </div>
         </div>
       </header>
 
+      {loading && <div role="status" className={`${cardClass} flex items-center gap-2 p-4 text-sm`}><Loader2 size={17} className="animate-spin" /> در حال دریافت اطلاعات واقعی...</div>}
+      {loadError && <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-600">{loadError} <button className="mr-3 underline" onClick={() => void reload()}>تلاش مجدد</button></div>}
+      {bomLoadError && <div role="alert" className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700">خطا در دریافت BOM: {bomLoadError} <button className="mr-3 underline" onClick={() => void reload()}>تلاش مجدد</button></div>}
+      {!canViewBom && <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-700">برای نمایش ساختارهای BOM، مجوز مشاهده سراسری کالا و دستور تولید لازم است. بانک کالا مستقل قابل مشاهده است.</div>}
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard
@@ -640,7 +729,7 @@ export default function ItemsPage() {
         />
 
         <StatCard
-          title="محصولات نهایی"
+          title="محصولات تولیدی"
           value={products.length}
           icon={<Cable size={21} />}
           color="emerald"
@@ -669,7 +758,7 @@ export default function ItemsPage() {
         </button>
 
         <button
-          onClick={() => setActiveTab("bom")}
+          onClick={() => { if (!canViewBom) { toast.error("مجوز مشاهده BOM ندارید."); return; } setActiveTab("bom"); }}
           className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition md:flex-none ${
             activeTab === "bom"
               ? "bg-indigo-600 text-white shadow-lg shadow-indigo-500/20"
@@ -695,7 +784,10 @@ export default function ItemsPage() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-2 sm:flex-row">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              {canCreateItem && (
+                <button type="button" onClick={() => openCreateItem()} disabled={busy || loading || !!loadError} className={`${buttonPrimary} whitespace-nowrap`}><Plus size={16} /> افزودن کالا</button>
+              )}
               <div className="relative">
                 <Search
                   size={17}
@@ -796,7 +888,7 @@ export default function ItemsPage() {
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-1">
                         <button
-                          onClick={() => openEditItem(item)}
+                          onClick={() => openEditItem(item)} disabled={!canEditItem || busy}
                           className="rounded-lg p-2 text-blue-600 transition hover:bg-blue-500/10"
                           title="ویرایش"
                         >
@@ -805,7 +897,7 @@ export default function ItemsPage() {
 
                         {item.isActive && (
                           <button
-                            onClick={() => setConfirmDelete(item.id)}
+                            onClick={() => setConfirmDelete(item.id)} disabled={!canDeactivateItem || !canViewBom || busy}
                             className="rounded-lg p-2 text-red-500 transition hover:bg-red-500/10"
                             title="غیرفعال‌سازی"
                           >
@@ -824,10 +916,13 @@ export default function ItemsPage() {
                         size={35}
                         className="mx-auto mb-3 text-[var(--muted-foreground)]"
                       />
-                      <p className="font-medium">کالایی پیدا نشد</p>
+                      <p className="font-medium">{items.length === 0 ? "هنوز کالایی ثبت نشده است" : "کالایی مطابق جست‌وجو پیدا نشد"}</p>
                       <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-                        عبارت جست‌وجو یا فیلتر را تغییر دهید
+                        {items.length === 0 ? "برای شروع، اولین کالای واقعی را ثبت کنید." : "عبارت جست‌وجو یا فیلتر را تغییر دهید."}
                       </p>
+                      {canCreateItem && items.length === 0 && !loadError && (
+                        <button type="button" onClick={() => openCreateItem()} disabled={busy} className={`${buttonPrimary} mt-4`}><Plus size={15} /> ثبت اولین کالا</button>
+                      )}
                     </td>
                   </tr>
                 )}
@@ -842,20 +937,20 @@ export default function ItemsPage() {
 
             <div className="flex items-center gap-2">
               <button
-                disabled={page <= 1}
-                onClick={() => setPage((p) => p - 1)}
+                disabled={currentPage <= 1}
+                onClick={() => setPage((p) => Math.max(1, Math.min(p, totalPages) - 1))}
                 className="rounded-lg border border-[var(--border)] p-2 disabled:opacity-30"
               >
                 <ChevronRight size={16} />
               </button>
 
               <span>
-                صفحه {formatNumber(page)} از {formatNumber(totalPages)}
+                صفحه {formatNumber(currentPage)} از {formatNumber(totalPages)}
               </span>
 
               <button
-                disabled={page >= totalPages}
-                onClick={() => setPage((p) => p + 1)}
+                disabled={currentPage >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 className="rounded-lg border border-[var(--border)] p-2 disabled:opacity-30"
               >
                 <ChevronLeft size={16} />
@@ -888,6 +983,9 @@ export default function ItemsPage() {
                 </button>
               </div>
 
+              {products.length === 0 && canCreateItem && canCreateBom && (
+                <button type="button" onClick={() => openCreateItem("bom-product")} disabled={busy || loading} className="mb-3 flex w-full items-center justify-center gap-2 rounded-xl border border-indigo-500/25 bg-indigo-500/5 px-3 py-2 text-xs font-semibold text-indigo-600 hover:bg-indigo-500/10"><Plus size={15}/> ابتدا محصول تولیدی را تعریف کنید</button>
+              )}
               <div className="relative">
                 <Search
                   size={16}
@@ -993,7 +1091,7 @@ export default function ItemsPage() {
 
                   <div className="flex flex-wrap gap-2">
                     <button
-                      onClick={() => duplicateBom(selectedBom)}
+                      onClick={() => void duplicateBom(selectedBom)} disabled={!canCreateBom || busy}
                       className="rounded-xl border border-[var(--border)] p-2.5 transition hover:bg-[var(--muted)]"
                       title="ایجاد نسخه جدید"
                     >
@@ -1001,7 +1099,7 @@ export default function ItemsPage() {
                     </button>
 
                     <button
-                      onClick={() => openEditBom(selectedBom)}
+                      onClick={() => openEditBom(selectedBom)} disabled={!canCreateBom || selectedBom.status !== "DRAFT" || busy}
                       className="rounded-xl border border-[var(--border)] p-2.5 text-blue-600 transition hover:bg-blue-500/10"
                       title="ویرایش"
                     >
@@ -1009,22 +1107,20 @@ export default function ItemsPage() {
                     </button>
 
                     <button
-                      onClick={() => changeBomStatus(selectedBom)}
+                      onClick={() => void changeBomStatus(selectedBom)} disabled={!canApproveBom || selectedBom.status !== "DRAFT" || busy}
                       className={`rounded-xl px-3 py-2 text-xs font-medium transition ${
                         selectedBom.status === "ACTIVE"
                           ? "border border-amber-500/30 text-amber-600 hover:bg-amber-500/10"
                           : "bg-emerald-600 text-white hover:bg-emerald-700"
                       }`}
                     >
-                      {selectedBom.status === "ACTIVE"
-                        ? "غیرفعال‌سازی"
-                        : "فعال‌سازی"}
+                      {selectedBom.status === "DRAFT" ? "تأیید BOM" : selectedBom.status === "ACTIVE" ? "تأییدشده" : "بایگانی"}
                     </button>
 
                     <button
-                      onClick={() => setConfirmDelete(selectedBom.id)}
+                      onClick={() => setConfirmDelete(selectedBom.id)} disabled={!canCreateBom || selectedBom.status !== "DRAFT" || busy}
                       className="rounded-xl border border-red-500/20 p-2.5 text-red-500 transition hover:bg-red-500/10"
-                      title="حذف"
+                      title="بایگانی پیش‌نویس"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -1071,7 +1167,7 @@ export default function ItemsPage() {
                     </div>
 
                     <button
-                      onClick={() => openEditBom(selectedBom)}
+                      onClick={() => openEditBom(selectedBom)} disabled={!canCreateBom || selectedBom.status !== "DRAFT" || busy}
                       className={buttonPrimary}
                     >
                       <Pencil size={15} />
@@ -1110,12 +1206,12 @@ export default function ItemsPage() {
                               </td>
 
                               <td className="px-4 py-3 font-mono text-xs">
-                                {item?.sku || "-"}
+                                {item?.sku || component.sku || "-"}
                               </td>
 
                               <td className="px-4 py-3">
                                 <div className="font-medium">
-                                  {item?.name || "کالای حذف‌شده"}
+                                  {item?.name || component.name || "کالای غیرفعال"}
                                 </div>
                                 <div className="mt-1 text-xs text-[var(--muted-foreground)]">
                                   {component.description}
@@ -1143,6 +1239,8 @@ export default function ItemsPage() {
                       </tbody>
                     </table>
                   </div>
+
+                  <BomTreePreview selectedBom={selectedBom} boms={boms} items={items} />
 
                   <div className="mt-5 rounded-xl border border-blue-500/20 bg-blue-500/5 p-4">
                     <div className="flex items-start gap-3">
@@ -1196,15 +1294,23 @@ export default function ItemsPage() {
       {/* ITEM MODAL */}
       {itemModal && (
         <Modal
-          title={editingItem ? "ویرایش کالا" : "تعریف کالای جدید"}
-          onClose={() => setItemModal(false)}
+          title={editingItem ? "ویرایش کالا" : itemModalOrigin === "catalog" ? "تعریف کالای جدید" : "تعریف کالا از داخل BOM"}
+          onClose={closeItemModal}
         >
           <div className="space-y-4">
+            {itemModalOrigin !== "catalog" && (
+              <div className="flex items-start gap-2 rounded-2xl border border-indigo-500/20 bg-indigo-500/5 p-3 text-xs leading-6 text-indigo-700 [[data-theme=dark]_&]:text-indigo-300">
+                <Layers3 size={18} className="mt-0.5 shrink-0" />
+                کالا را اینجا ثبت کنید؛ پس از ذخیره به فرم BOM برمی‌گردید و کالا خودکار انتخاب می‌شود. اطلاعات واردشده BOM از بین نمی‌روند.
+              </div>
+            )}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field label="کد کالا *">
                 <input
                   className={inputClass}
                   value={itemForm.sku}
+                  autoFocus
+                  maxLength={80}
                   onChange={(e) =>
                     setItemForm({ ...itemForm, sku: e.target.value })
                   }
@@ -1216,6 +1322,7 @@ export default function ItemsPage() {
                 <input
                   className={inputClass}
                   value={itemForm.name}
+                  maxLength={200}
                   onChange={(e) =>
                     setItemForm({ ...itemForm, name: e.target.value })
                   }
@@ -1227,6 +1334,7 @@ export default function ItemsPage() {
                 <select
                   className={inputClass}
                   value={itemForm.itemType}
+                  disabled={Boolean(editingItem && boms.some((bom) => bom.productId === editingItem.id || bom.components.some((c) => c.itemId === editingItem.id)))}
                   onChange={(e) =>
                     setItemForm({
                       ...itemForm,
@@ -1246,6 +1354,7 @@ export default function ItemsPage() {
                 <select
                   className={inputClass}
                   value={itemForm.baseUnit}
+                  disabled={Boolean(editingItem && boms.some((bom) => bom.productId === editingItem.id || bom.components.some((c) => c.itemId === editingItem.id)))}
                   onChange={(e) =>
                     setItemForm({
                       ...itemForm,
@@ -1262,6 +1371,15 @@ export default function ItemsPage() {
               </Field>
             </div>
 
+            {duplicateSku && (
+              <div role="alert" className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 [[data-theme=dark]_&]:text-amber-300">
+                <p className="font-bold">کد {duplicateSku.sku} از قبل برای «{duplicateSku.name}» ثبت شده است.</p>
+                {itemModalOrigin !== "catalog" && (
+                  <button type="button" onClick={() => chooseExistingItem(duplicateSku)} disabled={busy} className="mt-2 rounded-lg border border-amber-500/40 px-3 py-1.5 font-semibold hover:bg-amber-500/10">انتخاب همین کالا در BOM</button>
+                )}
+              </div>
+            )}
+            <p className="text-xs leading-6 text-[var(--muted-foreground)]">واحد پایه را مطابق مصرف واقعی کالا انتخاب کنید؛ مثلاً سیم «متر» و کانکتور «عدد». بعد از استفاده کالا در BOM، تغییر واحد محدود می‌شود.</p>
             <Field label="توضیحات">
               <textarea
                 className={inputClass}
@@ -1279,15 +1397,16 @@ export default function ItemsPage() {
 
             <div className="flex justify-end gap-2 border-t border-[var(--border)] pt-4">
               <button
-                onClick={() => setItemModal(false)}
-                className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm"
+                onClick={closeItemModal}
+                disabled={busy}
+                className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm disabled:opacity-50"
               >
-                انصراف
+                {itemModalOrigin === "catalog" ? "انصراف" : "بازگشت به BOM"}
               </button>
 
-              <button onClick={saveItem} className={buttonPrimary}>
-                <Save size={16} />
-                ذخیره کالا
+              <button onClick={() => void saveItem()} disabled={busy || !!duplicateSku || !itemForm.name.trim() || !itemForm.sku.trim()} className={buttonPrimary}>
+                {busy ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
+                {itemModalOrigin === "catalog" ? "ذخیره کالا" : "ذخیره و انتخاب در BOM"}
               </button>
             </div>
           </div>
@@ -1302,10 +1421,15 @@ export default function ItemsPage() {
               ? "ویرایش ساختار BOM"
               : "تعریف ساختار BOM جدید"
           }
-          onClose={() => setBomModal(false)}
+          onClose={() => { if (!busy) setBomModal(false); }}
           wide
         >
           <div className="space-y-5">
+            <div className="grid grid-cols-1 gap-2 rounded-2xl border border-indigo-500/20 bg-indigo-500/5 p-3 text-xs text-indigo-800 sm:grid-cols-3 [[data-theme=dark]_&]:text-indigo-200">
+              <span className="flex items-center gap-2"><span className="rounded-full bg-indigo-600 px-2 py-0.5 font-bold text-white">۱</span> انتخاب محصول</span>
+              <span className="flex items-center gap-2"><span className="rounded-full bg-indigo-600 px-2 py-0.5 font-bold text-white">۲</span> افزودن مواد و قطعات</span>
+              <span className="flex items-center gap-2"><span className="rounded-full bg-indigo-600 px-2 py-0.5 font-bold text-white">۳</span> ذخیره پیش‌نویس</span>
+            </div>
             <div className="rounded-xl bg-blue-500/5 p-4">
               <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-blue-600">
                 <ClipboardList size={17} />
@@ -1314,23 +1438,42 @@ export default function ItemsPage() {
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <Field label="محصول نهایی *">
-                  <select
-                    className={inputClass}
-                    value={bomForm.productId}
-                    onChange={(e) =>
-                      setBomForm({
-                        ...bomForm,
-                        productId: e.target.value,
-                      })
-                    }
-                  >
-                    <option value="">انتخاب محصول</option>
-                    {products.map((product) => (
-                      <option key={product.id} value={product.id}>
-                        {product.sku} - {product.name}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="space-y-2">
+                    <input
+                      className={inputClass}
+                      value={productSearch}
+                      onChange={(e) => setProductSearch(e.target.value)}
+                      disabled={Boolean(editingBom)}
+                      placeholder="جست‌وجو در نام یا کد محصول..."
+                      aria-label="جست‌وجوی محصول BOM"
+                    />
+                    <select
+                      className={inputClass}
+                      value={bomForm.productId}
+                      disabled={Boolean(editingBom)}
+                      onChange={(e) =>
+                        setBomForm({
+                          ...bomForm,
+                          productId: e.target.value,
+                          outputUnit: getItem(e.target.value)?.baseUnit || "PIECE",
+                          outputQuantity: 1,
+                        })
+                      }
+                    >
+                      <option value="">انتخاب محصول</option>
+                      {productOptions.map((product) => (
+                        <option key={product.id} value={product.id}>
+                          {product.sku} - {product.name}
+                        </option>
+                      ))}
+                    </select>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[11px] text-[var(--muted-foreground)]">{matchingProducts.length} محصول مطابق جست‌وجو {matchingProducts.length > 100 ? "(نمایش ۱۰۰ مورد اول)" : ""}</span>
+                      {canCreateItem && !editingBom && (
+                        <button type="button" disabled={busy} onClick={() => openCreateItem("bom-product")} className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:underline"><Plus size={14}/> محصول جدید</button>
+                      )}
+                    </div>
+                  </div>
                 </Field>
 
                 <Field label="نام ساختار *">
@@ -1350,13 +1493,9 @@ export default function ItemsPage() {
                     min="0.001"
                     step="0.001"
                     className={inputClass}
-                    value={bomForm.outputQuantity}
-                    onChange={(e) =>
-                      setBomForm({
-                        ...bomForm,
-                        outputQuantity: Number(e.target.value),
-                      })
-                    }
+                    value={1}
+                    disabled
+                    title="مصرف BOM برای هر یک واحد پایه محصول ثبت می‌شود"
                   />
                 </Field>
 
@@ -1364,12 +1503,8 @@ export default function ItemsPage() {
                   <select
                     className={inputClass}
                     value={bomForm.outputUnit}
-                    onChange={(e) =>
-                      setBomForm({
-                        ...bomForm,
-                        outputUnit: e.target.value as UnitOfMeasure,
-                      })
-                    }
+                    disabled
+                    title="واحد خروجی، واحد پایه محصول ثبت‌شده در ERP است"
                   >
                     {Object.entries(unitLabels).map(([key, label]) => (
                       <option key={key} value={key}>
@@ -1403,50 +1538,54 @@ export default function ItemsPage() {
                     مواد و قطعات موردنیاز
                   </h3>
                   <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-                    اقلام موردنیاز برای تولید مقدار خروجی تعریف‌شده
+                    اقلام مصرفی برای تولید یک واحد پایه محصول
                   </p>
                 </div>
 
-                <button
-                  onClick={() => setShowComponentForm(!showComponentForm)}
-                  className={buttonPrimary}
-                >
-                  <Plus size={16} />
-                  افزودن قلم
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {canCreateItem && (
+                    <button type="button" disabled={busy} onClick={() => openCreateItem("bom-component")} className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/30 bg-white px-3 py-2 text-xs font-semibold text-indigo-600 transition hover:bg-indigo-50 [[data-theme=dark]_&]:bg-slate-900"><Plus size={15}/> تعریف کالای جدید</button>
+                  )}
+                  <button type="button" onClick={() => setShowComponentForm(!showComponentForm)} className={buttonPrimary}>
+                    <Plus size={16} /> افزودن قلم از فهرست
+                  </button>
+                </div>
               </div>
 
               {showComponentForm && (
                 <div className="mb-4 rounded-xl border border-blue-500/30 bg-blue-500/5 p-4">
                   <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                     <Field label="انتخاب ماده یا قطعه">
-                      <select
-                        className={inputClass}
-                        value={componentForm.itemId}
-                        onChange={(e) => {
-                          const selected = getItem(e.target.value);
-
-                          setComponentForm({
-                            ...componentForm,
-                            itemId: e.target.value,
-                            unit: selected?.baseUnit || "PIECE",
-                          });
-                        }}
-                      >
-                        <option value="">انتخاب کالا</option>
-                        {componentItems
-                          .filter(
-                            (item) =>
-                              !bomForm.components.some(
-                                (c) => c.itemId === item.id
-                              )
-                          )
-                          .map((item) => (
-                            <option key={item.id} value={item.id}>
-                              {item.sku} - {item.name}
-                            </option>
+                      <div className="space-y-2">
+                        <input
+                          className={inputClass}
+                          value={componentSearch}
+                          onChange={(e) => setComponentSearch(e.target.value)}
+                          placeholder="نام یا کد قطعه را جست‌وجو کنید..."
+                          aria-label="جست‌وجوی مواد BOM"
+                        />
+                        <select
+                          className={inputClass}
+                          value={componentForm.itemId}
+                          onChange={(e) => {
+                            const selected = getItem(e.target.value);
+                            setComponentForm({
+                              ...componentForm,
+                              itemId: e.target.value,
+                              unit: selected?.baseUnit || "PIECE",
+                            });
+                          }}
+                        >
+                          <option value="">انتخاب کالا</option>
+                          {componentOptions.map((item) => (
+                            <option key={item.id} value={item.id}>{item.sku} - {item.name}</option>
                           ))}
-                      </select>
+                        </select>
+                        <p className="text-[11px] text-[var(--muted-foreground)]">
+                          {componentMatches.length} مورد قابل انتخاب {componentMatches.length > 100 ? "— ۱۰۰ مورد اول نمایش داده شده‌اند." : ""}
+                          {componentMatches.length === 0 && " — اگر کالا وجود ندارد، از «تعریف کالای جدید» استفاده کنید."}
+                        </p>
+                      </div>
                     </Field>
 
                     <Field label="مقدار مصرف">
@@ -1469,12 +1608,8 @@ export default function ItemsPage() {
                       <select
                         className={inputClass}
                         value={componentForm.unit}
-                        onChange={(e) =>
-                          setComponentForm({
-                            ...componentForm,
-                            unit: e.target.value as UnitOfMeasure,
-                          })
-                        }
+                        disabled
+                        title="واحد مصرف از واحد پایه ماده اولیه گرفته می‌شود"
                       >
                         {Object.entries(unitLabels).map(([key, label]) => (
                           <option key={key} value={key}>
@@ -1611,12 +1746,13 @@ export default function ItemsPage() {
             <div className="flex justify-end gap-2 border-t border-[var(--border)] pt-4">
               <button
                 onClick={() => setBomModal(false)}
-                className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm"
+                disabled={busy}
+                className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm disabled:opacity-50"
               >
                 انصراف
               </button>
 
-              <button onClick={saveBom} className={buttonPrimary}>
+              <button onClick={() => void saveBom()} disabled={busy} className={buttonPrimary}>
                 <Save size={16} />
                 ذخیره ساختار
               </button>
@@ -1643,7 +1779,7 @@ export default function ItemsPage() {
             <p className="mt-2 text-sm text-[var(--muted-foreground)]">
               {items.some((item) => item.id === confirmDelete)
                 ? "این کالا غیرفعال خواهد شد."
-                : "این ساختار BOM حذف خواهد شد."}
+                : "این پیش‌نویس BOM بدون حذف تاریخچه بایگانی خواهد شد."}
             </p>
 
             <div className="mt-6 flex justify-end gap-2">
@@ -1657,9 +1793,9 @@ export default function ItemsPage() {
               <button
                 onClick={() => {
                   if (items.some((item) => item.id === confirmDelete)) {
-                    deactivateItem(confirmDelete);
+                    void deactivateItem(confirmDelete);
                   } else {
-                    deleteBom(confirmDelete);
+                    void deleteBom(confirmDelete);
                   }
                 }}
                 className="rounded-xl bg-red-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-red-700"
@@ -1767,6 +1903,7 @@ function Modal({
 }) {
   return (
     <div
+      role="presentation"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-md"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -1774,6 +1911,9 @@ function Modal({
     >
       <div
         dir="rtl"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
         className={`max-h-[92vh] w-full ${
           wide ? "max-w-5xl" : "max-w-xl"
         } overflow-y-auto rounded-[28px] border border-slate-200 bg-white p-5 text-slate-900 shadow-2xl sm:p-7 [[data-theme=dark]_&]:border-slate-700 [[data-theme=dark]_&]:bg-slate-900 [[data-theme=dark]_&]:text-white`}
@@ -1782,7 +1922,9 @@ function Modal({
           <h2 className="text-lg font-bold">{title}</h2>
 
           <button
+            type="button"
             onClick={onClose}
+            aria-label="بستن پنجره"
             className="rounded-lg p-2 text-[var(--muted-foreground)] transition hover:bg-[var(--muted)]"
           >
             <X size={19} />

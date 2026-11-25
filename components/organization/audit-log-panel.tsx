@@ -144,28 +144,35 @@ export default function AuditLogPanel() {
   const [error, setError] = useState("");
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<Log | null>(null);
   const [search, setSearch] = useState("");
   const [actionFilter, setActionFilter] = useState("ALL");
   const [entityFilter, setEntityFilter] = useState("ALL");
   const [showTechnical, setShowTechnical] = useState(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await api<{ logs?: Log[]; pages?: number }>(
-        `/api/organization/audit-logs?page=${page}&limit=30`
-      );
+  const fetchLogs = useCallback((signal?: AbortSignal) => {
+    return api<{ logs?: Log[]; pages?: number }>(
+      `/api/organization/audit-logs?page=${page}&limit=30`, { signal }
+    ).then((data) => {
+      if (signal?.aborted) return;
       setRows(Array.isArray(data.logs) ? data.logs : []);
       setPages(Math.max(1, Number(data.pages) || 1));
       setError("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "دریافت گزارش حسابرسی ناموفق بود.");
-    } finally { setLoading(false); }
+    }).catch((err: unknown) => {
+      if (!signal?.aborted) setError(err instanceof Error ? err.message : "دریافت گزارش حسابرسی ناموفق بود.");
+    }).finally(() => { if (!signal?.aborted) setLoading(false); });
   }, [page]);
 
-  useEffect(() => { void load(); }, [load]);
+  async function load() {
+    setLoading(true);
+    await fetchLogs();
+  }
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchLogs(controller.signal);
+    return () => controller.abort();
+  }, [fetchLogs]);
   useEffect(() => {
     if (!selected) return;
     const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setSelected(null); };
@@ -254,8 +261,8 @@ export default function AuditLogPanel() {
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] p-4 text-sm">
         <p className={muted}>صفحه {page.toLocaleString("fa-IR")} از {pages.toLocaleString("fa-IR")}</p>
         <div className="flex items-center gap-2">
-          <button type="button" disabled={loading || page <= 1} onClick={() => setPage(p => p - 1)} className="inline-flex items-center gap-1 rounded-xl border border-[var(--border)] px-3 py-2 disabled:opacity-40"><ChevronRight size={16} /> قبلی</button>
-          <button type="button" disabled={loading || page >= pages} onClick={() => setPage(p => p + 1)} className="inline-flex items-center gap-1 rounded-xl border border-[var(--border)] px-3 py-2 disabled:opacity-40">بعدی <ChevronLeft size={16} /></button>
+          <button type="button" disabled={loading || page <= 1} onClick={() => { setLoading(true); setPage(p => p - 1); }} className="inline-flex items-center gap-1 rounded-xl border border-[var(--border)] px-3 py-2 disabled:opacity-40"><ChevronRight size={16} /> قبلی</button>
+          <button type="button" disabled={loading || page >= pages} onClick={() => { setLoading(true); setPage(p => p + 1); }} className="inline-flex items-center gap-1 rounded-xl border border-[var(--border)] px-3 py-2 disabled:opacity-40">بعدی <ChevronLeft size={16} /></button>
         </div>
       </footer>
     </div>

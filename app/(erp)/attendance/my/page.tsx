@@ -4,6 +4,7 @@
 import {
   useCallback,
   useEffect,
+  useRef,
   useMemo,
   useState,
   type FormEvent,
@@ -325,38 +326,50 @@ export default function MyAttendancePage() {
   const [notice, setNotice] = useState("");
   const [noticeError, setNoticeError] = useState(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError("");
+  const activeRead = useRef<AbortController | null>(null);
 
-    try {
-      const response = await fetch(
-        `/api/attendance/me/records?page=${page}`,
-        {
-          cache: "no-store",
-          credentials: "same-origin",
-        }
-      );
+  const fetchRecords = useCallback(() => {
+    activeRead.current?.abort();
+    const controller = new AbortController();
+    activeRead.current = controller;
+    const { signal } = controller;
 
+    return fetch(`/api/attendance/me/records?page=${page}`, {
+      cache: "no-store",
+      credentials: "same-origin",
+      signal,
+    }).then(async (response) => {
       const body = (await response.json()) as ResponseData;
-
       if (!response.ok) {
         throw new Error(body.error || "خطا در دریافت سوابق");
       }
-
-      setData(body);
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "خطای ناشناخته"
-      );
-    } finally {
-      setLoading(false);
-    }
+      if (!signal.aborted) setData(body);
+    }).catch((err: unknown) => {
+      if (!signal.aborted) {
+        setError(err instanceof Error ? err.message : "خطای ناشناخته");
+      }
+    }).finally(() => {
+      if (!signal.aborted) setLoading(false);
+    });
   }, [page]);
 
+  const load = useCallback(() => {
+    setLoading(true);
+    setError("");
+    return fetchRecords();
+  }, [fetchRecords]);
+
   useEffect(() => {
-    void load();
-  }, [load]);
+    void fetchRecords();
+    return () => activeRead.current?.abort();
+  }, [fetchRecords]);
+
+  function changePage(delta: number) {
+    activeRead.current?.abort();
+    setLoading(true);
+    setError("");
+    setPage((value) => value + delta);
+  }
 
   const records = data?.records ?? [];
 
@@ -906,7 +919,7 @@ export default function MyAttendancePage() {
           <button
             type="button"
             disabled={page <= 1 || loading}
-            onClick={() => setPage((value) => value - 1)}
+            onClick={() => changePage(-1)}
             className={secondaryButton}
           >
             <ChevronRight className="h-4 w-4" />
@@ -921,7 +934,7 @@ export default function MyAttendancePage() {
           <button
             type="button"
             disabled={page >= data.totalPages || loading}
-            onClick={() => setPage((value) => value + 1)}
+            onClick={() => changePage(1)}
             className={secondaryButton}
           >
             بعدی

@@ -34,6 +34,12 @@ const subtle = "text-[var(--muted-foreground)]";
 const outlineButton = "inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm font-semibold transition hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-50";
 const primaryButton = "inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-600/15 transition hover:bg-blue-700 disabled:opacity-50";
 
+function flatten(xs: Unit[]): Unit[] {
+  return xs.flatMap((x) => [x, ...flatten(x.children || [])]);
+}
+
+type ChartResponse = { chart?: Unit[]; data?: { chart?: Unit[] }; units?: Unit[] };
+
 export default function OrganizationPage() {
   const [tab, setTab] = useState<Tab>("chart");
   const [tree, setTree] = useState<Unit[]>([]);
@@ -52,17 +58,15 @@ export default function OrganizationPage() {
   const [accessQuery, setAccessQuery] = useState("");
   const [detailsOpen, setDetailsOpen] = useState(true);
 
-  const flatten = useCallback((xs: Unit[]): Unit[] => xs.flatMap((x) => [x, ...flatten(x.children || [])]), []);
-  const refresh = useCallback(async () => {
-    setBusy(true);
-    setError("");
-    try {
-      const [c, p, a, l] = await Promise.all([
-        api<any>("/api/organization/chart"),
-        api<any>("/api/organization/positions"),
-        api<any>("/api/organization/assignments"),
-        api<any>("/api/organization/locations"),
-      ]);
+  const [revision, setRevision] = useState(0);
+  const fetchOrganization = useCallback((signal: AbortSignal) => {
+    return Promise.all([
+      api<ChartResponse | null>("/api/organization/chart", { signal }),
+      api<unknown>("/api/organization/positions", { signal }),
+      api<unknown>("/api/organization/assignments", { signal }),
+      api<unknown>("/api/organization/locations", { signal }),
+    ]).then(([c, p, a, l]) => {
+      if (signal.aborted) return;
       const ct: Unit[] = c?.chart || c?.data?.chart || list<Unit>(c, "units");
       const flat = flatten(ct);
       setTree(ct);
@@ -71,13 +75,22 @@ export default function OrganizationPage() {
       setAssignments(list<Assignment>(a, "assignments"));
       setLocations(list<Location>(l, "locations"));
       setSelected((old) => old ? flat.find((x) => x.id === old.id) || null : ct[0] || null);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "دریافت اطلاعات سازمان ناموفق بود");
-    } finally {
-      setBusy(false);
-    }
-  }, [flatten]);
-  useEffect(() => { void refresh(); }, [refresh]);
+    }).catch((e: unknown) => {
+      if (!signal.aborted) setError(e instanceof Error ? e.message : "دریافت اطلاعات سازمان ناموفق بود");
+    }).finally(() => {
+      if (!signal.aborted) setBusy(false);
+    });
+  }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchOrganization(controller.signal);
+    return () => controller.abort();
+  }, [fetchOrganization, revision]);
+  function refresh() {
+    setBusy(true);
+    setError("");
+    setRevision(value => value + 1);
+  }
 
   const stats = useMemo(() => [
     { label: "واحدهای سازمانی", value: units.length, icon: Building2, color: "text-blue-600", tint: "bg-blue-500/10", note: "در ساختار سازمان" },

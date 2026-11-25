@@ -2,6 +2,7 @@ import "server-only";
 import { cookies, headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { prisma } from "@/libs/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 import { AUTH_COOKIE_NAMES } from "@/modules/auth/auth.constants";
 import { getAuthenticatedUser } from "@/modules/auth/auth.service";
 import { checkPermission } from "@/modules/permissions/access-control";
@@ -73,8 +74,8 @@ export async function audit(
       entityType,
       entityId,
       action,
-      beforeData: beforeData === undefined ? undefined : (beforeData as any),
-      afterData: afterData === undefined ? undefined : (afterData as any),
+      beforeData: beforeData === undefined ? undefined : (beforeData as Prisma.OrganizationAuditLogUncheckedCreateInput["beforeData"]),
+      afterData: afterData === undefined ? undefined : (afterData as Prisma.OrganizationAuditLogUncheckedCreateInput["afterData"]),
       ipAddress,
     },
   });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { BriefcaseBusiness, Plus, Pencil, RefreshCw, Search, ShieldCheck, Users, Layers3, X, LoaderCircle, CheckCircle2, CircleOff } from "lucide-react";
 import type { Position } from "./types";
 import { api, req, list } from "./api";
@@ -82,20 +82,28 @@ export default function PositionsManager() {
   const [open, setOpen] = useState(false);
   const [edit, setEdit] = useState<Position | undefined>();
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"ALL" | "ACTIVE" | "INACTIVE" | "MANAGERIAL">("ALL");
 
+  const fetchPositions = useCallback((signal?: AbortSignal) => {
+    return api("/api/organization/positions", { signal }).then((response) => {
+      if (signal?.aborted) return;
+      setRows(list<Position>(response, "positions"));
+      setError("");
+    }).catch((err: unknown) => {
+      if (!signal?.aborted) setError(err instanceof Error ? err.message : "دریافت سمت‌های سازمانی انجام نشد.");
+    }).finally(() => { if (!signal?.aborted) setLoading(false); });
+  }, []);
   async function load() {
     setLoading(true);
-    try {
-      setRows(list<Position>(await api("/api/organization/positions"), "positions"));
-      setError("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "دریافت سمت‌های سازمانی انجام نشد.");
-    } finally { setLoading(false); }
+    await fetchPositions();
   }
-  useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchPositions(controller.signal);
+    return () => controller.abort();
+  }, [fetchPositions]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLocaleLowerCase("fa-IR");

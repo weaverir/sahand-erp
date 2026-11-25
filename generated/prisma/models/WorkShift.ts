@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/library"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model WorkShift
@@ -251,6 +251,7 @@ export type WorkShiftWhereInput = {
   days?: Prisma.WorkShiftDayListRelationFilter
   assignments?: Prisma.ShiftAssignmentListRelationFilter
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentListRelationFilter
+  productionShiftSessions?: Prisma.ProductionShiftSessionListRelationFilter
 }
 
 export type WorkShiftOrderByWithRelationInput = {
@@ -266,6 +267,7 @@ export type WorkShiftOrderByWithRelationInput = {
   days?: Prisma.WorkShiftDayOrderByRelationAggregateInput
   assignments?: Prisma.ShiftAssignmentOrderByRelationAggregateInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentOrderByRelationAggregateInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionOrderByRelationAggregateInput
 }
 
 export type WorkShiftWhereUniqueInput = Prisma.AtLeast<{
@@ -285,6 +287,7 @@ export type WorkShiftWhereUniqueInput = Prisma.AtLeast<{
   days?: Prisma.WorkShiftDayListRelationFilter
   assignments?: Prisma.ShiftAssignmentListRelationFilter
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentListRelationFilter
+  productionShiftSessions?: Prisma.ProductionShiftSessionListRelationFilter
 }, "id" | "code_version">
 
 export type WorkShiftOrderByWithAggregationInput = {
@@ -332,6 +335,7 @@ export type WorkShiftCreateInput = {
   days?: Prisma.WorkShiftDayCreateNestedManyWithoutShiftInput
   assignments?: Prisma.ShiftAssignmentCreateNestedManyWithoutShiftInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentCreateNestedManyWithoutWorkShiftInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionCreateNestedManyWithoutWorkShiftInput
 }
 
 export type WorkShiftUncheckedCreateInput = {
@@ -347,6 +351,7 @@ export type WorkShiftUncheckedCreateInput = {
   days?: Prisma.WorkShiftDayUncheckedCreateNestedManyWithoutShiftInput
   assignments?: Prisma.ShiftAssignmentUncheckedCreateNestedManyWithoutShiftInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentUncheckedCreateNestedManyWithoutWorkShiftInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutWorkShiftInput
 }
 
 export type WorkShiftUpdateInput = {
@@ -362,6 +367,7 @@ export type WorkShiftUpdateInput = {
   days?: Prisma.WorkShiftDayUpdateManyWithoutShiftNestedInput
   assignments?: Prisma.ShiftAssignmentUpdateManyWithoutShiftNestedInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentUpdateManyWithoutWorkShiftNestedInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUpdateManyWithoutWorkShiftNestedInput
 }
 
 export type WorkShiftUncheckedUpdateInput = {
@@ -377,6 +383,7 @@ export type WorkShiftUncheckedUpdateInput = {
   days?: Prisma.WorkShiftDayUncheckedUpdateManyWithoutShiftNestedInput
   assignments?: Prisma.ShiftAssignmentUncheckedUpdateManyWithoutShiftNestedInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentUncheckedUpdateManyWithoutWorkShiftNestedInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutWorkShiftNestedInput
 }
 
 export type WorkShiftCreateManyInput = {
@@ -518,6 +525,20 @@ export type WorkShiftUpdateOneWithoutScheduleSegmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WorkShiftUpdateToOneWithWhereWithoutScheduleSegmentsInput, Prisma.WorkShiftUpdateWithoutScheduleSegmentsInput>, Prisma.WorkShiftUncheckedUpdateWithoutScheduleSegmentsInput>
 }
 
+export type WorkShiftCreateNestedOneWithoutProductionShiftSessionsInput = {
+  create?: Prisma.XOR<Prisma.WorkShiftCreateWithoutProductionShiftSessionsInput, Prisma.WorkShiftUncheckedCreateWithoutProductionShiftSessionsInput>
+  connectOrCreate?: Prisma.WorkShiftCreateOrConnectWithoutProductionShiftSessionsInput
+  connect?: Prisma.WorkShiftWhereUniqueInput
+}
+
+export type WorkShiftUpdateOneRequiredWithoutProductionShiftSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkShiftCreateWithoutProductionShiftSessionsInput, Prisma.WorkShiftUncheckedCreateWithoutProductionShiftSessionsInput>
+  connectOrCreate?: Prisma.WorkShiftCreateOrConnectWithoutProductionShiftSessionsInput
+  upsert?: Prisma.WorkShiftUpsertWithoutProductionShiftSessionsInput
+  connect?: Prisma.WorkShiftWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkShiftUpdateToOneWithWhereWithoutProductionShiftSessionsInput, Prisma.WorkShiftUpdateWithoutProductionShiftSessionsInput>, Prisma.WorkShiftUncheckedUpdateWithoutProductionShiftSessionsInput>
+}
+
 export type WorkShiftCreateWithoutDaysInput = {
   id?: string
   code: string
@@ -530,6 +551,7 @@ export type WorkShiftCreateWithoutDaysInput = {
   updatedAt?: Date | string
   assignments?: Prisma.ShiftAssignmentCreateNestedManyWithoutShiftInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentCreateNestedManyWithoutWorkShiftInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionCreateNestedManyWithoutWorkShiftInput
 }
 
 export type WorkShiftUncheckedCreateWithoutDaysInput = {
@@ -544,6 +566,7 @@ export type WorkShiftUncheckedCreateWithoutDaysInput = {
   updatedAt?: Date | string
   assignments?: Prisma.ShiftAssignmentUncheckedCreateNestedManyWithoutShiftInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentUncheckedCreateNestedManyWithoutWorkShiftInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutWorkShiftInput
 }
 
 export type WorkShiftCreateOrConnectWithoutDaysInput = {
@@ -574,6 +597,7 @@ export type WorkShiftUpdateWithoutDaysInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.ShiftAssignmentUpdateManyWithoutShiftNestedInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentUpdateManyWithoutWorkShiftNestedInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUpdateManyWithoutWorkShiftNestedInput
 }
 
 export type WorkShiftUncheckedUpdateWithoutDaysInput = {
@@ -588,6 +612,7 @@ export type WorkShiftUncheckedUpdateWithoutDaysInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   assignments?: Prisma.ShiftAssignmentUncheckedUpdateManyWithoutShiftNestedInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentUncheckedUpdateManyWithoutWorkShiftNestedInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutWorkShiftNestedInput
 }
 
 export type WorkShiftCreateWithoutAssignmentsInput = {
@@ -602,6 +627,7 @@ export type WorkShiftCreateWithoutAssignmentsInput = {
   updatedAt?: Date | string
   days?: Prisma.WorkShiftDayCreateNestedManyWithoutShiftInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentCreateNestedManyWithoutWorkShiftInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionCreateNestedManyWithoutWorkShiftInput
 }
 
 export type WorkShiftUncheckedCreateWithoutAssignmentsInput = {
@@ -616,6 +642,7 @@ export type WorkShiftUncheckedCreateWithoutAssignmentsInput = {
   updatedAt?: Date | string
   days?: Prisma.WorkShiftDayUncheckedCreateNestedManyWithoutShiftInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentUncheckedCreateNestedManyWithoutWorkShiftInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutWorkShiftInput
 }
 
 export type WorkShiftCreateOrConnectWithoutAssignmentsInput = {
@@ -646,6 +673,7 @@ export type WorkShiftUpdateWithoutAssignmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   days?: Prisma.WorkShiftDayUpdateManyWithoutShiftNestedInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentUpdateManyWithoutWorkShiftNestedInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUpdateManyWithoutWorkShiftNestedInput
 }
 
 export type WorkShiftUncheckedUpdateWithoutAssignmentsInput = {
@@ -660,6 +688,7 @@ export type WorkShiftUncheckedUpdateWithoutAssignmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   days?: Prisma.WorkShiftDayUncheckedUpdateManyWithoutShiftNestedInput
   scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentUncheckedUpdateManyWithoutWorkShiftNestedInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutWorkShiftNestedInput
 }
 
 export type WorkShiftCreateWithoutScheduleSegmentsInput = {
@@ -674,6 +703,7 @@ export type WorkShiftCreateWithoutScheduleSegmentsInput = {
   updatedAt?: Date | string
   days?: Prisma.WorkShiftDayCreateNestedManyWithoutShiftInput
   assignments?: Prisma.ShiftAssignmentCreateNestedManyWithoutShiftInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionCreateNestedManyWithoutWorkShiftInput
 }
 
 export type WorkShiftUncheckedCreateWithoutScheduleSegmentsInput = {
@@ -688,6 +718,7 @@ export type WorkShiftUncheckedCreateWithoutScheduleSegmentsInput = {
   updatedAt?: Date | string
   days?: Prisma.WorkShiftDayUncheckedCreateNestedManyWithoutShiftInput
   assignments?: Prisma.ShiftAssignmentUncheckedCreateNestedManyWithoutShiftInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutWorkShiftInput
 }
 
 export type WorkShiftCreateOrConnectWithoutScheduleSegmentsInput = {
@@ -718,6 +749,7 @@ export type WorkShiftUpdateWithoutScheduleSegmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   days?: Prisma.WorkShiftDayUpdateManyWithoutShiftNestedInput
   assignments?: Prisma.ShiftAssignmentUpdateManyWithoutShiftNestedInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUpdateManyWithoutWorkShiftNestedInput
 }
 
 export type WorkShiftUncheckedUpdateWithoutScheduleSegmentsInput = {
@@ -732,6 +764,83 @@ export type WorkShiftUncheckedUpdateWithoutScheduleSegmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   days?: Prisma.WorkShiftDayUncheckedUpdateManyWithoutShiftNestedInput
   assignments?: Prisma.ShiftAssignmentUncheckedUpdateManyWithoutShiftNestedInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutWorkShiftNestedInput
+}
+
+export type WorkShiftCreateWithoutProductionShiftSessionsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  version?: number
+  isActive?: boolean
+  isDefault?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  days?: Prisma.WorkShiftDayCreateNestedManyWithoutShiftInput
+  assignments?: Prisma.ShiftAssignmentCreateNestedManyWithoutShiftInput
+  scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentCreateNestedManyWithoutWorkShiftInput
+}
+
+export type WorkShiftUncheckedCreateWithoutProductionShiftSessionsInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  version?: number
+  isActive?: boolean
+  isDefault?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  days?: Prisma.WorkShiftDayUncheckedCreateNestedManyWithoutShiftInput
+  assignments?: Prisma.ShiftAssignmentUncheckedCreateNestedManyWithoutShiftInput
+  scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentUncheckedCreateNestedManyWithoutWorkShiftInput
+}
+
+export type WorkShiftCreateOrConnectWithoutProductionShiftSessionsInput = {
+  where: Prisma.WorkShiftWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkShiftCreateWithoutProductionShiftSessionsInput, Prisma.WorkShiftUncheckedCreateWithoutProductionShiftSessionsInput>
+}
+
+export type WorkShiftUpsertWithoutProductionShiftSessionsInput = {
+  update: Prisma.XOR<Prisma.WorkShiftUpdateWithoutProductionShiftSessionsInput, Prisma.WorkShiftUncheckedUpdateWithoutProductionShiftSessionsInput>
+  create: Prisma.XOR<Prisma.WorkShiftCreateWithoutProductionShiftSessionsInput, Prisma.WorkShiftUncheckedCreateWithoutProductionShiftSessionsInput>
+  where?: Prisma.WorkShiftWhereInput
+}
+
+export type WorkShiftUpdateToOneWithWhereWithoutProductionShiftSessionsInput = {
+  where?: Prisma.WorkShiftWhereInput
+  data: Prisma.XOR<Prisma.WorkShiftUpdateWithoutProductionShiftSessionsInput, Prisma.WorkShiftUncheckedUpdateWithoutProductionShiftSessionsInput>
+}
+
+export type WorkShiftUpdateWithoutProductionShiftSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  days?: Prisma.WorkShiftDayUpdateManyWithoutShiftNestedInput
+  assignments?: Prisma.ShiftAssignmentUpdateManyWithoutShiftNestedInput
+  scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentUpdateManyWithoutWorkShiftNestedInput
+}
+
+export type WorkShiftUncheckedUpdateWithoutProductionShiftSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  days?: Prisma.WorkShiftDayUncheckedUpdateManyWithoutShiftNestedInput
+  assignments?: Prisma.ShiftAssignmentUncheckedUpdateManyWithoutShiftNestedInput
+  scheduleSegments?: Prisma.EmployeeShiftScheduleSegmentUncheckedUpdateManyWithoutWorkShiftNestedInput
 }
 
 
@@ -743,12 +852,14 @@ export type WorkShiftCountOutputType = {
   days: number
   assignments: number
   scheduleSegments: number
+  productionShiftSessions: number
 }
 
 export type WorkShiftCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   days?: boolean | WorkShiftCountOutputTypeCountDaysArgs
   assignments?: boolean | WorkShiftCountOutputTypeCountAssignmentsArgs
   scheduleSegments?: boolean | WorkShiftCountOutputTypeCountScheduleSegmentsArgs
+  productionShiftSessions?: boolean | WorkShiftCountOutputTypeCountProductionShiftSessionsArgs
 }
 
 /**
@@ -782,6 +893,13 @@ export type WorkShiftCountOutputTypeCountScheduleSegmentsArgs<ExtArgs extends ru
   where?: Prisma.EmployeeShiftScheduleSegmentWhereInput
 }
 
+/**
+ * WorkShiftCountOutputType without action
+ */
+export type WorkShiftCountOutputTypeCountProductionShiftSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionShiftSessionWhereInput
+}
+
 
 export type WorkShiftSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -796,6 +914,7 @@ export type WorkShiftSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   days?: boolean | Prisma.WorkShift$daysArgs<ExtArgs>
   assignments?: boolean | Prisma.WorkShift$assignmentsArgs<ExtArgs>
   scheduleSegments?: boolean | Prisma.WorkShift$scheduleSegmentsArgs<ExtArgs>
+  productionShiftSessions?: boolean | Prisma.WorkShift$productionShiftSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.WorkShiftCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["workShift"]>
 
@@ -840,6 +959,7 @@ export type WorkShiftInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   days?: boolean | Prisma.WorkShift$daysArgs<ExtArgs>
   assignments?: boolean | Prisma.WorkShift$assignmentsArgs<ExtArgs>
   scheduleSegments?: boolean | Prisma.WorkShift$scheduleSegmentsArgs<ExtArgs>
+  productionShiftSessions?: boolean | Prisma.WorkShift$productionShiftSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.WorkShiftCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WorkShiftIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -851,6 +971,7 @@ export type $WorkShiftPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     days: Prisma.$WorkShiftDayPayload<ExtArgs>[]
     assignments: Prisma.$ShiftAssignmentPayload<ExtArgs>[]
     scheduleSegments: Prisma.$EmployeeShiftScheduleSegmentPayload<ExtArgs>[]
+    productionShiftSessions: Prisma.$ProductionShiftSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1259,6 +1380,7 @@ export interface Prisma__WorkShiftClient<T, Null = never, ExtArgs extends runtim
   days<T extends Prisma.WorkShift$daysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkShift$daysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkShiftDayPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignments<T extends Prisma.WorkShift$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkShift$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ShiftAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   scheduleSegments<T extends Prisma.WorkShift$scheduleSegmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkShift$scheduleSegmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmployeeShiftScheduleSegmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productionShiftSessions<T extends Prisma.WorkShift$productionShiftSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkShift$productionShiftSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionShiftSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1754,6 +1876,30 @@ export type WorkShift$scheduleSegmentsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.EmployeeShiftScheduleSegmentScalarFieldEnum | Prisma.EmployeeShiftScheduleSegmentScalarFieldEnum[]
+}
+
+/**
+ * WorkShift.productionShiftSessions
+ */
+export type WorkShift$productionShiftSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionShiftSession
+   */
+  select?: Prisma.ProductionShiftSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionShiftSession
+   */
+  omit?: Prisma.ProductionShiftSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionShiftSessionInclude<ExtArgs> | null
+  where?: Prisma.ProductionShiftSessionWhereInput
+  orderBy?: Prisma.ProductionShiftSessionOrderByWithRelationInput | Prisma.ProductionShiftSessionOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionShiftSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionShiftSessionScalarFieldEnum | Prisma.ProductionShiftSessionScalarFieldEnum[]
 }
 
 /**

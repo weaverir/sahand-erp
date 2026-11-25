@@ -230,38 +230,59 @@ export default function CurrentPersonnelPage() {
   const [terminationDate, setTerminationDate] = useState("");
   const [terminationReason, setTerminationReason] = useState("");
 
-  const loadEmployees = useCallback(async () => {
+  const [reload, setReload] = useState(0);
+  const requestKey = JSON.stringify([page, search]);
+  const [previousRequestKey, setPreviousRequestKey] = useState(requestKey);
+  if (previousRequestKey !== requestKey) {
+    setPreviousRequestKey(requestKey);
     setLoading(true);
     setError("");
-    try {
-      const params = new URLSearchParams({ status: "CURRENT", page: String(page), limit: "20" });
-      if (search) params.set("q", search);
-      const response = await fetch(`/api/hr/personnel?${params.toString()}`, {
+    setEmployees([]);
+  }
+  const fetchEmployees = useCallback((signal: AbortSignal) => {
+    const params = new URLSearchParams({ status: "CURRENT", page: String(page), limit: "20" });
+    if (search) params.set("q", search);
+    return fetch(`/api/hr/personnel?${params.toString()}`, {
         credentials: "same-origin",
         cache: "no-store",
+        signal,
+      })
+      .then(async (response) => {
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(body.message || body.error || "دریافت فهرست کارکنان ناموفق بود.");
+        if (signal.aborted) return;
+        const result = body.data ?? body;
+        setEmployees(Array.isArray(result.employees) ? result.employees : []);
+        setStatistics({
+          active: result.statistics?.active ?? 0,
+          onLeave: result.statistics?.onLeave ?? 0,
+          suspended: result.statistics?.suspended ?? 0,
+          terminated: result.statistics?.terminated ?? 0,
+          current: result.statistics?.current ?? 0,
+          total: result.statistics?.total ?? 0,
+        });
+        setTotal(result.pagination?.total ?? 0);
+        setTotalPages(Math.max(1, result.pagination?.totalPages ?? 1));
+      })
+      .catch((err: unknown) => {
+        if (!signal.aborted) {
+          setError(err instanceof Error ? err.message : "خطا در دریافت اطلاعات کارکنان.");
+        }
+      })
+      .finally(() => {
+        if (!signal.aborted) setLoading(false);
       });
-      const body = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(body.message || body.error || "دریافت فهرست کارکنان ناموفق بود.");
-      const result = body.data ?? body;
-      setEmployees(Array.isArray(result.employees) ? result.employees : []);
-      setStatistics({
-        active: result.statistics?.active ?? 0,
-        onLeave: result.statistics?.onLeave ?? 0,
-        suspended: result.statistics?.suspended ?? 0,
-        terminated: result.statistics?.terminated ?? 0,
-        current: result.statistics?.current ?? 0,
-        total: result.statistics?.total ?? 0,
-      });
-      setTotal(result.pagination?.total ?? 0);
-      setTotalPages(Math.max(1, result.pagination?.totalPages ?? 1));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "خطا در دریافت اطلاعات کارکنان.");
-    } finally {
-      setLoading(false);
-    }
   }, [page, search]);
-
-  useEffect(() => { void loadEmployees(); }, [loadEmployees]);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchEmployees(controller.signal);
+    return () => controller.abort();
+  }, [fetchEmployees, reload]);
+  function loadEmployees() {
+    setLoading(true);
+    setError("");
+    setReload(value => value + 1);
+  }
 
   useEffect(() => {
     if (!terminationEmployee) return;

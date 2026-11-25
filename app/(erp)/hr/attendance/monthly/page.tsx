@@ -205,56 +205,36 @@ export default function MonthlyAttendancePage() {
   const [month, setMonth] = useState(initial.month);
   const [page, setPage] = useState(1);
   const [data, setData] = useState<ResponseData | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [reload, setReload] = useState(0);
-  const load = useCallback(
-    async (signal: AbortSignal) => {
-      setLoading(true);
-      setError("");
-      try {
-        const params = new URLSearchParams({
-          year: String(year),
-          month: String(month),
-          page: String(page),
-        });
-        const response = await fetch(
-          `/api/attendance/hr/monthly?${params.toString()}`,
-          {
-            cache: "no-store",
-            signal,
-          }
-        );
+  const requestKey = JSON.stringify([year, month, page, reload]);
+  const [previousRequestKey, setPreviousRequestKey] = useState(requestKey);
+  if (previousRequestKey !== requestKey) {
+    setPreviousRequestKey(requestKey);
+    setLoading(true);
+    setError("");
+  }
+  const load = useCallback((signal: AbortSignal) => {
+    const params = new URLSearchParams({ year: String(year), month: String(month), page: String(page) });
+    return fetch(`/api/attendance/hr/monthly?${params.toString()}`, { cache: "no-store", signal })
+      .then(async (response) => {
         const json = (await response.json()) as ResponseData;
-        if (!response.ok) {
-          throw new Error(json.error || "خطا در دریافت گزارش");
-        }
-        if (!signal.aborted) {
-          setData(json);
-        }
-      } catch (err) {
+        if (!response.ok) throw new Error(json.error || "خطا در دریافت گزارش");
+        if (!signal.aborted) setData(json);
+      }).catch((err: unknown) => {
         if (!signal.aborted) {
           setData(null);
-          setError(
-            err instanceof Error
-              ? err.message
-              : "خطای ناشناخته"
-          );
+          setError(err instanceof Error ? err.message : "خطای ناشناخته");
         }
-      } finally {
-        if (!signal.aborted) {
-          setLoading(false);
-        }
-      }
-    },
-    [year, month, page]
-  );
+      }).finally(() => {
+        if (!signal.aborted) setLoading(false);
+      });
+  }, [year, month, page]);
   useEffect(() => {
     const controller = new AbortController();
     void load(controller.signal);
-    return () => {
-      controller.abort();
-    };
+    return () => controller.abort();
   }, [load, reload]);
   const [acting, setActing] = useState(false);
   const [actionMessage, setActionMessage] = useState("");

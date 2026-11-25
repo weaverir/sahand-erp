@@ -217,67 +217,35 @@ export default function HrLeavePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const load = useCallback(
-    async (signal: AbortSignal) => {
-      setLoading(true);
-      setError("");
-
-      try {
-        const params = new URLSearchParams({
-          page: String(page),
-        });
-
-        if (search) {
-          params.set("search", search);
-        }
-
-        if (leaveTypeKey) {
-          params.set("leaveTypeKey", leaveTypeKey);
-        }
-
-        const response = await fetch(
-          `/api/attendance/hr/leave/balances?${params}`,
-          {
-            cache: "no-store",
-            signal,
-          }
-        );
-
-        const result =
-          (await response.json()) as ResponseData;
-
-        if (!response.ok) {
-          throw new Error(
-            result.error || "خطا در دریافت مانده مرخصی"
-          );
-        }
-
-        if (!signal.aborted) {
-          setData(result);
-        }
-      } catch (caught) {
+  const requestKey = JSON.stringify([page, search, leaveTypeKey, refresh]);
+  const [previousRequestKey, setPreviousRequestKey] = useState(requestKey);
+  if (previousRequestKey !== requestKey) {
+    setPreviousRequestKey(requestKey);
+    setLoading(true);
+    setError("");
+  }
+  const load = useCallback((signal: AbortSignal) => {
+    const params = new URLSearchParams({ page: String(page) });
+    if (search) params.set("search", search);
+    if (leaveTypeKey) params.set("leaveTypeKey", leaveTypeKey);
+    return fetch(`/api/attendance/hr/leave/balances?${params}`, { cache: "no-store", signal })
+      .then(async (response) => {
+        const result = (await response.json()) as ResponseData;
+        if (!response.ok) throw new Error(result.error || "خطا در دریافت مانده مرخصی");
+        if (!signal.aborted) setData(result);
+      }).catch((caught: unknown) => {
         if (!signal.aborted) {
           setData(null);
-          setError(
-            caught instanceof Error
-              ? caught.message
-              : "خطای ناشناخته"
-          );
+          setError(caught instanceof Error ? caught.message : "خطای ناشناخته");
         }
-      } finally {
-        if (!signal.aborted) {
-          setLoading(false);
-        }
-      }
-    },
-    [page, search, leaveTypeKey]
-  );
+      }).finally(() => {
+        if (!signal.aborted) setLoading(false);
+      });
+  }, [page, search, leaveTypeKey]);
 
   useEffect(() => {
     const controller = new AbortController();
-
     void load(controller.signal);
-
     return () => controller.abort();
   }, [load, refresh]);
 

@@ -159,19 +159,20 @@ export default function HrAttendancePage() {
   const [correctionError, setCorrectionError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
 
-  const loadCorrections = useCallback(async (signal: AbortSignal) => {
-    setCorrectionError("");
-    try {
-      const response = await fetch("/api/attendance/hr/corrections?status=PENDING&page=1", { cache: "no-store", credentials: "same-origin", signal });
-      const body = (await response.json()) as CorrectionResponse;
-      if (!response.ok) throw new Error(body.error || "دریافت درخواست‌های اصلاح ناموفق بود.");
-      if (!Number.isSafeInteger(body.pagination?.total) || (body.pagination?.total ?? -1) < 0) throw new Error("پاسخ درخواست‌های اصلاح معتبر نیست.");
-      if (!signal.aborted) setPendingCount(body.pagination!.total);
-    } catch (cause) {
-      if (signal.aborted) return;
-      setPendingCount(null);
-      setCorrectionError(cause instanceof Error ? cause.message : "خطا در دریافت درخواست‌ها");
-    }
+  const loadCorrections = useCallback((signal: AbortSignal) => {
+    return fetch("/api/attendance/hr/corrections?status=PENDING&page=1", { cache: "no-store", credentials: "same-origin", signal })
+      .then(async (response) => {
+        const body = (await response.json()) as CorrectionResponse;
+        if (!response.ok) throw new Error(body.error || "دریافت درخواست‌های اصلاح ناموفق بود.");
+        if (!Number.isSafeInteger(body.pagination?.total) || (body.pagination?.total ?? -1) < 0) throw new Error("پاسخ درخواست‌های اصلاح معتبر نیست.");
+        if (signal.aborted) return;
+        setPendingCount(body.pagination!.total);
+        setCorrectionError("");
+      }).catch((cause: unknown) => {
+        if (signal.aborted) return;
+        setPendingCount(null);
+        setCorrectionError(cause instanceof Error ? cause.message : "خطا در دریافت درخواست‌ها");
+      });
   }, []);
 
   useEffect(() => {
@@ -239,7 +240,7 @@ export default function HrAttendancePage() {
             <p className="mt-2 text-sm leading-7 text-slate-500 [[data-theme=dark]_&]:text-slate-400">گزارش واقعی کارکنان، کارکرد موقت و موارد نیازمند بررسی</p>
           </div>
         </div>
-        <button type="button" className={buttonClass} onClick={() => setRefreshKey((key) => key + 1)} disabled={loading}>
+        <button type="button" className={buttonClass} onClick={() => { setCorrectionError(""); setRefreshKey((key) => key + 1); }} disabled={loading}>
           <RefreshCw size={16} className={loading ? "animate-spin" : ""} /> به‌روزرسانی
         </button>
       </header>

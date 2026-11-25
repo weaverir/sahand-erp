@@ -2,7 +2,7 @@
 "use client";
 
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   Activity,
   ArrowDownLeft,
@@ -226,29 +226,50 @@ const stats = [
   },
 ];
 
+function createDashboardThemeStore() {
+  let theme: Theme = "dark";
+  const listeners = new Set<() => void>();
+  function publish(next: Theme) {
+    if (theme === next) return;
+    theme = next;
+    listeners.forEach(listener => listener());
+  }
+  return {
+    subscribe(listener: () => void) {
+      listeners.add(listener);
+      return () => { listeners.delete(listener); };
+    },
+    getSnapshot: () => theme,
+    getServerSnapshot: (): Theme => "dark",
+    initialize() {
+      const saved = localStorage.getItem("sahand-theme");
+      const initial = saved === "light" || saved === "dark" ? saved : "dark";
+      document.documentElement.dataset.theme = initial;
+      publish(initial);
+    },
+    setTheme(next: Theme) {
+      publish(next);
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("sahand-theme", next);
+    },
+  };
+}
+
 export default function DashboardPage() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [themeStore] = useState(createDashboardThemeStore);
+  const theme = useSyncExternalStore(themeStore.subscribe, themeStore.getSnapshot, themeStore.getServerSnapshot);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activePage, setActivePage] = useState("داشبورد");
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("sahand-theme");
-
-    if (savedTheme === "light" || savedTheme === "dark") {
-      setTheme(savedTheme);
-      document.documentElement.dataset.theme = savedTheme;
-    } else {
-      document.documentElement.dataset.theme = "dark";
-    }
-  }, []);
+    themeStore.initialize();
+  }, [themeStore]);
 
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
 
-    setTheme(nextTheme);
-    document.documentElement.dataset.theme = nextTheme;
-    localStorage.setItem("sahand-theme", nextTheme);
+    themeStore.setTheme(nextTheme);
   };
 
   const selectPage = (title: string) => {

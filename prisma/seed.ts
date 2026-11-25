@@ -220,7 +220,7 @@ async function main() {
       ...moduleInfo
     } = moduleData;
 
-    const module = await prisma.module.upsert({
+    const savedModule = await prisma.module.upsert({
       where: {
         key: moduleInfo.key,
       },
@@ -231,27 +231,27 @@ async function main() {
       create: moduleInfo,
     });
 
-    console.log(`ماژول ثبت شد: ${module.name}`);
+    console.log(`ماژول ثبت شد: ${savedModule.name}`);
 
     for (const resource of resources) {
       for (const action of actions) {
         const key =
-          `${module.key}.${resource}.${action}`;
+          `${savedModule.key}.${resource}.${action}`;
 
         await prisma.permission.upsert({
           where: {
             key,
           },
           update: {
-            name: `${module.name} - ${resource} - ${action}`,
-            moduleId: module.id,
+            name: `${savedModule.name} - ${resource} - ${action}`,
+            moduleId: savedModule.id,
             resource,
             action,
           },
           create: {
             key,
-            name: `${module.name} - ${resource} - ${action}`,
-            moduleId: module.id,
+            name: `${savedModule.name} - ${resource} - ${action}`,
+            moduleId: savedModule.id,
             resource,
             action,
           },

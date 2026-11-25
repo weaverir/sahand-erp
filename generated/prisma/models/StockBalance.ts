@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/library"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model StockBalance
@@ -235,6 +235,7 @@ export type StockBalanceWhereInput = {
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   location?: Prisma.XOR<Prisma.StockLocationScalarRelationFilter, Prisma.StockLocationWhereInput>
   batch?: Prisma.XOR<Prisma.BatchNullableScalarRelationFilter, Prisma.BatchWhereInput> | null
+  measurements?: Prisma.StockMeasurementListRelationFilter
 }
 
 export type StockBalanceOrderByWithRelationInput = {
@@ -248,6 +249,7 @@ export type StockBalanceOrderByWithRelationInput = {
   item?: Prisma.ItemOrderByWithRelationInput
   location?: Prisma.StockLocationOrderByWithRelationInput
   batch?: Prisma.BatchOrderByWithRelationInput
+  measurements?: Prisma.StockMeasurementOrderByRelationAggregateInput
 }
 
 export type StockBalanceWhereUniqueInput = Prisma.AtLeast<{
@@ -265,6 +267,7 @@ export type StockBalanceWhereUniqueInput = Prisma.AtLeast<{
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   location?: Prisma.XOR<Prisma.StockLocationScalarRelationFilter, Prisma.StockLocationWhereInput>
   batch?: Prisma.XOR<Prisma.BatchNullableScalarRelationFilter, Prisma.BatchWhereInput> | null
+  measurements?: Prisma.StockMeasurementListRelationFilter
 }, "id" | "itemId_locationId_batchId_status">
 
 export type StockBalanceOrderByWithAggregationInput = {
@@ -303,6 +306,7 @@ export type StockBalanceCreateInput = {
   item: Prisma.ItemCreateNestedOneWithoutBalancesInput
   location: Prisma.StockLocationCreateNestedOneWithoutBalancesInput
   batch?: Prisma.BatchCreateNestedOneWithoutBalancesInput
+  measurements?: Prisma.StockMeasurementCreateNestedManyWithoutBalanceInput
 }
 
 export type StockBalanceUncheckedCreateInput = {
@@ -313,6 +317,7 @@ export type StockBalanceUncheckedCreateInput = {
   status?: $Enums.StockStatus
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
   updatedAt?: Date | string
+  measurements?: Prisma.StockMeasurementUncheckedCreateNestedManyWithoutBalanceInput
 }
 
 export type StockBalanceUpdateInput = {
@@ -323,6 +328,7 @@ export type StockBalanceUpdateInput = {
   item?: Prisma.ItemUpdateOneRequiredWithoutBalancesNestedInput
   location?: Prisma.StockLocationUpdateOneRequiredWithoutBalancesNestedInput
   batch?: Prisma.BatchUpdateOneWithoutBalancesNestedInput
+  measurements?: Prisma.StockMeasurementUpdateManyWithoutBalanceNestedInput
 }
 
 export type StockBalanceUncheckedUpdateInput = {
@@ -333,6 +339,7 @@ export type StockBalanceUncheckedUpdateInput = {
   status?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  measurements?: Prisma.StockMeasurementUncheckedUpdateManyWithoutBalanceNestedInput
 }
 
 export type StockBalanceCreateManyInput = {
@@ -415,6 +422,11 @@ export type StockBalanceMinOrderByAggregateInput = {
 
 export type StockBalanceSumOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
+}
+
+export type StockBalanceScalarRelationFilter = {
+  is?: Prisma.StockBalanceWhereInput
+  isNot?: Prisma.StockBalanceWhereInput
 }
 
 export type StockBalanceCreateNestedManyWithoutItemInput = {
@@ -555,6 +567,20 @@ export type DecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type StockBalanceCreateNestedOneWithoutMeasurementsInput = {
+  create?: Prisma.XOR<Prisma.StockBalanceCreateWithoutMeasurementsInput, Prisma.StockBalanceUncheckedCreateWithoutMeasurementsInput>
+  connectOrCreate?: Prisma.StockBalanceCreateOrConnectWithoutMeasurementsInput
+  connect?: Prisma.StockBalanceWhereUniqueInput
+}
+
+export type StockBalanceUpdateOneRequiredWithoutMeasurementsNestedInput = {
+  create?: Prisma.XOR<Prisma.StockBalanceCreateWithoutMeasurementsInput, Prisma.StockBalanceUncheckedCreateWithoutMeasurementsInput>
+  connectOrCreate?: Prisma.StockBalanceCreateOrConnectWithoutMeasurementsInput
+  upsert?: Prisma.StockBalanceUpsertWithoutMeasurementsInput
+  connect?: Prisma.StockBalanceWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StockBalanceUpdateToOneWithWhereWithoutMeasurementsInput, Prisma.StockBalanceUpdateWithoutMeasurementsInput>, Prisma.StockBalanceUncheckedUpdateWithoutMeasurementsInput>
+}
+
 export type StockBalanceCreateWithoutItemInput = {
   id?: string
   status?: $Enums.StockStatus
@@ -562,6 +588,7 @@ export type StockBalanceCreateWithoutItemInput = {
   updatedAt?: Date | string
   location: Prisma.StockLocationCreateNestedOneWithoutBalancesInput
   batch?: Prisma.BatchCreateNestedOneWithoutBalancesInput
+  measurements?: Prisma.StockMeasurementCreateNestedManyWithoutBalanceInput
 }
 
 export type StockBalanceUncheckedCreateWithoutItemInput = {
@@ -571,6 +598,7 @@ export type StockBalanceUncheckedCreateWithoutItemInput = {
   status?: $Enums.StockStatus
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
   updatedAt?: Date | string
+  measurements?: Prisma.StockMeasurementUncheckedCreateNestedManyWithoutBalanceInput
 }
 
 export type StockBalanceCreateOrConnectWithoutItemInput = {
@@ -619,6 +647,7 @@ export type StockBalanceCreateWithoutLocationInput = {
   updatedAt?: Date | string
   item: Prisma.ItemCreateNestedOneWithoutBalancesInput
   batch?: Prisma.BatchCreateNestedOneWithoutBalancesInput
+  measurements?: Prisma.StockMeasurementCreateNestedManyWithoutBalanceInput
 }
 
 export type StockBalanceUncheckedCreateWithoutLocationInput = {
@@ -628,6 +657,7 @@ export type StockBalanceUncheckedCreateWithoutLocationInput = {
   status?: $Enums.StockStatus
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
   updatedAt?: Date | string
+  measurements?: Prisma.StockMeasurementUncheckedCreateNestedManyWithoutBalanceInput
 }
 
 export type StockBalanceCreateOrConnectWithoutLocationInput = {
@@ -663,6 +693,7 @@ export type StockBalanceCreateWithoutBatchInput = {
   updatedAt?: Date | string
   item: Prisma.ItemCreateNestedOneWithoutBalancesInput
   location: Prisma.StockLocationCreateNestedOneWithoutBalancesInput
+  measurements?: Prisma.StockMeasurementCreateNestedManyWithoutBalanceInput
 }
 
 export type StockBalanceUncheckedCreateWithoutBatchInput = {
@@ -672,6 +703,7 @@ export type StockBalanceUncheckedCreateWithoutBatchInput = {
   status?: $Enums.StockStatus
   quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
   updatedAt?: Date | string
+  measurements?: Prisma.StockMeasurementUncheckedCreateNestedManyWithoutBalanceInput
 }
 
 export type StockBalanceCreateOrConnectWithoutBatchInput = {
@@ -700,6 +732,62 @@ export type StockBalanceUpdateManyWithWhereWithoutBatchInput = {
   data: Prisma.XOR<Prisma.StockBalanceUpdateManyMutationInput, Prisma.StockBalanceUncheckedUpdateManyWithoutBatchInput>
 }
 
+export type StockBalanceCreateWithoutMeasurementsInput = {
+  id?: string
+  status?: $Enums.StockStatus
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  updatedAt?: Date | string
+  item: Prisma.ItemCreateNestedOneWithoutBalancesInput
+  location: Prisma.StockLocationCreateNestedOneWithoutBalancesInput
+  batch?: Prisma.BatchCreateNestedOneWithoutBalancesInput
+}
+
+export type StockBalanceUncheckedCreateWithoutMeasurementsInput = {
+  id?: string
+  itemId: string
+  locationId: string
+  batchId?: string | null
+  status?: $Enums.StockStatus
+  quantity?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  updatedAt?: Date | string
+}
+
+export type StockBalanceCreateOrConnectWithoutMeasurementsInput = {
+  where: Prisma.StockBalanceWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockBalanceCreateWithoutMeasurementsInput, Prisma.StockBalanceUncheckedCreateWithoutMeasurementsInput>
+}
+
+export type StockBalanceUpsertWithoutMeasurementsInput = {
+  update: Prisma.XOR<Prisma.StockBalanceUpdateWithoutMeasurementsInput, Prisma.StockBalanceUncheckedUpdateWithoutMeasurementsInput>
+  create: Prisma.XOR<Prisma.StockBalanceCreateWithoutMeasurementsInput, Prisma.StockBalanceUncheckedCreateWithoutMeasurementsInput>
+  where?: Prisma.StockBalanceWhereInput
+}
+
+export type StockBalanceUpdateToOneWithWhereWithoutMeasurementsInput = {
+  where?: Prisma.StockBalanceWhereInput
+  data: Prisma.XOR<Prisma.StockBalanceUpdateWithoutMeasurementsInput, Prisma.StockBalanceUncheckedUpdateWithoutMeasurementsInput>
+}
+
+export type StockBalanceUpdateWithoutMeasurementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  item?: Prisma.ItemUpdateOneRequiredWithoutBalancesNestedInput
+  location?: Prisma.StockLocationUpdateOneRequiredWithoutBalancesNestedInput
+  batch?: Prisma.BatchUpdateOneWithoutBalancesNestedInput
+}
+
+export type StockBalanceUncheckedUpdateWithoutMeasurementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type StockBalanceCreateManyItemInput = {
   id?: string
   locationId: string
@@ -716,6 +804,7 @@ export type StockBalanceUpdateWithoutItemInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   location?: Prisma.StockLocationUpdateOneRequiredWithoutBalancesNestedInput
   batch?: Prisma.BatchUpdateOneWithoutBalancesNestedInput
+  measurements?: Prisma.StockMeasurementUpdateManyWithoutBalanceNestedInput
 }
 
 export type StockBalanceUncheckedUpdateWithoutItemInput = {
@@ -725,6 +814,7 @@ export type StockBalanceUncheckedUpdateWithoutItemInput = {
   status?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  measurements?: Prisma.StockMeasurementUncheckedUpdateManyWithoutBalanceNestedInput
 }
 
 export type StockBalanceUncheckedUpdateManyWithoutItemInput = {
@@ -752,6 +842,7 @@ export type StockBalanceUpdateWithoutLocationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   item?: Prisma.ItemUpdateOneRequiredWithoutBalancesNestedInput
   batch?: Prisma.BatchUpdateOneWithoutBalancesNestedInput
+  measurements?: Prisma.StockMeasurementUpdateManyWithoutBalanceNestedInput
 }
 
 export type StockBalanceUncheckedUpdateWithoutLocationInput = {
@@ -761,6 +852,7 @@ export type StockBalanceUncheckedUpdateWithoutLocationInput = {
   status?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  measurements?: Prisma.StockMeasurementUncheckedUpdateManyWithoutBalanceNestedInput
 }
 
 export type StockBalanceUncheckedUpdateManyWithoutLocationInput = {
@@ -788,6 +880,7 @@ export type StockBalanceUpdateWithoutBatchInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   item?: Prisma.ItemUpdateOneRequiredWithoutBalancesNestedInput
   location?: Prisma.StockLocationUpdateOneRequiredWithoutBalancesNestedInput
+  measurements?: Prisma.StockMeasurementUpdateManyWithoutBalanceNestedInput
 }
 
 export type StockBalanceUncheckedUpdateWithoutBatchInput = {
@@ -797,6 +890,7 @@ export type StockBalanceUncheckedUpdateWithoutBatchInput = {
   status?: Prisma.EnumStockStatusFieldUpdateOperationsInput | $Enums.StockStatus
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  measurements?: Prisma.StockMeasurementUncheckedUpdateManyWithoutBalanceNestedInput
 }
 
 export type StockBalanceUncheckedUpdateManyWithoutBatchInput = {
@@ -808,6 +902,35 @@ export type StockBalanceUncheckedUpdateManyWithoutBatchInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type StockBalanceCountOutputType
+ */
+
+export type StockBalanceCountOutputType = {
+  measurements: number
+}
+
+export type StockBalanceCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  measurements?: boolean | StockBalanceCountOutputTypeCountMeasurementsArgs
+}
+
+/**
+ * StockBalanceCountOutputType without action
+ */
+export type StockBalanceCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockBalanceCountOutputType
+   */
+  select?: Prisma.StockBalanceCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * StockBalanceCountOutputType without action
+ */
+export type StockBalanceCountOutputTypeCountMeasurementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockMeasurementWhereInput
+}
 
 
 export type StockBalanceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -821,6 +944,8 @@ export type StockBalanceSelect<ExtArgs extends runtime.Types.Extensions.Internal
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StockLocationDefaultArgs<ExtArgs>
   batch?: boolean | Prisma.StockBalance$batchArgs<ExtArgs>
+  measurements?: boolean | Prisma.StockBalance$measurementsArgs<ExtArgs>
+  _count?: boolean | Prisma.StockBalanceCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["stockBalance"]>
 
 export type StockBalanceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -864,6 +989,8 @@ export type StockBalanceInclude<ExtArgs extends runtime.Types.Extensions.Interna
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StockLocationDefaultArgs<ExtArgs>
   batch?: boolean | Prisma.StockBalance$batchArgs<ExtArgs>
+  measurements?: boolean | Prisma.StockBalance$measurementsArgs<ExtArgs>
+  _count?: boolean | Prisma.StockBalanceCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StockBalanceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
@@ -882,6 +1009,7 @@ export type $StockBalancePayload<ExtArgs extends runtime.Types.Extensions.Intern
     item: Prisma.$ItemPayload<ExtArgs>
     location: Prisma.$StockLocationPayload<ExtArgs>
     batch: Prisma.$BatchPayload<ExtArgs> | null
+    measurements: Prisma.$StockMeasurementPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1288,6 +1416,7 @@ export interface Prisma__StockBalanceClient<T, Null = never, ExtArgs extends run
   item<T extends Prisma.ItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ItemDefaultArgs<ExtArgs>>): Prisma.Prisma__ItemClient<runtime.Types.Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   location<T extends Prisma.StockLocationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLocationDefaultArgs<ExtArgs>>): Prisma.Prisma__StockLocationClient<runtime.Types.Result.GetResult<Prisma.$StockLocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   batch<T extends Prisma.StockBalance$batchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockBalance$batchArgs<ExtArgs>>): Prisma.Prisma__BatchClient<runtime.Types.Result.GetResult<Prisma.$BatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  measurements<T extends Prisma.StockBalance$measurementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockBalance$measurementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMeasurementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1736,6 +1865,30 @@ export type StockBalance$batchArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   include?: Prisma.BatchInclude<ExtArgs> | null
   where?: Prisma.BatchWhereInput
+}
+
+/**
+ * StockBalance.measurements
+ */
+export type StockBalance$measurementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockMeasurement
+   */
+  select?: Prisma.StockMeasurementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockMeasurement
+   */
+  omit?: Prisma.StockMeasurementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockMeasurementInclude<ExtArgs> | null
+  where?: Prisma.StockMeasurementWhereInput
+  orderBy?: Prisma.StockMeasurementOrderByWithRelationInput | Prisma.StockMeasurementOrderByWithRelationInput[]
+  cursor?: Prisma.StockMeasurementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockMeasurementScalarFieldEnum | Prisma.StockMeasurementScalarFieldEnum[]
 }
 
 /**

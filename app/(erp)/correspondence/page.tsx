@@ -475,56 +475,31 @@ export default function CorrespondencePage() {
 
     useState<string | null>(null);
 
-  const reload = useCallback(async () => {
-
-    try {
-
-      const [a, l] = await Promise.all([
-
-        fetch("/api/correspondence/assignments", {
-
-          cache: "no-store",
-
-        }),
-
-        fetch("/api/correspondence", {
-
-          cache: "no-store",
-
-        }),
-
-      ]);
-
+  const reload = useCallback((signal?: AbortSignal) => {
+    return Promise.all([
+      fetch("/api/correspondence/assignments", { cache: "no-store", signal }),
+      fetch("/api/correspondence", { cache: "no-store", signal }),
+    ]).then(async ([a, l]) => {
+      if (signal?.aborted) return;
       if (!a.ok || !l.ok) {
-
         setError("دریافت اطلاعات کارتابل ناموفق بود.");
-
         return;
-
       }
-
       const aa = await a.json();
-
       const ll = await l.json();
-
+      if (signal?.aborted) return;
       setAssignments(aa.data);
-
       setLetters(ll.data);
-
       setAssignmentId((old) => old || aa.data[0]?.id || "");
-
-    } catch {
-
-      setError("دریافت اطلاعات کارتابل ناموفق بود.");
-
-    }
-
+    }).catch(() => {
+      if (!signal?.aborted) setError("دریافت اطلاعات کارتابل ناموفق بود.");
+    });
   }, []);
 
   useEffect(() => {
-
-    void reload();
-
+    const controller = new AbortController();
+    void reload(controller.signal);
+    return () => controller.abort();
   }, [reload]);
 
   useEffect(() => {

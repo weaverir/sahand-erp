@@ -53,6 +53,122 @@ export const BatchQualityStatus = {
 export type BatchQualityStatus = (typeof BatchQualityStatus)[keyof typeof BatchQualityStatus]
 
 
+export const StockMeasurementStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type StockMeasurementStatus = (typeof StockMeasurementStatus)[keyof typeof StockMeasurementStatus]
+
+
+export const MaterialKitStatus = {
+  PREPARED: 'PREPARED',
+  ISSUED: 'ISSUED',
+  ACCEPTED: 'ACCEPTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type MaterialKitStatus = (typeof MaterialKitStatus)[keyof typeof MaterialKitStatus]
+
+
+export const ProductionScrapSourceType = {
+  OUTPUT: 'OUTPUT',
+  MATERIAL: 'MATERIAL'
+} as const
+
+export type ProductionScrapSourceType = (typeof ProductionScrapSourceType)[keyof typeof ProductionScrapSourceType]
+
+
+export const ProductionScrapCause = {
+  MACHINE_FAILURE: 'MACHINE_FAILURE',
+  RAW_MATERIAL_DEFECT: 'RAW_MATERIAL_DEFECT',
+  PROCESS_ERROR: 'PROCESS_ERROR',
+  SETUP_LOSS: 'SETUP_LOSS',
+  POWER_OUTAGE: 'POWER_OUTAGE',
+  OPERATOR_ERROR: 'OPERATOR_ERROR',
+  UNDETERMINED: 'UNDETERMINED'
+} as const
+
+export type ProductionScrapCause = (typeof ProductionScrapCause)[keyof typeof ProductionScrapCause]
+
+
+export const ProductionScrapCaseStatus = {
+  REPORTED: 'REPORTED',
+  CONFIRMED: 'CONFIRMED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ProductionScrapCaseStatus = (typeof ProductionScrapCaseStatus)[keyof typeof ProductionScrapCaseStatus]
+
+
+export const ProductionStandardStatus = {
+  DRAFT: 'DRAFT',
+  ACTIVE: 'ACTIVE',
+  RETIRED: 'RETIRED'
+} as const
+
+export type ProductionStandardStatus = (typeof ProductionStandardStatus)[keyof typeof ProductionStandardStatus]
+
+
+export const ProductionMachineStatus = {
+  ACTIVE: 'ACTIVE',
+  MAINTENANCE: 'MAINTENANCE',
+  INACTIVE: 'INACTIVE'
+} as const
+
+export type ProductionMachineStatus = (typeof ProductionMachineStatus)[keyof typeof ProductionMachineStatus]
+
+
+export const ProductionDowntimeReason = {
+  MACHINE_FAILURE: 'MACHINE_FAILURE',
+  POWER_OUTAGE: 'POWER_OUTAGE',
+  PLANNED_MAINTENANCE: 'PLANNED_MAINTENANCE',
+  MATERIAL_SHORTAGE: 'MATERIAL_SHORTAGE',
+  OPERATOR_RELATED: 'OPERATOR_RELATED',
+  OTHER: 'OTHER'
+} as const
+
+export type ProductionDowntimeReason = (typeof ProductionDowntimeReason)[keyof typeof ProductionDowntimeReason]
+
+
+export const ProductionDowntimeStatus = {
+  REPORTED: 'REPORTED',
+  CONFIRMED: 'CONFIRMED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ProductionDowntimeStatus = (typeof ProductionDowntimeStatus)[keyof typeof ProductionDowntimeStatus]
+
+
+export const ProductionMaterialReportStatus = {
+  SUBMITTED: 'SUBMITTED',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ProductionMaterialReportStatus = (typeof ProductionMaterialReportStatus)[keyof typeof ProductionMaterialReportStatus]
+
+
+export const ProductionMaterialReturnStatus = {
+  REQUESTED: 'REQUESTED',
+  RECEIVED: 'RECEIVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ProductionMaterialReturnStatus = (typeof ProductionMaterialReturnStatus)[keyof typeof ProductionMaterialReturnStatus]
+
+
+export const ProductionHandoffStatus = {
+  OFFERED: 'OFFERED',
+  ACCEPTED: 'ACCEPTED',
+  SUBMITTED: 'SUBMITTED',
+  VERIFIED: 'VERIFIED'
+} as const
+
+export type ProductionHandoffStatus = (typeof ProductionHandoffStatus)[keyof typeof ProductionHandoffStatus]
+
+
 export const MovementType = {
   RECEIPT: 'RECEIPT',
   ISSUE: 'ISSUE',

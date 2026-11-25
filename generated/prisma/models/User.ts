@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/library"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model User
@@ -241,6 +241,21 @@ export type UserWhereInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceListRelationFilter
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceListRelationFilter
   roles?: Prisma.UserRoleListRelationFilter
+  materialKitPrepared?: Prisma.MaterialIssueKitListRelationFilter
+  materialKitIssued?: Prisma.MaterialIssueKitListRelationFilter
+  materialKitReceived?: Prisma.MaterialIssueKitListRelationFilter
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionListRelationFilter
+  productionSessionsCreated?: Prisma.ProductionShiftSessionListRelationFilter
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentListRelationFilter
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentListRelationFilter
+  downtimeReports?: Prisma.ProductionMachineDowntimeListRelationFilter
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeListRelationFilter
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffListRelationFilter
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffListRelationFilter
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffListRelationFilter
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffListRelationFilter
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportListRelationFilter
+  materialReportsReviewed?: Prisma.ProductionMaterialReportListRelationFilter
   sessions?: Prisma.UserSessionListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   candidateApplication?: Prisma.XOR<Prisma.CandidateApplicationNullableScalarRelationFilter, Prisma.CandidateApplicationWhereInput> | null
@@ -264,6 +279,8 @@ export type UserWhereInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryListRelationFilter
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryListRelationFilter
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodListRelationFilter
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnListRelationFilter
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -282,6 +299,21 @@ export type UserOrderByWithRelationInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceOrderByRelationAggregateInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceOrderByRelationAggregateInput
   roles?: Prisma.UserRoleOrderByRelationAggregateInput
+  materialKitPrepared?: Prisma.MaterialIssueKitOrderByRelationAggregateInput
+  materialKitIssued?: Prisma.MaterialIssueKitOrderByRelationAggregateInput
+  materialKitReceived?: Prisma.MaterialIssueKitOrderByRelationAggregateInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionOrderByRelationAggregateInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionOrderByRelationAggregateInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentOrderByRelationAggregateInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentOrderByRelationAggregateInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeOrderByRelationAggregateInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeOrderByRelationAggregateInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffOrderByRelationAggregateInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffOrderByRelationAggregateInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffOrderByRelationAggregateInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffOrderByRelationAggregateInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportOrderByRelationAggregateInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportOrderByRelationAggregateInput
   sessions?: Prisma.UserSessionOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   candidateApplication?: Prisma.CandidateApplicationOrderByWithRelationInput
@@ -305,6 +337,8 @@ export type UserOrderByWithRelationInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryOrderByRelationAggregateInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryOrderByRelationAggregateInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodOrderByRelationAggregateInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnOrderByRelationAggregateInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -326,6 +360,21 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceListRelationFilter
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceListRelationFilter
   roles?: Prisma.UserRoleListRelationFilter
+  materialKitPrepared?: Prisma.MaterialIssueKitListRelationFilter
+  materialKitIssued?: Prisma.MaterialIssueKitListRelationFilter
+  materialKitReceived?: Prisma.MaterialIssueKitListRelationFilter
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionListRelationFilter
+  productionSessionsCreated?: Prisma.ProductionShiftSessionListRelationFilter
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentListRelationFilter
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentListRelationFilter
+  downtimeReports?: Prisma.ProductionMachineDowntimeListRelationFilter
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeListRelationFilter
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffListRelationFilter
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffListRelationFilter
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffListRelationFilter
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffListRelationFilter
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportListRelationFilter
+  materialReportsReviewed?: Prisma.ProductionMaterialReportListRelationFilter
   sessions?: Prisma.UserSessionListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
   candidateApplication?: Prisma.XOR<Prisma.CandidateApplicationNullableScalarRelationFilter, Prisma.CandidateApplicationWhereInput> | null
@@ -349,6 +398,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryListRelationFilter
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryListRelationFilter
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodListRelationFilter
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnListRelationFilter
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnListRelationFilter
 }, "id" | "username" | "email" | "phone">
 
 export type UserOrderByWithAggregationInput = {
@@ -403,6 +454,21 @@ export type UserCreateInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -426,6 +492,8 @@ export type UserCreateInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -444,6 +512,21 @@ export type UserUncheckedCreateInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -467,6 +550,8 @@ export type UserUncheckedCreateInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUpdateInput = {
@@ -485,6 +570,21 @@ export type UserUpdateInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -508,6 +608,8 @@ export type UserUpdateInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -526,6 +628,21 @@ export type UserUncheckedUpdateInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -549,6 +666,8 @@ export type UserUncheckedUpdateInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -1035,6 +1154,258 @@ export type UserUpdateOneRequiredWithoutLeaveOpeningsCreatedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLeaveOpeningsCreatedInput, Prisma.UserUpdateWithoutLeaveOpeningsCreatedInput>, Prisma.UserUncheckedUpdateWithoutLeaveOpeningsCreatedInput>
 }
 
+export type UserCreateNestedOneWithoutMaterialKitReceivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMaterialKitReceivedInput, Prisma.UserUncheckedCreateWithoutMaterialKitReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMaterialKitReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutMaterialKitPreparedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMaterialKitPreparedInput, Prisma.UserUncheckedCreateWithoutMaterialKitPreparedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMaterialKitPreparedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutMaterialKitIssuedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMaterialKitIssuedInput, Prisma.UserUncheckedCreateWithoutMaterialKitIssuedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMaterialKitIssuedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMaterialKitReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMaterialKitReceivedInput, Prisma.UserUncheckedCreateWithoutMaterialKitReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMaterialKitReceivedInput
+  upsert?: Prisma.UserUpsertWithoutMaterialKitReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMaterialKitReceivedInput, Prisma.UserUpdateWithoutMaterialKitReceivedInput>, Prisma.UserUncheckedUpdateWithoutMaterialKitReceivedInput>
+}
+
+export type UserUpdateOneRequiredWithoutMaterialKitPreparedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMaterialKitPreparedInput, Prisma.UserUncheckedCreateWithoutMaterialKitPreparedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMaterialKitPreparedInput
+  upsert?: Prisma.UserUpsertWithoutMaterialKitPreparedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMaterialKitPreparedInput, Prisma.UserUpdateWithoutMaterialKitPreparedInput>, Prisma.UserUncheckedUpdateWithoutMaterialKitPreparedInput>
+}
+
+export type UserUpdateOneWithoutMaterialKitIssuedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMaterialKitIssuedInput, Prisma.UserUncheckedCreateWithoutMaterialKitIssuedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMaterialKitIssuedInput
+  upsert?: Prisma.UserUpsertWithoutMaterialKitIssuedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMaterialKitIssuedInput, Prisma.UserUpdateWithoutMaterialKitIssuedInput>, Prisma.UserUncheckedUpdateWithoutMaterialKitIssuedInput>
+}
+
+export type UserCreateNestedOneWithoutProductionSessionsSupervisedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionSessionsSupervisedInput, Prisma.UserUncheckedCreateWithoutProductionSessionsSupervisedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionSessionsSupervisedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutProductionSessionsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionSessionsCreatedInput, Prisma.UserUncheckedCreateWithoutProductionSessionsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionSessionsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutProductionSessionsSupervisedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionSessionsSupervisedInput, Prisma.UserUncheckedCreateWithoutProductionSessionsSupervisedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionSessionsSupervisedInput
+  upsert?: Prisma.UserUpsertWithoutProductionSessionsSupervisedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductionSessionsSupervisedInput, Prisma.UserUpdateWithoutProductionSessionsSupervisedInput>, Prisma.UserUncheckedUpdateWithoutProductionSessionsSupervisedInput>
+}
+
+export type UserUpdateOneRequiredWithoutProductionSessionsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionSessionsCreatedInput, Prisma.UserUncheckedCreateWithoutProductionSessionsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionSessionsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutProductionSessionsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductionSessionsCreatedInput, Prisma.UserUpdateWithoutProductionSessionsCreatedInput>, Prisma.UserUncheckedUpdateWithoutProductionSessionsCreatedInput>
+}
+
+export type UserCreateNestedOneWithoutMachineOperatorAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMachineOperatorAssignmentsInput, Prisma.UserUncheckedCreateWithoutMachineOperatorAssignmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMachineOperatorAssignmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutMachineAssignmentsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMachineAssignmentsCreatedInput, Prisma.UserUncheckedCreateWithoutMachineAssignmentsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMachineAssignmentsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMachineOperatorAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMachineOperatorAssignmentsInput, Prisma.UserUncheckedCreateWithoutMachineOperatorAssignmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMachineOperatorAssignmentsInput
+  upsert?: Prisma.UserUpsertWithoutMachineOperatorAssignmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMachineOperatorAssignmentsInput, Prisma.UserUpdateWithoutMachineOperatorAssignmentsInput>, Prisma.UserUncheckedUpdateWithoutMachineOperatorAssignmentsInput>
+}
+
+export type UserUpdateOneRequiredWithoutMachineAssignmentsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMachineAssignmentsCreatedInput, Prisma.UserUncheckedCreateWithoutMachineAssignmentsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMachineAssignmentsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutMachineAssignmentsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMachineAssignmentsCreatedInput, Prisma.UserUpdateWithoutMachineAssignmentsCreatedInput>, Prisma.UserUncheckedUpdateWithoutMachineAssignmentsCreatedInput>
+}
+
+export type UserCreateNestedOneWithoutDowntimeReportsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDowntimeReportsInput, Prisma.UserUncheckedCreateWithoutDowntimeReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDowntimeReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutDowntimeDecisionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDowntimeDecisionsInput, Prisma.UserUncheckedCreateWithoutDowntimeDecisionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDowntimeDecisionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDowntimeReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDowntimeReportsInput, Prisma.UserUncheckedCreateWithoutDowntimeReportsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDowntimeReportsInput
+  upsert?: Prisma.UserUpsertWithoutDowntimeReportsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDowntimeReportsInput, Prisma.UserUpdateWithoutDowntimeReportsInput>, Prisma.UserUncheckedUpdateWithoutDowntimeReportsInput>
+}
+
+export type UserUpdateOneWithoutDowntimeDecisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDowntimeDecisionsInput, Prisma.UserUncheckedCreateWithoutDowntimeDecisionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDowntimeDecisionsInput
+  upsert?: Prisma.UserUpsertWithoutDowntimeDecisionsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDowntimeDecisionsInput, Prisma.UserUpdateWithoutDowntimeDecisionsInput>, Prisma.UserUncheckedUpdateWithoutDowntimeDecisionsInput>
+}
+
+export type UserCreateNestedOneWithoutProductionHandoffsOfferedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsOfferedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsOfferedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionHandoffsOfferedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutProductionHandoffsAcceptedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsAcceptedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsAcceptedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionHandoffsAcceptedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutProductionHandoffsSubmittedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsSubmittedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsSubmittedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionHandoffsSubmittedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutProductionHandoffsVerifiedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsVerifiedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsVerifiedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionHandoffsVerifiedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutProductionHandoffsOfferedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsOfferedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsOfferedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionHandoffsOfferedInput
+  upsert?: Prisma.UserUpsertWithoutProductionHandoffsOfferedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductionHandoffsOfferedInput, Prisma.UserUpdateWithoutProductionHandoffsOfferedInput>, Prisma.UserUncheckedUpdateWithoutProductionHandoffsOfferedInput>
+}
+
+export type UserUpdateOneWithoutProductionHandoffsAcceptedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsAcceptedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsAcceptedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionHandoffsAcceptedInput
+  upsert?: Prisma.UserUpsertWithoutProductionHandoffsAcceptedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductionHandoffsAcceptedInput, Prisma.UserUpdateWithoutProductionHandoffsAcceptedInput>, Prisma.UserUncheckedUpdateWithoutProductionHandoffsAcceptedInput>
+}
+
+export type UserUpdateOneWithoutProductionHandoffsSubmittedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsSubmittedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsSubmittedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionHandoffsSubmittedInput
+  upsert?: Prisma.UserUpsertWithoutProductionHandoffsSubmittedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductionHandoffsSubmittedInput, Prisma.UserUpdateWithoutProductionHandoffsSubmittedInput>, Prisma.UserUncheckedUpdateWithoutProductionHandoffsSubmittedInput>
+}
+
+export type UserUpdateOneWithoutProductionHandoffsVerifiedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsVerifiedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsVerifiedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionHandoffsVerifiedInput
+  upsert?: Prisma.UserUpsertWithoutProductionHandoffsVerifiedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductionHandoffsVerifiedInput, Prisma.UserUpdateWithoutProductionHandoffsVerifiedInput>, Prisma.UserUncheckedUpdateWithoutProductionHandoffsVerifiedInput>
+}
+
+export type UserCreateNestedOneWithoutMaterialReportsSubmittedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMaterialReportsSubmittedInput, Prisma.UserUncheckedCreateWithoutMaterialReportsSubmittedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMaterialReportsSubmittedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutMaterialReportsReviewedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMaterialReportsReviewedInput, Prisma.UserUncheckedCreateWithoutMaterialReportsReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMaterialReportsReviewedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMaterialReportsSubmittedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMaterialReportsSubmittedInput, Prisma.UserUncheckedCreateWithoutMaterialReportsSubmittedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMaterialReportsSubmittedInput
+  upsert?: Prisma.UserUpsertWithoutMaterialReportsSubmittedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMaterialReportsSubmittedInput, Prisma.UserUpdateWithoutMaterialReportsSubmittedInput>, Prisma.UserUncheckedUpdateWithoutMaterialReportsSubmittedInput>
+}
+
+export type UserUpdateOneWithoutMaterialReportsReviewedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMaterialReportsReviewedInput, Prisma.UserUncheckedCreateWithoutMaterialReportsReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMaterialReportsReviewedInput
+  upsert?: Prisma.UserUpsertWithoutMaterialReportsReviewedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMaterialReportsReviewedInput, Prisma.UserUpdateWithoutMaterialReportsReviewedInput>, Prisma.UserUncheckedUpdateWithoutMaterialReportsReviewedInput>
+}
+
+export type UserCreateNestedOneWithoutProductionReturnsRequestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionReturnsRequestedInput, Prisma.UserUncheckedCreateWithoutProductionReturnsRequestedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionReturnsRequestedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutProductionReturnsReceivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionReturnsReceivedInput, Prisma.UserUncheckedCreateWithoutProductionReturnsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionReturnsReceivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutProductionReturnsRequestedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionReturnsRequestedInput, Prisma.UserUncheckedCreateWithoutProductionReturnsRequestedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionReturnsRequestedInput
+  upsert?: Prisma.UserUpsertWithoutProductionReturnsRequestedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductionReturnsRequestedInput, Prisma.UserUpdateWithoutProductionReturnsRequestedInput>, Prisma.UserUncheckedUpdateWithoutProductionReturnsRequestedInput>
+}
+
+export type UserUpdateOneWithoutProductionReturnsReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutProductionReturnsReceivedInput, Prisma.UserUncheckedCreateWithoutProductionReturnsReceivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutProductionReturnsReceivedInput
+  upsert?: Prisma.UserUpsertWithoutProductionReturnsReceivedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutProductionReturnsReceivedInput, Prisma.UserUpdateWithoutProductionReturnsReceivedInput>, Prisma.UserUncheckedUpdateWithoutProductionReturnsReceivedInput>
+}
+
 export type UserCreateWithoutRolesInput = {
   id?: string
   username: string
@@ -1050,6 +1421,21 @@ export type UserCreateWithoutRolesInput = {
   updatedAt?: Date | string
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -1073,6 +1459,8 @@ export type UserCreateWithoutRolesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -1090,6 +1478,21 @@ export type UserUncheckedCreateWithoutRolesInput = {
   updatedAt?: Date | string
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -1113,6 +1516,8 @@ export type UserUncheckedCreateWithoutRolesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -1146,6 +1551,21 @@ export type UserUpdateWithoutRolesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -1169,6 +1589,8 @@ export type UserUpdateWithoutRolesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -1186,6 +1608,21 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -1209,6 +1646,8 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -1227,6 +1666,21 @@ export type UserCreateWithoutSessionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
   employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
@@ -1249,6 +1703,8 @@ export type UserCreateWithoutSessionsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -1267,6 +1723,21 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
   employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
@@ -1289,6 +1760,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1323,6 +1796,21 @@ export type UserUpdateWithoutSessionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
   employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
@@ -1345,6 +1833,8 @@ export type UserUpdateWithoutSessionsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1363,6 +1853,21 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
   employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -1385,6 +1890,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -1403,6 +1910,21 @@ export type UserCreateWithoutAuditLogsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
   employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
@@ -1425,6 +1947,8 @@ export type UserCreateWithoutAuditLogsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1443,6 +1967,21 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
   employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
@@ -1465,6 +2004,8 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -1499,6 +2040,21 @@ export type UserUpdateWithoutAuditLogsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
   employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
@@ -1521,6 +2077,8 @@ export type UserUpdateWithoutAuditLogsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -1539,6 +2097,21 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
   employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -1561,6 +2134,8 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutCandidateApplicationInput = {
@@ -1579,6 +2154,21 @@ export type UserCreateWithoutCandidateApplicationInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
@@ -1601,6 +2191,8 @@ export type UserCreateWithoutCandidateApplicationInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutCandidateApplicationInput = {
@@ -1619,6 +2211,21 @@ export type UserUncheckedCreateWithoutCandidateApplicationInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
@@ -1641,6 +2248,8 @@ export type UserUncheckedCreateWithoutCandidateApplicationInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutCandidateApplicationInput = {
@@ -1675,6 +2284,21 @@ export type UserUpdateWithoutCandidateApplicationInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
@@ -1697,6 +2321,8 @@ export type UserUpdateWithoutCandidateApplicationInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCandidateApplicationInput = {
@@ -1715,6 +2341,21 @@ export type UserUncheckedUpdateWithoutCandidateApplicationInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
@@ -1737,6 +2378,8 @@ export type UserUncheckedUpdateWithoutCandidateApplicationInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutUploadedCandidateDocumentsInput = {
@@ -1755,6 +2398,21 @@ export type UserCreateWithoutUploadedCandidateDocumentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -1777,6 +2435,8 @@ export type UserCreateWithoutUploadedCandidateDocumentsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutUploadedCandidateDocumentsInput = {
@@ -1795,6 +2455,21 @@ export type UserUncheckedCreateWithoutUploadedCandidateDocumentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -1817,6 +2492,8 @@ export type UserUncheckedCreateWithoutUploadedCandidateDocumentsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutUploadedCandidateDocumentsInput = {
@@ -1851,6 +2528,21 @@ export type UserUpdateWithoutUploadedCandidateDocumentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -1873,6 +2565,8 @@ export type UserUpdateWithoutUploadedCandidateDocumentsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedCandidateDocumentsInput = {
@@ -1891,6 +2585,21 @@ export type UserUncheckedUpdateWithoutUploadedCandidateDocumentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -1913,6 +2622,8 @@ export type UserUncheckedUpdateWithoutUploadedCandidateDocumentsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutApplicationReviewsInput = {
@@ -1931,6 +2642,21 @@ export type UserCreateWithoutApplicationReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -1953,6 +2679,8 @@ export type UserCreateWithoutApplicationReviewsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutApplicationReviewsInput = {
@@ -1971,6 +2699,21 @@ export type UserUncheckedCreateWithoutApplicationReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -1993,6 +2736,8 @@ export type UserUncheckedCreateWithoutApplicationReviewsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutApplicationReviewsInput = {
@@ -2027,6 +2772,21 @@ export type UserUpdateWithoutApplicationReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -2049,6 +2809,8 @@ export type UserUpdateWithoutApplicationReviewsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutApplicationReviewsInput = {
@@ -2067,6 +2829,21 @@ export type UserUncheckedUpdateWithoutApplicationReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -2089,6 +2866,8 @@ export type UserUncheckedUpdateWithoutApplicationReviewsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutEmployeeAssignmentsInput = {
@@ -2107,6 +2886,21 @@ export type UserCreateWithoutEmployeeAssignmentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -2129,6 +2923,8 @@ export type UserCreateWithoutEmployeeAssignmentsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeAssignmentsInput = {
@@ -2147,6 +2943,21 @@ export type UserUncheckedCreateWithoutEmployeeAssignmentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -2169,6 +2980,8 @@ export type UserUncheckedCreateWithoutEmployeeAssignmentsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeAssignmentsInput = {
@@ -2203,6 +3016,21 @@ export type UserUpdateWithoutEmployeeAssignmentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -2225,6 +3053,8 @@ export type UserUpdateWithoutEmployeeAssignmentsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeAssignmentsInput = {
@@ -2243,6 +3073,21 @@ export type UserUncheckedUpdateWithoutEmployeeAssignmentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -2265,6 +3110,8 @@ export type UserUncheckedUpdateWithoutEmployeeAssignmentsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutEmployeeProfileInput = {
@@ -2283,6 +3130,21 @@ export type UserCreateWithoutEmployeeProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -2305,6 +3167,8 @@ export type UserCreateWithoutEmployeeProfileInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeProfileInput = {
@@ -2323,6 +3187,21 @@ export type UserUncheckedCreateWithoutEmployeeProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -2345,6 +3224,8 @@ export type UserUncheckedCreateWithoutEmployeeProfileInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeProfileInput = {
@@ -2379,6 +3260,21 @@ export type UserUpdateWithoutEmployeeProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -2401,6 +3297,8 @@ export type UserUpdateWithoutEmployeeProfileInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
@@ -2419,6 +3317,21 @@ export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -2441,6 +3354,8 @@ export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutAttendanceApprovalsInput = {
@@ -2459,6 +3374,21 @@ export type UserCreateWithoutAttendanceApprovalsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -2481,6 +3411,8 @@ export type UserCreateWithoutAttendanceApprovalsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutAttendanceApprovalsInput = {
@@ -2499,6 +3431,21 @@ export type UserUncheckedCreateWithoutAttendanceApprovalsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -2521,6 +3468,8 @@ export type UserUncheckedCreateWithoutAttendanceApprovalsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutAttendanceApprovalsInput = {
@@ -2555,6 +3504,21 @@ export type UserUpdateWithoutAttendanceApprovalsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -2577,6 +3541,8 @@ export type UserUpdateWithoutAttendanceApprovalsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendanceApprovalsInput = {
@@ -2595,6 +3561,21 @@ export type UserUncheckedUpdateWithoutAttendanceApprovalsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -2617,6 +3598,8 @@ export type UserUncheckedUpdateWithoutAttendanceApprovalsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutAttendanceAdjustmentRequestsInput = {
@@ -2635,6 +3618,21 @@ export type UserCreateWithoutAttendanceAdjustmentRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -2657,6 +3655,8 @@ export type UserCreateWithoutAttendanceAdjustmentRequestsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutAttendanceAdjustmentRequestsInput = {
@@ -2675,6 +3675,21 @@ export type UserUncheckedCreateWithoutAttendanceAdjustmentRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -2697,6 +3712,8 @@ export type UserUncheckedCreateWithoutAttendanceAdjustmentRequestsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutAttendanceAdjustmentRequestsInput = {
@@ -2720,6 +3737,21 @@ export type UserCreateWithoutAttendanceAdjustmentReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -2742,6 +3774,8 @@ export type UserCreateWithoutAttendanceAdjustmentReviewsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutAttendanceAdjustmentReviewsInput = {
@@ -2760,6 +3794,21 @@ export type UserUncheckedCreateWithoutAttendanceAdjustmentReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -2782,6 +3831,8 @@ export type UserUncheckedCreateWithoutAttendanceAdjustmentReviewsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutAttendanceAdjustmentReviewsInput = {
@@ -2816,6 +3867,21 @@ export type UserUpdateWithoutAttendanceAdjustmentRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -2838,6 +3904,8 @@ export type UserUpdateWithoutAttendanceAdjustmentRequestsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendanceAdjustmentRequestsInput = {
@@ -2856,6 +3924,21 @@ export type UserUncheckedUpdateWithoutAttendanceAdjustmentRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -2878,6 +3961,8 @@ export type UserUncheckedUpdateWithoutAttendanceAdjustmentRequestsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUpsertWithoutAttendanceAdjustmentReviewsInput = {
@@ -2907,6 +3992,21 @@ export type UserUpdateWithoutAttendanceAdjustmentReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -2929,6 +4029,8 @@ export type UserUpdateWithoutAttendanceAdjustmentReviewsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendanceAdjustmentReviewsInput = {
@@ -2947,6 +4049,21 @@ export type UserUncheckedUpdateWithoutAttendanceAdjustmentReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -2969,6 +4086,8 @@ export type UserUncheckedUpdateWithoutAttendanceAdjustmentReviewsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutAttendanceChallengesInput = {
@@ -2987,6 +4106,21 @@ export type UserCreateWithoutAttendanceChallengesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -3009,6 +4143,8 @@ export type UserCreateWithoutAttendanceChallengesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutAttendanceChallengesInput = {
@@ -3027,6 +4163,21 @@ export type UserUncheckedCreateWithoutAttendanceChallengesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -3049,6 +4200,8 @@ export type UserUncheckedCreateWithoutAttendanceChallengesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutAttendanceChallengesInput = {
@@ -3083,6 +4236,21 @@ export type UserUpdateWithoutAttendanceChallengesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -3105,6 +4273,8 @@ export type UserUpdateWithoutAttendanceChallengesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendanceChallengesInput = {
@@ -3123,6 +4293,21 @@ export type UserUncheckedUpdateWithoutAttendanceChallengesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -3145,6 +4330,8 @@ export type UserUncheckedUpdateWithoutAttendanceChallengesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutFaceIdentityProfileInput = {
@@ -3163,6 +4350,21 @@ export type UserCreateWithoutFaceIdentityProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -3185,6 +4387,8 @@ export type UserCreateWithoutFaceIdentityProfileInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutFaceIdentityProfileInput = {
@@ -3203,6 +4407,21 @@ export type UserUncheckedCreateWithoutFaceIdentityProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -3225,6 +4444,8 @@ export type UserUncheckedCreateWithoutFaceIdentityProfileInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutFaceIdentityProfileInput = {
@@ -3259,6 +4480,21 @@ export type UserUpdateWithoutFaceIdentityProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -3281,6 +4517,8 @@ export type UserUpdateWithoutFaceIdentityProfileInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFaceIdentityProfileInput = {
@@ -3299,6 +4537,21 @@ export type UserUncheckedUpdateWithoutFaceIdentityProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -3321,6 +4574,8 @@ export type UserUncheckedUpdateWithoutFaceIdentityProfileInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutWeeklyShiftSchedulesInput = {
@@ -3339,6 +4594,21 @@ export type UserCreateWithoutWeeklyShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -3361,6 +4631,8 @@ export type UserCreateWithoutWeeklyShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutWeeklyShiftSchedulesInput = {
@@ -3379,6 +4651,21 @@ export type UserUncheckedCreateWithoutWeeklyShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -3401,6 +4688,8 @@ export type UserUncheckedCreateWithoutWeeklyShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutWeeklyShiftSchedulesInput = {
@@ -3424,6 +4713,21 @@ export type UserCreateWithoutCreatedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -3446,6 +4750,8 @@ export type UserCreateWithoutCreatedShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutCreatedShiftSchedulesInput = {
@@ -3464,6 +4770,21 @@ export type UserUncheckedCreateWithoutCreatedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -3486,6 +4807,8 @@ export type UserUncheckedCreateWithoutCreatedShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutCreatedShiftSchedulesInput = {
@@ -3509,6 +4832,21 @@ export type UserCreateWithoutSubmittedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -3531,6 +4869,8 @@ export type UserCreateWithoutSubmittedShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutSubmittedShiftSchedulesInput = {
@@ -3549,6 +4889,21 @@ export type UserUncheckedCreateWithoutSubmittedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -3571,6 +4926,8 @@ export type UserUncheckedCreateWithoutSubmittedShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutSubmittedShiftSchedulesInput = {
@@ -3594,6 +4951,21 @@ export type UserCreateWithoutReviewedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -3616,6 +4988,8 @@ export type UserCreateWithoutReviewedShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutReviewedShiftSchedulesInput = {
@@ -3634,6 +5008,21 @@ export type UserUncheckedCreateWithoutReviewedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -3656,6 +5045,8 @@ export type UserUncheckedCreateWithoutReviewedShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutReviewedShiftSchedulesInput = {
@@ -3690,6 +5081,21 @@ export type UserUpdateWithoutWeeklyShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -3712,6 +5118,8 @@ export type UserUpdateWithoutWeeklyShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWeeklyShiftSchedulesInput = {
@@ -3730,6 +5138,21 @@ export type UserUncheckedUpdateWithoutWeeklyShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -3752,6 +5175,8 @@ export type UserUncheckedUpdateWithoutWeeklyShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUpsertWithoutCreatedShiftSchedulesInput = {
@@ -3781,6 +5206,21 @@ export type UserUpdateWithoutCreatedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -3803,6 +5243,8 @@ export type UserUpdateWithoutCreatedShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedShiftSchedulesInput = {
@@ -3821,6 +5263,21 @@ export type UserUncheckedUpdateWithoutCreatedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -3843,6 +5300,8 @@ export type UserUncheckedUpdateWithoutCreatedShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUpsertWithoutSubmittedShiftSchedulesInput = {
@@ -3872,6 +5331,21 @@ export type UserUpdateWithoutSubmittedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -3894,6 +5368,8 @@ export type UserUpdateWithoutSubmittedShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmittedShiftSchedulesInput = {
@@ -3912,6 +5388,21 @@ export type UserUncheckedUpdateWithoutSubmittedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -3934,6 +5425,8 @@ export type UserUncheckedUpdateWithoutSubmittedShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUpsertWithoutReviewedShiftSchedulesInput = {
@@ -3963,6 +5456,21 @@ export type UserUpdateWithoutReviewedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -3985,6 +5493,8 @@ export type UserUpdateWithoutReviewedShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedShiftSchedulesInput = {
@@ -4003,6 +5513,21 @@ export type UserUncheckedUpdateWithoutReviewedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -4025,6 +5550,8 @@ export type UserUncheckedUpdateWithoutReviewedShiftSchedulesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutShiftScheduleRevisionsInput = {
@@ -4043,6 +5570,21 @@ export type UserCreateWithoutShiftScheduleRevisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -4065,6 +5607,8 @@ export type UserCreateWithoutShiftScheduleRevisionsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutShiftScheduleRevisionsInput = {
@@ -4083,6 +5627,21 @@ export type UserUncheckedCreateWithoutShiftScheduleRevisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -4105,6 +5664,8 @@ export type UserUncheckedCreateWithoutShiftScheduleRevisionsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutShiftScheduleRevisionsInput = {
@@ -4139,6 +5700,21 @@ export type UserUpdateWithoutShiftScheduleRevisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -4161,6 +5737,8 @@ export type UserUpdateWithoutShiftScheduleRevisionsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutShiftScheduleRevisionsInput = {
@@ -4179,6 +5757,21 @@ export type UserUncheckedUpdateWithoutShiftScheduleRevisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -4201,6 +5794,8 @@ export type UserUncheckedUpdateWithoutShiftScheduleRevisionsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutClosedMonthlyPeriodsInput = {
@@ -4219,6 +5814,21 @@ export type UserCreateWithoutClosedMonthlyPeriodsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -4241,6 +5851,8 @@ export type UserCreateWithoutClosedMonthlyPeriodsInput = {
   leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutClosedMonthlyPeriodsInput = {
@@ -4259,6 +5871,21 @@ export type UserUncheckedCreateWithoutClosedMonthlyPeriodsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -4281,6 +5908,8 @@ export type UserUncheckedCreateWithoutClosedMonthlyPeriodsInput = {
   leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutClosedMonthlyPeriodsInput = {
@@ -4315,6 +5944,21 @@ export type UserUpdateWithoutClosedMonthlyPeriodsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -4337,6 +5981,8 @@ export type UserUpdateWithoutClosedMonthlyPeriodsInput = {
   leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClosedMonthlyPeriodsInput = {
@@ -4355,6 +6001,21 @@ export type UserUncheckedUpdateWithoutClosedMonthlyPeriodsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -4377,6 +6038,8 @@ export type UserUncheckedUpdateWithoutClosedMonthlyPeriodsInput = {
   leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutMonthlyWorkSummariesInput = {
@@ -4395,6 +6058,21 @@ export type UserCreateWithoutMonthlyWorkSummariesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -4417,6 +6095,8 @@ export type UserCreateWithoutMonthlyWorkSummariesInput = {
   leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutMonthlyWorkSummariesInput = {
@@ -4435,6 +6115,21 @@ export type UserUncheckedCreateWithoutMonthlyWorkSummariesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -4457,6 +6152,8 @@ export type UserUncheckedCreateWithoutMonthlyWorkSummariesInput = {
   leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutMonthlyWorkSummariesInput = {
@@ -4491,6 +6188,21 @@ export type UserUpdateWithoutMonthlyWorkSummariesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -4513,6 +6225,8 @@ export type UserUpdateWithoutMonthlyWorkSummariesInput = {
   leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMonthlyWorkSummariesInput = {
@@ -4531,6 +6245,21 @@ export type UserUncheckedUpdateWithoutMonthlyWorkSummariesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -4553,6 +6282,8 @@ export type UserUncheckedUpdateWithoutMonthlyWorkSummariesInput = {
   leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutLeaveRequestsInput = {
@@ -4571,6 +6302,21 @@ export type UserCreateWithoutLeaveRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -4593,6 +6339,8 @@ export type UserCreateWithoutLeaveRequestsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutLeaveRequestsInput = {
@@ -4611,6 +6359,21 @@ export type UserUncheckedCreateWithoutLeaveRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -4633,6 +6396,8 @@ export type UserUncheckedCreateWithoutLeaveRequestsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutLeaveRequestsInput = {
@@ -4667,6 +6432,21 @@ export type UserUpdateWithoutLeaveRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -4689,6 +6469,8 @@ export type UserUpdateWithoutLeaveRequestsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeaveRequestsInput = {
@@ -4707,6 +6489,21 @@ export type UserUncheckedUpdateWithoutLeaveRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -4729,6 +6526,8 @@ export type UserUncheckedUpdateWithoutLeaveRequestsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutLeaveApprovalDecisionsInput = {
@@ -4747,6 +6546,21 @@ export type UserCreateWithoutLeaveApprovalDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -4769,6 +6583,8 @@ export type UserCreateWithoutLeaveApprovalDecisionsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutLeaveApprovalDecisionsInput = {
@@ -4787,6 +6603,21 @@ export type UserUncheckedCreateWithoutLeaveApprovalDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -4809,6 +6640,8 @@ export type UserUncheckedCreateWithoutLeaveApprovalDecisionsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutLeaveApprovalDecisionsInput = {
@@ -4843,6 +6676,21 @@ export type UserUpdateWithoutLeaveApprovalDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -4865,6 +6713,8 @@ export type UserUpdateWithoutLeaveApprovalDecisionsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeaveApprovalDecisionsInput = {
@@ -4883,6 +6733,21 @@ export type UserUncheckedUpdateWithoutLeaveApprovalDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -4905,6 +6770,8 @@ export type UserUncheckedUpdateWithoutLeaveApprovalDecisionsInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutLeaveLedgerEntriesInput = {
@@ -4923,6 +6790,21 @@ export type UserCreateWithoutLeaveLedgerEntriesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -4945,6 +6827,8 @@ export type UserCreateWithoutLeaveLedgerEntriesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutLeaveLedgerEntriesInput = {
@@ -4963,6 +6847,21 @@ export type UserUncheckedCreateWithoutLeaveLedgerEntriesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -4985,6 +6884,8 @@ export type UserUncheckedCreateWithoutLeaveLedgerEntriesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutLeaveLedgerEntriesInput = {
@@ -5008,6 +6909,21 @@ export type UserCreateWithoutLeaveLedgerCreatorsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -5030,6 +6946,8 @@ export type UserCreateWithoutLeaveLedgerCreatorsInput = {
   leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutLeaveLedgerCreatorsInput = {
@@ -5048,6 +6966,21 @@ export type UserUncheckedCreateWithoutLeaveLedgerCreatorsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -5070,6 +7003,8 @@ export type UserUncheckedCreateWithoutLeaveLedgerCreatorsInput = {
   leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutLeaveLedgerCreatorsInput = {
@@ -5104,6 +7039,21 @@ export type UserUpdateWithoutLeaveLedgerEntriesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -5126,6 +7076,8 @@ export type UserUpdateWithoutLeaveLedgerEntriesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeaveLedgerEntriesInput = {
@@ -5144,6 +7096,21 @@ export type UserUncheckedUpdateWithoutLeaveLedgerEntriesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -5166,6 +7133,8 @@ export type UserUncheckedUpdateWithoutLeaveLedgerEntriesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUpsertWithoutLeaveLedgerCreatorsInput = {
@@ -5195,6 +7164,21 @@ export type UserUpdateWithoutLeaveLedgerCreatorsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -5217,6 +7201,8 @@ export type UserUpdateWithoutLeaveLedgerCreatorsInput = {
   leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeaveLedgerCreatorsInput = {
@@ -5235,6 +7221,21 @@ export type UserUncheckedUpdateWithoutLeaveLedgerCreatorsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -5257,6 +7258,8 @@ export type UserUncheckedUpdateWithoutLeaveLedgerCreatorsInput = {
   leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserCreateWithoutLeaveOpeningBalancesInput = {
@@ -5274,6 +7277,21 @@ export type UserCreateWithoutLeaveOpeningBalancesInput = {
   updatedAt?: Date | string
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -5297,6 +7315,8 @@ export type UserCreateWithoutLeaveOpeningBalancesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutLeaveOpeningBalancesInput = {
@@ -5314,6 +7334,21 @@ export type UserUncheckedCreateWithoutLeaveOpeningBalancesInput = {
   updatedAt?: Date | string
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -5337,6 +7372,8 @@ export type UserUncheckedCreateWithoutLeaveOpeningBalancesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutLeaveOpeningBalancesInput = {
@@ -5359,6 +7396,21 @@ export type UserCreateWithoutLeaveOpeningsCreatedInput = {
   updatedAt?: Date | string
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
@@ -5382,6 +7434,8 @@ export type UserCreateWithoutLeaveOpeningsCreatedInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserUncheckedCreateWithoutLeaveOpeningsCreatedInput = {
@@ -5399,6 +7453,21 @@ export type UserUncheckedCreateWithoutLeaveOpeningsCreatedInput = {
   updatedAt?: Date | string
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
   sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
@@ -5422,6 +7491,8 @@ export type UserUncheckedCreateWithoutLeaveOpeningsCreatedInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
 }
 
 export type UserCreateOrConnectWithoutLeaveOpeningsCreatedInput = {
@@ -5455,6 +7526,21 @@ export type UserUpdateWithoutLeaveOpeningBalancesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -5478,6 +7564,8 @@ export type UserUpdateWithoutLeaveOpeningBalancesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeaveOpeningBalancesInput = {
@@ -5495,6 +7583,21 @@ export type UserUncheckedUpdateWithoutLeaveOpeningBalancesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -5518,6 +7621,8 @@ export type UserUncheckedUpdateWithoutLeaveOpeningBalancesInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUpsertWithoutLeaveOpeningsCreatedInput = {
@@ -5546,6 +7651,21 @@ export type UserUpdateWithoutLeaveOpeningsCreatedInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
@@ -5569,6 +7689,8 @@ export type UserUpdateWithoutLeaveOpeningsCreatedInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLeaveOpeningsCreatedInput = {
@@ -5586,6 +7708,21 @@ export type UserUncheckedUpdateWithoutLeaveOpeningsCreatedInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
   sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
@@ -5609,6 +7746,4156 @@ export type UserUncheckedUpdateWithoutLeaveOpeningsCreatedInput = {
   leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
   monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
   closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutMaterialKitReceivedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutMaterialKitReceivedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutMaterialKitReceivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMaterialKitReceivedInput, Prisma.UserUncheckedCreateWithoutMaterialKitReceivedInput>
+}
+
+export type UserCreateWithoutMaterialKitPreparedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutMaterialKitPreparedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutMaterialKitPreparedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMaterialKitPreparedInput, Prisma.UserUncheckedCreateWithoutMaterialKitPreparedInput>
+}
+
+export type UserCreateWithoutMaterialKitIssuedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutMaterialKitIssuedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutMaterialKitIssuedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMaterialKitIssuedInput, Prisma.UserUncheckedCreateWithoutMaterialKitIssuedInput>
+}
+
+export type UserUpsertWithoutMaterialKitReceivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMaterialKitReceivedInput, Prisma.UserUncheckedUpdateWithoutMaterialKitReceivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMaterialKitReceivedInput, Prisma.UserUncheckedCreateWithoutMaterialKitReceivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMaterialKitReceivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMaterialKitReceivedInput, Prisma.UserUncheckedUpdateWithoutMaterialKitReceivedInput>
+}
+
+export type UserUpdateWithoutMaterialKitReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMaterialKitReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutMaterialKitPreparedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMaterialKitPreparedInput, Prisma.UserUncheckedUpdateWithoutMaterialKitPreparedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMaterialKitPreparedInput, Prisma.UserUncheckedCreateWithoutMaterialKitPreparedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMaterialKitPreparedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMaterialKitPreparedInput, Prisma.UserUncheckedUpdateWithoutMaterialKitPreparedInput>
+}
+
+export type UserUpdateWithoutMaterialKitPreparedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMaterialKitPreparedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutMaterialKitIssuedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMaterialKitIssuedInput, Prisma.UserUncheckedUpdateWithoutMaterialKitIssuedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMaterialKitIssuedInput, Prisma.UserUncheckedCreateWithoutMaterialKitIssuedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMaterialKitIssuedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMaterialKitIssuedInput, Prisma.UserUncheckedUpdateWithoutMaterialKitIssuedInput>
+}
+
+export type UserUpdateWithoutMaterialKitIssuedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMaterialKitIssuedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutProductionSessionsSupervisedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutProductionSessionsSupervisedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutProductionSessionsSupervisedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionSessionsSupervisedInput, Prisma.UserUncheckedCreateWithoutProductionSessionsSupervisedInput>
+}
+
+export type UserCreateWithoutProductionSessionsCreatedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutProductionSessionsCreatedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutProductionSessionsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionSessionsCreatedInput, Prisma.UserUncheckedCreateWithoutProductionSessionsCreatedInput>
+}
+
+export type UserUpsertWithoutProductionSessionsSupervisedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProductionSessionsSupervisedInput, Prisma.UserUncheckedUpdateWithoutProductionSessionsSupervisedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionSessionsSupervisedInput, Prisma.UserUncheckedCreateWithoutProductionSessionsSupervisedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProductionSessionsSupervisedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProductionSessionsSupervisedInput, Prisma.UserUncheckedUpdateWithoutProductionSessionsSupervisedInput>
+}
+
+export type UserUpdateWithoutProductionSessionsSupervisedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProductionSessionsSupervisedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutProductionSessionsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProductionSessionsCreatedInput, Prisma.UserUncheckedUpdateWithoutProductionSessionsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionSessionsCreatedInput, Prisma.UserUncheckedCreateWithoutProductionSessionsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProductionSessionsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProductionSessionsCreatedInput, Prisma.UserUncheckedUpdateWithoutProductionSessionsCreatedInput>
+}
+
+export type UserUpdateWithoutProductionSessionsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProductionSessionsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutMachineOperatorAssignmentsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutMachineOperatorAssignmentsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutMachineOperatorAssignmentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMachineOperatorAssignmentsInput, Prisma.UserUncheckedCreateWithoutMachineOperatorAssignmentsInput>
+}
+
+export type UserCreateWithoutMachineAssignmentsCreatedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutMachineAssignmentsCreatedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutMachineAssignmentsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMachineAssignmentsCreatedInput, Prisma.UserUncheckedCreateWithoutMachineAssignmentsCreatedInput>
+}
+
+export type UserUpsertWithoutMachineOperatorAssignmentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMachineOperatorAssignmentsInput, Prisma.UserUncheckedUpdateWithoutMachineOperatorAssignmentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMachineOperatorAssignmentsInput, Prisma.UserUncheckedCreateWithoutMachineOperatorAssignmentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMachineOperatorAssignmentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMachineOperatorAssignmentsInput, Prisma.UserUncheckedUpdateWithoutMachineOperatorAssignmentsInput>
+}
+
+export type UserUpdateWithoutMachineOperatorAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMachineOperatorAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutMachineAssignmentsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMachineAssignmentsCreatedInput, Prisma.UserUncheckedUpdateWithoutMachineAssignmentsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMachineAssignmentsCreatedInput, Prisma.UserUncheckedCreateWithoutMachineAssignmentsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMachineAssignmentsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMachineAssignmentsCreatedInput, Prisma.UserUncheckedUpdateWithoutMachineAssignmentsCreatedInput>
+}
+
+export type UserUpdateWithoutMachineAssignmentsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMachineAssignmentsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutDowntimeReportsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutDowntimeReportsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutDowntimeReportsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDowntimeReportsInput, Prisma.UserUncheckedCreateWithoutDowntimeReportsInput>
+}
+
+export type UserCreateWithoutDowntimeDecisionsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutDowntimeDecisionsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutDowntimeDecisionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDowntimeDecisionsInput, Prisma.UserUncheckedCreateWithoutDowntimeDecisionsInput>
+}
+
+export type UserUpsertWithoutDowntimeReportsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDowntimeReportsInput, Prisma.UserUncheckedUpdateWithoutDowntimeReportsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDowntimeReportsInput, Prisma.UserUncheckedCreateWithoutDowntimeReportsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDowntimeReportsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDowntimeReportsInput, Prisma.UserUncheckedUpdateWithoutDowntimeReportsInput>
+}
+
+export type UserUpdateWithoutDowntimeReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDowntimeReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutDowntimeDecisionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDowntimeDecisionsInput, Prisma.UserUncheckedUpdateWithoutDowntimeDecisionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDowntimeDecisionsInput, Prisma.UserUncheckedCreateWithoutDowntimeDecisionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDowntimeDecisionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDowntimeDecisionsInput, Prisma.UserUncheckedUpdateWithoutDowntimeDecisionsInput>
+}
+
+export type UserUpdateWithoutDowntimeDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDowntimeDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutProductionHandoffsOfferedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutProductionHandoffsOfferedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutProductionHandoffsOfferedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsOfferedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsOfferedInput>
+}
+
+export type UserCreateWithoutProductionHandoffsAcceptedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutProductionHandoffsAcceptedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutProductionHandoffsAcceptedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsAcceptedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsAcceptedInput>
+}
+
+export type UserCreateWithoutProductionHandoffsSubmittedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutProductionHandoffsSubmittedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutProductionHandoffsSubmittedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsSubmittedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsSubmittedInput>
+}
+
+export type UserCreateWithoutProductionHandoffsVerifiedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutProductionHandoffsVerifiedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutProductionHandoffsVerifiedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsVerifiedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsVerifiedInput>
+}
+
+export type UserUpsertWithoutProductionHandoffsOfferedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProductionHandoffsOfferedInput, Prisma.UserUncheckedUpdateWithoutProductionHandoffsOfferedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsOfferedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsOfferedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProductionHandoffsOfferedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProductionHandoffsOfferedInput, Prisma.UserUncheckedUpdateWithoutProductionHandoffsOfferedInput>
+}
+
+export type UserUpdateWithoutProductionHandoffsOfferedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProductionHandoffsOfferedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutProductionHandoffsAcceptedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProductionHandoffsAcceptedInput, Prisma.UserUncheckedUpdateWithoutProductionHandoffsAcceptedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsAcceptedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsAcceptedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProductionHandoffsAcceptedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProductionHandoffsAcceptedInput, Prisma.UserUncheckedUpdateWithoutProductionHandoffsAcceptedInput>
+}
+
+export type UserUpdateWithoutProductionHandoffsAcceptedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProductionHandoffsAcceptedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutProductionHandoffsSubmittedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProductionHandoffsSubmittedInput, Prisma.UserUncheckedUpdateWithoutProductionHandoffsSubmittedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsSubmittedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsSubmittedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProductionHandoffsSubmittedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProductionHandoffsSubmittedInput, Prisma.UserUncheckedUpdateWithoutProductionHandoffsSubmittedInput>
+}
+
+export type UserUpdateWithoutProductionHandoffsSubmittedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProductionHandoffsSubmittedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutProductionHandoffsVerifiedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProductionHandoffsVerifiedInput, Prisma.UserUncheckedUpdateWithoutProductionHandoffsVerifiedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionHandoffsVerifiedInput, Prisma.UserUncheckedCreateWithoutProductionHandoffsVerifiedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProductionHandoffsVerifiedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProductionHandoffsVerifiedInput, Prisma.UserUncheckedUpdateWithoutProductionHandoffsVerifiedInput>
+}
+
+export type UserUpdateWithoutProductionHandoffsVerifiedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProductionHandoffsVerifiedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutMaterialReportsSubmittedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutMaterialReportsSubmittedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutMaterialReportsSubmittedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMaterialReportsSubmittedInput, Prisma.UserUncheckedCreateWithoutMaterialReportsSubmittedInput>
+}
+
+export type UserCreateWithoutMaterialReportsReviewedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutMaterialReportsReviewedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutMaterialReportsReviewedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMaterialReportsReviewedInput, Prisma.UserUncheckedCreateWithoutMaterialReportsReviewedInput>
+}
+
+export type UserUpsertWithoutMaterialReportsSubmittedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMaterialReportsSubmittedInput, Prisma.UserUncheckedUpdateWithoutMaterialReportsSubmittedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMaterialReportsSubmittedInput, Prisma.UserUncheckedCreateWithoutMaterialReportsSubmittedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMaterialReportsSubmittedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMaterialReportsSubmittedInput, Prisma.UserUncheckedUpdateWithoutMaterialReportsSubmittedInput>
+}
+
+export type UserUpdateWithoutMaterialReportsSubmittedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMaterialReportsSubmittedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutMaterialReportsReviewedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMaterialReportsReviewedInput, Prisma.UserUncheckedUpdateWithoutMaterialReportsReviewedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMaterialReportsReviewedInput, Prisma.UserUncheckedCreateWithoutMaterialReportsReviewedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMaterialReportsReviewedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMaterialReportsReviewedInput, Prisma.UserUncheckedUpdateWithoutMaterialReportsReviewedInput>
+}
+
+export type UserUpdateWithoutMaterialReportsReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMaterialReportsReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutProductionReturnsRequestedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutProductionReturnsRequestedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutProductionReturnsRequestedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionReturnsRequestedInput, Prisma.UserUncheckedCreateWithoutProductionReturnsRequestedInput>
+}
+
+export type UserCreateWithoutProductionReturnsReceivedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+}
+
+export type UserUncheckedCreateWithoutProductionReturnsReceivedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+}
+
+export type UserCreateOrConnectWithoutProductionReturnsReceivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionReturnsReceivedInput, Prisma.UserUncheckedCreateWithoutProductionReturnsReceivedInput>
+}
+
+export type UserUpsertWithoutProductionReturnsRequestedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProductionReturnsRequestedInput, Prisma.UserUncheckedUpdateWithoutProductionReturnsRequestedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionReturnsRequestedInput, Prisma.UserUncheckedCreateWithoutProductionReturnsRequestedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProductionReturnsRequestedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProductionReturnsRequestedInput, Prisma.UserUncheckedUpdateWithoutProductionReturnsRequestedInput>
+}
+
+export type UserUpdateWithoutProductionReturnsRequestedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProductionReturnsRequestedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutProductionReturnsReceivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutProductionReturnsReceivedInput, Prisma.UserUncheckedUpdateWithoutProductionReturnsReceivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutProductionReturnsReceivedInput, Prisma.UserUncheckedCreateWithoutProductionReturnsReceivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutProductionReturnsReceivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutProductionReturnsReceivedInput, Prisma.UserUncheckedUpdateWithoutProductionReturnsReceivedInput>
+}
+
+export type UserUpdateWithoutProductionReturnsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutProductionReturnsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
 }
 
 
@@ -5620,6 +11907,21 @@ export type UserCountOutputType = {
   leaveOpeningBalances: number
   leaveOpeningsCreated: number
   roles: number
+  materialKitPrepared: number
+  materialKitIssued: number
+  materialKitReceived: number
+  productionSessionsSupervised: number
+  productionSessionsCreated: number
+  machineOperatorAssignments: number
+  machineAssignmentsCreated: number
+  downtimeReports: number
+  downtimeDecisions: number
+  productionHandoffsOffered: number
+  productionHandoffsAccepted: number
+  productionHandoffsSubmitted: number
+  productionHandoffsVerified: number
+  materialReportsSubmitted: number
+  materialReportsReviewed: number
   sessions: number
   auditLogs: number
   applicationReviews: number
@@ -5640,12 +11942,29 @@ export type UserCountOutputType = {
   leaveLedgerCreators: number
   monthlyWorkSummaries: number
   closedMonthlyPeriods: number
+  productionReturnsRequested: number
+  productionReturnsReceived: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   leaveOpeningBalances?: boolean | UserCountOutputTypeCountLeaveOpeningBalancesArgs
   leaveOpeningsCreated?: boolean | UserCountOutputTypeCountLeaveOpeningsCreatedArgs
   roles?: boolean | UserCountOutputTypeCountRolesArgs
+  materialKitPrepared?: boolean | UserCountOutputTypeCountMaterialKitPreparedArgs
+  materialKitIssued?: boolean | UserCountOutputTypeCountMaterialKitIssuedArgs
+  materialKitReceived?: boolean | UserCountOutputTypeCountMaterialKitReceivedArgs
+  productionSessionsSupervised?: boolean | UserCountOutputTypeCountProductionSessionsSupervisedArgs
+  productionSessionsCreated?: boolean | UserCountOutputTypeCountProductionSessionsCreatedArgs
+  machineOperatorAssignments?: boolean | UserCountOutputTypeCountMachineOperatorAssignmentsArgs
+  machineAssignmentsCreated?: boolean | UserCountOutputTypeCountMachineAssignmentsCreatedArgs
+  downtimeReports?: boolean | UserCountOutputTypeCountDowntimeReportsArgs
+  downtimeDecisions?: boolean | UserCountOutputTypeCountDowntimeDecisionsArgs
+  productionHandoffsOffered?: boolean | UserCountOutputTypeCountProductionHandoffsOfferedArgs
+  productionHandoffsAccepted?: boolean | UserCountOutputTypeCountProductionHandoffsAcceptedArgs
+  productionHandoffsSubmitted?: boolean | UserCountOutputTypeCountProductionHandoffsSubmittedArgs
+  productionHandoffsVerified?: boolean | UserCountOutputTypeCountProductionHandoffsVerifiedArgs
+  materialReportsSubmitted?: boolean | UserCountOutputTypeCountMaterialReportsSubmittedArgs
+  materialReportsReviewed?: boolean | UserCountOutputTypeCountMaterialReportsReviewedArgs
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
   applicationReviews?: boolean | UserCountOutputTypeCountApplicationReviewsArgs
@@ -5666,6 +11985,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   leaveLedgerCreators?: boolean | UserCountOutputTypeCountLeaveLedgerCreatorsArgs
   monthlyWorkSummaries?: boolean | UserCountOutputTypeCountMonthlyWorkSummariesArgs
   closedMonthlyPeriods?: boolean | UserCountOutputTypeCountClosedMonthlyPeriodsArgs
+  productionReturnsRequested?: boolean | UserCountOutputTypeCountProductionReturnsRequestedArgs
+  productionReturnsReceived?: boolean | UserCountOutputTypeCountProductionReturnsReceivedArgs
 }
 
 /**
@@ -5697,6 +12018,111 @@ export type UserCountOutputTypeCountLeaveOpeningsCreatedArgs<ExtArgs extends run
  */
 export type UserCountOutputTypeCountRolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.UserRoleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMaterialKitPreparedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MaterialIssueKitWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMaterialKitIssuedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MaterialIssueKitWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMaterialKitReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MaterialIssueKitWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProductionSessionsSupervisedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionShiftSessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProductionSessionsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionShiftSessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMachineOperatorAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionMachineAssignmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMachineAssignmentsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionMachineAssignmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDowntimeReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionMachineDowntimeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDowntimeDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionMachineDowntimeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProductionHandoffsOfferedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionStationHandoffWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProductionHandoffsAcceptedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionStationHandoffWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProductionHandoffsSubmittedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionStationHandoffWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProductionHandoffsVerifiedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionStationHandoffWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMaterialReportsSubmittedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionMaterialReportWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMaterialReportsReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionMaterialReportWhereInput
 }
 
 /**
@@ -5839,6 +12265,20 @@ export type UserCountOutputTypeCountClosedMonthlyPeriodsArgs<ExtArgs extends run
   where?: Prisma.AttendanceMonthlyPeriodWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProductionReturnsRequestedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionMaterialReturnWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountProductionReturnsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionMaterialReturnWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -5856,6 +12296,21 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   leaveOpeningBalances?: boolean | Prisma.User$leaveOpeningBalancesArgs<ExtArgs>
   leaveOpeningsCreated?: boolean | Prisma.User$leaveOpeningsCreatedArgs<ExtArgs>
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
+  materialKitPrepared?: boolean | Prisma.User$materialKitPreparedArgs<ExtArgs>
+  materialKitIssued?: boolean | Prisma.User$materialKitIssuedArgs<ExtArgs>
+  materialKitReceived?: boolean | Prisma.User$materialKitReceivedArgs<ExtArgs>
+  productionSessionsSupervised?: boolean | Prisma.User$productionSessionsSupervisedArgs<ExtArgs>
+  productionSessionsCreated?: boolean | Prisma.User$productionSessionsCreatedArgs<ExtArgs>
+  machineOperatorAssignments?: boolean | Prisma.User$machineOperatorAssignmentsArgs<ExtArgs>
+  machineAssignmentsCreated?: boolean | Prisma.User$machineAssignmentsCreatedArgs<ExtArgs>
+  downtimeReports?: boolean | Prisma.User$downtimeReportsArgs<ExtArgs>
+  downtimeDecisions?: boolean | Prisma.User$downtimeDecisionsArgs<ExtArgs>
+  productionHandoffsOffered?: boolean | Prisma.User$productionHandoffsOfferedArgs<ExtArgs>
+  productionHandoffsAccepted?: boolean | Prisma.User$productionHandoffsAcceptedArgs<ExtArgs>
+  productionHandoffsSubmitted?: boolean | Prisma.User$productionHandoffsSubmittedArgs<ExtArgs>
+  productionHandoffsVerified?: boolean | Prisma.User$productionHandoffsVerifiedArgs<ExtArgs>
+  materialReportsSubmitted?: boolean | Prisma.User$materialReportsSubmittedArgs<ExtArgs>
+  materialReportsReviewed?: boolean | Prisma.User$materialReportsReviewedArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   candidateApplication?: boolean | Prisma.User$candidateApplicationArgs<ExtArgs>
@@ -5879,6 +12334,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   leaveLedgerCreators?: boolean | Prisma.User$leaveLedgerCreatorsArgs<ExtArgs>
   monthlyWorkSummaries?: boolean | Prisma.User$monthlyWorkSummariesArgs<ExtArgs>
   closedMonthlyPeriods?: boolean | Prisma.User$closedMonthlyPeriodsArgs<ExtArgs>
+  productionReturnsRequested?: boolean | Prisma.User$productionReturnsRequestedArgs<ExtArgs>
+  productionReturnsReceived?: boolean | Prisma.User$productionReturnsReceivedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -5932,6 +12389,21 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   leaveOpeningBalances?: boolean | Prisma.User$leaveOpeningBalancesArgs<ExtArgs>
   leaveOpeningsCreated?: boolean | Prisma.User$leaveOpeningsCreatedArgs<ExtArgs>
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
+  materialKitPrepared?: boolean | Prisma.User$materialKitPreparedArgs<ExtArgs>
+  materialKitIssued?: boolean | Prisma.User$materialKitIssuedArgs<ExtArgs>
+  materialKitReceived?: boolean | Prisma.User$materialKitReceivedArgs<ExtArgs>
+  productionSessionsSupervised?: boolean | Prisma.User$productionSessionsSupervisedArgs<ExtArgs>
+  productionSessionsCreated?: boolean | Prisma.User$productionSessionsCreatedArgs<ExtArgs>
+  machineOperatorAssignments?: boolean | Prisma.User$machineOperatorAssignmentsArgs<ExtArgs>
+  machineAssignmentsCreated?: boolean | Prisma.User$machineAssignmentsCreatedArgs<ExtArgs>
+  downtimeReports?: boolean | Prisma.User$downtimeReportsArgs<ExtArgs>
+  downtimeDecisions?: boolean | Prisma.User$downtimeDecisionsArgs<ExtArgs>
+  productionHandoffsOffered?: boolean | Prisma.User$productionHandoffsOfferedArgs<ExtArgs>
+  productionHandoffsAccepted?: boolean | Prisma.User$productionHandoffsAcceptedArgs<ExtArgs>
+  productionHandoffsSubmitted?: boolean | Prisma.User$productionHandoffsSubmittedArgs<ExtArgs>
+  productionHandoffsVerified?: boolean | Prisma.User$productionHandoffsVerifiedArgs<ExtArgs>
+  materialReportsSubmitted?: boolean | Prisma.User$materialReportsSubmittedArgs<ExtArgs>
+  materialReportsReviewed?: boolean | Prisma.User$materialReportsReviewedArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
   candidateApplication?: boolean | Prisma.User$candidateApplicationArgs<ExtArgs>
@@ -5955,6 +12427,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   leaveLedgerCreators?: boolean | Prisma.User$leaveLedgerCreatorsArgs<ExtArgs>
   monthlyWorkSummaries?: boolean | Prisma.User$monthlyWorkSummariesArgs<ExtArgs>
   closedMonthlyPeriods?: boolean | Prisma.User$closedMonthlyPeriodsArgs<ExtArgs>
+  productionReturnsRequested?: boolean | Prisma.User$productionReturnsRequestedArgs<ExtArgs>
+  productionReturnsReceived?: boolean | Prisma.User$productionReturnsReceivedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -5966,6 +12440,21 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     leaveOpeningBalances: Prisma.$LeaveOpeningBalancePayload<ExtArgs>[]
     leaveOpeningsCreated: Prisma.$LeaveOpeningBalancePayload<ExtArgs>[]
     roles: Prisma.$UserRolePayload<ExtArgs>[]
+    materialKitPrepared: Prisma.$MaterialIssueKitPayload<ExtArgs>[]
+    materialKitIssued: Prisma.$MaterialIssueKitPayload<ExtArgs>[]
+    materialKitReceived: Prisma.$MaterialIssueKitPayload<ExtArgs>[]
+    productionSessionsSupervised: Prisma.$ProductionShiftSessionPayload<ExtArgs>[]
+    productionSessionsCreated: Prisma.$ProductionShiftSessionPayload<ExtArgs>[]
+    machineOperatorAssignments: Prisma.$ProductionMachineAssignmentPayload<ExtArgs>[]
+    machineAssignmentsCreated: Prisma.$ProductionMachineAssignmentPayload<ExtArgs>[]
+    downtimeReports: Prisma.$ProductionMachineDowntimePayload<ExtArgs>[]
+    downtimeDecisions: Prisma.$ProductionMachineDowntimePayload<ExtArgs>[]
+    productionHandoffsOffered: Prisma.$ProductionStationHandoffPayload<ExtArgs>[]
+    productionHandoffsAccepted: Prisma.$ProductionStationHandoffPayload<ExtArgs>[]
+    productionHandoffsSubmitted: Prisma.$ProductionStationHandoffPayload<ExtArgs>[]
+    productionHandoffsVerified: Prisma.$ProductionStationHandoffPayload<ExtArgs>[]
+    materialReportsSubmitted: Prisma.$ProductionMaterialReportPayload<ExtArgs>[]
+    materialReportsReviewed: Prisma.$ProductionMaterialReportPayload<ExtArgs>[]
     sessions: Prisma.$UserSessionPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     candidateApplication: Prisma.$CandidateApplicationPayload<ExtArgs> | null
@@ -5989,6 +12478,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     leaveLedgerCreators: Prisma.$LeaveLedgerEntryPayload<ExtArgs>[]
     monthlyWorkSummaries: Prisma.$MonthlyWorkSummaryPayload<ExtArgs>[]
     closedMonthlyPeriods: Prisma.$AttendanceMonthlyPeriodPayload<ExtArgs>[]
+    productionReturnsRequested: Prisma.$ProductionMaterialReturnPayload<ExtArgs>[]
+    productionReturnsReceived: Prisma.$ProductionMaterialReturnPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -6400,6 +12891,21 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   leaveOpeningBalances<T extends Prisma.User$leaveOpeningBalancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leaveOpeningBalancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveOpeningBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leaveOpeningsCreated<T extends Prisma.User$leaveOpeningsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leaveOpeningsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveOpeningBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   roles<T extends Prisma.User$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  materialKitPrepared<T extends Prisma.User$materialKitPreparedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$materialKitPreparedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaterialIssueKitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  materialKitIssued<T extends Prisma.User$materialKitIssuedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$materialKitIssuedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaterialIssueKitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  materialKitReceived<T extends Prisma.User$materialKitReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$materialKitReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaterialIssueKitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productionSessionsSupervised<T extends Prisma.User$productionSessionsSupervisedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productionSessionsSupervisedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionShiftSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productionSessionsCreated<T extends Prisma.User$productionSessionsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productionSessionsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionShiftSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  machineOperatorAssignments<T extends Prisma.User$machineOperatorAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$machineOperatorAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionMachineAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  machineAssignmentsCreated<T extends Prisma.User$machineAssignmentsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$machineAssignmentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionMachineAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  downtimeReports<T extends Prisma.User$downtimeReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$downtimeReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionMachineDowntimePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  downtimeDecisions<T extends Prisma.User$downtimeDecisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$downtimeDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionMachineDowntimePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productionHandoffsOffered<T extends Prisma.User$productionHandoffsOfferedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productionHandoffsOfferedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionStationHandoffPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productionHandoffsAccepted<T extends Prisma.User$productionHandoffsAcceptedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productionHandoffsAcceptedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionStationHandoffPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productionHandoffsSubmitted<T extends Prisma.User$productionHandoffsSubmittedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productionHandoffsSubmittedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionStationHandoffPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productionHandoffsVerified<T extends Prisma.User$productionHandoffsVerifiedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productionHandoffsVerifiedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionStationHandoffPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  materialReportsSubmitted<T extends Prisma.User$materialReportsSubmittedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$materialReportsSubmittedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionMaterialReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  materialReportsReviewed<T extends Prisma.User$materialReportsReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$materialReportsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionMaterialReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   candidateApplication<T extends Prisma.User$candidateApplicationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$candidateApplicationArgs<ExtArgs>>): Prisma.Prisma__CandidateApplicationClient<runtime.Types.Result.GetResult<Prisma.$CandidateApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -6423,6 +12929,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   leaveLedgerCreators<T extends Prisma.User$leaveLedgerCreatorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leaveLedgerCreatorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   monthlyWorkSummaries<T extends Prisma.User$monthlyWorkSummariesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$monthlyWorkSummariesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MonthlyWorkSummaryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   closedMonthlyPeriods<T extends Prisma.User$closedMonthlyPeriodsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$closedMonthlyPeriodsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceMonthlyPeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productionReturnsRequested<T extends Prisma.User$productionReturnsRequestedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productionReturnsRequestedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionMaterialReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  productionReturnsReceived<T extends Prisma.User$productionReturnsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$productionReturnsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionMaterialReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6921,6 +13429,366 @@ export type User$rolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.UserRoleScalarFieldEnum | Prisma.UserRoleScalarFieldEnum[]
+}
+
+/**
+ * User.materialKitPrepared
+ */
+export type User$materialKitPreparedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MaterialIssueKit
+   */
+  select?: Prisma.MaterialIssueKitSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MaterialIssueKit
+   */
+  omit?: Prisma.MaterialIssueKitOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MaterialIssueKitInclude<ExtArgs> | null
+  where?: Prisma.MaterialIssueKitWhereInput
+  orderBy?: Prisma.MaterialIssueKitOrderByWithRelationInput | Prisma.MaterialIssueKitOrderByWithRelationInput[]
+  cursor?: Prisma.MaterialIssueKitWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MaterialIssueKitScalarFieldEnum | Prisma.MaterialIssueKitScalarFieldEnum[]
+}
+
+/**
+ * User.materialKitIssued
+ */
+export type User$materialKitIssuedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MaterialIssueKit
+   */
+  select?: Prisma.MaterialIssueKitSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MaterialIssueKit
+   */
+  omit?: Prisma.MaterialIssueKitOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MaterialIssueKitInclude<ExtArgs> | null
+  where?: Prisma.MaterialIssueKitWhereInput
+  orderBy?: Prisma.MaterialIssueKitOrderByWithRelationInput | Prisma.MaterialIssueKitOrderByWithRelationInput[]
+  cursor?: Prisma.MaterialIssueKitWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MaterialIssueKitScalarFieldEnum | Prisma.MaterialIssueKitScalarFieldEnum[]
+}
+
+/**
+ * User.materialKitReceived
+ */
+export type User$materialKitReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MaterialIssueKit
+   */
+  select?: Prisma.MaterialIssueKitSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MaterialIssueKit
+   */
+  omit?: Prisma.MaterialIssueKitOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MaterialIssueKitInclude<ExtArgs> | null
+  where?: Prisma.MaterialIssueKitWhereInput
+  orderBy?: Prisma.MaterialIssueKitOrderByWithRelationInput | Prisma.MaterialIssueKitOrderByWithRelationInput[]
+  cursor?: Prisma.MaterialIssueKitWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MaterialIssueKitScalarFieldEnum | Prisma.MaterialIssueKitScalarFieldEnum[]
+}
+
+/**
+ * User.productionSessionsSupervised
+ */
+export type User$productionSessionsSupervisedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionShiftSession
+   */
+  select?: Prisma.ProductionShiftSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionShiftSession
+   */
+  omit?: Prisma.ProductionShiftSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionShiftSessionInclude<ExtArgs> | null
+  where?: Prisma.ProductionShiftSessionWhereInput
+  orderBy?: Prisma.ProductionShiftSessionOrderByWithRelationInput | Prisma.ProductionShiftSessionOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionShiftSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionShiftSessionScalarFieldEnum | Prisma.ProductionShiftSessionScalarFieldEnum[]
+}
+
+/**
+ * User.productionSessionsCreated
+ */
+export type User$productionSessionsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionShiftSession
+   */
+  select?: Prisma.ProductionShiftSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionShiftSession
+   */
+  omit?: Prisma.ProductionShiftSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionShiftSessionInclude<ExtArgs> | null
+  where?: Prisma.ProductionShiftSessionWhereInput
+  orderBy?: Prisma.ProductionShiftSessionOrderByWithRelationInput | Prisma.ProductionShiftSessionOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionShiftSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionShiftSessionScalarFieldEnum | Prisma.ProductionShiftSessionScalarFieldEnum[]
+}
+
+/**
+ * User.machineOperatorAssignments
+ */
+export type User$machineOperatorAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionMachineAssignment
+   */
+  select?: Prisma.ProductionMachineAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionMachineAssignment
+   */
+  omit?: Prisma.ProductionMachineAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionMachineAssignmentInclude<ExtArgs> | null
+  where?: Prisma.ProductionMachineAssignmentWhereInput
+  orderBy?: Prisma.ProductionMachineAssignmentOrderByWithRelationInput | Prisma.ProductionMachineAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionMachineAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionMachineAssignmentScalarFieldEnum | Prisma.ProductionMachineAssignmentScalarFieldEnum[]
+}
+
+/**
+ * User.machineAssignmentsCreated
+ */
+export type User$machineAssignmentsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionMachineAssignment
+   */
+  select?: Prisma.ProductionMachineAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionMachineAssignment
+   */
+  omit?: Prisma.ProductionMachineAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionMachineAssignmentInclude<ExtArgs> | null
+  where?: Prisma.ProductionMachineAssignmentWhereInput
+  orderBy?: Prisma.ProductionMachineAssignmentOrderByWithRelationInput | Prisma.ProductionMachineAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionMachineAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionMachineAssignmentScalarFieldEnum | Prisma.ProductionMachineAssignmentScalarFieldEnum[]
+}
+
+/**
+ * User.downtimeReports
+ */
+export type User$downtimeReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionMachineDowntime
+   */
+  select?: Prisma.ProductionMachineDowntimeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionMachineDowntime
+   */
+  omit?: Prisma.ProductionMachineDowntimeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionMachineDowntimeInclude<ExtArgs> | null
+  where?: Prisma.ProductionMachineDowntimeWhereInput
+  orderBy?: Prisma.ProductionMachineDowntimeOrderByWithRelationInput | Prisma.ProductionMachineDowntimeOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionMachineDowntimeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionMachineDowntimeScalarFieldEnum | Prisma.ProductionMachineDowntimeScalarFieldEnum[]
+}
+
+/**
+ * User.downtimeDecisions
+ */
+export type User$downtimeDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionMachineDowntime
+   */
+  select?: Prisma.ProductionMachineDowntimeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionMachineDowntime
+   */
+  omit?: Prisma.ProductionMachineDowntimeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionMachineDowntimeInclude<ExtArgs> | null
+  where?: Prisma.ProductionMachineDowntimeWhereInput
+  orderBy?: Prisma.ProductionMachineDowntimeOrderByWithRelationInput | Prisma.ProductionMachineDowntimeOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionMachineDowntimeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionMachineDowntimeScalarFieldEnum | Prisma.ProductionMachineDowntimeScalarFieldEnum[]
+}
+
+/**
+ * User.productionHandoffsOffered
+ */
+export type User$productionHandoffsOfferedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionStationHandoff
+   */
+  select?: Prisma.ProductionStationHandoffSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionStationHandoff
+   */
+  omit?: Prisma.ProductionStationHandoffOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionStationHandoffInclude<ExtArgs> | null
+  where?: Prisma.ProductionStationHandoffWhereInput
+  orderBy?: Prisma.ProductionStationHandoffOrderByWithRelationInput | Prisma.ProductionStationHandoffOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionStationHandoffWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionStationHandoffScalarFieldEnum | Prisma.ProductionStationHandoffScalarFieldEnum[]
+}
+
+/**
+ * User.productionHandoffsAccepted
+ */
+export type User$productionHandoffsAcceptedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionStationHandoff
+   */
+  select?: Prisma.ProductionStationHandoffSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionStationHandoff
+   */
+  omit?: Prisma.ProductionStationHandoffOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionStationHandoffInclude<ExtArgs> | null
+  where?: Prisma.ProductionStationHandoffWhereInput
+  orderBy?: Prisma.ProductionStationHandoffOrderByWithRelationInput | Prisma.ProductionStationHandoffOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionStationHandoffWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionStationHandoffScalarFieldEnum | Prisma.ProductionStationHandoffScalarFieldEnum[]
+}
+
+/**
+ * User.productionHandoffsSubmitted
+ */
+export type User$productionHandoffsSubmittedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionStationHandoff
+   */
+  select?: Prisma.ProductionStationHandoffSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionStationHandoff
+   */
+  omit?: Prisma.ProductionStationHandoffOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionStationHandoffInclude<ExtArgs> | null
+  where?: Prisma.ProductionStationHandoffWhereInput
+  orderBy?: Prisma.ProductionStationHandoffOrderByWithRelationInput | Prisma.ProductionStationHandoffOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionStationHandoffWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionStationHandoffScalarFieldEnum | Prisma.ProductionStationHandoffScalarFieldEnum[]
+}
+
+/**
+ * User.productionHandoffsVerified
+ */
+export type User$productionHandoffsVerifiedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionStationHandoff
+   */
+  select?: Prisma.ProductionStationHandoffSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionStationHandoff
+   */
+  omit?: Prisma.ProductionStationHandoffOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionStationHandoffInclude<ExtArgs> | null
+  where?: Prisma.ProductionStationHandoffWhereInput
+  orderBy?: Prisma.ProductionStationHandoffOrderByWithRelationInput | Prisma.ProductionStationHandoffOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionStationHandoffWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionStationHandoffScalarFieldEnum | Prisma.ProductionStationHandoffScalarFieldEnum[]
+}
+
+/**
+ * User.materialReportsSubmitted
+ */
+export type User$materialReportsSubmittedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionMaterialReport
+   */
+  select?: Prisma.ProductionMaterialReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionMaterialReport
+   */
+  omit?: Prisma.ProductionMaterialReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionMaterialReportInclude<ExtArgs> | null
+  where?: Prisma.ProductionMaterialReportWhereInput
+  orderBy?: Prisma.ProductionMaterialReportOrderByWithRelationInput | Prisma.ProductionMaterialReportOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionMaterialReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionMaterialReportScalarFieldEnum | Prisma.ProductionMaterialReportScalarFieldEnum[]
+}
+
+/**
+ * User.materialReportsReviewed
+ */
+export type User$materialReportsReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionMaterialReport
+   */
+  select?: Prisma.ProductionMaterialReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionMaterialReport
+   */
+  omit?: Prisma.ProductionMaterialReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionMaterialReportInclude<ExtArgs> | null
+  where?: Prisma.ProductionMaterialReportWhereInput
+  orderBy?: Prisma.ProductionMaterialReportOrderByWithRelationInput | Prisma.ProductionMaterialReportOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionMaterialReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionMaterialReportScalarFieldEnum | Prisma.ProductionMaterialReportScalarFieldEnum[]
 }
 
 /**
@@ -7458,6 +14326,54 @@ export type User$closedMonthlyPeriodsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.AttendanceMonthlyPeriodScalarFieldEnum | Prisma.AttendanceMonthlyPeriodScalarFieldEnum[]
+}
+
+/**
+ * User.productionReturnsRequested
+ */
+export type User$productionReturnsRequestedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionMaterialReturn
+   */
+  select?: Prisma.ProductionMaterialReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionMaterialReturn
+   */
+  omit?: Prisma.ProductionMaterialReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionMaterialReturnInclude<ExtArgs> | null
+  where?: Prisma.ProductionMaterialReturnWhereInput
+  orderBy?: Prisma.ProductionMaterialReturnOrderByWithRelationInput | Prisma.ProductionMaterialReturnOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionMaterialReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionMaterialReturnScalarFieldEnum | Prisma.ProductionMaterialReturnScalarFieldEnum[]
+}
+
+/**
+ * User.productionReturnsReceived
+ */
+export type User$productionReturnsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionMaterialReturn
+   */
+  select?: Prisma.ProductionMaterialReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionMaterialReturn
+   */
+  omit?: Prisma.ProductionMaterialReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionMaterialReturnInclude<ExtArgs> | null
+  where?: Prisma.ProductionMaterialReturnWhereInput
+  orderBy?: Prisma.ProductionMaterialReturnOrderByWithRelationInput | Prisma.ProductionMaterialReturnOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionMaterialReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionMaterialReturnScalarFieldEnum | Prisma.ProductionMaterialReturnScalarFieldEnum[]
 }
 
 /**

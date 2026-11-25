@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { FaceLivenessDetectorCore } from "@aws-amplify/ui-react-liveness";
 import { ThemeProvider } from "@aws-amplify/ui-react";
 import "@aws-amplify/ui-react/styles.css";
@@ -59,7 +59,25 @@ function unwrap<T>(data: Record<string, unknown>): T {
     : data) as T;
 }
 
+// GPS availability is browser state, not a value derived from a React effect.
+function subscribeToGpsSupport() {
+  return () => {};
+}
+
+function getGpsSupport(): boolean | null {
+  return typeof navigator !== "undefined" && Boolean(navigator.geolocation);
+}
+
+function getServerGpsSupport(): boolean | null {
+  return null;
+}
+
 export default function MobileAttendance() {
+  const gpsSupported = useSyncExternalStore(
+    subscribeToGpsSupport,
+    getGpsSupport,
+    getServerGpsSupport
+  );
   const [position, setPosition] = useState<Position | null>(null);
   const [gpsError, setGpsError] = useState("");
   const [message, setMessage] = useState(
@@ -68,16 +86,13 @@ export default function MobileAttendance() {
   const [busy, setBusy] = useState(false);
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [session, setSession] = useState<Session | null>(null);
-  const [watching, setWatching] = useState(false);
+  const watching = gpsSupported === true;
 
   const watchId = useRef<number | null>(null);
   const currentPosition = useRef<Position | null>(null);
 
   useEffect(() => {
-    if (!navigator.geolocation) {
-      setGpsError("مرورگر از GPS پشتیبانی نمی‌کند.");
-      return;
-    }
+    if (!navigator.geolocation) return;
 
     watchId.current = navigator.geolocation.watchPosition(
       (p) => {
@@ -100,7 +115,6 @@ export default function MobileAttendance() {
       }
     );
 
-    setWatching(true);
 
     return () => {
       if (watchId.current !== null) {
@@ -206,10 +220,12 @@ export default function MobileAttendance() {
 
       <p>
         GPS:{" "}
-        {gpsError ||
-          (position
-            ? `دقت ${Math.round(position.accuracyMeters)} متر`
-            : "در انتظار دریافت موقعیت")}
+        {gpsSupported === false
+          ? "مرورگر از GPS پشتیبانی نمی‌کند."
+          : gpsError ||
+            (position
+              ? `دقت ${Math.round(position.accuracyMeters)} متر`
+              : "در انتظار دریافت موقعیت")}
       </p>
 
       <p style={{ fontSize: 12 }}>

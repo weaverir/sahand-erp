@@ -480,8 +480,10 @@ function PersonnelDocuments({
 }
 export default function EmployeePersonnelPage() {
   const params = useParams<{ employeeId: string }>();
+  return <EmployeePersonnelContent key={params.employeeId} employeeId={params.employeeId} />;
+}
+function EmployeePersonnelContent({ employeeId }: { employeeId: string }) {
   const router = useRouter();
-  const employeeId = params.employeeId;
   const [employee, setEmployee] = useState<Employee | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -489,83 +491,103 @@ export default function EmployeePersonnelPage() {
     useState<DocumentsResponse | null>(null);
   const [documentsLoading, setDocumentsLoading] = useState(true);
   const [documentsError, setDocumentsError] = useState("");
-  const loadEmployee = useCallback(async () => {
+  const [employeeReload, setEmployeeReload] = useState(0);
+  const [documentsReload, setDocumentsReload] = useState(0);
+  const fetchEmployee = useCallback((signal: AbortSignal) => {
     if (!employeeId) return;
-    setLoading(true);
-    setError("");
-    try {
-      const response = await fetch(
+    return fetch(
         `/api/hr/personnel/${encodeURIComponent(employeeId)}`,
         {
           credentials: "same-origin",
           cache: "no-store",
+          signal,
         }
-      );
-      const body = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(
-          body.message ||
-            body.error ||
-            "دریافت اطلاعات پرونده با خطا مواجه شد."
+      )
+      .then(async (response) => {
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(
+            body.message ||
+              body.error ||
+              "دریافت اطلاعات پرونده با خطا مواجه شد."
+          );
+        }
+        const result = body.data?.employee;
+        if (!result) {
+          throw new Error(
+            "اطلاعات پرونده در پاسخ سرور وجود ندارد."
+          );
+        }
+        if (!signal.aborted) setEmployee(result);
+      })
+      .catch((err: unknown) => {
+        if (!signal.aborted) setError(
+          err instanceof Error
+            ? err.message
+            : "خطا در دریافت اطلاعات کارمند."
         );
-      }
-      const result = body.data?.employee;
-      if (!result) {
-        throw new Error(
-          "اطلاعات پرونده در پاسخ سرور وجود ندارد."
-        );
-      }
-      setEmployee(result);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "خطا در دریافت اطلاعات کارمند."
-      );
-    } finally {
-      setLoading(false);
-    }
+      })
+      .finally(() => {
+        if (!signal.aborted) setLoading(false);
+      });
   }, [employeeId]);
-  const loadDocuments = useCallback(async () => {
+  const fetchDocuments = useCallback((signal: AbortSignal) => {
     if (!employeeId) return;
-    setDocumentsLoading(true);
-    setDocumentsError("");
-    try {
-      const response = await fetch(
+    return fetch(
         `/api/hr/personnel/${encodeURIComponent(employeeId)}/documents`,
         {
           credentials: "same-origin",
           cache: "no-store",
+          signal,
         }
-      );
-      const body = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(
-          body.message ||
-            body.error ||
-            "دریافت مدارک با خطا مواجه شد."
+      )
+      .then(async (response) => {
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(
+            body.message ||
+              body.error ||
+              "دریافت مدارک با خطا مواجه شد."
+          );
+        }
+        if (!body.data) {
+          throw new Error(
+            "اطلاعات مدارک در پاسخ سرور وجود ندارد."
+          );
+        }
+        if (!signal.aborted) setDocuments(body.data);
+      })
+      .catch((err: unknown) => {
+        if (!signal.aborted) setDocumentsError(
+          err instanceof Error
+            ? err.message
+            : "خطا در دریافت مدارک."
         );
-      }
-      if (!body.data) {
-        throw new Error(
-          "اطلاعات مدارک در پاسخ سرور وجود ندارد."
-        );
-      }
-      setDocuments(body.data);
-    } catch (err) {
-      setDocumentsError(
-        err instanceof Error
-          ? err.message
-          : "خطا در دریافت مدارک."
-      );
-    } finally {
-      setDocumentsLoading(false);
-    }
+      })
+      .finally(() => {
+        if (!signal.aborted) setDocumentsLoading(false);
+      });
   }, [employeeId]);
   useEffect(() => {
-    void loadEmployee();
-    void loadDocuments();
-  }, [loadEmployee, loadDocuments]);
+    const controller = new AbortController();
+    void fetchEmployee(controller.signal);
+    return () => controller.abort();
+  }, [fetchEmployee, employeeReload]);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchDocuments(controller.signal);
+    return () => controller.abort();
+  }, [fetchDocuments, documentsReload]);
+  function loadEmployee() {
+    setLoading(true);
+    setError("");
+    setEmployeeReload(value => value + 1);
+  }
+  function loadDocuments() {
+    setDocumentsLoading(true);
+    setDocumentsError("");
+    setDocumentsReload(value => value + 1);
+  }
   if (loading) {
     return (
       <div

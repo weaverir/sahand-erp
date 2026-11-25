@@ -10,6 +10,8 @@ import {
 
   useMemo,
 
+  useRef,
+
   useState,
 
 } from "react";
@@ -328,63 +330,36 @@ export default function HrLeaveRequests() {
 
   const [filter, setFilter] = useState<Filter>("ALL");
 
-  const refresh = useCallback(async () => {
-
-    setError("");
-
-    setLoading(true);
-
-    try {
-
-      const response = await fetch(
-
-        "/api/attendance/hr/leave/requests",
-
-        {
-
-          cache: "no-store",
-
-          credentials: "same-origin",
-
-        }
-
-      );
-
+  const activeRead = useRef<AbortController | null>(null);
+  const fetchRequests = useCallback(() => {
+    activeRead.current?.abort();
+    const controller = new AbortController();
+    activeRead.current = controller;
+    const { signal } = controller;
+    return fetch("/api/attendance/hr/leave/requests", {
+      cache: "no-store", credentials: "same-origin", signal,
+    }).then(async (response) => {
       const data = await response.json();
-
-      if (!response.ok) {
-
-        throw new Error(data.error || "خطا در دریافت درخواست‌ها");
-
-      }
-
+      if (!response.ok) throw new Error(data.error || "خطا در دریافت درخواست‌ها");
+      if (signal.aborted) return;
       setItems(data.requests ?? []);
-
-    } catch (err) {
-
-      setError(
-
-        err instanceof Error
-
-          ? err.message
-
-          : "خطا در ارتباط با سرور"
-
-      );
-
-    } finally {
-
-      setLoading(false);
-
-    }
-
+    }).catch((err: unknown) => {
+      if (!signal.aborted) setError(err instanceof Error ? err.message : "خطا در ارتباط با سرور");
+    }).finally(() => {
+      if (!signal.aborted) setLoading(false);
+    });
   }, []);
 
+  const refresh = useCallback(() => {
+    setError("");
+    setLoading(true);
+    return fetchRequests();
+  }, [fetchRequests]);
+
   useEffect(() => {
-
-    void refresh();
-
-  }, [refresh]);
+    void fetchRequests();
+    return () => activeRead.current?.abort();
+  }, [fetchRequests]);
 
   const stats = useMemo(() => {
 

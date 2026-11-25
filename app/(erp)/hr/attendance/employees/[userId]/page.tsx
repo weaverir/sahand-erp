@@ -41,28 +41,44 @@ export default function HrEmployeeAttendanceDetails() {
   const validRange = /^\d{4}-\d{2}-\d{2}$/.test(from) && /^\d{4}-\d{2}-\d{2}$/.test(to);
   const [page, setPage] = useState(1);
   const [revision, setRevision] = useState(0);
-  const [result, setResult] = useState<Result | null>(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loadedResult, setResult] = useState<Result | null>(null);
+  const [requestError, setError] = useState("");
+  const [requestLoading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<string | null>(null);
-  useEffect(() => { setPage(1); }, [from, to, params.userId]);
+  const scopeKey = JSON.stringify([params.userId, from, to]);
+  const [previousScopeKey, setPreviousScopeKey] = useState(scopeKey);
+  if (previousScopeKey !== scopeKey) {
+    setPreviousScopeKey(scopeKey);
+    setPage(1);
+    setResult(null);
+    setExpanded(null);
+  }
+  const requestKey = JSON.stringify([scopeKey, page, revision]);
+  const [previousRequestKey, setPreviousRequestKey] = useState(requestKey);
+  if (previousRequestKey !== requestKey) {
+    setPreviousRequestKey(requestKey);
+    setLoading(true);
+    setError("");
+  }
+  const result = validRange ? loadedResult : null;
+  const error = validRange ? requestError : "بازه تاریخ ورودی معتبر نیست.";
+  const loading = validRange && requestLoading;
   useEffect(() => {
+    if (!validRange) return;
     const controller = new AbortController();
-    async function load() {
-      setLoading(true); setError("");
-      if (!validRange) { setError("بازه تاریخ ورودی معتبر نیست."); setLoading(false); return; }
-      try {
-        const qs = new URLSearchParams({ from, to, page: String(page) });
-        const response = await fetch(`/api/attendance/hr/employees/${encodeURIComponent(params.userId)}/records?${qs}`, { credentials: "same-origin", cache: "no-store", signal: controller.signal });
+    const { signal } = controller;
+    const qs = new URLSearchParams({ from, to, page: String(page) });
+    void fetch(`/api/attendance/hr/employees/${encodeURIComponent(params.userId)}/records?${qs}`, { credentials: "same-origin", cache: "no-store", signal })
+      .then(async (response) => {
         const body = await response.json() as Result;
         if (!response.ok) throw new Error(body.error || "دریافت سوابق ناموفق بود.");
         if (!Array.isArray(body.records) || !body.pagination || !body.employee) throw new Error("پاسخ سرور معتبر نیست.");
-        if (!controller.signal.aborted) setResult(body);
-      } catch (e) {
-        if (!controller.signal.aborted) { setResult(null); setError(e instanceof Error ? e.message : "خطای ناشناخته"); }
-      } finally { if (!controller.signal.aborted) setLoading(false); }
-    }
-    void load();
+        if (!signal.aborted) setResult(body);
+      }).catch((e: unknown) => {
+        if (!signal.aborted) { setResult(null); setError(e instanceof Error ? e.message : "خطای ناشناخته"); }
+      }).finally(() => {
+        if (!signal.aborted) setLoading(false);
+      });
     return () => controller.abort();
   }, [params.userId, from, to, page, revision, validRange]);
   return <main dir="rtl" className="mx-auto max-w-6xl space-y-4 p-3 text-slate-900 sm:p-6 [[data-theme=dark]_&]:text-slate-100">

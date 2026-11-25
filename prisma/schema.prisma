@@ -61,6 +61,85 @@ enum BatchQualityStatus {
   REJECTED
 }
 
+enum StockMeasurementStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum MaterialKitStatus {
+  PREPARED
+  ISSUED
+  ACCEPTED
+  CANCELLED
+}
+
+
+// Stage 19: reviewed evidence-based scrap classifications; no wage or penalty inference.
+enum ProductionScrapSourceType {
+  OUTPUT
+  MATERIAL
+}
+enum ProductionScrapCause {
+  MACHINE_FAILURE
+  RAW_MATERIAL_DEFECT
+  PROCESS_ERROR
+  SETUP_LOSS
+  POWER_OUTAGE
+  OPERATOR_ERROR
+  UNDETERMINED
+}
+enum ProductionScrapCaseStatus {
+  REPORTED
+  CONFIRMED
+  REJECTED
+}
+
+// Phase 20 — immutable versioned production-rate benchmarks, never payroll decisions.
+enum ProductionStandardStatus {
+  DRAFT
+  ACTIVE
+  RETIRED
+}
+
+enum ProductionMachineStatus {
+  ACTIVE
+  MAINTENANCE
+  INACTIVE
+}
+enum ProductionDowntimeReason {
+  MACHINE_FAILURE
+  POWER_OUTAGE
+  PLANNED_MAINTENANCE
+  MATERIAL_SHORTAGE
+  OPERATOR_RELATED
+  OTHER
+}
+enum ProductionDowntimeStatus {
+  REPORTED
+  CONFIRMED
+  REJECTED
+}
+enum ProductionMaterialReportStatus {
+  SUBMITTED
+  VERIFIED
+  REJECTED
+}
+
+// Stage 17: immutable production-line leftover requests and two-person warehouse receipt.
+enum ProductionMaterialReturnStatus {
+  REQUESTED
+  RECEIVED
+  REJECTED
+}
+
+enum ProductionHandoffStatus {
+  OFFERED
+  ACCEPTED
+  SUBMITTED
+  VERIFIED
+}
+
 enum MovementType {
   RECEIPT
 
@@ -220,6 +299,8 @@ model Item {
   reservations StockReservation[]
 
   receiptLines   GoodsReceiptLine[]
+  materialKitLines MaterialIssueKitLine[]
+  stockMeasurements StockMeasurement[]
   // Production
   productProfile ProductProfile?
 
@@ -309,6 +390,8 @@ model StockLocation {
   movementsTo StockMovement[] @relation("MovementDestination")
 
   reservations StockReservation[]
+  materialKits MaterialIssueKit[]
+  materialReturns ProductionMaterialReturn[]
 
   createdAt DateTime @default(now())
 
@@ -345,6 +428,10 @@ model Batch {
   reservations StockReservation[]
 
   receiptLines GoodsReceiptLine[]
+  materialKitLines MaterialIssueKitLine[]
+  stockMeasurements StockMeasurement[]
+  returnSourceLines ProductionMaterialReturnLine[] @relation("MaterialReturnSourceBatch")
+  returnReceivedLine ProductionMaterialReturnLine? @relation("MaterialReturnReceivedBatch")
 
   createdAt DateTime @default(now())
 
@@ -378,6 +465,7 @@ model StockBalance {
   location StockLocation @relation(fields: [locationId], references: [id], onDelete: Restrict)
 
   batch Batch? @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  measurements StockMeasurement[]
 
   // Ã˜ÂªÃ™Ë†Ã˜Â¬Ã™â€¡: Ã›Å’ÃšÂ©Ã˜ÂªÃ˜Â§Ã›Å’Ã›Å’ batchId Ã˜ÂªÃ™â€¡Ã›Å’ Ã˜Â¯Ã˜Â± PostgreSQL Ã™â€ Ã›Å’Ã˜Â§Ã˜Â²Ã™â€¦Ã™â€ Ã˜Â¯ Ã˜Â§Ã›Å’Ã™â€ Ã˜Â¯ÃšÂ©Ã˜Â³ Ã˜Â¬Ã˜Â²Ã˜Â¦Ã›Å’ Ã˜Â§Ã˜Â³Ã˜Âª.
   // Ã˜Â§Ã›Å’Ã™â€  Ã™â€¦Ã˜Â­Ã˜Â¯Ã™Ë†Ã˜Â¯Ã›Å’Ã˜Âª Ã˜Â¯Ã˜Â± Ã™â€¦Ã˜Â±Ã˜Â­Ã™â€žÃ™â€¡ Migration Ã˜Â¨Ã˜Â§ SQL Ã˜ÂªÃšÂ©Ã™â€¦Ã›Å’Ã™â€žÃ›Å’ Ã˜Â§Ã˜Â¹Ã™â€¦Ã˜Â§Ã™â€ž Ã˜Â®Ã™Ë†Ã˜Â§Ã™â€¡Ã˜Â¯ Ã˜Â´Ã˜Â¯.
@@ -460,6 +548,7 @@ model StockReservation {
   location StockLocation @relation(fields: [locationId], references: [id], onDelete: Restrict)
 
   batch Batch? @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  materialKitLine MaterialIssueKitLine?
 
   createdAt DateTime @default(now())
 
@@ -636,6 +725,9 @@ model RoutingVersion {
   status VersionStatus @default(DRAFT)
 
   notes String?
+  createdByUserId String?
+  approvedByUserId String?
+  approvedAt DateTime?
 
   productProfile ProductProfile @relation(fields: [productProfileId], references: [id], onDelete: Restrict)
 
@@ -663,6 +755,11 @@ model RoutingStep {
   operationName String
 
   workCenterCode String?
+  // Optional for pre-existing routes. New approved routes always define both.
+  inputUnit UnitOfMeasure?
+  outputUnit UnitOfMeasure?
+  // Input units per 1 unit of the preceding station's verified good output.
+  incomingMultiplier Decimal? @db.Decimal(18, 4)
 
   setupTimeMinutes Decimal? @db.Decimal(10, 2)
 
@@ -671,8 +768,12 @@ model RoutingStep {
   instructions String?
 
   requiresQC Boolean @default(false)
+  // Explicit opt-in on newly approved routing versions only.
+  operatorReview Boolean @default(false)
 
   routingVersion RoutingVersion @relation(fields: [routingVersionId], references: [id], onDelete: Restrict)
+  stationHandoffs ProductionStationHandoff[]
+  operationStandards ProductionOperationStandard[]
 
   @@unique([routingVersionId, sequence])
   @@index([operationCode])
@@ -725,6 +826,8 @@ model WorkOrder {
   productionRuns ProductionRun[]
 
   inspections QCInspection[]
+  materialKits MaterialIssueKit[]
+  productionShiftSessions ProductionShiftSession[]
 
   createdAt DateTime @default(now())
 
@@ -1208,6 +1311,21 @@ model User {
   leaveOpeningsCreated LeaveOpeningBalance[] @relation("LeaveOpeningCreator")
 
   roles UserRole[]
+  materialKitPrepared MaterialIssueKit[] @relation("MaterialKitPreparer")
+  materialKitIssued MaterialIssueKit[] @relation("MaterialKitIssuer")
+  materialKitReceived MaterialIssueKit[] @relation("MaterialKitReceiver")
+  productionSessionsSupervised ProductionShiftSession[] @relation("ProductionSupervisor")
+  productionSessionsCreated ProductionShiftSession[] @relation("ProductionShiftCreator")
+  machineOperatorAssignments ProductionMachineAssignment[] @relation("ProductionOperator")
+  machineAssignmentsCreated ProductionMachineAssignment[] @relation("ProductionAssignmentCreator")
+  downtimeReports ProductionMachineDowntime[] @relation("ProductionDowntimeReporter")
+  downtimeDecisions ProductionMachineDowntime[] @relation("ProductionDowntimeDecider")
+  productionHandoffsOffered ProductionStationHandoff[] @relation("StationOfferer")
+  productionHandoffsAccepted ProductionStationHandoff[] @relation("StationAccepter")
+  productionHandoffsSubmitted ProductionStationHandoff[] @relation("StationSubmitter")
+  productionHandoffsVerified ProductionStationHandoff[] @relation("StationVerifier")
+  materialReportsSubmitted ProductionMaterialReport[] @relation("MaterialReportSubmitter")
+  materialReportsReviewed ProductionMaterialReport[] @relation("MaterialReportReviewer")
 
   sessions UserSession[]
 
@@ -1240,8 +1358,11 @@ model User {
   monthlyWorkSummaries         MonthlyWorkSummary[]            @relation("MonthlyWorkEmployee")
   closedMonthlyPeriods         AttendanceMonthlyPeriod[]       @relation("MonthlyPeriodCloser")
 
+  productionReturnsRequested ProductionMaterialReturn[] @relation("MaterialReturnRequester")
+  productionReturnsReceived ProductionMaterialReturn[] @relation("MaterialReturnReceiver")
   @@index([fullName])
   @@index([isActive])
+
 }
 
 model Role {
@@ -2314,6 +2435,7 @@ model WorkShift {
 
   assignments      ShiftAssignment[]
   scheduleSegments EmployeeShiftScheduleSegment[]
+  productionShiftSessions ProductionShiftSession[]
 
   createdAt DateTime @default(now())
 
@@ -3016,4 +3138,327 @@ model LeaveOpeningBalance {
 
   @@unique([employeeUserId, leaveTypeKey])
   @@index([startJalaliYear, startJalaliMonth])
+}
+
+// ==========================================
+// METROLOGY — physical measurements separate from book balance
+// ==========================================
+model StockMeasurement {
+  id String @id @default(cuid())
+  stockBalanceId String
+  itemId String
+  batchId String
+  locationId String
+  unit UnitOfMeasure
+  status StockMeasurementStatus @default(PENDING)
+  measuredQuantity Decimal @db.Decimal(18,4)
+  // Ledger snapshot guards against changes between measurement and independent approval.
+  ledgerAtMeasurement Decimal @db.Decimal(18,4)
+  balanceUpdatedAt DateTime
+  // Approved verified stock decreases only when a kit is posted, in the same transaction.
+  verifiedRemaining Decimal? @db.Decimal(18,4)
+  // Difference between book and verified remaining; must stay constant through kit issues.
+  unverifiedBookQuantity Decimal? @db.Decimal(18,4)
+  method String
+  instrumentCode String
+  evidenceReference String
+  notes String?
+  reviewNote String?
+  measuredByUserId String
+  reviewedByUserId String?
+  reviewedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  balance StockBalance @relation(fields: [stockBalanceId], references: [id], onDelete: Restrict)
+  item Item @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  batch Batch @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  @@index([stockBalanceId, status])
+  @@index([itemId, batchId, createdAt])
+}
+
+// ==========================================
+// QR MATERIAL KITS — physical issue and receiver acknowledgement
+// ==========================================
+model MaterialIssueKit {
+  id String @id @default(cuid())
+  qrCode String @unique
+  workOrderId String
+  sequence Int
+  targetFinishedPieces Int
+  sourceLocationId String
+  receiverUserId String
+  preparedByUserId String
+  issuedByUserId String?
+  status MaterialKitStatus @default(PREPARED)
+  issuedAt DateTime?
+  acceptedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  workOrder WorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Restrict)
+  sourceLocation StockLocation @relation(fields: [sourceLocationId], references: [id], onDelete: Restrict)
+  receiver User @relation("MaterialKitReceiver", fields: [receiverUserId], references: [id], onDelete: Restrict)
+  preparedBy User @relation("MaterialKitPreparer", fields: [preparedByUserId], references: [id], onDelete: Restrict)
+  issuedBy User? @relation("MaterialKitIssuer", fields: [issuedByUserId], references: [id], onDelete: Restrict)
+  lines MaterialIssueKitLine[]
+  stationHandoffs ProductionStationHandoff[]
+  materialReturns ProductionMaterialReturn[]
+
+  // A SQL partial unique index prevents two active kits for the same sequence while allowing retry after CANCELLED.
+  @@index([workOrderId, sequence])
+  @@index([receiverUserId, status])
+  @@index([status, createdAt])
+}
+
+model MaterialIssueKitLine {
+  id String @id @default(cuid())
+  kitId String
+  itemId String
+  batchId String
+  reservationId String @unique
+  quantity Decimal @db.Decimal(18, 4)
+  lineNumber Int
+
+  kit MaterialIssueKit @relation(fields: [kitId], references: [id], onDelete: Restrict)
+  item Item @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  batch Batch @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  reservation StockReservation @relation(fields: [reservationId], references: [id], onDelete: Restrict)
+  stationMaterialUses ProductionMaterialReportLine[]
+  materialReturnLines ProductionMaterialReturnLine[]
+
+  @@unique([kitId, lineNumber])
+  @@index([itemId, batchId])
+}
+
+// ==========================================
+// PRODUCTION EXECUTION: machines, approved shift membership and QR station custody
+// ==========================================
+model ProductionMachine {
+  id String @id @default(cuid())
+  code String @unique
+  name String
+  workCenterCode String
+  status ProductionMachineStatus @default(ACTIVE)
+  description String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  assignments ProductionMachineAssignment[]
+  operationStandards ProductionOperationStandard[]
+  @@index([workCenterCode, status])
+}
+
+// Approved versions remain historically addressable after a newer rate is activated.
+// activatedAt is server-assigned; backdating is not supported.
+model ProductionOperationStandard {
+  id String @id @default(cuid())
+  machineId String
+  routingStepId String
+  version Int
+  status ProductionStandardStatus @default(DRAFT)
+  outputUnit UnitOfMeasure
+  goodPerHour Decimal @db.Decimal(18, 4)
+  notes String?
+  createdByUserId String
+  approvedByUserId String?
+  activatedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  machine ProductionMachine @relation(fields: [machineId], references: [id], onDelete: Restrict)
+  routingStep RoutingStep @relation(fields: [routingStepId], references: [id], onDelete: Restrict)
+
+  @@unique([machineId, routingStepId, version])
+  @@index([machineId, routingStepId, status])
+  @@index([routingStepId, activatedAt])
+}
+
+model ProductionShiftSession {
+  id String @id @default(cuid())
+  workOrderId String
+  workShiftId String
+  workDate DateTime @db.Date
+  startsAt DateTime
+  endsAt DateTime
+  supervisorUserId String
+  createdByUserId String
+  workOrder WorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Restrict)
+  workShift WorkShift @relation(fields: [workShiftId], references: [id], onDelete: Restrict)
+  supervisor User @relation("ProductionSupervisor", fields: [supervisorUserId], references: [id], onDelete: Restrict)
+  createdBy User @relation("ProductionShiftCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  assignments ProductionMachineAssignment[]
+  createdAt DateTime @default(now())
+  @@unique([workOrderId, workShiftId, workDate])
+  @@index([workShiftId, workDate])
+  @@index([supervisorUserId, workDate])
+}
+
+model ProductionMachineAssignment {
+  id String @id @default(cuid())
+  sessionId String
+  machineId String
+  operatorUserId String
+  assignedByUserId String
+  session ProductionShiftSession @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  machine ProductionMachine @relation(fields: [machineId], references: [id], onDelete: Restrict)
+  operator User @relation("ProductionOperator", fields: [operatorUserId], references: [id], onDelete: Restrict)
+  assignedBy User @relation("ProductionAssignmentCreator", fields: [assignedByUserId], references: [id], onDelete: Restrict)
+  downtimes ProductionMachineDowntime[]
+  handoffs ProductionStationHandoff[]
+  createdAt DateTime @default(now())
+  @@unique([sessionId, machineId])
+  @@unique([sessionId, operatorUserId])
+  @@index([operatorUserId, createdAt])
+}
+
+model ProductionMachineDowntime {
+  id String @id @default(cuid())
+  assignmentId String
+  reason ProductionDowntimeReason
+  status ProductionDowntimeStatus @default(REPORTED)
+  startsAt DateTime
+  endsAt DateTime
+  notes String
+  reportedByUserId String
+  decidedByUserId String?
+  decidedAt DateTime?
+  assignment ProductionMachineAssignment @relation(fields: [assignmentId], references: [id], onDelete: Restrict)
+  reportedBy User @relation("ProductionDowntimeReporter", fields: [reportedByUserId], references: [id], onDelete: Restrict)
+  decidedBy User? @relation("ProductionDowntimeDecider", fields: [decidedByUserId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+  @@index([assignmentId, status, startsAt])
+}
+
+model ProductionStationHandoff {
+  id String @id @default(cuid())
+  qrCode String @unique
+  kitId String
+  routingStepId String
+  assignmentId String
+  sequence Int
+  status ProductionHandoffStatus @default(OFFERED)
+  inputUnit UnitOfMeasure
+  inputQuantity Decimal @db.Decimal(18,4)
+  outputUnit UnitOfMeasure
+  goodQuantity Decimal? @db.Decimal(18,4)
+  rejectedQuantity Decimal? @db.Decimal(18,4)
+  notes String?
+  offeredByUserId String
+  acceptedByUserId String?
+  submittedByUserId String?
+  verifiedByUserId String?
+  acceptedAt DateTime?
+  submittedAt DateTime?
+  verifiedAt DateTime?
+  createdAt DateTime @default(now())
+  kit MaterialIssueKit @relation(fields: [kitId], references: [id], onDelete: Restrict)
+  routingStep RoutingStep @relation(fields: [routingStepId], references: [id], onDelete: Restrict)
+  assignment ProductionMachineAssignment @relation(fields: [assignmentId], references: [id], onDelete: Restrict)
+  offeredBy User @relation("StationOfferer", fields: [offeredByUserId], references: [id], onDelete: Restrict)
+  acceptedBy User? @relation("StationAccepter", fields: [acceptedByUserId], references: [id], onDelete: Restrict)
+  submittedBy User? @relation("StationSubmitter", fields: [submittedByUserId], references: [id], onDelete: Restrict)
+  verifiedBy User? @relation("StationVerifier", fields: [verifiedByUserId], references: [id], onDelete: Restrict)
+  materialReports ProductionMaterialReport[]
+  scrapCases ProductionScrapCase[]
+  @@unique([kitId, sequence])
+  @@index([assignmentId, status])
+  @@index([kitId, status])
+}
+
+// STAGE 16 — signed station material usage; no inventory postings are inferred here.
+model ProductionMaterialReport {
+  id String @id @default(cuid())
+  handoffId String
+  revision Int
+  status ProductionMaterialReportStatus @default(SUBMITTED)
+  notes String
+  reviewNotes String?
+  reportedByUserId String
+  reviewedByUserId String?
+  reviewedAt DateTime?
+  createdAt DateTime @default(now())
+  handoff ProductionStationHandoff @relation(fields: [handoffId], references: [id], onDelete: Restrict)
+  reportedBy User @relation("MaterialReportSubmitter", fields: [reportedByUserId], references: [id], onDelete: Restrict)
+  reviewedBy User? @relation("MaterialReportReviewer", fields: [reviewedByUserId], references: [id], onDelete: Restrict)
+  lines ProductionMaterialReportLine[]
+  @@unique([handoffId, revision])
+  @@index([status, createdAt])
+}
+model ProductionMaterialReportLine {
+  id String @id @default(cuid())
+  reportId String
+  kitLineId String
+  consumedQuantity Decimal @db.Decimal(18, 4)
+  scrapQuantity Decimal @db.Decimal(18, 4)
+  observedRemaining Decimal @db.Decimal(18, 4)
+  report ProductionMaterialReport @relation(fields: [reportId], references: [id], onDelete: Restrict)
+  kitLine MaterialIssueKitLine @relation(fields: [kitLineId], references: [id], onDelete: Restrict)
+  @@unique([reportId, kitLineId])
+  @@index([kitLineId])
+}
+
+
+// STAGE 17: physical return of all *verified* unused kit inputs.
+// Receiving generates a NEW return batch in QUARANTINE, never the original approved batch.
+model ProductionMaterialReturn {
+  id String @id @default(cuid())
+  qrCode String @unique
+  kitId String
+  revision Int
+  status ProductionMaterialReturnStatus @default(REQUESTED)
+  destinationLocationId String
+  requestedByUserId String
+  receivedByUserId String?
+  requestedAt DateTime @default(now())
+  receivedAt DateTime?
+  reviewNote String?
+  requestNote String
+  kit MaterialIssueKit @relation(fields: [kitId], references: [id], onDelete: Restrict)
+  destinationLocation StockLocation @relation(fields: [destinationLocationId], references: [id], onDelete: Restrict)
+  requestedBy User @relation("MaterialReturnRequester", fields: [requestedByUserId], references: [id], onDelete: Restrict)
+  receivedBy User? @relation("MaterialReturnReceiver", fields: [receivedByUserId], references: [id], onDelete: Restrict)
+  lines ProductionMaterialReturnLine[]
+  @@unique([kitId, revision])
+  @@index([status, requestedAt])
+  @@index([destinationLocationId, status])
+}
+
+model ProductionMaterialReturnLine {
+  id String @id @default(cuid())
+  returnId String
+  kitLineId String
+  sourceBatchId String
+  receivedBatchId String? @unique
+  quantity Decimal @db.Decimal(18, 4)
+  returnRecord ProductionMaterialReturn @relation(fields: [returnId], references: [id], onDelete: Restrict)
+  kitLine MaterialIssueKitLine @relation(fields: [kitLineId], references: [id], onDelete: Restrict)
+  sourceBatch Batch @relation("MaterialReturnSourceBatch", fields: [sourceBatchId], references: [id], onDelete: Restrict)
+  receivedBatch Batch? @relation("MaterialReturnReceivedBatch", fields: [receivedBatchId], references: [id], onDelete: Restrict)
+  @@unique([returnId, kitLineId])
+  @@index([kitLineId])
+}
+
+
+// Stage 19: one root-cause assessment per verified scrap source per revision.
+// A rejected proposal may be superseded without overwriting its audit trail.
+model ProductionScrapCase {
+  id String @id @default(cuid())
+  handoffId String
+  sourceType ProductionScrapSourceType
+  sourceId String
+  revision Int
+  quantity Decimal @db.Decimal(18, 4)
+  unit UnitOfMeasure
+  cause ProductionScrapCause
+  status ProductionScrapCaseStatus @default(REPORTED)
+  note String
+  reviewNote String?
+  reportedByUserId String
+  reviewedByUserId String?
+  reviewedAt DateTime?
+  createdAt DateTime @default(now())
+  handoff ProductionStationHandoff @relation(fields: [handoffId], references: [id], onDelete: Restrict)
+
+  @@unique([sourceType, sourceId, revision])
+  @@index([handoffId, createdAt])
+  @@index([status, createdAt])
 }

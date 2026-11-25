@@ -71,7 +71,7 @@ async function main() {
 
   await prisma.$transaction(async (tx) => {
     // 1. ایجاد ماژول سازمان
-    const module = await tx.module.upsert({
+    const savedModule = await tx.module.upsert({
       where: {
         key: MODULE.key,
       },
@@ -116,7 +116,7 @@ async function main() {
         },
         create: {
           ...permissionData,
-          moduleId: module.id,
+          moduleId: savedModule.id,
         },
         update: {},
       });

@@ -15,7 +15,7 @@ const required = [
 
 async function main() {
   const result = await prisma.$transaction(async (tx) => {
-    const module = await tx.module.upsert({
+    const savedModule = await tx.module.upsert({
       where: { key: "organization" },
       create: { key: "organization", name: "Organization", isActive: true },
       update: { isActive: true },
@@ -27,10 +27,10 @@ async function main() {
     for (const entry of required) {
       const permission = await tx.permission.upsert({
         where: { key: entry.key },
-        create: { ...entry, moduleId: module.id },
+        create: { ...entry, moduleId: savedModule.id },
         update: {},
       });
-      if (permission.moduleId !== module.id) {
+      if (permission.moduleId !== savedModule.id) {
         throw new Error(`Permission ${entry.key} belongs to a different module. No changes committed.`);
       }
       await tx.rolePermission.upsert({

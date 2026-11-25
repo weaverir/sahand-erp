@@ -55,7 +55,15 @@ async function main() {
   if (existing) throw new Error("1406/01 already exists; refusing to touch it. Choose a clean test period in the script.");
   const existingCalendar = await prisma.holidayCalendar.findUnique({where:{jalaliYear:1406}});
   if (existingCalendar) throw new Error("Holiday calendar 1406 exists; refusing to touch it.");
-  const report: any[] = [];
+  type ActualTotals = Awaited<ReturnType<typeof previewMonthlyWorkFromDatabase>>["totals"];
+  type ReportEntry = {
+    username: string;
+    oracle: Expected;
+    actual: ActualTotals;
+    differences: Array<{ field: keyof Expected; expected: number; actual: number }>;
+    issues: ActualTotals["issues"];
+  };
+  const report: ReportEntry[] = [];
   try {
     await prisma.$transaction(async tx => {
       const period = await tx.attendanceMonthlyPeriod.create({data:{jalaliYear:1406,jalaliMonth:1,startsAt:periodStart,endsAt:periodEnd,status:"OPEN"}});

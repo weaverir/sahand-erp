@@ -301,38 +301,36 @@ export default function Shifts() {
   const [targetType, setTargetType] = useState("EMPLOYEE");
   const [targetId, setTargetId] = useState("");
   const [validFrom, setValidFrom] = useState("");
-  const [shiftEligibility, setShiftEligibility] = useState<Record<string, { shiftName: string; workDate: string; overlapMinutes: number }>>({});
-  const [eligibilityLoading, setEligibilityLoading] = useState(false);
-  const [eligibilityError, setEligibilityError] = useState("");
+  type UnavailableEmployees = Record<string, { shiftName: string; workDate: string; overlapMinutes: number }>;
+  type EligibilityResult = { key: string; unavailable: UnavailableEmployees; error: string };
+  const [eligibilityResult, setEligibilityResult] = useState<EligibilityResult | null>(null);
+  const eligibilityKey = targetType === "EMPLOYEE" && shiftId && validFrom
+    ? JSON.stringify([shiftId, validFrom]) : null;
+  const currentEligibility = eligibilityKey !== null && eligibilityResult?.key === eligibilityKey
+    ? eligibilityResult : null;
+  const shiftEligibility = currentEligibility?.unavailable ?? {};
+  const eligibilityLoading = eligibilityKey !== null && currentEligibility === null;
+  const eligibilityError = currentEligibility?.error ?? "";
 
   useEffect(() => {
-    if (targetType !== "EMPLOYEE" || !shiftId || !validFrom) {
-      setShiftEligibility({});
-      setEligibilityError("");
-      setEligibilityLoading(false);
-      return;
-    }
+    if (eligibilityKey === null) return;
     const controller = new AbortController();
-    setEligibilityLoading(true);
-    setEligibilityError("");
-    setShiftEligibility({});
-    void (async () => {
-      try {
-        const query = new URLSearchParams({ shiftId, validFrom });
-        const response = await fetch(`/api/attendance/hr/shift-eligibility?${query}`, {
-          credentials: "same-origin", cache: "no-store", signal: controller.signal,
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "بررسی تداخل ناموفق بود.");
-        if (!controller.signal.aborted) setShiftEligibility(result.unavailable ?? {});
-      } catch (error) {
-        if (!controller.signal.aborted) setEligibilityError(error instanceof Error ? error.message : "بررسی تداخل ناموفق بود.");
-      } finally {
-        if (!controller.signal.aborted) setEligibilityLoading(false);
+    const query = new URLSearchParams({ shiftId, validFrom });
+    void fetch(`/api/attendance/hr/shift-eligibility?${query}`, {
+      credentials: "same-origin", cache: "no-store", signal: controller.signal,
+    }).then(async (response) => {
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "بررسی تداخل ناموفق بود.");
+      if (!controller.signal.aborted) {
+        setEligibilityResult({ key: eligibilityKey, unavailable: result.unavailable ?? {}, error: "" });
       }
-    })();
+    }).catch((error: unknown) => {
+      if (!controller.signal.aborted) {
+        setEligibilityResult({ key: eligibilityKey, unavailable: {}, error: error instanceof Error ? error.message : "بررسی تداخل ناموفق بود." });
+      }
+    });
     return () => controller.abort();
-  }, [shiftId, validFrom, targetType]);
+  }, [shiftId, validFrom, eligibilityKey]);
 
   const load = useCallback(async () => {
     const urls = [
@@ -372,7 +370,6 @@ export default function Shifts() {
     let active = true;
 
     async function initialize() {
-      setLoading(true);
 
       try {
         await load();
@@ -1016,7 +1013,10 @@ export default function Shifts() {
                 required
                 disabled={busy}
                 value={shiftId}
-                onChange={(event) => setShiftId(event.target.value)}
+                onChange={(event) => {
+                  if (event.target.value !== shiftId) setEligibilityResult(null);
+                  setShiftId(event.target.value);
+                }}
                 className={inputClass}
               >
                 <option value="">انتخاب شیفت</option>
@@ -1037,6 +1037,7 @@ export default function Shifts() {
                 disabled={busy}
                 value={targetType}
                 onChange={(event) => {
+                  if (event.target.value !== targetType) setEligibilityResult(null);
                   setTargetType(event.target.value);
                   setTargetId("");
                 }}
@@ -1079,7 +1080,10 @@ export default function Shifts() {
 
             <label className="grid gap-2 text-sm text-slate-700 dark:text-slate-300">
               تاریخ شروع تخصیص (شمسی)
-              <JalaliDateField disabled={busy} value={validFrom} onChange={setValidFrom} className={inputClass} />
+              <JalaliDateField disabled={busy} value={validFrom} onChange={(value) => {
+                if (value !== validFrom) setEligibilityResult(null);
+                setValidFrom(value);
+              }} className={inputClass} />
             </label>
           </div>
 

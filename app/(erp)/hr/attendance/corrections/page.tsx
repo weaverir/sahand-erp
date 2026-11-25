@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CalendarDays,
   CheckCheck,
@@ -142,46 +142,48 @@ export default function HrCorrectionsPage() {
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
 
-  const load = useCallback(async () => {
+  const requestKey = JSON.stringify([page, status]);
+  const [previousRequestKey, setPreviousRequestKey] = useState(requestKey);
+  if (previousRequestKey !== requestKey) {
+    setPreviousRequestKey(requestKey);
     setLoading(true);
     setError("");
-
-    try {
-      const response = await fetch(
-        `/api/attendance/hr/corrections?status=${encodeURIComponent(
-          status
-        )}&page=${page}`,
-        {
-          cache: "no-store",
-          credentials: "same-origin",
-        }
-      );
-
-      const body =
-        (await response.json()) as ResponseData;
-
+  }
+  const activeRead = useRef<AbortController | null>(null);
+  const fetchCorrections = useCallback(() => {
+    activeRead.current?.abort();
+    const controller = new AbortController();
+    activeRead.current = controller;
+    const { signal } = controller;
+    return fetch(
+      `/api/attendance/hr/corrections?status=${encodeURIComponent(status)}&page=${page}`,
+      { cache: "no-store", credentials: "same-origin", signal }
+    ).then(async (response) => {
+      const body = (await response.json()) as ResponseData;
       if (!response.ok) {
-        throw new Error(
-          body.error ||
-            "دریافت درخواست‌ها ناموفق بود."
-        );
+        throw new Error(body.error || "دریافت درخواست‌ها ناموفق بود.");
       }
-
+      if (signal.aborted) return;
       setData(body);
-    } catch (e) {
-      setError(
-        e instanceof Error
-          ? e.message
-          : "خطای ناشناخته"
-      );
-    } finally {
-      setLoading(false);
-    }
+    }).catch((e: unknown) => {
+      if (!signal.aborted) {
+        setError(e instanceof Error ? e.message : "خطای ناشناخته");
+      }
+    }).finally(() => {
+      if (!signal.aborted) setLoading(false);
+    });
   }, [page, status]);
 
+  const load = useCallback(() => {
+    setLoading(true);
+    setError("");
+    return fetchCorrections();
+  }, [fetchCorrections]);
+
   useEffect(() => {
-    void load();
-  }, [load]);
+    void fetchCorrections();
+    return () => activeRead.current?.abort();
+  }, [fetchCorrections]);
 
   useEffect(() => {
     if (!selected) return;

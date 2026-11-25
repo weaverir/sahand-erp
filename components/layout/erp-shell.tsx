@@ -10,8 +10,15 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowDownLeft,
+  ArrowLeftRight,
+  PackageSearch,
+  PackagePlus,
+  Boxes,
   Bell,
+  Building2,
   Cable,
+  Calculator,
+  BarChart3,
   CalendarDays,
   Clock3,
   ChevronDown,
@@ -24,8 +31,8 @@ import {
   Moon,
   Network,
   Search,
-  Settings2,
   ShieldCheck,
+  Settings2,
   ShoppingCart,
   Sun,
   Users,
@@ -51,6 +58,7 @@ interface NavItem {
   href: string;
   icon: LucideIcon;
   permission?: string | readonly string[];
+  requiredPermissions?: readonly string[];
 }
 /**
 * * Tailwind theme handling:*
@@ -61,14 +69,12 @@ interface NavItem {
 * * All colors below use Tailwind's group-data variant*
 * * instead of relying on Tailwind's darkMode configuration.*
 * */
-const shellDark = "group-data-[theme=dark]/theme:";
 /* Navigation Configuration */
 const mainNavigation: NavItem[] = [
   { title: "داشبورد", href: "/dashboard", icon: LayoutDashboard, permission: "dashboard.dashboard.view" },
   { title: "نامه‌نگاری سازمانی", href: "/correspondence", icon: ClipboardList },
   { title: "ترددهای من", href: "/attendance/my", icon: Clock3 },
   { title: "درخواست و مانده مرخصی من", href: "/attendance/leave", icon: CalendarDays },
-  { title: "محصولات و BOM", href: "/items", icon: Cable, permission: "items.items.view" },
 ];
 const hrNavigation: NavItem[] = [
   { title: "داشبورد حضور و غیاب", href: "/hr/attendance", icon: Clock3, permission: "attendance.attendance.view" },
@@ -91,48 +97,52 @@ const organizationNavigation: NavItem[] = [
     permission: "organization.chart.view",
   },
 ];
-const managementNavigation: NavItem[] = [
+const productionNavigation: NavItem[] = [
+  { title: "نمای کلی تولید", href: "/production", icon: Factory, permission: "production.work_order.view" },
+  { title: "کالاها و ساختار BOM", href: "/items", icon: Cable, permission: "items.items.view" },
   {
-    title: "مدیریت تولید",
-    href: "/production",
-    icon: Factory,
-    permission: "production.work_order.view",
+    title: "بررسی نیاز مواد (MRP)",
+    href: "/production/mrp",
+    icon: ClipboardCheck,
+    requiredPermissions: ["items.items.view", "production.work_order.view", "warehouse.stock.view"],
   },
-  {
-    title: "انبارداری",
-    href: "/warehouse",
-    icon: Warehouse,
-    permission: "warehouse.stock.view",
-  },
-  {
-    title: "فروش و سفارشات",
-    href: "/sales",
-    icon: ShoppingCart,
-    permission: "sales.sales_order.view",
-  },
-  {
-    title: "گزارش‌ها",
-    href: "/reports",
-    icon: ClipboardList,
-    permission: "reports.reports.view",
-  },
-  {
-    title: "کنترل کیفیت",
-    href: "/quality",
-    icon: ShieldCheck,
-    permission: "quality.inspection.view",
-  },
-  {
-    title: "تنظیمات سیستم",
-    href: "/settings",
-    icon: Settings2,
-    permission: "settings.settings.view",
-  },
+  { title: "دستگاه‌های تولید", href: "/production/machines", icon: Factory, permission: "production.work_order.view" },
+  { title: "اپراتور و برنامه دستگاه", href: "/production/shifts", icon: Users, permission: "production.work_order.view" },
+  { title: "تعریف فرآیند هر محصول", href: "/production/routings", icon: ClipboardList, permission: "production.work_order.view" },
+  { title: "تحویل QR بین ایستگاه‌ها", href: "/production/stations", icon: ClipboardCheck, permission: "production.work_order.view" },
+  { title: "مصرف و ضایعات ایستگاه‌ها", href: "/production/consumption", icon: ClipboardCheck, permission: "production.work_order.view" },
+  { title: "تحلیل کیفیت و علت ضایعات", href: "/production/quality", icon: ShieldCheck, permission: "production.work_order.view" },
+  { title: "داشبورد پایش تولید", href: "/production/overview", icon: BarChart3, permission: "production.work_order.view" },
+  { title: "استاندارد عملیات و راندمان", href: "/production/standards", icon: Calculator, permission: "production.work_order.view" },
+  { title: "برگشت مانده مواد به انبار", href: "/production/returns", icon: ArrowLeftRight, permission: "production.work_order.view" },
 ];
+const salesNavigation: NavItem[] = [
+  { title: "نمای کلی فروش", href: "/sales", icon: ShoppingCart, permission: "sales.sales_order.view" },
+];
+const warehouseNavigation: NavItem[] = [
+  { title: "نمای کلی انبار", href: "/warehouse", icon: Warehouse, permission: "warehouse.stock.view" },
+  { title: "موجودی کالا", href: "/warehouse/stock", icon: PackageSearch, permission: "warehouse.stock.view" },
+  { title: "رزروهای فعال", href: "/warehouse/reservations", icon: ClipboardList, permission: "warehouse.stock.view" },
+  { title: "گردش‌های انبار", href: "/warehouse/movements", icon: ArrowLeftRight, permission: "warehouse.stock.view" },
+  { title: "رسید کالا", href: "/warehouse/receipts", icon: PackagePlus, permission: "warehouse.goods_receipt.view" },
+  { title: "کنترل کیفیت ورودی", href: "/warehouse/quality", icon: ClipboardCheck, permission: "warehouse.goods_receipt.view" },
+  { title: "اندازه‌گیری رول و وزن", href: "/warehouse/measurements", icon: ClipboardCheck, permission: "warehouse.stock.view" },
+  { title: "تأمین‌کنندگان", href: "/warehouse/suppliers", icon: Building2, permission: "warehouse.goods_receipt.create" },
+  { title: "برنامه کیت‌های ۱۰۰تایی", href: "/warehouse/issue-plan", icon: Boxes, requiredPermissions: ["warehouse.stock.view", "production.work_order.view"] },
+  { title: "حواله و تحویل QR کیت‌ها", href: "/warehouse/material-kits", icon: Boxes, requiredPermissions: ["warehouse.stock.view", "production.work_order.view"] },
+  { title: "دریافت برگشت QR تولید", href: "/warehouse/production-returns", icon: PackagePlus, permission: "warehouse.stock.view" },
+];
+const accountingNavigation: NavItem[] = [
+  { title: "نمای کلی حسابداری", href: "/accounting", icon: Calculator, permission: "accounting.payroll.view" },
+];
+
 function hasNavigationPermission(
   item: NavItem,
   permissions: Set<string>
 ): boolean {
+  if (item.requiredPermissions?.some((key) => !permissions.has(key))) {
+    return false;
+  }
   if (!item.permission) return true;
   return Array.isArray(item.permission)
     ? item.permission.some((key) => permissions.has(key))
@@ -208,16 +218,6 @@ function AnimatedNavSection({
   permissions: Set<string>;
   onNavigate: () => void;
 }) {
-  const sectionIsActive = items.some((item) =>
-    isActive(pathname, item.href)
-  );
-  const [isOpen, setIsOpen] =
-    useState(sectionIsActive);
-  useEffect(() => {
-    if (sectionIsActive) {
-      setIsOpen(true);
-    }
-  }, [sectionIsActive]);
   const filteredItems = items.filter(
     (item) =>
       hasNavigationPermission(item, permissions) &&
@@ -225,15 +225,26 @@ function AnimatedNavSection({
         .toLocaleLowerCase("fa")
         .includes(search.trim().toLocaleLowerCase("fa"))
   );
+  const sectionIsActive = filteredItems.some((item) =>
+    isActive(pathname, item.href)
+  );
+  // Remember manual collapse/expand per route without synchronously setting state in an effect.
+  const [expandedOverride, setExpandedOverride] = useState<{
+    pathname: string;
+    isOpen: boolean;
+  } | null>(null);
+  const expanded = Boolean(search.trim()) ||
+    (expandedOverride?.pathname === pathname
+      ? expandedOverride.isOpen
+      : sectionIsActive);
   if (!filteredItems.length) return null;
-  const expanded = isOpen || Boolean(search.trim());
   return (
     <section className="space-y-1">
       <button
         type="button"
         onClick={(event) => {
           event.stopPropagation();
-          setIsOpen((value) => !value);
+          setExpandedOverride({ pathname, isOpen: !expanded });
         }}
         aria-expanded={expanded}
         aria-controls={id}
@@ -281,7 +292,12 @@ function AnimatedNavSection({
           <nav className="mr-5 mt-2 mb-3 space-y-1 border-r border-slate-200/80 pr-3 group-data-[theme=dark]/theme:border-white/10">
             {filteredItems.map((item) => {
               const Icon = item.icon;
-              const active = isActive(pathname, item.href);
+              const active = isActive(pathname, item.href) &&
+                !filteredItems.some((other) =>
+                  other.href !== item.href &&
+                  other.href.startsWith(`${item.href}/`) &&
+                  isActive(pathname, other.href)
+                );
               return (
                 <Link
                   key={item.href}
@@ -341,9 +357,12 @@ function IranDateTime() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
     const updateClock = () => setNow(new Date());
-    updateClock();
+    const frame = window.requestAnimationFrame(updateClock);
     const timer = window.setInterval(updateClock, 1000);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearInterval(timer);
+    };
   }, []);
   return (
     <div
@@ -604,7 +623,10 @@ export default function ErpShell({
   const allNavigation = useMemo(
     () => [
       ...mainNavigation,
-      ...managementNavigation,
+      ...productionNavigation,
+      ...salesNavigation,
+      ...warehouseNavigation,
+      ...accountingNavigation,
       ...hrNavigation,
       ...organizationNavigation,
     ],
@@ -763,6 +785,57 @@ export default function ErpShell({
                 </Link>
               );
             })}
+          </nav>
+          {/* Operational sections; only real, permission-guarded routes are linked. */}
+          <div className="mb-3 mt-6 border-t border-slate-200/70 px-3 pt-5 text-[11px] font-bold tracking-wide text-slate-400 group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:text-slate-500">
+            عملیات سازمان
+          </div>
+          <nav className="space-y-1" aria-label="واحدهای عملیاتی">
+            <AnimatedNavSection
+              id="erp-production-submenu"
+              title="تولید"
+              icon={Factory}
+              items={productionNavigation}
+              pathname={pathname}
+              search={search}
+              permissions={permissions}
+              onNavigate={closeMobileMenu}
+            />
+            <AnimatedNavSection
+              id="erp-sales-submenu"
+              title="فروش"
+              icon={ShoppingCart}
+              items={salesNavigation}
+              pathname={pathname}
+              search={search}
+              permissions={permissions}
+              onNavigate={closeMobileMenu}
+            />
+            <AnimatedNavSection
+              id="erp-warehouse-submenu"
+              title="انبار"
+              icon={Warehouse}
+              items={warehouseNavigation}
+              pathname={pathname}
+              search={search}
+              permissions={permissions}
+              onNavigate={closeMobileMenu}
+            />
+            <AnimatedNavSection
+              id="erp-accounting-submenu"
+              title="حسابداری"
+              icon={Calculator}
+              items={accountingNavigation}
+              pathname={pathname}
+              search={search}
+              permissions={permissions}
+              onNavigate={closeMobileMenu}
+            />
+          </nav>
+          <div className="mb-3 mt-6 border-t border-slate-200/70 px-3 pt-5 text-[11px] font-bold tracking-wide text-slate-400 group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:text-slate-500">
+            سازمان و کارکنان
+          </div>
+          <nav className="space-y-1" aria-label="سازمان و کارکنان">
             <AnimatedNavSection
               id="erp-hr-submenu"
               title="منابع انسانی"
@@ -784,22 +857,20 @@ export default function ErpShell({
               onNavigate={closeMobileMenu}
             />
           </nav>
-          {/* Management Navigation */}
+          {/* Reserved for future management modules: intentionally no links. */}
           <div className="mb-3 mt-7 border-t border-slate-200/70 px-3 pt-6 text-[11px] font-bold tracking-wide text-slate-400 group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:text-slate-500">
-            مدیریت و نظارت
+            مدیریت
           </div>
-          <nav className="space-y-1">
-            <AnimatedNavSection
-              id="erp-management-submenu"
-              title="مدیریت و نظارت"
-              icon={Settings2}
-              items={managementNavigation}
-              pathname={pathname}
-              search={search}
-              permissions={permissions}
-              onNavigate={closeMobileMenu}
-            />
-          </nav>
+          {!search.trim() && (
+            <div
+              aria-label="بخش مدیریت فعلاً بدون زیرمنو است"
+              className="flex items-center gap-3 rounded-xl border border-dashed border-slate-200/80 px-3.5 py-3 text-[13px] text-slate-400 group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:text-slate-500"
+            >
+              <Settings2 size={17} aria-hidden="true" />
+              <span className="flex-1">مدیریت</span>
+              <span className="text-[11px]">فعلاً بدون زیرمنو</span>
+            </div>
+          )}
           {/* User Section */}
           <div className="mt-auto shrink-0 pt-8">
             <div className="rounded-2xl border border-slate-200/70 bg-slate-100/70 p-3 shadow-sm transition-colors duration-300 group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:bg-white/[0.055]">
