@@ -36,3 +36,14 @@ export function canReviewLeaveStep(input: {
         a.roleKeys.includes('production_manager'));
   }
 }
+
+export type LeaveReviewerContext = Pick<Parameters<typeof canReviewLeaveStep>[0], "roleKeys" | "reviewerAssignments">;
+export function canReviewCurrentLeave(actorId: string, actor: LeaveReviewerContext, leave: {
+  employeeUserId: string; status: string;
+  employeeAssignment: { managerAssignmentId: string | null; organizationUnitId: string };
+  approvalSteps: { stepOrder: number; decision: string | null; requiredRole: Parameters<typeof canReviewLeaveStep>[0]["requiredRole"] }[];
+}) {
+  if (leave.employeeUserId === actorId || !["PENDING", "PARTIALLY_APPROVED"].includes(leave.status)) return false;
+  const step = nextUndecidedStep(leave.approvalSteps);
+  return !!step && canReviewLeaveStep({ requiredRole: step.requiredRole, ...actor, employeeManagerAssignmentId: leave.employeeAssignment.managerAssignmentId, employeeOrganizationUnitId: leave.employeeAssignment.organizationUnitId });
+}

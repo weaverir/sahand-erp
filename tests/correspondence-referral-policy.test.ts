@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { validateReferralAction, validateLetterDecision } from "../modules/correspondence/policy";
+const base = { decision: "REFER" as const, note: "جهت اقدام", actualVersion: 3, expectedVersion: 3, actorUserId: "manager", senderUserId: "employee", targetUserId: "warehouse" };
+test("current reviewer can refer with note to a different user", () => { validateReferralAction(base); validateLetterDecision({ actorAssignmentId: "m", currentReviewerAssignmentId: "m", decision: "REFER", nextManagerAssignmentId: "w" }); });
+test("stale referral fails", () => assert.throws(() => validateReferralAction({...base, expectedVersion: 2}), {code:"STALE_VERSION"}));
+test("empty referral or reply fails", () => { for (const decision of ["REFER", "REPLY_AND_CLOSE"] as const) assert.throws(() => validateReferralAction({...base, decision, note:" "}), {code:"NOTE_REQUIRED"}); });
+test("self, sender, or missing target cannot receive referral", () => { for (const targetUserId of ["manager", "employee", undefined]) assert.throws(() => validateReferralAction({...base,targetUserId}), {code:"INVALID_TARGET"}); });
+test("non-current reviewer cannot reply", () => assert.throws(() => validateLetterDecision({actorAssignmentId:"other",currentReviewerAssignmentId:"m",decision:"REPLY_AND_CLOSE",nextManagerAssignmentId:null}), {code:"NOT_CURRENT_REVIEWER"}));
+test("direct final reply does not require a manager above", () => { validateReferralAction({...base,decision:"REPLY_AND_CLOSE",targetUserId:undefined}); validateLetterDecision({actorAssignmentId:"m",currentReviewerAssignmentId:"m",decision:"REPLY_AND_CLOSE",nextManagerAssignmentId:"ceo"}); });

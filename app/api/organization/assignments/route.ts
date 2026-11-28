@@ -1,3 +1,4 @@
+import { assertManagerChain, ManagerChainError } from "@/modules/organization/manager-chain";
 import { assertEmployeeShiftCompatibility, OrganizationShiftConflictError } from "@/modules/shifts/organization-shift-guard";
 import { runShiftWrite } from "@/modules/shifts/shift-write-transaction";
 
@@ -153,6 +154,7 @@ function getIpAddress(request: NextRequest) {
 
 function getErrorResponse(error: unknown) {
   if (
+    error instanceof ManagerChainError ||
     error instanceof AssignmentError ||
     error instanceof RequestOriginError ||
     error instanceof AuthError ||
@@ -577,6 +579,8 @@ export async function POST(request: NextRequest) {
         );
       }
     }
+
+    await assertManagerChain(tx, { userId: employee.id }, input.managerAssignmentId, new Date(Math.max(Date.now(), +input.startDate)));
 
     // 9. جلوگیری از ثبت چند مسئولیت اصلی فعال
     if (

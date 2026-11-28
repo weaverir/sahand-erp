@@ -1,0 +1,151 @@
+{
+  "phase": "33B2B",
+  "files": [
+    {
+      "path": "app/(erp)/production/page.tsx",
+      "before": "257EB61D41B02DAA8D5074FAB94D5777C8DCFB3473DE85819EC0997C44C1F14E",
+      "after": "8B506A324277141D001B141C3DE69FF31D86E9A3080C3271F5266A849D887FDB"
+    },
+    {
+      "path": "app/(erp)/warehouse/material-kits/material-kits-client.tsx",
+      "before": "C1BD47033F85F8D0B6F4697484C2858FEE0D5BD6FA87952858692088BA9F175E",
+      "after": "DF0FF241AEAB9872267F8FED146739DCD0D2902FF05CE9DA2922187364CC8147"
+    },
+    {
+      "path": "app/(erp)/warehouse/material-kits/scan/scan-client.tsx",
+      "before": "DB25DFC25B3D7FDAAEF1A7DCD15EA29A194D30E5D609D209304AB969C9322E94",
+      "after": "705B460D21A022D2E57420DF2D9C9A6613FDB644DE403913E9C08390DF556E8E"
+    },
+    {
+      "path": "app/(erp)/warehouse/page.tsx",
+      "before": "3B1BF2180D10D37DE7B44B53CFBFC2C7BFAF6A36AD7EAA012B5589F33236A308",
+      "after": "E19D55A2505E08063179AE0945F6B43F2C9FBB4A4FE01570E2BC7328AD1D1644"
+    },
+    {
+      "path": "app/api/warehouse/material-kits/[id]/top-up/route.ts",
+      "before": null,
+      "after": "8BC630722C404424B41DA7BA1045CE1327604D7C0F92480C8C9F6E0D4F7870BE"
+    },
+    {
+      "path": "app/api/warehouse/material-kits/route.ts",
+      "before": "2BAD58D03DA23BD2391580FB156C74E5F6D668FE1E9588FC044A025BA3275083",
+      "after": "82F6CBD4E9F19276FA9DFBC8D95284412EB1BC1ED3D9BE1F2F612A3D2216E4F0"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "before": "1DEBF20EE5911FF9157BDC8DE2B4045EA6AFB2354723732F2308F2020621918F",
+      "after": "76CAFACE29495B0835DF53F470809CEC042131D38B0E8A6EC3EC1679E0F219D3"
+    },
+    {
+      "path": "components/orders/order-desk.tsx",
+      "before": "BC8403F6F4B6ACE805B19C88253A5D98D8B1EB5A5F3A39A057C1ABFE375D272B",
+      "after": "A9FF8D912FCEFC59F72D7CB16FCDEA9875BB5A93F3D4BA799BC54F2843F4B05B"
+    },
+    {
+      "path": "components/orders/production-release-panel.tsx",
+      "before": "048D96D00523A55AC82EB1A0C020F838F946F30AFDB8EE188DA01572022C0977",
+      "after": "17836A6A30DBA268CAF7B4007A53B336DC6FEFFE43E3C2CCE61347DAA4EAF6FA"
+    },
+    {
+      "path": "modules/production/aps-service.ts",
+      "before": "F6F6B36D08AFF809E9EEF412648DBC5A25A511F775887E18DE45FF93D8B204B8",
+      "after": "616EFCD04FEAF97AF318A57851C06C3E5009814A41E24052A00BC0E3745CBDF7"
+    },
+    {
+      "path": "modules/sales/order-policy.ts",
+      "before": "B1199C43306BCFD75A0B4337543C7F09DE85EE90D3D0A205A8F0676EA5D9AD14",
+      "after": "56CB3AC9642046DD1ECA61E7BB8744C734AC6901860319D8DA6CC367262E29A8"
+    },
+    {
+      "path": "modules/sales/production-release-policy.ts",
+      "before": "C338F6C65AD749A5C9EA1957B94402B528C9A8CF63859763E328CE1C8BF7A816",
+      "after": "7ADB8EF6B46F9441E5613B8F24ECC5DD666C568BBA36A6640B47BB5FD25507D3"
+    },
+    {
+      "path": "modules/sales/production-release-service.ts",
+      "before": "4887A613CCEA71A6AF0F813D74505532724FBBA832450B593DB46A0A268F07C6",
+      "after": "453C8A2C2FD904C6590E65CE237FF57A857C4EFB16F1A56FA0614CBA765E8940"
+    },
+    {
+      "path": "modules/warehouse/auto-kit-service.ts",
+      "before": "DEECA8B9A4A605261E69064E2506FA20AEBFCAA029C425E324796B0D1658AB77",
+      "after": "0B24E3B29BEB137AF4122AAFF624B0A837C1CBE4AA91F73A3474E0A52D2291D1"
+    },
+    {
+      "path": "modules/warehouse/material-kit-policy.ts",
+      "before": "AA068C07D2565295B6EBEC8E4B51F057E6382EF2C532AE3A880AEBE1A8DF7BA2",
+      "after": "CD7FE4AA537698BDFE40026DE36B3CD35BCE286768666B4A0B5BA3307C035CD2"
+    },
+    {
+      "path": "modules/warehouse/material-kit-service.ts",
+      "before": "F4A56F744269BA6A5E0701BA6B7204EDA59F00F3B32334DC417659703A318A3F",
+      "after": "BE2FB0DAACB576CA0516D6C9CAA505119261D28F0C37B828AD2E1B347F5A57CB"
+    },
+    {
+      "path": "prisma/migrations/20261125220000_waiting_material_kits/migration.sql",
+      "before": null,
+      "after": "A7662EA152F331311FED77A38FEEDACA7612F4548B4828A12061EE3FB4D0777B"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "before": "53CF707615871B20555C4B0FA7EFCD25E8A8AA58437A881BCAEDBF73E3EE53EF",
+      "after": "6D24471E819977D45E39AC3038DA4C7442D799FC4E445185F5E0D7E0D9200685"
+    },
+    {
+      "path": "tests/material-kit-top-up.test.cjs",
+      "before": null,
+      "after": "0149CBA66A5E426E943D8A1201847A358A44FB0685C7BE851D50B5102B26493E"
+    },
+    {
+      "path": "tests/sales-production-release.test.cjs",
+      "before": "E5DAF041CAF26FB2F28739A466434F58F1766A35DAE70B993715D18C14689B89",
+      "after": "1B0584688A531AFC51826FDB443A73BDF7B495B564D93206BC63D29C1DD7A645"
+    }
+  ],
+  "requires": [
+    {
+      "path": "modules/production/material-kit-plan.ts",
+      "hash": "5D52BD01F735CEE03A2038E238F8CE3B5D2A8832018C5D704812D518068F3DE2"
+    },
+    {
+      "path": "modules/warehouse/stock-availability-policy.ts",
+      "hash": "200ADC2DA81FC9215919F97DDE130A9090754D743BCC8861D234D6EE1EE405A3"
+    },
+    {
+      "path": "modules/warehouse/stock-measurement-policy.ts",
+      "hash": "041A43A5E56B8A2F838CACF9924131E1967E56D477D164E56EBED604976D6E9E"
+    },
+    {
+      "path": "modules/permissions/access-control.ts",
+      "hash": "A12F5CE69E270334342303D5623CD6EC37FF68E23565F9E4E2BFA5724FE88260"
+    },
+    {
+      "path": "app/api/warehouse/material-kits/[id]/issue/route.ts",
+      "hash": "7BC8ECFBCAD4E6041D2FA8543AAC2F0CB2820010CA618B9C67874EC581119F80"
+    },
+    {
+      "path": "app/api/warehouse/material-kits/[id]/accept/route.ts",
+      "hash": "71F9AF04AF312C830990E6865AE6B51FBC6670FD4CA3ED5E5AC646B3BEE8E1B8"
+    },
+    {
+      "path": "app/api/warehouse/material-kits/[id]/cancel/route.ts",
+      "hash": "ABEC8D65DBABD25D94F70B50BEFE3F3FC214350F910E09FE0FDBEBD4BBB33523"
+    },
+    {
+      "path": "prisma/migrations/20261123143000_material_issue_kits/migration.sql",
+      "hash": "F86E7C1FC9E09FECFF825B84ADA5BFA8A4A59380E4D32E1D2F800905127961F8"
+    },
+    {
+      "path": "prisma/migrations/20261125210000_sales_production_release/migration.sql",
+      "hash": "BCDAEF61E573BF60C5FA84DF3B25F7156A753FDA5B58FFD7F0FEEA834F19EB55"
+    },
+    {
+      "path": "app/(erp)/warehouse/material-kits/page.tsx",
+      "hash": "37E4EFBB93F8960A0910FD873A4F9B7265EEBD8F697D4CA7D28E1BEAFF6E0338"
+    },
+    {
+      "path": "app/api/production/order-release/route.ts",
+      "hash": "491A5371A547D73AE78CAFC534E60B9C367E58C42E65F09F083E3408F7177045"
+    }
+  ]
+}

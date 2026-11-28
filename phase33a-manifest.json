@@ -1,0 +1,129 @@
+{
+  "files": [
+    {
+      "path": "app/(erp)/production/incoming-orders/page.tsx",
+      "before": null,
+      "after": "C44B18DD3EF27EEC6F6B224EFB18444E8CA68646254F245255105739111975A6"
+    },
+    {
+      "path": "app/(erp)/production/page.tsx",
+      "before": "28071DD39F1B3C9B09A3EE5C00985E5204D6E4B9CD99F3AA5716A928AC33D1FE",
+      "after": "3D2F6B2CC11E27D80D0005C2CEC935824B8A31E14DEA8CFFF9A3ACA88E78BAFC"
+    },
+    {
+      "path": "app/(erp)/sales/orders/page.tsx",
+      "before": null,
+      "after": "7077A5425F8706E5FAAD358720F5146DDA1844412E410945DEC51A25F82C4E6A"
+    },
+    {
+      "path": "app/api/production/incoming-orders/route.ts",
+      "before": null,
+      "after": "647E01F3C7DB12C6D64A323DB7E14DF2C7EE952409B390B3E55D2572FC540EDD"
+    },
+    {
+      "path": "app/api/sales/order-catalog/route.ts",
+      "before": null,
+      "after": "AAB6B9ECB326F348CD4BCCC7716FE10319E70DAF16A3469772C4A085CA257E2E"
+    },
+    {
+      "path": "app/api/sales/orders/route.ts",
+      "before": null,
+      "after": "5AFEDCBB55AF92A08A08C63D70E9F6AE9D3A2DAFFA34ABBB6BE4D869E29ABB2F"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "before": "0C6833D992C8C9837A38795F15680A803CAD40B4AF5DE0BC095174B52A3C4DB4",
+      "after": "148EA3E0F962602AF6DF28BFCB704BFB7E4EF266D8390D034780A8E09C7BEE72"
+    },
+    {
+      "path": "components/orders/catalog-picker.tsx",
+      "before": null,
+      "after": "53B1BCB7E379B6F41961C527C5822E382FC50C96D89F13FA71B167D54B4F0377"
+    },
+    {
+      "path": "components/orders/order-actions.tsx",
+      "before": null,
+      "after": "2F2B21AAD2101C571B3363B7D73DF99BDDB514692943DEC4817065A1F9B6B335"
+    },
+    {
+      "path": "components/orders/order-desk.tsx",
+      "before": null,
+      "after": "D353D34F514118133AE62C302710ED86717FD12FA1EAF6F00BBC63B0CBD41422"
+    },
+    {
+      "path": "components/orders/production-workspace.tsx",
+      "before": null,
+      "after": "CF2F369E423B6F07B25F3D516603ED3A276BB5BF3E56AD71FEF229E99CB4FB7F"
+    },
+    {
+      "path": "modules/sales/order-policy.ts",
+      "before": null,
+      "after": "396AFD30B0296F2D56D715A904EA8496001D79C175EDE7A683D82B4B3EC87E61"
+    },
+    {
+      "path": "modules/sales/order-service.ts",
+      "before": null,
+      "after": "8DD495FC6F93DFC1E43D29455FB08DE5ADCC46C8685102715E88A598FED1F0B2"
+    },
+    {
+      "path": "prisma/migrations/20261125200000_sales_production_review/migration.sql",
+      "before": null,
+      "after": "1956916303B1848D3D46EE5EB4EBDC20BE37316D7811F7C5A8653B2BB5E33FBC"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "before": "05B3CA74C2AFFF60611345725B6A646B255CA8C2F137DF68FD049B582B565834",
+      "after": "EFF23378A2BA3B1FDE6A508BA0292773A08D60C5445A398970DDCB14B306CD6D"
+    },
+    {
+      "path": "scripts/sales-intake-demo.mjs",
+      "before": null,
+      "after": "3A5151FD4B7A1E888C7CB8B9A2639B89E188D51FCF5E7F62F73D76D997EE3269"
+    },
+    {
+      "path": "tests/erp-shell-navigation.test.cjs",
+      "before": "AB2C1E2D8FD00112288E2B98E2F9B93EB2BEF44C2D8EC96B30B5BD7FE944455E",
+      "after": "3AF7734423BAD665E4B6D12ADD59A85378940032DEF02112A00A504A5B1AA44F"
+    },
+    {
+      "path": "tests/production-shell-navigation.test.cjs",
+      "before": "79048734D9FCAA8CD67698BB28E84B284206F197A14E6599FB10C8C4F98EDA2A",
+      "after": "1C60217D4AC5B1CD63D0F70CECBE1A3F03A9E828533764E382CF542046B25126"
+    },
+    {
+      "path": "tests/sales-production-intake.test.cjs",
+      "before": null,
+      "after": "E3C169FA83460974E6FDD3E8D2F0F2EFAB7971DEFD9063E92F647AA6FE1F00B7"
+    }
+  ],
+  "requires": [
+    {
+      "path": "modules/auth/auth.middleware.ts",
+      "hash": "3F9C993457DC1173E21F7B2CEDE4C3D77B3B9A1FFBEECA341991BC2E18B5DEE4"
+    },
+    {
+      "path": "modules/permissions/access-control.ts",
+      "hash": "A12F5CE69E270334342303D5623CD6EC37FF68E23565F9E4E2BFA5724FE88260"
+    },
+    {
+      "path": "modules/permissions/page-access.ts",
+      "hash": "38D248BEAD7B6F391AFF8898B16C490F86C0259A49B11A12B6907340587F4181"
+    },
+    {
+      "path": "modules/warehouse/purchase-request-policy.ts",
+      "hash": "00A917940B930D62B8E1E11CD36B7E16C93C2B1085376DB66ACC43DD1C94FA01"
+    },
+    {
+      "path": "libs/prisma.ts",
+      "hash": "450F0A7F747C39918DBA71BC9A62B8F68DC104B5C2B6720843303487A727E550"
+    },
+    {
+      "path": "libs/api-response.ts",
+      "hash": "81A66925F87CA84FEEA8CD536E774FE7FC8E504ABCB62997711E908CF8DF991E"
+    },
+    {
+      "path": "prisma/migrations/20261125190000_warehouse_stock_counts/migration.sql",
+      "hash": "2913DE428A0FAE369F16877E4C4BA6D2425FB9393A61831C8E077204D4B48FA2"
+    }
+  ]
+}

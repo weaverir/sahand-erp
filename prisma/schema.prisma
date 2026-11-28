@@ -69,6 +69,7 @@ enum StockMeasurementStatus {
 
 enum MaterialKitStatus {
   PREPARED
+  WAITING_MATERIALS
   ISSUED
   ACCEPTED
   CANCELLED
@@ -100,6 +101,17 @@ enum ProductionStandardStatus {
   DRAFT
   ACTIVE
   RETIRED
+}
+
+enum ProductionMaintenanceStatus {
+  OPEN
+  IN_PROGRESS
+  AWAITING_RELEASE
+  CLOSED
+}
+enum ProductionMaintenanceKind {
+  CORRECTIVE
+  PREVENTIVE
 }
 
 enum ProductionMachineStatus {
@@ -258,6 +270,8 @@ enum SalesOrderStatus {
   DELIVERED
 
   CANCELLED
+
+  DISPATCHED
 }
 
 enum DeliveryStatus {
@@ -272,6 +286,10 @@ enum DeliveryStatus {
 // MASTER DATA
 // ==========================================
 model Item {
+  packingPackages WarehousePackingPackage[]
+  productionSupplyRequests ProductionSupplyRequest[]
+  purchaseRequests WarehousePurchaseRequest[]
+  finishedReceipts ProductionFinishedReceipt[]
   id String @id @default(cuid())
 
   sku String @unique
@@ -324,6 +342,7 @@ model Item {
 // SUPPLIERS
 // ==========================================
 model Supplier {
+  purchaseRequests WarehousePurchaseRequest[]
   id String @id @default(cuid())
 
   code String @unique
@@ -369,6 +388,9 @@ model Warehouse {
 }
 
 model StockLocation {
+  packingPackages WarehousePackingPackage[]
+  productionSupplyRequests ProductionSupplyRequest[]
+  finishedReceipts ProductionFinishedReceipt[]
   id String @id @default(cuid())
 
   warehouseId String
@@ -405,6 +427,8 @@ model StockLocation {
 // BATCH TRACEABILITY
 // ==========================================
 model Batch {
+  packingPackages WarehousePackingPackage[]
+  finishedReceipt ProductionFinishedReceipt?
   id String @id @default(cuid())
 
   itemId String
@@ -527,6 +551,7 @@ model StockMovement {
 // STOCK RESERVATIONS
 // ==========================================
 model StockReservation {
+  packingPackage WarehousePackingPackage?
   id String @id @default(cuid())
 
   itemId String
@@ -564,6 +589,10 @@ model StockReservation {
 // ==========================================
 model GoodsReceipt {
   id String @id @default(cuid())
+  purchaseOrderRequestId String?
+  purchaseOrder WarehousePurchaseOrder? @relation(fields: [purchaseOrderRequestId], references: [requestId], onDelete: Restrict)
+  purchaseReceiptCreatedByUserId String?
+  purchaseReceiptCreator User? @relation("PurchaseReceiptCreator", fields: [purchaseReceiptCreatedByUserId], references: [id], onDelete: Restrict)
 
   receiptNumber String @unique
 
@@ -582,6 +611,8 @@ model GoodsReceipt {
   createdAt DateTime @default(now())
 
   updatedAt DateTime @updatedAt
+
+  @@index([purchaseOrderRequestId, status])
 }
 
 model GoodsReceiptLine {
@@ -659,6 +690,7 @@ model ProductProfile {
 // BILL OF MATERIALS
 // ==========================================
 model BomVersion {
+  linkedPurchaseRequests WarehousePurchaseRequest[]
   id String @id @default(cuid())
 
   productProfileId String
@@ -768,12 +800,16 @@ model RoutingStep {
   instructions String?
 
   requiresQC Boolean @default(false)
+  independentQcRequired Boolean @default(false)
+  qualityPlan ProductionQualityPlan?
   // Explicit opt-in on newly approved routing versions only.
   operatorReview Boolean @default(false)
 
   routingVersion RoutingVersion @relation(fields: [routingVersionId], references: [id], onDelete: Restrict)
   stationHandoffs ProductionStationHandoff[]
   operationStandards ProductionOperationStandard[]
+  managedAssignments ProductionMachineAssignment[]
+  operatorQualifications ProductionOperatorQualification[]
 
   @@unique([routingVersionId, sequence])
   @@index([operationCode])
@@ -783,6 +819,8 @@ model RoutingStep {
 // WORK ORDERS
 // ==========================================
 model WorkOrder {
+  apsBaselines ProductionApsBaseline[]
+  linkedPurchaseRequests WarehousePurchaseRequest[]
   id String @id @default(cuid())
 
   orderNumber String @unique
@@ -1125,6 +1163,10 @@ model QuotationLine {
 // SALES ORDERS
 // ==========================================
 model SalesOrder {
+  warehouseDispatch WarehouseOrderDispatch?
+  packingManifests WarehousePackingManifest[]
+  productionReview SalesProductionReview?
+
   id String @id @default(cuid())
 
   orderNumber String @unique
@@ -1165,6 +1207,7 @@ model SalesOrder {
 }
 
 model SalesOrderLine {
+  packingPackages WarehousePackingPackage[]
   id String @id @default(cuid())
 
   salesOrderId String
@@ -1201,6 +1244,7 @@ model SalesOrderLine {
 // DELIVERIES
 // ==========================================
 model Delivery {
+  warehouseDispatch WarehouseOrderDispatch?
   id String @id @default(cuid())
 
   deliveryNumber String @unique
@@ -1283,6 +1327,32 @@ enum EmployeeEmploymentStatus {
 }
 
 model User {
+  notificationReceipts NotificationReceipt[]
+  officeTasksCreated OfficeTask[] @relation("OfficeTaskCreator")
+  officeTasksAssigned OfficeTask[] @relation("OfficeTaskTarget")
+  officeTaskEvents OfficeTaskEvent[]
+  apsTimelineReads ApsTimelineRead[]
+  approvedApsBaselines ProductionApsBaseline[] @relation("ApsBaselineApprover")
+  revokedApsBaselines ProductionApsBaseline[] @relation("ApsBaselineRevoker")
+  salesIntakes SalesProductionReview[] @relation("SalesIntakeCreator")
+  salesReviews SalesProductionReview[] @relation("SalesIntakeReviewer")
+  productionReviews SalesProductionReview[] @relation("ProductionIntakeReviewer")
+  salesProductionReleases SalesProductionRelease[]
+
+  stockCounts WarehouseStockCount[] @relation("StockCountCreator")
+  stockCountDecisions WarehouseStockCount[] @relation("StockCountDecider")
+  purchaseReceipts GoodsReceipt[] @relation("PurchaseReceiptCreator")
+  purchaseOrders WarehousePurchaseOrder[] @relation("PurchaseOrderCreator")
+  purchaseOrderDecisions WarehousePurchaseOrder[] @relation("PurchaseOrderDecider")
+  purchaseRequests WarehousePurchaseRequest[] @relation("PurchaseRequester")
+  purchaseDecisions WarehousePurchaseRequest[] @relation("PurchaseDecider")
+  closedSupplyPurchaseCycles WarehousePurchaseRequest[] @relation("SupplyPurchaseCloser")
+  maintenanceRequests ProductionMaintenanceTicket[] @relation("MaintenanceRequester")
+  maintenanceWork ProductionMaintenanceTicket[] @relation("MaintenanceTechnician")
+  maintenanceEvents ProductionMaintenanceEvent[]
+  finishedRequests ProductionFinishedReceipt[] @relation("FinishedRequester")
+  finishedReceives ProductionFinishedReceipt[] @relation("FinishedReceiver")
+  finishedQualityDecisions ProductionFinishedReceipt[] @relation("FinishedInspector")
   id String @id @default(cuid())
 
   username String @unique
@@ -1317,6 +1387,8 @@ model User {
   productionSessionsSupervised ProductionShiftSession[] @relation("ProductionSupervisor")
   productionSessionsCreated ProductionShiftSession[] @relation("ProductionShiftCreator")
   machineOperatorAssignments ProductionMachineAssignment[] @relation("ProductionOperator")
+  productionOperatorCapacity ProductionOperatorCapacity?
+  productionOperatorQualifications ProductionOperatorQualification[]
   machineAssignmentsCreated ProductionMachineAssignment[] @relation("ProductionAssignmentCreator")
   downtimeReports ProductionMachineDowntime[] @relation("ProductionDowntimeReporter")
   downtimeDecisions ProductionMachineDowntime[] @relation("ProductionDowntimeDecider")
@@ -1324,6 +1396,8 @@ model User {
   productionHandoffsAccepted ProductionStationHandoff[] @relation("StationAccepter")
   productionHandoffsSubmitted ProductionStationHandoff[] @relation("StationSubmitter")
   productionHandoffsVerified ProductionStationHandoff[] @relation("StationVerifier")
+  productionQualityPlans ProductionQualityPlan[]
+  productionQualityInspections ProductionQualityInspection[]
   materialReportsSubmitted ProductionMaterialReport[] @relation("MaterialReportSubmitter")
   materialReportsReviewed ProductionMaterialReport[] @relation("MaterialReportReviewer")
 
@@ -2210,6 +2284,8 @@ model OrganizationPosition {
 }
 
 model EmployeeAssignment {
+  officeTasksCreated OfficeTask[] @relation("OfficeTaskCreatorAssignment")
+  officeTasksAssigned OfficeTask[] @relation("OfficeTaskTargetAssignment")
   id String @id @default(cuid())
 
   userId String
@@ -2921,9 +2997,30 @@ enum CorrespondenceAction {
   FORWARDED
   REJECTED
   CLOSED
+  REFERRED
+  REPLIED
+  PARALLEL_REFERRED
+  REFERRAL_REPLIED
+  REFERRAL_INTERIM_REPLIED
+}
+
+enum CorrespondenceReferralStatus {
+  PENDING
+  REPLIED
+  INFORMATIONAL
+}
+
+enum CorrespondenceReferralKind {
+  ACTION
+  INFORMATION
+  REVIEW
+  APPROVAL
+  FOLLOW_UP
 }
 
 model CorrespondenceLetter {
+  recordLinks OfficeRecordLink[]
+  officeTasks OfficeTask[]
   id                          String                  @id @default(cuid())
   subject                     String
   body                        String                  @db.Text
@@ -2937,6 +3034,7 @@ model CorrespondenceLetter {
   updatedAt                   DateTime                @updatedAt
   version                     Int                     @default(0)
   actions                     CorrespondenceHistory[]
+  referrals                   CorrespondenceReferral[]
 
   @@index([senderUserId, persianMonth, priority])
   @@index([currentReviewerAssignmentId, status])
@@ -2957,6 +3055,34 @@ model CorrespondenceHistory {
 
   @@index([letterId, createdAt])
   @@index([actorUserId, createdAt])
+}
+
+// Each parallel branch retains independent recipient, deadline and response.
+model CorrespondenceReferral {
+  id                   String                       @id @default(cuid())
+  letterId             String
+  letter               CorrespondenceLetter         @relation(fields: [letterId], references: [id], onDelete: Restrict)
+  fromAssignmentId     String
+  fromUserId           String
+  targetAssignmentId   String
+  targetUserId         String
+  targetName           String
+  targetUnit           String
+  note                 String                       @db.Text
+  dueAt                DateTime?
+  kind                 CorrespondenceReferralKind   @default(ACTION)
+  priority             CorrespondencePriority       @default(NORMAL)
+  interimResponse      String?                      @db.Text
+  interimRepliedAt     DateTime?
+  status               CorrespondenceReferralStatus @default(PENDING)
+  response             String?                      @db.Text
+  repliedAt            DateTime?
+  createdAt            DateTime                     @default(now())
+
+  @@index([letterId, status])
+  @@index([targetUserId, status])
+  @@index([targetAssignmentId, status])
+  @@index([status, dueAt])
 }
 
 // Locks serialize urgent-quota checks for each user and Persian month.
@@ -3180,6 +3306,7 @@ model StockMeasurement {
 // QR MATERIAL KITS — physical issue and receiver acknowledgement
 // ==========================================
 model MaterialIssueKit {
+  finishedReceipts ProductionFinishedReceipt[]
   id String @id @default(cuid())
   qrCode String @unique
   workOrderId String
@@ -3234,6 +3361,8 @@ model MaterialIssueKitLine {
 // PRODUCTION EXECUTION: machines, approved shift membership and QR station custody
 // ==========================================
 model ProductionMachine {
+  deviceTelemetry ProductionDeviceTelemetry?
+  maintenanceTickets ProductionMaintenanceTicket[]
   id String @id @default(cuid())
   code String @unique
   name String
@@ -3242,7 +3371,9 @@ model ProductionMachine {
   description String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  managedAssignments Boolean @default(false)
   assignments ProductionMachineAssignment[]
+  operatorQualifications ProductionOperatorQualification[]
   operationStandards ProductionOperationStandard[]
   @@index([workCenterCode, status])
 }
@@ -3294,6 +3425,9 @@ model ProductionShiftSession {
 
 model ProductionMachineAssignment {
   id String @id @default(cuid())
+  routingStepId String?
+  allocationMode ProductionAllocationMode @default(LEGACY)
+  routingStep RoutingStep? @relation(fields: [routingStepId], references: [id], onDelete: Restrict)
   sessionId String
   machineId String
   operatorUserId String
@@ -3306,7 +3440,8 @@ model ProductionMachineAssignment {
   handoffs ProductionStationHandoff[]
   createdAt DateTime @default(now())
   @@unique([sessionId, machineId])
-  @@unique([sessionId, operatorUserId])
+  @@index([sessionId, operatorUserId])
+  @@index([routingStepId])
   @@index([operatorUserId, createdAt])
 }
 
@@ -3329,6 +3464,7 @@ model ProductionMachineDowntime {
 }
 
 model ProductionStationHandoff {
+  finishedReceipts ProductionFinishedReceipt[]
   id String @id @default(cuid())
   qrCode String @unique
   kitId String
@@ -3358,6 +3494,7 @@ model ProductionStationHandoff {
   submittedBy User? @relation("StationSubmitter", fields: [submittedByUserId], references: [id], onDelete: Restrict)
   verifiedBy User? @relation("StationVerifier", fields: [verifiedByUserId], references: [id], onDelete: Restrict)
   materialReports ProductionMaterialReport[]
+  qualityInspections ProductionQualityInspection[]
   scrapCases ProductionScrapCase[]
   @@unique([kitId, sequence])
   @@index([assignmentId, status])
@@ -3461,4 +3598,641 @@ model ProductionScrapCase {
   @@unique([sourceType, sourceId, revision])
   @@index([handoffId, createdAt])
   @@index([status, createdAt])
+}
+
+// Phase 22C: explicit, version-specific competence and bounded machine capacity.
+enum ProductionAllocationMode {
+  LEGACY
+  MANUAL
+  SUGGESTED
+  AUTO
+}
+
+model ProductionOperatorCapacity {
+  operatorUserId String @id
+  maxMachines Int @default(1)
+  operator User @relation(fields: [operatorUserId], references: [id], onDelete: Restrict)
+  updatedAt DateTime @updatedAt
+}
+
+model ProductionOperatorQualification {
+  id String @id @default(cuid())
+  machineId String
+  operatorUserId String
+  routingStepId String
+  enabled Boolean @default(true)
+  machine ProductionMachine @relation(fields: [machineId], references: [id], onDelete: Restrict)
+  operator User @relation(fields: [operatorUserId], references: [id], onDelete: Restrict)
+  routingStep RoutingStep @relation(fields: [routingStepId], references: [id], onDelete: Restrict)
+  updatedAt DateTime @updatedAt
+  @@unique([machineId, operatorUserId, routingStepId], map: "ProdOperatorQualification_machine_operator_step_key")
+  @@index([machineId, routingStepId, enabled], map: "ProdOperatorQualification_machine_step_enabled_idx")
+  @@index([operatorUserId])
+}
+
+// Stage 22D: frozen inspection plans and append-only inspection evidence.
+enum ProductionQcMethod {
+  FULL
+  SAMPLE
+}
+model ProductionQualityPlan {
+  routingStepId String @id
+  required Boolean
+  method ProductionQcMethod
+  minimumSample Decimal? @db.Decimal(18,4)
+  criteria String
+  inspectionStation String
+  createdByUserId String
+  createdAt DateTime @default(now())
+  routingStep RoutingStep @relation(fields: [routingStepId], references: [id], onDelete: Restrict)
+  createdBy User @relation(fields: [createdByUserId], references: [id], onDelete: Restrict)
+  inspections ProductionQualityInspection[]
+}
+model ProductionQualityInspection {
+  id String @id @default(cuid())
+  handoffId String
+  planStepId String
+  revision Int
+  inspectorUserId String
+  method ProductionQcMethod
+  proposedGood Decimal @db.Decimal(18,4)
+  proposedRejected Decimal @db.Decimal(18,4)
+  inspected Decimal @db.Decimal(18,4)
+  passed Decimal @db.Decimal(18,4)
+  rework Decimal @db.Decimal(18,4)
+  scrap Decimal @db.Decimal(18,4)
+  released Boolean
+  notes String
+  createdAt DateTime @default(now())
+  handoff ProductionStationHandoff @relation(fields: [handoffId], references: [id], onDelete: Restrict)
+  plan ProductionQualityPlan @relation(fields: [planStepId], references: [routingStepId], onDelete: Restrict)
+  inspector User @relation(fields: [inspectorUserId], references: [id], onDelete: Restrict)
+  @@unique([handoffId, revision])
+  @@index([planStepId])
+}
+
+// Phase 25: physical receipt of verified finished pieces. One non-rejected document per kit.
+enum ProductionFinishedReceiptStatus {
+  REQUESTED
+  REJECTED
+  RECEIVED
+  APPROVED
+  BLOCKED
+}
+model ProductionFinishedReceipt {
+  id String @id @default(cuid())
+  kitId String
+  finalHandoffId String
+  revision Int
+  itemId String
+  destinationLocationId String
+  quantity Decimal @db.Decimal(18,4)
+  status ProductionFinishedReceiptStatus @default(REQUESTED)
+  batchId String? @unique
+  requestedByUserId String
+  requestedAt DateTime @default(now())
+  requestNote String
+  receivedByUserId String?
+  receivedAt DateTime?
+  receiptNote String?
+  inspectedByUserId String?
+  inspectedAt DateTime?
+  qualityNote String?
+  kit MaterialIssueKit @relation(fields:[kitId], references:[id], onDelete:Restrict)
+  finalHandoff ProductionStationHandoff @relation(fields:[finalHandoffId], references:[id], onDelete:Restrict)
+  item Item @relation(fields:[itemId], references:[id], onDelete:Restrict)
+  destinationLocation StockLocation @relation(fields:[destinationLocationId], references:[id], onDelete:Restrict)
+  batch Batch? @relation(fields:[batchId], references:[id], onDelete:Restrict)
+  requestedBy User @relation("FinishedRequester", fields:[requestedByUserId], references:[id], onDelete:Restrict)
+  receivedBy User? @relation("FinishedReceiver", fields:[receivedByUserId], references:[id], onDelete:Restrict)
+  inspectedBy User? @relation("FinishedInspector", fields:[inspectedByUserId], references:[id], onDelete:Restrict)
+  @@unique([kitId,revision])
+  @@index([status,requestedAt])
+  @@index([destinationLocationId,status])
+}
+
+// Phase 27 — maintenance custody is independent of production and attendance evidence.
+model ProductionMaintenanceTicket {
+  id String @id @default(cuid())
+  machineId String
+  kind ProductionMaintenanceKind
+  status ProductionMaintenanceStatus @default(OPEN)
+  revision Int @default(1)
+  requestedByUserId String
+  technicianUserId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  closedAt DateTime?
+  machine ProductionMachine @relation(fields: [machineId], references: [id], onDelete: Restrict)
+  requester User @relation("MaintenanceRequester", fields: [requestedByUserId], references: [id], onDelete: Restrict)
+  technician User? @relation("MaintenanceTechnician", fields: [technicianUserId], references: [id], onDelete: Restrict)
+  events ProductionMaintenanceEvent[]
+  @@index([machineId, status])
+  @@index([status, createdAt])
+}
+
+model ProductionMaintenanceEvent {
+  id String @id @default(cuid())
+  ticketId String
+  revision Int
+  actorUserId String
+  action String
+  note String
+  createdAt DateTime @default(now())
+  ticket ProductionMaintenanceTicket @relation(fields: [ticketId], references: [id], onDelete: Restrict)
+  actor User @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+  @@unique([ticketId, revision])
+  @@index([ticketId, actorUserId])
+}
+
+// Raw observations only; never authoritative production or safety state.
+enum ProductionDeviceObservedState {
+  RUNNING
+  IDLE
+  FAULT
+  UNKNOWN
+}
+
+model ProductionDeviceTelemetry {
+  machineId String @id
+  machine ProductionMachine @relation(fields: [machineId], references: [id], onDelete: Restrict)
+  enabled Boolean
+  revision Int
+  tokenHash String?
+  lastSequence Int?
+  observedAt DateTime?
+  receivedAt DateTime?
+  state ProductionDeviceObservedState?
+  counter Int?
+  updatedAt DateTime @updatedAt
+}
+
+// Phase 30: purchase request authorization, not an inventory or financial posting.
+enum WarehousePurchaseRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+model WarehousePurchaseRequest {
+  productionSupplyRequestId String?
+  productionSupplyRequest ProductionSupplyRequest? @relation(fields: [productionSupplyRequestId], references: [id], onDelete: Restrict)
+  productionSupplyEvidence Json?
+  supplyCycleClosedAt DateTime?
+  supplyCycleClosedByUserId String?
+  supplyCycleClosedBy User? @relation("SupplyPurchaseCloser", fields: [supplyCycleClosedByUserId], references: [id], onDelete: Restrict)
+  supplyCycleCloseNote String?
+  workOrderId String?
+  workOrder WorkOrder? @relation(fields: [workOrderId], references: [id], onDelete: Restrict)
+  mrpBomVersionId String?
+  mrpBomVersion BomVersion? @relation(fields: [mrpBomVersionId], references: [id], onDelete: Restrict)
+  mrpEvidence Json?
+  order WarehousePurchaseOrder?
+  id String @id
+  itemId String
+  item Item @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  supplierId String
+  supplier Supplier @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  itemSku String
+  supplierCode String
+  unit UnitOfMeasure
+  quantity Decimal @db.Decimal(18, 4)
+  note String
+  status WarehousePurchaseRequestStatus @default(PENDING)
+  revision Int @default(1)
+  requestedByUserId String
+  requester User @relation("PurchaseRequester", fields: [requestedByUserId], references: [id], onDelete: Restrict)
+  decidedByUserId String?
+  decider User? @relation("PurchaseDecider", fields: [decidedByUserId], references: [id], onDelete: Restrict)
+  decisionNote String?
+  decidedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([status, createdAt])
+  @@index([itemId])
+  @@index([supplierId])
+  @@index([requestedByUserId])
+  @@index([workOrderId])
+  @@index([mrpBomVersionId])
+  @@index([productionSupplyRequestId])
+}
+
+// Phase 30B1: internal purchase order authorization; no stock or accounting posting.
+enum WarehousePurchaseOrderStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+model WarehousePurchaseOrder {
+  requestId String @id
+  receipts GoodsReceipt[]
+  request WarehousePurchaseRequest @relation(fields: [requestId], references: [id], onDelete: Restrict)
+  quantity Decimal @db.Decimal(18, 4)
+  unit UnitOfMeasure
+  totalRial Decimal @db.Decimal(18, 0)
+  deliveryDate String
+  note String
+  status WarehousePurchaseOrderStatus @default(PENDING)
+  revision Int @default(1)
+  createdByUserId String
+  creator User @relation("PurchaseOrderCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  decidedByUserId String?
+  decider User? @relation("PurchaseOrderDecider", fields: [decidedByUserId], references: [id], onDelete: Restrict)
+  decisionNote String?
+  decidedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([status, createdAt])
+  @@index([createdByUserId])
+}
+
+enum WarehouseStockCountStatus {
+  OPEN
+  SUBMITTED
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+// Historical stock count evidence, deliberately not a foreign key to mutable balances.
+model WarehouseStockCount {
+  id String @id @default(cuid())
+  itemId String
+  batchId String
+  locationId String
+  sku String
+  itemName String
+  batchNumber String
+  locationName String
+  unit UnitOfMeasure
+  bookQuantity Decimal @db.Decimal(18,4)
+  countedQuantity Decimal? @db.Decimal(18,4)
+  fingerprint String
+  status WarehouseStockCountStatus @default(OPEN)
+  revision Int @default(1)
+  startNote String
+  countNote String?
+  decisionNote String?
+  createdByUserId String
+  decidedByUserId String?
+  createdAt DateTime @default(now())
+  submittedAt DateTime?
+  decidedAt DateTime?
+  creator User @relation("StockCountCreator", fields:[createdByUserId], references:[id], onDelete:Restrict)
+  decider User? @relation("StockCountDecider", fields:[decidedByUserId], references:[id], onDelete:Restrict)
+  @@index([batchId,locationId])
+  @@index([createdAt])
+  @@index([createdByUserId])
+}
+
+// Sales-to-production intake; a proposed schedule is not a production release.
+enum SalesProductionStage {
+  SALES_PENDING
+  SALES_REJECTED
+  PRODUCTION_PENDING
+  SCHEDULE_PROPOSED
+  PRODUCTION_RETURNED
+}
+
+model SalesProductionReview {
+  crmIntake CrmOrderIntake?
+  salesOrderId String @id
+  release SalesProductionRelease?
+  stage SalesProductionStage @default(SALES_PENDING)
+  revision Int @default(1)
+  createdByUserId String
+  salesActorId String?
+  salesAt DateTime?
+  salesNote String?
+  productionActorId String?
+  productionAt DateTime?
+  productionNote String?
+  proposedStart DateTime? @db.Date
+  proposedDelivery DateTime? @db.Date
+  createdAt DateTime @default(now())
+  salesOrder SalesOrder @relation(fields: [salesOrderId], references: [id], onDelete: Restrict)
+  creator User @relation("SalesIntakeCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  salesActor User? @relation("SalesIntakeReviewer", fields: [salesActorId], references: [id], onDelete: Restrict)
+  productionActor User? @relation("ProductionIntakeReviewer", fields: [productionActorId], references: [id], onDelete: Restrict)
+  @@index([stage, createdAt])
+}
+
+model SalesProductionRelease {
+  supplyRequests ProductionSupplyRequest[]
+  salesOrderId String @id
+  actorUserId String
+  note String
+  evidence Json
+  createdAt DateTime @default(now())
+  review SalesProductionReview @relation(fields: [salesOrderId], references: [salesOrderId], onDelete: Restrict)
+  actor User @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+  @@index([createdAt])
+}
+
+// Phase 33C1: immutable initial material replenishment request, independent of purchasing.
+model ProductionSupplyRequest {
+  purchaseRequests WarehousePurchaseRequest[]
+  id String @id @default(cuid())
+  salesOrderId String
+  release SalesProductionRelease @relation(fields: [salesOrderId], references: [salesOrderId], onDelete: Restrict)
+  itemId String
+  item Item @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  locationId String
+  location StockLocation @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  itemSku String
+  itemName String
+  unit UnitOfMeasure
+  requiredQuantity Decimal @db.Decimal(18, 4)
+  coveredQuantity Decimal @db.Decimal(18, 4)
+  quantity Decimal @db.Decimal(18, 4)
+  requiredBy DateTime @db.Date
+  createdAt DateTime @default(now())
+  @@unique([salesOrderId, itemId])
+  @@index([requiredBy, createdAt])
+  @@index([itemId])
+  @@index([locationId])
+}
+
+// Historical approved APS scenarios, not execution assignments or delivery commitments.
+model ProductionApsBaseline {
+  timelineReads ApsTimelineRead[]
+  id String @id @default(cuid())
+  workOrderId String
+  workOrder WorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Restrict)
+  approvedByUserId String
+  approvedBy User @relation("ApsBaselineApprover", fields: [approvedByUserId], references: [id], onDelete: Restrict)
+  approvedAt DateTime @default(now())
+  note String
+  token String
+  firstAt DateTime
+  finishAt DateTime
+  evidence Json
+  revokedAt DateTime?
+  revokedByUserId String?
+  revokedBy User? @relation("ApsBaselineRevoker", fields: [revokedByUserId], references: [id], onDelete: Restrict)
+  revokeNote String?
+  @@index([workOrderId, approvedAt])
+  @@index([revokedAt, firstAt, finishAt])
+}
+
+// Per-user acknowledgement of an immutable APS approval or revocation event.
+model ApsTimelineRead {
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  baselineId String
+  baseline ProductionApsBaseline @relation(fields: [baselineId], references: [id], onDelete: Restrict)
+  kind String
+  readAt DateTime @default(now())
+  @@id([userId, baselineId, kind])
+  @@index([baselineId])
+}
+
+// External CRM provenance and stable idempotency key. No external approval authority.
+model CrmOrderIntake {
+  externalReference String @id
+  salesOrderId String @unique
+  payloadHash String
+  createdAt DateTime @default(now())
+  review SalesProductionReview @relation(fields: [salesOrderId], references: [salesOrderId], onDelete: Restrict)
+}
+
+
+// Phase 33F1: immutable planned goal revisions, not attendance or payroll scores.
+// Source identifiers and names are snapshots; reassignment does not rewrite history.
+model ProductionDailyTarget {
+  id String @id @default(cuid())
+  assignmentId String
+  revision Int
+  operatorUserId String
+  machineId String
+  routingStepId String
+  sessionId String
+  workShiftId String
+  workDate DateTime @db.Date
+  startsAt DateTime
+  endsAt DateTime
+  outputUnit UnitOfMeasure
+  quantity Decimal @db.Decimal(18, 4)
+  plannedMinutes Int
+  segments Json
+  note String
+  createdByUserId String
+  operatorName String
+  machineName String
+  operationName String
+  createdAt DateTime @default(now())
+  @@unique([assignmentId, revision])
+  @@index([workDate, operatorUserId])
+}
+
+// Phase 33F3B: append-only capacity impact proposals, independent decisions; no stock/payroll writes.
+model ProductionUpstreamImpact {
+  id String @id @default(cuid())
+  handoffId String
+  assignmentId String
+  targetId String
+  sourceHash String
+  revision Int
+  mode String
+  quantity Decimal @db.Decimal(18,4)
+  downtimeId String?
+  status String @default("PROPOSED")
+  note String
+  proposedByUserId String
+  proposedAt DateTime @default(now())
+  reviewedByUserId String?
+  reviewedAt DateTime?
+  decisionNote String?
+  @@unique([handoffId, revision])
+  @@index([assignmentId, handoffId])
+}
+
+// 33G2A: immutable package partition and supplemental stock holds, not shipment.
+model WarehousePackingManifest {
+  warehouseDispatch WarehouseOrderDispatch?
+  id String @id @default(cuid())
+  salesOrderId String
+  status String @default("DRAFT")
+  createdByUserId String
+  createdAt DateTime @default(now())
+  note String
+  cancelledByUserId String?
+  cancelledAt DateTime?
+  cancelNote String?
+  salesOrder SalesOrder @relation(fields: [salesOrderId], references: [id], onDelete: Restrict)
+  packages WarehousePackingPackage[]
+  physicalConfirmation WarehousePackingConfirmation?
+  materialPosting WarehousePackingMaterialPosting?
+  @@index([salesOrderId, status])
+}
+
+model WarehousePackingPackage {
+  id String @id
+  manifestId String
+  sequence Int
+  salesOrderLineId String
+  itemId String
+  batchId String
+  locationId String
+  quantity Decimal @db.Decimal(18, 4)
+  initialQuantity Decimal @db.Decimal(18, 4)
+  producedQuantity Decimal @db.Decimal(18, 4)
+  producedReservationId String? @unique
+  manifest WarehousePackingManifest @relation(fields: [manifestId], references: [id], onDelete: Restrict)
+  salesOrderLine SalesOrderLine @relation(fields: [salesOrderLineId], references: [id], onDelete: Restrict)
+  item Item @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  batch Batch @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  location StockLocation @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  producedReservation StockReservation? @relation(fields: [producedReservationId], references: [id], onDelete: Restrict)
+  @@unique([manifestId, sequence])
+}
+
+// 33G2B1: physical verification only; draft stock holds stay active.
+model WarehousePackingConfirmation {
+  id String @id @default(cuid())
+  manifestId String @unique
+  verifiedByUserId String
+  verifiedAt DateTime @default(now())
+  note String
+  evidence Json
+  manifest WarehousePackingManifest @relation(fields: [manifestId], references: [id], onDelete: Restrict)
+}
+
+// 33G2B2: immutable actual packaging material issue or explicit no additional materials.
+model WarehousePackingMaterialPosting {
+  id String @id
+  manifestId String @unique
+  postedByUserId String
+  postedAt DateTime @default(now())
+  mode String
+  note String
+  evidence Json
+  manifest WarehousePackingManifest @relation(fields: [manifestId], references: [id], onDelete: Restrict)
+}
+
+// 33G3B: immutable dispatch evidence; POSTED delivery is a warehouse issue, not customer receipt.
+model WarehouseOrderDispatch {
+  id String @id
+  salesOrderId String @unique
+  manifestId String @unique
+  deliveryId String @unique
+  postedByUserId String
+  postedAt DateTime
+  note String
+  evidence Json
+  salesOrder SalesOrder @relation(fields: [salesOrderId], references: [id], onDelete: Restrict)
+  manifest WarehousePackingManifest @relation(fields: [manifestId], references: [id], onDelete: Restrict)
+  delivery Delivery @relation(fields: [deliveryId], references: [id], onDelete: Restrict)
+}
+
+// Independent administrative tasks; no implicit mutation of linked correspondence.
+enum OfficeTaskStatus {
+  OPEN
+  IN_PROGRESS
+  SUBMITTED
+  COMPLETED
+  CANCELLED
+}
+enum OfficeTaskAction {
+  CREATE
+  PROGRESS
+  SUBMIT
+  RETURN
+  APPROVE
+  CANCEL
+}
+model OfficeTask {
+  recordLinks OfficeRecordLink[]
+  id String @id
+  title String
+  description String @db.Text
+  priority CorrespondencePriority @default(NORMAL)
+  status OfficeTaskStatus @default(OPEN)
+  progress Int @default(0)
+  version Int @default(0)
+  creatorUserId String
+  creator User @relation("OfficeTaskCreator", fields: [creatorUserId], references: [id], onDelete: Restrict)
+  creatorAssignmentId String
+  creatorAssignment EmployeeAssignment @relation("OfficeTaskCreatorAssignment", fields: [creatorAssignmentId], references: [id], onDelete: Restrict)
+  targetUserId String
+  target User @relation("OfficeTaskTarget", fields: [targetUserId], references: [id], onDelete: Restrict)
+  targetAssignmentId String
+  targetAssignment EmployeeAssignment @relation("OfficeTaskTargetAssignment", fields: [targetAssignmentId], references: [id], onDelete: Restrict)
+  creatorName String
+  targetName String
+  targetUnit String
+  letterId String?
+  letter CorrespondenceLetter? @relation(fields: [letterId], references: [id], onDelete: Restrict)
+  dueAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  events OfficeTaskEvent[]
+  @@index([creatorUserId, status])
+  @@index([targetUserId, status])
+  @@index([status, dueAt])
+  @@index([letterId])
+}
+model OfficeTaskEvent {
+  id String @id @default(cuid())
+  taskId String
+  task OfficeTask @relation(fields: [taskId], references: [id], onDelete: Restrict)
+  actorUserId String
+  actor User @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+  actorName String
+  action OfficeTaskAction
+  status OfficeTaskStatus
+  progress Int
+  version Int
+  note String @db.Text
+  createdAt DateTime @default(now())
+  @@unique([taskId, version])
+}
+
+// Office references never execute operations in the referenced module.
+enum OfficeRecordKind {
+  WORK_ORDER
+  SALES_ORDER
+  PURCHASE_REQUEST
+  MAINTENANCE
+  PERSONNEL
+  QUALITY_INSPECTION
+}
+model OfficeRecordLink {
+  id String @id @default(cuid())
+  letterId String?
+  letter CorrespondenceLetter? @relation(fields: [letterId], references: [id], onDelete: Restrict)
+  taskId String?
+  task OfficeTask? @relation(fields: [taskId], references: [id], onDelete: Restrict)
+  kind OfficeRecordKind
+  recordId String
+  createdByUserId String
+  createdAt DateTime @default(now())
+  @@unique([letterId, kind, recordId])
+  @@unique([taskId, kind, recordId])
+  @@index([kind, recordId])
+}
+
+// Read receipts are private, idempotent, and independent from operational records.
+model NotificationReceipt {
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  eventKey String
+  readAt DateTime @default(now())
+  @@id([userId, eventKey])
+}
+
+// Independent internal notification wake-up journal; not an authorization source.
+model NotificationOutboxState {
+  id Int @id
+  startedAt DateTime @default(now())
+}
+
+model NotificationOutbox {
+  sequence BigInt @id @default(autoincrement())
+  source String
+  sourceId String
+  occurredAt DateTime
+  createdAt DateTime @default(now())
+  @@unique([source, sourceId])
 }

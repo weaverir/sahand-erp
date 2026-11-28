@@ -222,6 +222,7 @@ export type DeliveryWhereInput = {
   notes?: Prisma.StringNullableFilter<"Delivery"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Delivery"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Delivery"> | Date | string
+  warehouseDispatch?: Prisma.XOR<Prisma.WarehouseOrderDispatchNullableScalarRelationFilter, Prisma.WarehouseOrderDispatchWhereInput> | null
   salesOrder?: Prisma.XOR<Prisma.SalesOrderScalarRelationFilter, Prisma.SalesOrderWhereInput>
   lines?: Prisma.DeliveryLineListRelationFilter
 }
@@ -237,6 +238,7 @@ export type DeliveryOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchOrderByWithRelationInput
   salesOrder?: Prisma.SalesOrderOrderByWithRelationInput
   lines?: Prisma.DeliveryLineOrderByRelationAggregateInput
 }
@@ -255,6 +257,7 @@ export type DeliveryWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"Delivery"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Delivery"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Delivery"> | Date | string
+  warehouseDispatch?: Prisma.XOR<Prisma.WarehouseOrderDispatchNullableScalarRelationFilter, Prisma.WarehouseOrderDispatchWhereInput> | null
   salesOrder?: Prisma.XOR<Prisma.SalesOrderScalarRelationFilter, Prisma.SalesOrderWhereInput>
   lines?: Prisma.DeliveryLineListRelationFilter
 }, "id" | "deliveryNumber">
@@ -301,6 +304,7 @@ export type DeliveryCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchCreateNestedOneWithoutDeliveryInput
   salesOrder: Prisma.SalesOrderCreateNestedOneWithoutDeliveriesInput
   lines?: Prisma.DeliveryLineCreateNestedManyWithoutDeliveryInput
 }
@@ -316,6 +320,7 @@ export type DeliveryUncheckedCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedCreateNestedOneWithoutDeliveryInput
   lines?: Prisma.DeliveryLineUncheckedCreateNestedManyWithoutDeliveryInput
 }
 
@@ -329,6 +334,7 @@ export type DeliveryUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchUpdateOneWithoutDeliveryNestedInput
   salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutDeliveriesNestedInput
   lines?: Prisma.DeliveryLineUpdateManyWithoutDeliveryNestedInput
 }
@@ -344,6 +350,7 @@ export type DeliveryUncheckedUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedUpdateOneWithoutDeliveryNestedInput
   lines?: Prisma.DeliveryLineUncheckedUpdateManyWithoutDeliveryNestedInput
 }
 
@@ -499,6 +506,20 @@ export type DeliveryUpdateOneRequiredWithoutLinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DeliveryUpdateToOneWithWhereWithoutLinesInput, Prisma.DeliveryUpdateWithoutLinesInput>, Prisma.DeliveryUncheckedUpdateWithoutLinesInput>
 }
 
+export type DeliveryCreateNestedOneWithoutWarehouseDispatchInput = {
+  create?: Prisma.XOR<Prisma.DeliveryCreateWithoutWarehouseDispatchInput, Prisma.DeliveryUncheckedCreateWithoutWarehouseDispatchInput>
+  connectOrCreate?: Prisma.DeliveryCreateOrConnectWithoutWarehouseDispatchInput
+  connect?: Prisma.DeliveryWhereUniqueInput
+}
+
+export type DeliveryUpdateOneRequiredWithoutWarehouseDispatchNestedInput = {
+  create?: Prisma.XOR<Prisma.DeliveryCreateWithoutWarehouseDispatchInput, Prisma.DeliveryUncheckedCreateWithoutWarehouseDispatchInput>
+  connectOrCreate?: Prisma.DeliveryCreateOrConnectWithoutWarehouseDispatchInput
+  upsert?: Prisma.DeliveryUpsertWithoutWarehouseDispatchInput
+  connect?: Prisma.DeliveryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DeliveryUpdateToOneWithWhereWithoutWarehouseDispatchInput, Prisma.DeliveryUpdateWithoutWarehouseDispatchInput>, Prisma.DeliveryUncheckedUpdateWithoutWarehouseDispatchInput>
+}
+
 export type DeliveryCreateWithoutSalesOrderInput = {
   id?: string
   deliveryNumber: string
@@ -509,6 +530,7 @@ export type DeliveryCreateWithoutSalesOrderInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchCreateNestedOneWithoutDeliveryInput
   lines?: Prisma.DeliveryLineCreateNestedManyWithoutDeliveryInput
 }
 
@@ -522,6 +544,7 @@ export type DeliveryUncheckedCreateWithoutSalesOrderInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedCreateNestedOneWithoutDeliveryInput
   lines?: Prisma.DeliveryLineUncheckedCreateNestedManyWithoutDeliveryInput
 }
 
@@ -577,6 +600,7 @@ export type DeliveryCreateWithoutLinesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchCreateNestedOneWithoutDeliveryInput
   salesOrder: Prisma.SalesOrderCreateNestedOneWithoutDeliveriesInput
 }
 
@@ -591,6 +615,7 @@ export type DeliveryUncheckedCreateWithoutLinesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedCreateNestedOneWithoutDeliveryInput
 }
 
 export type DeliveryCreateOrConnectWithoutLinesInput = {
@@ -619,6 +644,7 @@ export type DeliveryUpdateWithoutLinesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchUpdateOneWithoutDeliveryNestedInput
   salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutDeliveriesNestedInput
 }
 
@@ -633,6 +659,79 @@ export type DeliveryUncheckedUpdateWithoutLinesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedUpdateOneWithoutDeliveryNestedInput
+}
+
+export type DeliveryCreateWithoutWarehouseDispatchInput = {
+  id?: string
+  deliveryNumber: string
+  status?: $Enums.DeliveryStatus
+  deliveryDate?: Date | string
+  trackingNumber?: string | null
+  shippingNotes?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  salesOrder: Prisma.SalesOrderCreateNestedOneWithoutDeliveriesInput
+  lines?: Prisma.DeliveryLineCreateNestedManyWithoutDeliveryInput
+}
+
+export type DeliveryUncheckedCreateWithoutWarehouseDispatchInput = {
+  id?: string
+  deliveryNumber: string
+  salesOrderId: string
+  status?: $Enums.DeliveryStatus
+  deliveryDate?: Date | string
+  trackingNumber?: string | null
+  shippingNotes?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.DeliveryLineUncheckedCreateNestedManyWithoutDeliveryInput
+}
+
+export type DeliveryCreateOrConnectWithoutWarehouseDispatchInput = {
+  where: Prisma.DeliveryWhereUniqueInput
+  create: Prisma.XOR<Prisma.DeliveryCreateWithoutWarehouseDispatchInput, Prisma.DeliveryUncheckedCreateWithoutWarehouseDispatchInput>
+}
+
+export type DeliveryUpsertWithoutWarehouseDispatchInput = {
+  update: Prisma.XOR<Prisma.DeliveryUpdateWithoutWarehouseDispatchInput, Prisma.DeliveryUncheckedUpdateWithoutWarehouseDispatchInput>
+  create: Prisma.XOR<Prisma.DeliveryCreateWithoutWarehouseDispatchInput, Prisma.DeliveryUncheckedCreateWithoutWarehouseDispatchInput>
+  where?: Prisma.DeliveryWhereInput
+}
+
+export type DeliveryUpdateToOneWithWhereWithoutWarehouseDispatchInput = {
+  where?: Prisma.DeliveryWhereInput
+  data: Prisma.XOR<Prisma.DeliveryUpdateWithoutWarehouseDispatchInput, Prisma.DeliveryUncheckedUpdateWithoutWarehouseDispatchInput>
+}
+
+export type DeliveryUpdateWithoutWarehouseDispatchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  deliveryNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus
+  deliveryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trackingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutDeliveriesNestedInput
+  lines?: Prisma.DeliveryLineUpdateManyWithoutDeliveryNestedInput
+}
+
+export type DeliveryUncheckedUpdateWithoutWarehouseDispatchInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  deliveryNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus
+  deliveryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trackingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shippingNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.DeliveryLineUncheckedUpdateManyWithoutDeliveryNestedInput
 }
 
 export type DeliveryCreateManySalesOrderInput = {
@@ -657,6 +756,7 @@ export type DeliveryUpdateWithoutSalesOrderInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchUpdateOneWithoutDeliveryNestedInput
   lines?: Prisma.DeliveryLineUpdateManyWithoutDeliveryNestedInput
 }
 
@@ -670,6 +770,7 @@ export type DeliveryUncheckedUpdateWithoutSalesOrderInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedUpdateOneWithoutDeliveryNestedInput
   lines?: Prisma.DeliveryLineUncheckedUpdateManyWithoutDeliveryNestedInput
 }
 
@@ -727,6 +828,7 @@ export type DeliverySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  warehouseDispatch?: boolean | Prisma.Delivery$warehouseDispatchArgs<ExtArgs>
   salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
   lines?: boolean | Prisma.Delivery$linesArgs<ExtArgs>
   _count?: boolean | Prisma.DeliveryCountOutputTypeDefaultArgs<ExtArgs>
@@ -775,6 +877,7 @@ export type DeliverySelectScalar = {
 
 export type DeliveryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "deliveryNumber" | "salesOrderId" | "status" | "deliveryDate" | "trackingNumber" | "shippingNotes" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["delivery"]>
 export type DeliveryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  warehouseDispatch?: boolean | Prisma.Delivery$warehouseDispatchArgs<ExtArgs>
   salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
   lines?: boolean | Prisma.Delivery$linesArgs<ExtArgs>
   _count?: boolean | Prisma.DeliveryCountOutputTypeDefaultArgs<ExtArgs>
@@ -789,6 +892,7 @@ export type DeliveryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $DeliveryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Delivery"
   objects: {
+    warehouseDispatch: Prisma.$WarehouseOrderDispatchPayload<ExtArgs> | null
     salesOrder: Prisma.$SalesOrderPayload<ExtArgs>
     lines: Prisma.$DeliveryLinePayload<ExtArgs>[]
   }
@@ -1197,6 +1301,7 @@ readonly fields: DeliveryFieldRefs;
  */
 export interface Prisma__DeliveryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  warehouseDispatch<T extends Prisma.Delivery$warehouseDispatchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Delivery$warehouseDispatchArgs<ExtArgs>>): Prisma.Prisma__WarehouseOrderDispatchClient<runtime.Types.Result.GetResult<Prisma.$WarehouseOrderDispatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   salesOrder<T extends Prisma.SalesOrderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrderDefaultArgs<ExtArgs>>): Prisma.Prisma__SalesOrderClient<runtime.Types.Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   lines<T extends Prisma.Delivery$linesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Delivery$linesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DeliveryLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1631,6 +1736,25 @@ export type DeliveryDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Deliveries to delete.
    */
   limit?: number
+}
+
+/**
+ * Delivery.warehouseDispatch
+ */
+export type Delivery$warehouseDispatchArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WarehouseOrderDispatch
+   */
+  select?: Prisma.WarehouseOrderDispatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WarehouseOrderDispatch
+   */
+  omit?: Prisma.WarehouseOrderDispatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WarehouseOrderDispatchInclude<ExtArgs> | null
+  where?: Prisma.WarehouseOrderDispatchWhereInput
 }
 
 /**

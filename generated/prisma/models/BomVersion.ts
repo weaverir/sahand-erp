@@ -248,6 +248,7 @@ export type BomVersionWhereInput = {
   notes?: Prisma.StringNullableFilter<"BomVersion"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BomVersion"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BomVersion"> | Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestListRelationFilter
   productProfile?: Prisma.XOR<Prisma.ProductProfileScalarRelationFilter, Prisma.ProductProfileWhereInput>
   lines?: Prisma.BomLineListRelationFilter
   workOrders?: Prisma.WorkOrderListRelationFilter
@@ -263,6 +264,7 @@ export type BomVersionOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestOrderByRelationAggregateInput
   productProfile?: Prisma.ProductProfileOrderByWithRelationInput
   lines?: Prisma.BomLineOrderByRelationAggregateInput
   workOrders?: Prisma.WorkOrderOrderByRelationAggregateInput
@@ -282,6 +284,7 @@ export type BomVersionWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"BomVersion"> | string | null
   createdAt?: Prisma.DateTimeFilter<"BomVersion"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"BomVersion"> | Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestListRelationFilter
   productProfile?: Prisma.XOR<Prisma.ProductProfileScalarRelationFilter, Prisma.ProductProfileWhereInput>
   lines?: Prisma.BomLineListRelationFilter
   workOrders?: Prisma.WorkOrderListRelationFilter
@@ -328,6 +331,7 @@ export type BomVersionCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutMrpBomVersionInput
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutBomVersionsInput
   lines?: Prisma.BomLineCreateNestedManyWithoutBomVersionInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBomVersionInput
@@ -343,6 +347,7 @@ export type BomVersionUncheckedCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutMrpBomVersionInput
   lines?: Prisma.BomLineUncheckedCreateNestedManyWithoutBomVersionInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBomVersionInput
 }
@@ -356,6 +361,7 @@ export type BomVersionUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutMrpBomVersionNestedInput
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutBomVersionsNestedInput
   lines?: Prisma.BomLineUpdateManyWithoutBomVersionNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutBomVersionNestedInput
@@ -371,6 +377,7 @@ export type BomVersionUncheckedUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutMrpBomVersionNestedInput
   lines?: Prisma.BomLineUncheckedUpdateManyWithoutBomVersionNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBomVersionNestedInput
 }
@@ -474,6 +481,11 @@ export type BomVersionScalarRelationFilter = {
   isNot?: Prisma.BomVersionWhereInput
 }
 
+export type BomVersionNullableScalarRelationFilter = {
+  is?: Prisma.BomVersionWhereInput | null
+  isNot?: Prisma.BomVersionWhereInput | null
+}
+
 export type BomVersionCreateNestedManyWithoutProductProfileInput = {
   create?: Prisma.XOR<Prisma.BomVersionCreateWithoutProductProfileInput, Prisma.BomVersionUncheckedCreateWithoutProductProfileInput> | Prisma.BomVersionCreateWithoutProductProfileInput[] | Prisma.BomVersionUncheckedCreateWithoutProductProfileInput[]
   connectOrCreate?: Prisma.BomVersionCreateOrConnectWithoutProductProfileInput | Prisma.BomVersionCreateOrConnectWithoutProductProfileInput[]
@@ -548,6 +560,22 @@ export type BomVersionUpdateOneRequiredWithoutWorkOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BomVersionUpdateToOneWithWhereWithoutWorkOrdersInput, Prisma.BomVersionUpdateWithoutWorkOrdersInput>, Prisma.BomVersionUncheckedUpdateWithoutWorkOrdersInput>
 }
 
+export type BomVersionCreateNestedOneWithoutLinkedPurchaseRequestsInput = {
+  create?: Prisma.XOR<Prisma.BomVersionCreateWithoutLinkedPurchaseRequestsInput, Prisma.BomVersionUncheckedCreateWithoutLinkedPurchaseRequestsInput>
+  connectOrCreate?: Prisma.BomVersionCreateOrConnectWithoutLinkedPurchaseRequestsInput
+  connect?: Prisma.BomVersionWhereUniqueInput
+}
+
+export type BomVersionUpdateOneWithoutLinkedPurchaseRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.BomVersionCreateWithoutLinkedPurchaseRequestsInput, Prisma.BomVersionUncheckedCreateWithoutLinkedPurchaseRequestsInput>
+  connectOrCreate?: Prisma.BomVersionCreateOrConnectWithoutLinkedPurchaseRequestsInput
+  upsert?: Prisma.BomVersionUpsertWithoutLinkedPurchaseRequestsInput
+  disconnect?: Prisma.BomVersionWhereInput | boolean
+  delete?: Prisma.BomVersionWhereInput | boolean
+  connect?: Prisma.BomVersionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BomVersionUpdateToOneWithWhereWithoutLinkedPurchaseRequestsInput, Prisma.BomVersionUpdateWithoutLinkedPurchaseRequestsInput>, Prisma.BomVersionUncheckedUpdateWithoutLinkedPurchaseRequestsInput>
+}
+
 export type BomVersionCreateWithoutProductProfileInput = {
   id?: string
   versionNumber: number
@@ -557,6 +585,7 @@ export type BomVersionCreateWithoutProductProfileInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutMrpBomVersionInput
   lines?: Prisma.BomLineCreateNestedManyWithoutBomVersionInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBomVersionInput
 }
@@ -570,6 +599,7 @@ export type BomVersionUncheckedCreateWithoutProductProfileInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutMrpBomVersionInput
   lines?: Prisma.BomLineUncheckedCreateNestedManyWithoutBomVersionInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBomVersionInput
 }
@@ -624,6 +654,7 @@ export type BomVersionCreateWithoutLinesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutMrpBomVersionInput
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutBomVersionsInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBomVersionInput
 }
@@ -638,6 +669,7 @@ export type BomVersionUncheckedCreateWithoutLinesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutMrpBomVersionInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBomVersionInput
 }
 
@@ -666,6 +698,7 @@ export type BomVersionUpdateWithoutLinesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutMrpBomVersionNestedInput
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutBomVersionsNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutBomVersionNestedInput
 }
@@ -680,6 +713,7 @@ export type BomVersionUncheckedUpdateWithoutLinesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutMrpBomVersionNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBomVersionNestedInput
 }
 
@@ -692,6 +726,7 @@ export type BomVersionCreateWithoutWorkOrdersInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutMrpBomVersionInput
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutBomVersionsInput
   lines?: Prisma.BomLineCreateNestedManyWithoutBomVersionInput
 }
@@ -706,6 +741,7 @@ export type BomVersionUncheckedCreateWithoutWorkOrdersInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutMrpBomVersionInput
   lines?: Prisma.BomLineUncheckedCreateNestedManyWithoutBomVersionInput
 }
 
@@ -734,6 +770,7 @@ export type BomVersionUpdateWithoutWorkOrdersInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutMrpBomVersionNestedInput
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutBomVersionsNestedInput
   lines?: Prisma.BomLineUpdateManyWithoutBomVersionNestedInput
 }
@@ -748,7 +785,80 @@ export type BomVersionUncheckedUpdateWithoutWorkOrdersInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutMrpBomVersionNestedInput
   lines?: Prisma.BomLineUncheckedUpdateManyWithoutBomVersionNestedInput
+}
+
+export type BomVersionCreateWithoutLinkedPurchaseRequestsInput = {
+  id?: string
+  versionNumber: number
+  status?: $Enums.VersionStatus
+  effectiveFrom?: Date | string | null
+  effectiveUntil?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  productProfile: Prisma.ProductProfileCreateNestedOneWithoutBomVersionsInput
+  lines?: Prisma.BomLineCreateNestedManyWithoutBomVersionInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutBomVersionInput
+}
+
+export type BomVersionUncheckedCreateWithoutLinkedPurchaseRequestsInput = {
+  id?: string
+  productProfileId: string
+  versionNumber: number
+  status?: $Enums.VersionStatus
+  effectiveFrom?: Date | string | null
+  effectiveUntil?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.BomLineUncheckedCreateNestedManyWithoutBomVersionInput
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutBomVersionInput
+}
+
+export type BomVersionCreateOrConnectWithoutLinkedPurchaseRequestsInput = {
+  where: Prisma.BomVersionWhereUniqueInput
+  create: Prisma.XOR<Prisma.BomVersionCreateWithoutLinkedPurchaseRequestsInput, Prisma.BomVersionUncheckedCreateWithoutLinkedPurchaseRequestsInput>
+}
+
+export type BomVersionUpsertWithoutLinkedPurchaseRequestsInput = {
+  update: Prisma.XOR<Prisma.BomVersionUpdateWithoutLinkedPurchaseRequestsInput, Prisma.BomVersionUncheckedUpdateWithoutLinkedPurchaseRequestsInput>
+  create: Prisma.XOR<Prisma.BomVersionCreateWithoutLinkedPurchaseRequestsInput, Prisma.BomVersionUncheckedCreateWithoutLinkedPurchaseRequestsInput>
+  where?: Prisma.BomVersionWhereInput
+}
+
+export type BomVersionUpdateToOneWithWhereWithoutLinkedPurchaseRequestsInput = {
+  where?: Prisma.BomVersionWhereInput
+  data: Prisma.XOR<Prisma.BomVersionUpdateWithoutLinkedPurchaseRequestsInput, Prisma.BomVersionUncheckedUpdateWithoutLinkedPurchaseRequestsInput>
+}
+
+export type BomVersionUpdateWithoutLinkedPurchaseRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
+  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutBomVersionsNestedInput
+  lines?: Prisma.BomLineUpdateManyWithoutBomVersionNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutBomVersionNestedInput
+}
+
+export type BomVersionUncheckedUpdateWithoutLinkedPurchaseRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  productProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  versionNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumVersionStatusFieldUpdateOperationsInput | $Enums.VersionStatus
+  effectiveFrom?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  effectiveUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.BomLineUncheckedUpdateManyWithoutBomVersionNestedInput
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBomVersionNestedInput
 }
 
 export type BomVersionCreateManyProductProfileInput = {
@@ -771,6 +881,7 @@ export type BomVersionUpdateWithoutProductProfileInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutMrpBomVersionNestedInput
   lines?: Prisma.BomLineUpdateManyWithoutBomVersionNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutBomVersionNestedInput
 }
@@ -784,6 +895,7 @@ export type BomVersionUncheckedUpdateWithoutProductProfileInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutMrpBomVersionNestedInput
   lines?: Prisma.BomLineUncheckedUpdateManyWithoutBomVersionNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutBomVersionNestedInput
 }
@@ -805,11 +917,13 @@ export type BomVersionUncheckedUpdateManyWithoutProductProfileInput = {
  */
 
 export type BomVersionCountOutputType = {
+  linkedPurchaseRequests: number
   lines: number
   workOrders: number
 }
 
 export type BomVersionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  linkedPurchaseRequests?: boolean | BomVersionCountOutputTypeCountLinkedPurchaseRequestsArgs
   lines?: boolean | BomVersionCountOutputTypeCountLinesArgs
   workOrders?: boolean | BomVersionCountOutputTypeCountWorkOrdersArgs
 }
@@ -822,6 +936,13 @@ export type BomVersionCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
    * Select specific fields to fetch from the BomVersionCountOutputType
    */
   select?: Prisma.BomVersionCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * BomVersionCountOutputType without action
+ */
+export type BomVersionCountOutputTypeCountLinkedPurchaseRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WarehousePurchaseRequestWhereInput
 }
 
 /**
@@ -849,6 +970,7 @@ export type BomVersionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  linkedPurchaseRequests?: boolean | Prisma.BomVersion$linkedPurchaseRequestsArgs<ExtArgs>
   productProfile?: boolean | Prisma.ProductProfileDefaultArgs<ExtArgs>
   lines?: boolean | Prisma.BomVersion$linesArgs<ExtArgs>
   workOrders?: boolean | Prisma.BomVersion$workOrdersArgs<ExtArgs>
@@ -895,6 +1017,7 @@ export type BomVersionSelectScalar = {
 
 export type BomVersionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productProfileId" | "versionNumber" | "status" | "effectiveFrom" | "effectiveUntil" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["bomVersion"]>
 export type BomVersionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  linkedPurchaseRequests?: boolean | Prisma.BomVersion$linkedPurchaseRequestsArgs<ExtArgs>
   productProfile?: boolean | Prisma.ProductProfileDefaultArgs<ExtArgs>
   lines?: boolean | Prisma.BomVersion$linesArgs<ExtArgs>
   workOrders?: boolean | Prisma.BomVersion$workOrdersArgs<ExtArgs>
@@ -910,6 +1033,7 @@ export type BomVersionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 export type $BomVersionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "BomVersion"
   objects: {
+    linkedPurchaseRequests: Prisma.$WarehousePurchaseRequestPayload<ExtArgs>[]
     productProfile: Prisma.$ProductProfilePayload<ExtArgs>
     lines: Prisma.$BomLinePayload<ExtArgs>[]
     workOrders: Prisma.$WorkOrderPayload<ExtArgs>[]
@@ -1318,6 +1442,7 @@ readonly fields: BomVersionFieldRefs;
  */
 export interface Prisma__BomVersionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  linkedPurchaseRequests<T extends Prisma.BomVersion$linkedPurchaseRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BomVersion$linkedPurchaseRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WarehousePurchaseRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   productProfile<T extends Prisma.ProductProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductProfileClient<runtime.Types.Result.GetResult<Prisma.$ProductProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   lines<T extends Prisma.BomVersion$linesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BomVersion$linesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BomLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workOrders<T extends Prisma.BomVersion$workOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BomVersion$workOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1752,6 +1877,30 @@ export type BomVersionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many BomVersions to delete.
    */
   limit?: number
+}
+
+/**
+ * BomVersion.linkedPurchaseRequests
+ */
+export type BomVersion$linkedPurchaseRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WarehousePurchaseRequest
+   */
+  select?: Prisma.WarehousePurchaseRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WarehousePurchaseRequest
+   */
+  omit?: Prisma.WarehousePurchaseRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WarehousePurchaseRequestInclude<ExtArgs> | null
+  where?: Prisma.WarehousePurchaseRequestWhereInput
+  orderBy?: Prisma.WarehousePurchaseRequestOrderByWithRelationInput | Prisma.WarehousePurchaseRequestOrderByWithRelationInput[]
+  cursor?: Prisma.WarehousePurchaseRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WarehousePurchaseRequestScalarFieldEnum | Prisma.WarehousePurchaseRequestScalarFieldEnum[]
 }
 
 /**

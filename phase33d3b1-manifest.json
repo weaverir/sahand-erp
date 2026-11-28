@@ -1,0 +1,105 @@
+{
+  "phase": "33D3B1",
+  "files": [
+    {
+      "path": "app/(erp)/production/aps/page.tsx",
+      "before": "52D472BC352F18A7C84B36F242140820C3FF1F701483981860C1EB8B71D4C0CA",
+      "after": "24A8AB6770C94999C7212016BAC925D30D0D94D971E86A9D43CFFF63485CF624"
+    },
+    {
+      "path": "app/(erp)/production/page.tsx",
+      "before": "EA1F8388C037FB0AF086DE742F19DEC8F12362C7AB47B549FB5DCD1EFC21EFF6",
+      "after": "6EE063E1FCF8D4E76610C22249566B26631210E7EF7A9CE1A0B5E43396230AF2"
+    },
+    {
+      "path": "app/(erp)/production/shifts/planning/planning-client.tsx",
+      "before": "FAB75BDA041413799C79ADBADB704AF4EC04E5F4B65AB266EF774D2AC74335EF",
+      "after": "925F55CECF125D5BE5AFBD4ABE848212BD2C1FC8D470CE6C8F24D21F5B734740"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "before": "E6900E14988A08B60900B033DEA28436BEA0A2CACF08D85806A870B144BD265D",
+      "after": "BEA2F157611CACAFAFDE5D807ED31D207B68531C3AE15A22D3357F9E8C40B4B3"
+    },
+    {
+      "path": "components/production/aps-baseline-panel.tsx",
+      "before": "4258E79E2D33E42ED505670E43A524D5D8301551784262B830BE632D1B374A8E",
+      "after": "96BF33EBFEC5305894F73F3E00ADE06A2AC36FF19495B39A21F8471EE353A6DA"
+    },
+    {
+      "path": "modules/production/aps-capacity-policy.ts",
+      "before": null,
+      "after": "4C52D653CEC6B08BDE893D3C07CAAF9327CCD450A8E00E1B3A73F99BAFF9EDE2"
+    },
+    {
+      "path": "modules/production/aps-policy.ts",
+      "before": "F158F409017A87D0BF12BF3C318530990BBD69AED98995712E406AF89AFC99C8",
+      "after": "F673A969C8863566760A03032054A6518617BD0F21876EC61C61B855C8CC5BF6"
+    },
+    {
+      "path": "modules/production/aps-service.ts",
+      "before": "3AB22C16A95FDB6121366ECA1DF49685EC744D87481884ADE7BEECD4822A244A",
+      "after": "D3226096671258E4231D30396D8F149723223C0FE789059C343754F2DFB1B71C"
+    },
+    {
+      "path": "modules/production/assignment-planning-service.ts",
+      "before": "DDEBBB0C63C80C3F4F890B900BB5B2F8ED2B649BAFDC1E1735D1E4661B4F25CC",
+      "after": "490D55E5C2D3A1C8E956A5DC6D068669591944A26878649AEC88B3FF0A6A3829"
+    },
+    {
+      "path": "modules/production/execution-service.ts",
+      "before": "0DAB4AA744DBB249795BD5E54E78982964E3B76C1FAF35615A548A44FEC50A93",
+      "after": "EFD13A0E471C9BC4A00CC8C134F5523B82D2668DE3AD537B83D6F1CEDAAFEB89"
+    },
+    {
+      "path": "tests/production-aps-baseline.test.cjs",
+      "before": "27441F7BDAD603336066FD84002045DC3FEE49C8FA086944D952A9AC5EA09A7D",
+      "after": "557B89392B4FA91D4B8997E29DE6FF00A2566B5937F0525AEF56E94019135319"
+    },
+    {
+      "path": "tests/production-aps-capacity-lock.test.cjs",
+      "before": null,
+      "after": "E3ABB029CFB7EFCAB00175FDE5D4E9446E7EC8E09E9ECF63E05B7103BDE97D25"
+    },
+    {
+      "path": "tests/production-aps-service.test.cjs",
+      "before": "E2C04ECEBD73FA98539B8D508B87CF285BFECA81D55F61F16B33F1DEEB2B24E0",
+      "after": "4E15D50B4DE6C47BBA9E9FCC04B1628B1F3F03CACAEC18319A4B3A76DD6483E4"
+    },
+    {
+      "path": "tests/production-managed-assignment-service.test.cjs",
+      "before": "F8D91884123FDE84FD9FEE916E16D6EE2B7641C0196AC12171CC679C6345907F",
+      "after": "BAFC05F5FAB151DDEA448637CE8608925B4121754DD3CA7A92EB7958E6F0BCB8"
+    }
+  ],
+  "requires": [
+    {
+      "path": "prisma/schema.prisma",
+      "hash": "BCE9B75013C8981C610A3230260D251527743B9BD8BDA3B1E5F36B47DFECE940"
+    },
+    {
+      "path": "prisma/migrations/20261126020000_aps_approved_baselines/migration.sql",
+      "hash": "BB4F6DD488E5B6E71EF229062FFF8B91844C8709700539AAEC741F379CA248BC"
+    },
+    {
+      "path": "modules/production/aps-baseline-policy.ts",
+      "hash": "52F348330520706E225C2594C7E6F4E86B289021CD22372D9E1616425F609782"
+    },
+    {
+      "path": "modules/production/aps-baseline-service.ts",
+      "hash": "F1AA1BCF06F0F18F072C0748555F1110CAC7721CA2967C8A3283531CDC10D9E8"
+    },
+    {
+      "path": "modules/production/aps-material-policy.ts",
+      "hash": "C1F375770A8DB2C14841A4F9BB23394B0DCDC95BEB8D687F62DE70993B9E5F64"
+    },
+    {
+      "path": "modules/production/aps-order-policy.ts",
+      "hash": "F570B3EE775185FB373572A8CD8E41577D328795536DC308E5FDC3B664B16D4A"
+    },
+    {
+      "path": "modules/production/assignment-planning-policy.ts",
+      "hash": "9412024820B50DB5D2827F3DA82B8F772DCEED3F791791F1C8484C9DCDE0FDA4"
+    }
+  ]
+}

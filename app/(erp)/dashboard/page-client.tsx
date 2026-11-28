@@ -1,389 +1,128 @@
+import Link from "next/link";
+import { ArrowLeft, BarChart3, CalendarDays, Clock3, Factory, Package, RefreshCw, ShoppingCart, Users, Warehouse, ShieldCheck, Activity, LayoutGrid } from "lucide-react";
+import type { DashboardSummary, DashboardSection, DashboardSeries, DashboardInsights } from "@/modules/dashboard/dashboard-summary-service";
+import { chartSegments } from "@/modules/dashboard/dashboard-insights-policy";
 
-"use client";
-
-import {
-  Activity,
-  CheckCircle2,
-  Factory,
-  MoreHorizontal,
-  Package,
-  ShoppingCart,
-  TrendingUp,
-  Users,
-  Zap,
-} from "lucide-react";
-
-const stats = [
-  {
-    label: "تولید امروز",
-    value: "۲,۴۸۰",
-    unit: "عدد",
-    change: "۱۲٪ افزایش",
-    icon: Factory,
-    color: "cyan",
-  },
-  {
-    label: "موجودی انبار",
-    value: "۱۸,۶۵۰",
-    unit: "واحد",
-    change: "موجودی ثبت‌شده",
-    icon: Package,
-    color: "emerald",
-  },
-  {
-    label: "سفارشات فعال",
-    value: "۱۲۸",
-    unit: "سفارش",
-    change: "۱۸ سفارش جدید",
-    icon: ShoppingCart,
-    color: "violet",
-  },
-  {
-    label: "پرسنل حاضر",
-    value: "۴۲",
-    unit: "نفر",
-    change: "از ۴۶ نفر",
-    icon: Users,
-    color: "blue",
-  },
-] as const;
-
-const statStyles = {
-  cyan: {
-    border: "hover:border-cyan-400/40",
-    glow: "bg-cyan-400/15",
-    icon: "bg-cyan-400/15 text-cyan-300",
-    value: "text-cyan-200",
-  },
-  emerald: {
-    border: "hover:border-emerald-400/40",
-    glow: "bg-emerald-400/15",
-    icon: "bg-emerald-400/15 text-emerald-300",
-    value: "text-emerald-200",
-  },
-  violet: {
-    border: "hover:border-violet-400/40",
-    glow: "bg-violet-400/15",
-    icon: "bg-violet-400/15 text-violet-300",
-    value: "text-violet-200",
-  },
-  blue: {
-    border: "hover:border-blue-400/40",
-    glow: "bg-blue-400/15",
-    icon: "bg-blue-400/15 text-blue-300",
-    value: "text-blue-200",
-  },
+const icons = { sales: ShoppingCart, production: Factory, warehouse: Warehouse, packing: Package, hr: Users };
+const panel = "min-w-0 rounded-2xl border border-[var(--db-border)] bg-[var(--db-panel)] p-4 shadow-sm sm:p-5";
+const muted = "text-xs leading-relaxed text-[var(--db-muted)]";
+const iconBox = "grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--db-tint)] text-[var(--db-icon)]";
+const titleRow = "mb-4 flex items-start gap-3 [&>div]:min-w-0 [&_h3]:text-sm [&_h3]:font-bold [&_h3]:leading-relaxed [&_p]:text-xs [&_p]:leading-relaxed [&_p]:text-[var(--db-muted)]";
+const linkClass = "inline-flex min-h-10 items-center gap-1.5 text-xs font-bold text-[var(--db-accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--db-accent)]";
+const blockTitle = "flex flex-wrap items-baseline justify-between gap-2 [&>h3]:text-base [&>h3]:font-bold [&>span]:text-xs [&>span]:text-[var(--db-muted)]";
+const statusGrid = "grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4";
+const kpiGrid = "grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,172px),1fr))]";
+const shortcutGrid = "grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,225px),1fr))] gap-3";
+const tones = {
+  sales: "[--db-tint:#eaf1ff] [--db-icon:#1d4ed8] group-data-[theme=dark]/theme:[--db-tint:#233751] group-data-[theme=dark]/theme:[--db-icon:#b5ceff]",
+  production: "[--db-tint:#e1f5ee] [--db-icon:#08776b] group-data-[theme=dark]/theme:[--db-tint:#193e3c] group-data-[theme=dark]/theme:[--db-icon:#6fe6d1]",
+  warehouse: "[--db-tint:#f0eaff] [--db-icon:#7041c7] group-data-[theme=dark]/theme:[--db-tint:#32284c] group-data-[theme=dark]/theme:[--db-icon:#cab3ff]",
+  packing: "[--db-tint:#fff0d9] [--db-icon:#9a4e10] group-data-[theme=dark]/theme:[--db-tint:#463521] group-data-[theme=dark]/theme:[--db-icon:#ffcc88]",
+  hr: "[--db-tint:#e1f5ee] [--db-icon:#08776b] group-data-[theme=dark]/theme:[--db-tint:#193e3c] group-data-[theme=dark]/theme:[--db-icon:#6fe6d1]",
 };
+const palette = ["var(--dash-blue)", "var(--dash-teal)", "var(--dash-amber)", "var(--dash-rose)"];
+const countFormat = new Intl.NumberFormat("fa-IR");
+const number = (value: number) => countFormat.format(value);
+const timeFormat = new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "medium", timeStyle: "short" });
+const dayFormat = new Intl.DateTimeFormat("fa-IR", { timeZone: "Asia/Tehran", dateStyle: "full" });
+const duration = (minutes: number) => `${number(Math.floor(minutes / 60))} ساعت و ${number(minutes % 60)} دقیقه`;
 
-const productionLines = [
-  {
-    name: "خط تولید کابل Type-C",
-    progress: 82,
-    color: "from-cyan-400 to-blue-500",
-    glow: "shadow-cyan-500/30",
-  },
-  {
-    name: "خط تولید کابل Lightning",
-    progress: 67,
-    color: "from-emerald-400 to-teal-500",
-    glow: "shadow-emerald-500/30",
-  },
-  {
-    name: "خط مونتاژ و بسته‌بندی",
-    progress: 45,
-    color: "from-amber-400 to-orange-500",
-    glow: "shadow-orange-500/30",
-  },
-];
+function Bars({ values, labels, title, compact = false }: { values: number[]; labels: string[]; title: string; compact?: boolean }) {
+  const max = Math.max(1, ...values);
+  return <figure className="min-w-0 w-full m-0" aria-label={title}>
+    <div className="grid grid-cols-7 items-end gap-1 sm:gap-2" dir="ltr">
+      {values.map((v,i) => <div key={i} className="grid min-w-0 justify-items-center gap-1" title={`${labels[i]}: ${number(v)}`}>
+        <span className="text-xs font-bold break-words [overflow-wrap:anywhere]">{number(v)}</span>
+        <span className={`flex w-full max-w-7 items-end overflow-hidden rounded-md bg-[var(--db-subtle)] ${compact ? "h-8" : "h-24"}`}><span className="w-full rounded-t-md bg-[var(--dash-blue)]" style={{height:`${v/max*100}%`}} /></span>
+        <span className="text-center text-[10px] leading-relaxed text-[var(--db-muted)] [overflow-wrap:anywhere]" dir="rtl">{labels[i]}</span>
+      </div>)}
+    </div>
+  </figure>;
+}
 
-const activities = [
-  {
-    title: "ثبت ورود کالا",
-    description: "ورود مواد اولیه به انبار مرکزی",
-    time: "۱۰ دقیقه پیش",
-    icon: Package,
-    color: "bg-cyan-400/15 text-cyan-300",
-  },
-  {
-    title: "شروع دستور تولید",
-    description: "دستور تولید کابل Type-C",
-    time: "۳۵ دقیقه پیش",
-    icon: Factory,
-    color: "bg-violet-400/15 text-violet-300",
-  },
-  {
-    title: "ثبت سفارش فروش",
-    description: "سفارش جدید مشتری",
-    time: "یک ساعت پیش",
-    icon: ShoppingCart,
-    color: "bg-emerald-400/15 text-emerald-300",
-  },
-];
+function AttendanceChart({ insights }: { insights: DashboardInsights }) {
+  const points = insights.attendance;
+  const max = Math.max(60, ...points.flatMap(p => [p.worked ?? 0,p.required ?? 0]));
+  const x = (i:number) => 28+i*44;
+  const y = (minutes:number) => 106-minutes/max*90;
+  const paths = (key:"worked"|"required") => points.slice(1).flatMap((p,j) => {
+    const a=points[j][key], b=p[key];
+    return a===null || b===null ? [] : [`M ${x(j)} ${y(a)} L ${x(j+1)} ${y(b)}`];
+  });
+  return <figure className="m-0 min-w-0 w-full" aria-label="کارکرد و ساعت موظفی ثبت‌شده در سوابق تأییدشده هفت روز اخیر">
+    <svg viewBox="0 0 320 122" role="img" aria-label="خط آبی کارکرد و خط نقطه‌چین ساعت موظفی؛ روز بدون سند تأییدشده فاقد نقطه است" className="mt-3 block h-auto max-h-44 w-full">
+      {[16,46,76,106].map(v=><line key={v} x1="15" x2="307" y1={v} y2={v} stroke="var(--db-border)" strokeDasharray="3 4"/>)}
+      <path d={paths("required").join(" ")} fill="none" stroke="var(--dash-teal)" strokeWidth="2" strokeDasharray="5 4"/>
+      <path d={paths("worked").join(" ")} fill="none" stroke="var(--dash-blue)" strokeWidth="3" strokeLinecap="round"/>
+      {points.map((p,i)=><g key={i}>
+        {p.required!==null && <circle cx={x(i)} cy={y(p.required)} r="3" fill="var(--dash-teal)"><title>{p.label}؛ موظفی {duration(p.required)}</title></circle>}
+        {p.worked!==null && <circle cx={x(i)} cy={y(p.worked)} r="4" fill="var(--dash-blue)"><title>{p.label}؛ کارکرد {duration(p.worked)}</title></circle>}
+      </g>)}
+    </svg>
+    <div className="grid grid-cols-7 gap-1 text-center [&>span]:grid [&>span]:gap-1 [&>span]:text-[10px] [&>span]:text-[var(--db-muted)] [&>span]:[overflow-wrap:anywhere] [&_b]:text-[11px] [&_b]:text-[var(--db-text)]" dir="ltr">{points.map((p,i)=><span key={i} dir="rtl">{p.label}<b>{p.worked===null ? "—" : `${number(Math.floor(p.worked/60))}:${String(p.worked%60).padStart(2,"0")}`}</b></span>)}</div>
+    <div className="my-3 flex flex-wrap justify-center gap-4 text-[11px] text-[var(--db-muted)] [&>span]:inline-flex [&>span]:items-center [&>span]:gap-1.5 [&_i]:inline-block [&_i]:size-2 [&_i]:shrink-0 [&_i]:rounded-full"><span><i style={{background:palette[0]}}/> کارکرد تأییدشده</span><span><i style={{background:palette[1]}}/> ساعت موظفی HR</span></div>
+  </figure>;
+}
 
-export default function DashboardPage() {
-  return (
-    <main
-      dir="rtl"
-      className="relative isolate min-h-full w-full overflow-hidden rounded-[28px] bg-[#0b1129] p-4 text-slate-100 sm:p-6 lg:p-8"
-    >
-      {/* Background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div className="absolute -right-40 -top-48 h-[500px] w-[500px] rounded-full bg-blue-600/25 blur-[110px]" />
-
-        <div className="absolute -bottom-56 -left-40 h-[550px] w-[550px] rounded-full bg-violet-600/25 blur-[120px]" />
-
-        <div className="absolute left-1/3 top-0 h-72 w-72 rounded-full bg-rose-600/10 blur-[100px]" />
-
-        <div className="absolute inset-0 bg-gradient-to-bl from-blue-950/30 via-transparent to-violet-950/40" />
+function Section({ section }: { section: DashboardSection }) {
+  const Icon = icons[section.key];
+  // Only disjoint statuses of the same entity are eligible for a share chart.
+  const distribution = section.key === "warehouse" ? [] : section.key === "production" ? section.metrics.slice(0,3) : section.metrics;
+  const total = distribution.reduce((sum,m)=>sum+m.value,0);
+  const segments = chartSegments(distribution.map(m=>m.value));
+  return <section className={`${panel} ${tones[section.key]} flex flex-col`} aria-labelledby={`dashboard-${section.key}`}>
+    <header className={titleRow}><span className={iconBox}><Icon size={20} aria-hidden="true"/></span><div><h3 id={`dashboard-${section.key}`}>{section.title}</h3><p>{section.description}</p></div></header>
+    {distribution.length>0 && <div className="flex flex-wrap items-center gap-4">
+      <div className="relative size-32 shrink-0 [&>svg]:block [&>svg]:size-full [&>div]:absolute [&>div]:inset-0 [&>div]:grid [&>div]:place-content-center [&>div]:gap-1 [&>div]:text-center [&_strong]:text-xl [&_strong]:font-bold [&_small]:text-[9px] [&_small]:text-[var(--db-muted)]">
+        <svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="44" fill="none" stroke="var(--db-border)" strokeWidth="12"/>
+          {segments.map((s,i)=>s.length>0 && <circle key={i} cx="56" cy="56" r="44" pathLength="100" fill="none" stroke={palette[i]} strokeWidth="12" strokeDasharray={`${s.length} ${100-s.length}`} strokeDashoffset={-s.start} transform="rotate(-90 56 56)"/>)}
+        </svg><div><strong>{number(total)}</strong><small>وضعیت‌های نمودار</small></div>
       </div>
+      <dl className="grid min-w-0 flex-[1_1_132px] gap-3 [&>div]:flex [&>div]:items-center [&>div]:justify-between [&>div]:gap-2 [&>div]:text-xs [&_dt]:flex [&_dt]:items-center [&_dt]:gap-1.5 [&_dd]:font-bold [&_i]:inline-block [&_i]:size-2 [&_i]:shrink-0 [&_i]:rounded-full">{distribution.map((m,i)=><div key={m.label} title={m.description}><dt><i style={{background:palette[i]}}/>{m.label}</dt><dd>{number(m.value)}</dd></div>)}</dl>
+    </div>}
+    {section.metrics.filter(m=>!distribution.includes(m)).map(m=><div key={m.label} className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-[var(--db-subtle)] p-3 text-xs [&>strong]:text-lg" title={m.description}><span>{m.label}</span><strong>{number(m.value)}</strong></div>)}
+    <div className="mt-auto flex flex-wrap gap-3 pt-3">{section.links.map(l=><Link key={l.href} href={l.href} className={linkClass}>{l.title}<ArrowLeft size={14} aria-hidden="true"/></Link>)}</div>
+  </section>;
+}
 
-      <div className="relative z-10 mx-auto max-w-[1600px] space-y-7">
-        {/* Welcome */}
-        <section className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.065] p-6 shadow-2xl shadow-black/15 backdrop-blur-xl transition-all duration-500 hover:border-blue-400/25 sm:p-8">
-          <div
-            aria-hidden="true"
-            className="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-blue-500/15 blur-3xl transition-transform duration-700 group-hover:scale-125"
-          />
+function Trend({ series, labels }: { series: DashboardSeries; labels: string[] }) {
+  return <section className={panel}><header className={titleRow}><span className={iconBox}><BarChart3 size={20} aria-hidden="true"/></span><div><h3>{series.title}</h3><p>{series.description} · ۷ روز اخیر</p></div></header>
+    <div className="mb-4 flex items-baseline gap-2 [&>strong]:text-3xl [&>strong]:font-bold [&>span]:text-xs [&>span]:text-[var(--db-muted)]"><strong>{number(series.values.reduce((a,b)=>a+b,0))}</strong><span>رکورد در این بازه</span></div>
+    <Bars values={series.values} labels={labels} title={series.title}/>
+  </section>;
+}
 
-          <div className="relative flex flex-wrap items-center justify-between gap-6">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/10 px-3 py-1.5 text-xs font-medium text-blue-200">
-                <Activity size={14} />
-                سیستم مدیریت یکپارچه
-              </div>
+function Personal({ insights }: { insights: DashboardInsights }) {
+  const approved = insights.attendance.filter(p=>p.worked!==null);
+  const minutes = approved.reduce((sum,p)=>sum+(p.worked??0),0);
+  return <section aria-labelledby="dashboard-personal" className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,350px),1fr))] items-start gap-4">
+    <div className={panel}><header className={titleRow}><span className={iconBox}><Activity size={20} aria-hidden="true"/></span><div><h3 id="dashboard-personal">کارکرد من</h3><p>۷ روز اخیر · فقط سوابق تأییدشده منابع انسانی</p></div></header>
+      <div className="grid grid-cols-2 gap-2 [&>div]:grid [&>div]:content-start [&>div]:gap-1 [&>div]:rounded-xl [&>div]:bg-[var(--db-subtle)] [&>div]:p-3 [&_small]:text-xs [&_small]:text-[var(--db-muted)] [&_strong]:text-base [&_strong]:font-bold [&_strong]:leading-relaxed [&_span]:text-[10px] [&_span]:text-[var(--db-muted)]"><div><small>کارکرد ثبت‌شده</small><strong>{approved.length ? duration(minutes) : "—"}</strong><span>{number(approved.length)} روز دارای سند معتبر</span></div><div><small>مرخصی در انتظار</small><strong>{number(insights.pendingLeave)}</strong><Link href="/attendance/leave" className={linkClass}>درخواست‌های من <ArrowLeft size={13} aria-hidden="true"/></Link></div></div>
+      <AttendanceChart insights={insights}/>
+      <p className={muted}>روز بدون سند تأییدشده با خط تیره مشخص است؛ به معنای غیبت یا کارکرد صفر نیست.</p>
+    </div>
+    {insights.personal.length>0 && <div className={panel}><header className={titleRow}><span className={iconBox}><ShieldCheck size={20} aria-hidden="true"/></span><div><h3>فعالیت‌های ثبت‌شده من</h3><p>عملیات حساب شما · هفت روز اخیر</p></div></header>
+      <div className="grid gap-3">{insights.personal.map(s=><div key={s.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 border-b border-[var(--db-border)] pb-3 [&_h4]:text-xs [&_h4]:font-bold [&_p]:text-[11px] [&_p]:text-[var(--db-muted)] [&>strong]:text-xl [&>strong]:font-bold [&>figure]:col-span-full"><div><h4>{s.title}</h4><p>{s.description}</p></div><strong>{number(s.values.reduce((a,b)=>a+b,0))}</strong><Bars values={s.values} labels={insights.labels} title={s.title} compact/></div>)}</div>
+      <p className={muted}>تعداد ثبت عملیات، امتیاز ارزیابی یا درصد راندمان نیست.</p>
+    </div>}
+  </section>;
+}
 
-              <div>
-                <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
-                  به سهند خوش آمدید
-                </h2>
-
-                <p className="mt-3 max-w-xl text-sm leading-7 text-slate-300">
-                  نمای کلی عملکرد تولید، فروش و موجودی سازمان در یک نگاه
-                </p>
-              </div>
-            </div>
-
-            <div className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl border border-blue-300/20 bg-gradient-to-br from-blue-500/25 to-violet-500/20 shadow-lg shadow-blue-950/40 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-105 sm:h-24 sm:w-24">
-              <div className="absolute inset-2 rounded-2xl border border-white/10" />
-
-              <Zap
-                size={37}
-                className="relative text-blue-200 drop-shadow-[0_0_18px_rgba(96,165,250,0.7)]"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Statistics heading */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="h-8 w-1 rounded-full bg-gradient-to-b from-blue-400 to-violet-500" />
-
-            <h3 className="text-lg font-bold text-white">
-              نمای کلی عملکرد
-            </h3>
-          </div>
-
-          <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-400">
-            اطلاعات نمونه نمایشی
-          </span>
-        </div>
-
-        {/* Statistics */}
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {stats.map((stat) => {
-            const Icon = stat.icon;
-            const style = statStyles[stat.color];
-
-            return (
-              <article
-                key={stat.label}
-                className={[
-                  "group relative overflow-hidden rounded-2xl",
-                  "border border-white/10 bg-white/[0.065]",
-                  "p-5 shadow-xl shadow-black/10 backdrop-blur-xl",
-                  "transition-all duration-500 ease-out",
-                  "motion-safe:hover:-translate-y-1.5",
-                  "hover:bg-white/[0.09]",
-                  "hover:shadow-2xl hover:shadow-blue-950/30",
-                  style.border,
-                ].join(" ")}
-              >
-                <div
-                  aria-hidden="true"
-                  className={[
-                    "pointer-events-none absolute -left-12 -top-12",
-                    "h-36 w-36 rounded-full blur-3xl",
-                    "opacity-60 transition-all duration-700",
-                    "group-hover:scale-150 group-hover:opacity-100",
-                    style.glow,
-                  ].join(" ")}
-                />
-
-                <div className="relative flex items-center justify-between">
-                  <div
-                    className={[
-                      "flex h-11 w-11 items-center justify-center",
-                      "rounded-xl border border-white/10",
-                      "transition-transform duration-500",
-                      "group-hover:scale-110",
-                      style.icon,
-                    ].join(" ")}
-                  >
-                    <Icon size={20} />
-                  </div>
-
-                  <MoreHorizontal
-                    size={19}
-                    className="text-slate-500 transition-colors duration-300 group-hover:text-slate-300"
-                  />
-                </div>
-
-                <div className="relative mt-6">
-                  <p className="text-sm font-medium text-slate-300">
-                    {stat.label}
-                  </p>
-
-                  <div className="mt-2 flex items-baseline gap-2">
-                    <strong
-                      className={[
-                        "text-3xl font-black tracking-tight",
-                        style.value,
-                      ].join(" ")}
-                    >
-                      {stat.value}
-                    </strong>
-
-                    <span className="text-xs font-medium text-slate-400">
-                      {stat.unit}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="relative mt-5 flex items-center gap-2 border-t border-white/10 pt-4">
-                  <TrendingUp
-                    size={14}
-                    className="text-emerald-400"
-                  />
-
-                  <span className="text-xs text-slate-300">
-                    {stat.change}
-                  </span>
-                </div>
-              </article>
-            );
-          })}
-        </section>
-
-        {/* Production and activities */}
-        <section className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-          {/* Production */}
-          <article className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.065] shadow-xl shadow-black/10 backdrop-blur-xl transition-all duration-500 hover:border-blue-400/25">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-white/[0.035] px-5 py-5 sm:px-6">
-              <h3 className="flex items-center gap-2 text-base font-bold text-white">
-                <Factory size={18} className="text-blue-300" />
-                وضعیت خطوط تولید
-              </h3>
-
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-medium text-emerald-300">
-                <CheckCircle2 size={13} />
-                وضعیت عادی
-              </span>
-            </div>
-
-            <div className="space-y-7 p-5 sm:p-6">
-              {productionLines.map((line) => (
-                <div key={line.name} className="group/line space-y-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-medium text-slate-200">
-                      {line.name}
-                    </span>
-
-                    <span className="text-sm font-bold text-white">
-                      {line.progress}٪
-                    </span>
-                  </div>
-
-                  <div
-                    role="progressbar"
-                    aria-label={line.name}
-                    aria-valuenow={line.progress}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    className="h-2.5 overflow-hidden rounded-full bg-white/10"
-                  >
-                    <div
-                      className={[
-                        "h-full rounded-full bg-gradient-to-l",
-                        "transition-all duration-700 ease-out",
-                        "group-hover/line:brightness-125",
-                        "shadow-lg",
-                        line.color,
-                        line.glow,
-                      ].join(" ")}
-                      style={{ width: `${line.progress}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </article>
-
-          {/* Activities */}
-          <article className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.065] shadow-xl shadow-black/10 backdrop-blur-xl transition-all duration-500 hover:border-violet-400/25">
-            <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.035] px-5 py-5 sm:px-6">
-              <h3 className="flex items-center gap-2 text-base font-bold text-white">
-                <Activity size={18} className="text-violet-300" />
-                آخرین رویدادها
-              </h3>
-
-              <MoreHorizontal size={19} className="text-slate-400" />
-            </div>
-
-            <div className="divide-y divide-white/10 px-5 sm:px-6">
-              {activities.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <div
-                    key={item.title}
-                    className="group/item flex items-start gap-4 py-5 transition-all duration-300 hover:translate-x-[-3px]"
-                  >
-                    <div
-                      className={[
-                        "flex h-11 w-11 shrink-0 items-center justify-center",
-                        "rounded-xl border border-white/10",
-                        "transition-transform duration-300",
-                        "group-hover/item:scale-110",
-                        item.color,
-                      ].join(" ")}
-                    >
-                      <Icon size={18} />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <strong className="text-sm font-semibold text-white">
-                        {item.title}
-                      </strong>
-
-                      <p className="mt-1 text-xs leading-6 text-slate-400">
-                        {item.description}
-                      </p>
-
-                      <time className="mt-2 block text-[11px] text-slate-500">
-                        {item.time}
-                      </time>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </article>
-        </section>
-      </div>
-    </main>
-  );
+/** Server-rendered, responsive dashboard. Only server-projected data is rendered. */
+export default function DashboardView({ fullName, summary }: { fullName: string; summary: DashboardSummary | null }) {
+  return <div dir="rtl" className="sahand-dashboard mx-auto grid w-full min-w-0 max-w-[1700px] gap-4 tabular-nums text-[var(--db-text)] [--db-panel:#fff] [--db-subtle:#f1f5f9] [--db-border:#dce4ed] [--db-text:#15263b] [--db-muted:#506279] [--db-accent:#1d5eb4] [--db-tint:#eaf1ff] [--db-icon:#1d4ed8] [--dash-blue:#2563eb] [--dash-teal:#0d9488] [--dash-amber:#b45309] [--dash-rose:#be185d] group-data-[theme=dark]/theme:[--db-panel:#141f31] group-data-[theme=dark]/theme:[--db-subtle:#1b2a40] group-data-[theme=dark]/theme:[--db-border:#2b3b51] group-data-[theme=dark]/theme:[--db-text:#eef4ff] group-data-[theme=dark]/theme:[--db-muted:#aebed3] group-data-[theme=dark]/theme:[--db-accent:#a6caff] group-data-[theme=dark]/theme:[--db-tint:#233751] group-data-[theme=dark]/theme:[--db-icon:#b5ceff] group-data-[theme=dark]/theme:[--dash-blue:#7ba8ff] group-data-[theme=dark]/theme:[--dash-teal:#39d5bc] group-data-[theme=dark]/theme:[--dash-amber:#fbbf62] group-data-[theme=dark]/theme:[--dash-rose:#f58cb8]">
+    <header className="relative isolate flex min-w-0 flex-col gap-4 overflow-hidden rounded-2xl bg-linear-to-br from-[#142b66] via-[#244caa] to-[#3976d6] p-5 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-7 before:pointer-events-none before:absolute before:-bottom-20 before:-left-20 before:h-52 before:w-96 before:bg-white/10 before:[clip-path:polygon(0_100%,32%_25%,47%_52%,69%_0,100%_100%)]">
+      <div className="relative z-10 min-w-0"><span className="inline-flex items-center gap-2 text-xs font-semibold text-blue-100"><LayoutGrid size={15} aria-hidden="true"/> فضای کاری من · SAHAND ERP</span><h2 className="my-2 text-xl font-bold leading-relaxed [overflow-wrap:anywhere] sm:text-2xl">خوش آمدید، {fullName}</h2><p className="text-sm leading-relaxed text-blue-100">نمای امروز عملیات و عملکرد شما، متناسب با دسترسی‌های سازمانی.</p>
+        <span className="mt-3 inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white"><ShieldCheck size={15} aria-hidden="true"/> داده‌های واقعی · متناسب با مجوز شما</span></div>
+      <div className="relative z-10 grid min-w-0 shrink-0 justify-items-start gap-2 sm:justify-items-end [&>span]:flex [&>span]:items-center [&>span]:gap-2 [&>span]:text-sm [&>span]:font-bold [&>small]:text-[11px] [&>small]:text-blue-100">{summary && <><span><CalendarDays size={17} aria-hidden="true"/>{dayFormat.format(new Date(summary.checkedAt))}</span><small>آخرین خواندن داده‌ها (تهران): <time dateTime={summary.checkedAt}>{timeFormat.format(new Date(summary.checkedAt))}</time></small></>}
+        <form action="/dashboard" method="get"><button type="submit" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-bold text-blue-900! hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><RefreshCw size={16} aria-hidden="true"/> تازه‌سازی</button></form></div>
+    </header>
+    {!summary ? <section role="alert" className={panel}><h3 className="mb-2 text-base font-bold">داده‌های داشبورد در دسترس نیست</h3><p className={muted}>خواندن اطلاعات موفق نبود. از دکمه تازه‌سازی استفاده کنید؛ هیچ مقدار نمونه نمایش داده نمی‌شود.</p></section> : <>
+      {summary.sections.length>0 && <section aria-label="شاخص‌های اصلی" className={kpiGrid}>{summary.sections.map(s=>{const Icon=icons[s.key];const m=s.metrics[0];return <div key={s.key} className={`${panel} ${tones[s.key]} flex flex-col items-start gap-3 sm:flex-row sm:items-center [&>div]:grid [&>div]:min-w-0 [&>div]:gap-1 [&_small]:text-xs [&_small]:text-[var(--db-muted)] [&_strong]:text-2xl [&_strong]:font-bold [&_strong]:[overflow-wrap:anywhere] [&>div>span]:text-[11px] [&>div>span]:text-[var(--db-muted)]`}><span className={iconBox}><Icon size={20} aria-hidden="true"/></span><div><small>{m.label}</small><strong>{number(m.value)}</strong><span>{s.title}</span></div></div>;})}</section>}
+      {summary.insights && <Personal insights={summary.insights}/>}
+      {summary.sections.length>0 ? <section aria-labelledby="dashboard-metrics" className="grid min-w-0 gap-3"><div className={blockTitle}><h3 id="dashboard-metrics">نمای عملیات</h3><span>وضعیت ثبت‌شده · نه پایش زنده</span></div><div className={statusGrid}>{summary.sections.map(section=><Section key={section.key} section={section}/>)}</div></section> : <p role="status" className={muted}>آمار سراسری فقط برای کاربران دارای مجوز مشاهده سراسری بخش مربوطه نمایش داده می‌شود.</p>}
+      {summary.insights && summary.insights.trends.length>0 && <section aria-labelledby="dashboard-trends" className="grid min-w-0 gap-3"><div className={blockTitle}><h3 id="dashboard-trends">روند هفتگی عملیات</h3><span>تعداد رکوردها، نه مبلغ یا مقدار محصول</span></div><div className={statusGrid}>{summary.insights.trends.map(s=><Trend key={s.key} series={s} labels={summary.insights!.labels}/>)}</div></section>}
+      <section aria-labelledby="dashboard-shortcuts" className="grid min-w-0 gap-3"><div className={blockTitle}><h3 id="dashboard-shortcuts">دسترسی سریع من</h3><span>مسیرهای مجاز سامانه</span></div><div className={shortcutGrid}>{summary.links.map(link=><Link key={link.href} href={link.href} className="flex min-h-[76px] min-w-0 items-center gap-3 rounded-2xl border border-[var(--db-border)] bg-[var(--db-panel)] p-3 shadow-sm hover:border-[var(--db-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--db-accent)] [&>span:nth-child(2)]:grid [&>span:nth-child(2)]:min-w-0 [&>span:nth-child(2)]:flex-1 [&>span:nth-child(2)]:gap-1 [&_b]:text-xs [&_small]:text-[11px] [&_small]:text-[var(--db-muted)] [&>svg]:shrink-0 [&>svg]:text-[var(--db-accent)]"><span className={iconBox}><Clock3 size={18} aria-hidden="true"/></span><span><b>{link.title}</b><small>{link.description}</small></span><ArrowLeft size={16} aria-hidden="true"/></Link>)}</div></section>
+    </>}
+  </div>;
 }

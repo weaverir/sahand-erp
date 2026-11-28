@@ -1,6 +1,6 @@
 /** Pure business rules for hierarchical correspondence; no DB writes. */
 export type LetterPriority = "NORMAL" | "URGENT";
-export type LetterDecision = "APPROVE_AND_FORWARD" | "REJECT" | "CLOSE_AT_TOP";
+export type LetterDecision = "APPROVE_AND_FORWARD" | "REJECT" | "CLOSE_AT_TOP" | "REFER" | "REPLY_AND_CLOSE";
 
 export interface ReportingAssignment {
   id: string;
@@ -40,12 +40,15 @@ export function getReportingChain(
 ): ReportingAssignment[] {
   const chain: ReportingAssignment[] = [];
   const visited = new Set<string>([senderAssignmentId]);
+  const sender = assignments.find(a => a.id === senderAssignmentId);
+  const users = new Set(sender ? [sender.userId] : []);
   let currentId = senderAssignmentId;
   while (true) {
     const manager = getDirectManager(currentId, assignments);
     if (!manager) return chain;
-    if (visited.has(manager.id)) throw new CorrespondencePolicyError("CYCLE", "چرخه در ساختار سازمانی وجود دارد.");
+    if (visited.has(manager.id) || users.has(manager.userId)) throw new CorrespondencePolicyError("CYCLE", "چرخه در ساختار سازمانی وجود دارد.");
     visited.add(manager.id);
+    users.add(manager.userId);
     chain.push(manager);
     currentId = manager.id;
   }
@@ -90,5 +93,20 @@ export function validateLetterDecision(input: {
   }
   if (input.decision === "CLOSE_AT_TOP" && input.nextManagerAssignmentId) {
     throw new CorrespondencePolicyError("NOT_TOP", "هنوز مسئولیت بالاتری وجود دارد.");
+  }
+}
+
+/** New actions require an explicit note and current document version. */
+export function validateReferralAction(input: {
+  decision: LetterDecision; note: string; expectedVersion?: number; actualVersion: number;
+  actorUserId: string; senderUserId: string; targetUserId?: string;
+}): void {
+  const newAction = input.decision === "REFER" || input.decision === "REPLY_AND_CLOSE";
+  if ((newAction || input.expectedVersion !== undefined) && input.expectedVersion !== input.actualVersion) throw new CorrespondencePolicyError("STALE_VERSION", "نامه تغییر کرده است؛ دوباره بارگذاری کنید.");
+  if (!newAction) return;
+  if (!input.note.trim()) throw new CorrespondencePolicyError("NOTE_REQUIRED", "متن پاراف یا پاسخ الزامی است.");
+  if (input.actorUserId === input.senderUserId) throw new CorrespondencePolicyError("SELF_REVIEW", "فرستنده نمی‌تواند نامه خود را تأیید کند.");
+  if (input.decision === "REFER" && (!input.targetUserId || input.targetUserId === input.actorUserId || input.targetUserId === input.senderUserId)) {
+    throw new CorrespondencePolicyError("INVALID_TARGET", "گیرنده پاراف باید شخص دیگری غیر از فرستنده و ارجاع‌دهنده باشد.");
   }
 }

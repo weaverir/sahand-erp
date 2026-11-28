@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canReviewLeaveStep } from '../modules/attendance/leave-request-policy';
+import { canReviewLeaveStep, canReviewCurrentLeave } from '../modules/attendance/leave-request-policy';
 
 const base = {
   roleKeys: new Set<string>(),
@@ -27,3 +27,9 @@ test('HR and CEO/deputy role gates remain distinct', () => {
   assert.equal(canReviewLeaveStep({...base,requiredRole:'CEO_OR_DEPUTY',roleKeys:new Set(['hr_manager'])}),false);
   assert.equal(canReviewLeaveStep({...base,requiredRole:'CEO_OR_DEPUTY',roleKeys:new Set(['ceo_deputy'])}),true);
 });
+
+const pendingLeave = {employeeUserId:"employee",status:"PENDING",employeeAssignment:{managerAssignmentId:"manager-1",organizationUnitId:"unit-1"},approvalSteps:[{stepOrder:1,decision:null,requiredRole:"SECTION_SUPERVISOR" as const},{stepOrder:2,decision:null,requiredRole:"PRODUCTION_MANAGER" as const}]};
+const supervisor = {roleKeys:new Set<string>(),reviewerAssignments:[{id:"manager-1",organizationUnitId:"unit-1",roleKeys:[]}]};
+const productionManager = {roleKeys:new Set<string>(),reviewerAssignments:[{id:"pm",organizationUnitId:"unit-1",roleKeys:["production_manager"]}]};
+test("review queue hides next stage until supervisor approves",()=>{assert.equal(canReviewCurrentLeave("supervisor",supervisor,pendingLeave),true);assert.equal(canReviewCurrentLeave("pm",productionManager,pendingLeave),false);const next={...pendingLeave,status:"PARTIALLY_APPROVED",approvalSteps:[{...pendingLeave.approvalSteps[0],decision:"APPROVED"},pendingLeave.approvalSteps[1]]};assert.equal(canReviewCurrentLeave("pm",productionManager,next),true);assert.equal(canReviewCurrentLeave("supervisor",supervisor,next),false);});
+test("review queue excludes own requests and final requests",()=>{assert.equal(canReviewCurrentLeave("employee",supervisor,pendingLeave),false);assert.equal(canReviewCurrentLeave("supervisor",supervisor,{...pendingLeave,status:"APPROVED"}),false);});

@@ -11,7 +11,7 @@ import {
 } from "@/modules/auth/auth.cookies";
 
 import {
-  getUserPermissions,
+  getUserPermissionSnapshot,
 } from "@/modules/permissions/access-control";
 
 
@@ -64,7 +64,7 @@ export async function GET(request: NextRequest) {
     }
 
     // مرحله سوم: دریافت مجوزهای کاربر
-    const permissions = await getUserPermissions(user.id);
+    const { permissions, globalPermissions } = await getUserPermissionSnapshot(user.id);
 
     // مرحله چهارم: ارسال مجوزها
     return NextResponse.json(
@@ -72,6 +72,7 @@ export async function GET(request: NextRequest) {
         success: true,
         data: {
           permissions,
+          globalPermissions,
         },
       },
       {

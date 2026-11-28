@@ -262,6 +262,47 @@ async function main() {
     }
   }
 
+  // Register the five narrowly scoped task permissions on a fresh database too.
+  // No implicit system-admin grant; do not restore an explicitly denied HR grant.
+  const taskModule = await prisma.module.findUniqueOrThrow({ where: { key: "correspondence" } });
+  const taskPermissions = [
+    ["view", "مشاهده وظایف"], ["create", "صدور وظیفه"],
+    ["update", "گزارش اجرای وظیفه"], ["review", "بررسی نتیجه وظیفه"],
+    ["oversight", "نظارت سراسری وظایف"],
+  ] as const;
+  for (const [action, name] of taskPermissions) {
+    await prisma.permission.upsert({
+      where: { key: `correspondence.task.${action}` },
+      update: {},
+      create: { key: `correspondence.task.${action}`, name, moduleId: taskModule.id, resource: "task", action },
+    });
+    permissionCount++;
+  }
+
+  const referralPermissions = [
+    ["skip_up", "ارجاع با عبور از مدیر مستقیم"], ["down", "ارجاع به زیرمجموعه"],
+    ["cross_unit", "ارجاع به واحد دیگر"], ["same_unit", "ارجاع به همکار خارج از زنجیره"],
+  ] as const;
+  for (const [action, name] of referralPermissions) {
+    await prisma.permission.upsert({ where: { key: `correspondence.referral.${action}` }, update: {}, create: { key: `correspondence.referral.${action}`, name, moduleId: taskModule.id, resource: "referral", action } });
+    permissionCount++;
+  }
+
+  // Notification grants are managed independently; never reset existing decisions.
+  const notificationPermissions = [
+    ["correspondence", "notification", "اعلان مکاتبات"],
+    ["correspondence", "task_notification", "اعلان وظایف"],
+    ["attendance", "notification", "اعلان مرخصی"],
+    ["sales", "notification", "اعلان فروش"],
+    ["production", "notification", "اعلان تولید"],
+    ["warehouse", "notification", "اعلان انبار"],
+  ] as const;
+  for (const [moduleKey, resource, name] of notificationPermissions) {
+    const notificationModule = await prisma.module.findUniqueOrThrow({ where: { key: moduleKey } });
+    await prisma.permission.upsert({ where: { key: `${moduleKey}.${resource}.receive` }, update: {}, create: { key: `${moduleKey}.${resource}.receive`, name, moduleId: notificationModule.id, resource, action: "receive" } });
+    permissionCount++;
+  }
+
   const adminRole = await prisma.role.upsert({
     where: {
       key: "system_admin",
@@ -284,10 +325,12 @@ async function main() {
     await prisma.permission.findMany({
       select: {
         id: true,
+        key: true,
       },
     });
 
   for (const permission of allPermissions) {
+    if (permission.key === "correspondence.oversight.view" || permission.key.startsWith("correspondence.task.") || permission.key.startsWith("correspondence.referral.") || /\.(?:task_)?notification\.receive$/.test(permission.key)) continue;
     await prisma.rolePermission.upsert({
       where: {
         roleId_permissionId: {

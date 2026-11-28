@@ -214,6 +214,8 @@ export type BatchWhereInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFilter<"Batch"> | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFilter<"Batch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Batch"> | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageListRelationFilter
+  finishedReceipt?: Prisma.XOR<Prisma.ProductionFinishedReceiptNullableScalarRelationFilter, Prisma.ProductionFinishedReceiptWhereInput> | null
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   balances?: Prisma.StockBalanceListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
@@ -235,6 +237,8 @@ export type BatchOrderByWithRelationInput = {
   qualityStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  packingPackages?: Prisma.WarehousePackingPackageOrderByRelationAggregateInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptOrderByWithRelationInput
   item?: Prisma.ItemOrderByWithRelationInput
   balances?: Prisma.StockBalanceOrderByRelationAggregateInput
   movements?: Prisma.StockMovementOrderByRelationAggregateInput
@@ -260,6 +264,8 @@ export type BatchWhereUniqueInput = Prisma.AtLeast<{
   qualityStatus?: Prisma.EnumBatchQualityStatusFilter<"Batch"> | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFilter<"Batch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Batch"> | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageListRelationFilter
+  finishedReceipt?: Prisma.XOR<Prisma.ProductionFinishedReceiptNullableScalarRelationFilter, Prisma.ProductionFinishedReceiptWhereInput> | null
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   balances?: Prisma.StockBalanceListRelationFilter
   movements?: Prisma.StockMovementListRelationFilter
@@ -310,6 +316,8 @@ export type BatchCreateInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptCreateNestedOneWithoutBatchInput
   item: Prisma.ItemCreateNestedOneWithoutBatchesInput
   balances?: Prisma.StockBalanceCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutBatchInput
@@ -331,6 +339,8 @@ export type BatchUncheckedCreateInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedOneWithoutBatchInput
   balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBatchInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBatchInput
@@ -350,6 +360,8 @@ export type BatchUpdateInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUpdateOneWithoutBatchNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutBatchesNestedInput
   balances?: Prisma.StockBalanceUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutBatchNestedInput
@@ -371,6 +383,8 @@ export type BatchUncheckedUpdateInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedUpdateOneWithoutBatchNestedInput
   balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutBatchNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBatchNestedInput
@@ -649,6 +663,36 @@ export type BatchUpdateOneWithoutReturnReceivedLineNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BatchUpdateToOneWithWhereWithoutReturnReceivedLineInput, Prisma.BatchUpdateWithoutReturnReceivedLineInput>, Prisma.BatchUncheckedUpdateWithoutReturnReceivedLineInput>
 }
 
+export type BatchCreateNestedOneWithoutFinishedReceiptInput = {
+  create?: Prisma.XOR<Prisma.BatchCreateWithoutFinishedReceiptInput, Prisma.BatchUncheckedCreateWithoutFinishedReceiptInput>
+  connectOrCreate?: Prisma.BatchCreateOrConnectWithoutFinishedReceiptInput
+  connect?: Prisma.BatchWhereUniqueInput
+}
+
+export type BatchUpdateOneWithoutFinishedReceiptNestedInput = {
+  create?: Prisma.XOR<Prisma.BatchCreateWithoutFinishedReceiptInput, Prisma.BatchUncheckedCreateWithoutFinishedReceiptInput>
+  connectOrCreate?: Prisma.BatchCreateOrConnectWithoutFinishedReceiptInput
+  upsert?: Prisma.BatchUpsertWithoutFinishedReceiptInput
+  disconnect?: Prisma.BatchWhereInput | boolean
+  delete?: Prisma.BatchWhereInput | boolean
+  connect?: Prisma.BatchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BatchUpdateToOneWithWhereWithoutFinishedReceiptInput, Prisma.BatchUpdateWithoutFinishedReceiptInput>, Prisma.BatchUncheckedUpdateWithoutFinishedReceiptInput>
+}
+
+export type BatchCreateNestedOneWithoutPackingPackagesInput = {
+  create?: Prisma.XOR<Prisma.BatchCreateWithoutPackingPackagesInput, Prisma.BatchUncheckedCreateWithoutPackingPackagesInput>
+  connectOrCreate?: Prisma.BatchCreateOrConnectWithoutPackingPackagesInput
+  connect?: Prisma.BatchWhereUniqueInput
+}
+
+export type BatchUpdateOneRequiredWithoutPackingPackagesNestedInput = {
+  create?: Prisma.XOR<Prisma.BatchCreateWithoutPackingPackagesInput, Prisma.BatchUncheckedCreateWithoutPackingPackagesInput>
+  connectOrCreate?: Prisma.BatchCreateOrConnectWithoutPackingPackagesInput
+  upsert?: Prisma.BatchUpsertWithoutPackingPackagesInput
+  connect?: Prisma.BatchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BatchUpdateToOneWithWhereWithoutPackingPackagesInput, Prisma.BatchUpdateWithoutPackingPackagesInput>, Prisma.BatchUncheckedUpdateWithoutPackingPackagesInput>
+}
+
 export type BatchCreateWithoutItemInput = {
   id?: string
   batchNumber: string
@@ -658,6 +702,8 @@ export type BatchCreateWithoutItemInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptCreateNestedOneWithoutBatchInput
   balances?: Prisma.StockBalanceCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutBatchInput
   reservations?: Prisma.StockReservationCreateNestedManyWithoutBatchInput
@@ -677,6 +723,8 @@ export type BatchUncheckedCreateWithoutItemInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedOneWithoutBatchInput
   balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBatchInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBatchInput
@@ -737,6 +785,8 @@ export type BatchCreateWithoutBalancesInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptCreateNestedOneWithoutBatchInput
   item: Prisma.ItemCreateNestedOneWithoutBatchesInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutBatchInput
   reservations?: Prisma.StockReservationCreateNestedManyWithoutBatchInput
@@ -757,6 +807,8 @@ export type BatchUncheckedCreateWithoutBalancesInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedOneWithoutBatchInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBatchInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBatchInput
   receiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutBatchInput
@@ -791,6 +843,8 @@ export type BatchUpdateWithoutBalancesInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUpdateOneWithoutBatchNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutBatchesNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutBatchNestedInput
   reservations?: Prisma.StockReservationUpdateManyWithoutBatchNestedInput
@@ -811,6 +865,8 @@ export type BatchUncheckedUpdateWithoutBalancesInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedUpdateOneWithoutBatchNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutBatchNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBatchNestedInput
   receiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutBatchNestedInput
@@ -829,6 +885,8 @@ export type BatchCreateWithoutMovementsInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptCreateNestedOneWithoutBatchInput
   item: Prisma.ItemCreateNestedOneWithoutBatchesInput
   balances?: Prisma.StockBalanceCreateNestedManyWithoutBatchInput
   reservations?: Prisma.StockReservationCreateNestedManyWithoutBatchInput
@@ -849,6 +907,8 @@ export type BatchUncheckedCreateWithoutMovementsInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedOneWithoutBatchInput
   balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBatchInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBatchInput
   receiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutBatchInput
@@ -883,6 +943,8 @@ export type BatchUpdateWithoutMovementsInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUpdateOneWithoutBatchNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutBatchesNestedInput
   balances?: Prisma.StockBalanceUpdateManyWithoutBatchNestedInput
   reservations?: Prisma.StockReservationUpdateManyWithoutBatchNestedInput
@@ -903,6 +965,8 @@ export type BatchUncheckedUpdateWithoutMovementsInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedUpdateOneWithoutBatchNestedInput
   balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBatchNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBatchNestedInput
   receiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutBatchNestedInput
@@ -921,6 +985,8 @@ export type BatchCreateWithoutReservationsInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptCreateNestedOneWithoutBatchInput
   item: Prisma.ItemCreateNestedOneWithoutBatchesInput
   balances?: Prisma.StockBalanceCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutBatchInput
@@ -941,6 +1007,8 @@ export type BatchUncheckedCreateWithoutReservationsInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedOneWithoutBatchInput
   balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBatchInput
   receiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutBatchInput
@@ -975,6 +1043,8 @@ export type BatchUpdateWithoutReservationsInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUpdateOneWithoutBatchNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutBatchesNestedInput
   balances?: Prisma.StockBalanceUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutBatchNestedInput
@@ -995,6 +1065,8 @@ export type BatchUncheckedUpdateWithoutReservationsInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedUpdateOneWithoutBatchNestedInput
   balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutBatchNestedInput
   receiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutBatchNestedInput
@@ -1013,6 +1085,8 @@ export type BatchCreateWithoutReceiptLinesInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptCreateNestedOneWithoutBatchInput
   item: Prisma.ItemCreateNestedOneWithoutBatchesInput
   balances?: Prisma.StockBalanceCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutBatchInput
@@ -1033,6 +1107,8 @@ export type BatchUncheckedCreateWithoutReceiptLinesInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedOneWithoutBatchInput
   balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBatchInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBatchInput
@@ -1067,6 +1143,8 @@ export type BatchUpdateWithoutReceiptLinesInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUpdateOneWithoutBatchNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutBatchesNestedInput
   balances?: Prisma.StockBalanceUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutBatchNestedInput
@@ -1087,6 +1165,8 @@ export type BatchUncheckedUpdateWithoutReceiptLinesInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedUpdateOneWithoutBatchNestedInput
   balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutBatchNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1105,6 +1185,8 @@ export type BatchCreateWithoutStockMeasurementsInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptCreateNestedOneWithoutBatchInput
   item: Prisma.ItemCreateNestedOneWithoutBatchesInput
   balances?: Prisma.StockBalanceCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutBatchInput
@@ -1125,6 +1207,8 @@ export type BatchUncheckedCreateWithoutStockMeasurementsInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedOneWithoutBatchInput
   balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBatchInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBatchInput
@@ -1159,6 +1243,8 @@ export type BatchUpdateWithoutStockMeasurementsInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUpdateOneWithoutBatchNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutBatchesNestedInput
   balances?: Prisma.StockBalanceUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutBatchNestedInput
@@ -1179,6 +1265,8 @@ export type BatchUncheckedUpdateWithoutStockMeasurementsInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedUpdateOneWithoutBatchNestedInput
   balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutBatchNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1197,6 +1285,8 @@ export type BatchCreateWithoutMaterialKitLinesInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptCreateNestedOneWithoutBatchInput
   item: Prisma.ItemCreateNestedOneWithoutBatchesInput
   balances?: Prisma.StockBalanceCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutBatchInput
@@ -1217,6 +1307,8 @@ export type BatchUncheckedCreateWithoutMaterialKitLinesInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedOneWithoutBatchInput
   balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBatchInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBatchInput
@@ -1251,6 +1343,8 @@ export type BatchUpdateWithoutMaterialKitLinesInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUpdateOneWithoutBatchNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutBatchesNestedInput
   balances?: Prisma.StockBalanceUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutBatchNestedInput
@@ -1271,6 +1365,8 @@ export type BatchUncheckedUpdateWithoutMaterialKitLinesInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedUpdateOneWithoutBatchNestedInput
   balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutBatchNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1289,6 +1385,8 @@ export type BatchCreateWithoutReturnSourceLinesInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptCreateNestedOneWithoutBatchInput
   item: Prisma.ItemCreateNestedOneWithoutBatchesInput
   balances?: Prisma.StockBalanceCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutBatchInput
@@ -1309,6 +1407,8 @@ export type BatchUncheckedCreateWithoutReturnSourceLinesInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedOneWithoutBatchInput
   balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBatchInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBatchInput
@@ -1332,6 +1432,8 @@ export type BatchCreateWithoutReturnReceivedLineInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptCreateNestedOneWithoutBatchInput
   item: Prisma.ItemCreateNestedOneWithoutBatchesInput
   balances?: Prisma.StockBalanceCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementCreateNestedManyWithoutBatchInput
@@ -1352,6 +1454,8 @@ export type BatchUncheckedCreateWithoutReturnReceivedLineInput = {
   qualityStatus?: $Enums.BatchQualityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutBatchInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedOneWithoutBatchInput
   balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBatchInput
   movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBatchInput
   reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBatchInput
@@ -1386,6 +1490,8 @@ export type BatchUpdateWithoutReturnSourceLinesInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUpdateOneWithoutBatchNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutBatchesNestedInput
   balances?: Prisma.StockBalanceUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutBatchNestedInput
@@ -1406,6 +1512,8 @@ export type BatchUncheckedUpdateWithoutReturnSourceLinesInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedUpdateOneWithoutBatchNestedInput
   balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutBatchNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1435,6 +1543,8 @@ export type BatchUpdateWithoutReturnReceivedLineInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUpdateOneWithoutBatchNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutBatchesNestedInput
   balances?: Prisma.StockBalanceUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutBatchNestedInput
@@ -1455,6 +1565,8 @@ export type BatchUncheckedUpdateWithoutReturnReceivedLineInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedUpdateOneWithoutBatchNestedInput
   balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutBatchNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1462,6 +1574,206 @@ export type BatchUncheckedUpdateWithoutReturnReceivedLineInput = {
   materialKitLines?: Prisma.MaterialIssueKitLineUncheckedUpdateManyWithoutBatchNestedInput
   stockMeasurements?: Prisma.StockMeasurementUncheckedUpdateManyWithoutBatchNestedInput
   returnSourceLines?: Prisma.ProductionMaterialReturnLineUncheckedUpdateManyWithoutSourceBatchNestedInput
+}
+
+export type BatchCreateWithoutFinishedReceiptInput = {
+  id?: string
+  batchNumber: string
+  supplierBatchNumber?: string | null
+  manufacturingDate?: Date | string | null
+  expiryDate?: Date | string | null
+  qualityStatus?: $Enums.BatchQualityStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutBatchInput
+  item: Prisma.ItemCreateNestedOneWithoutBatchesInput
+  balances?: Prisma.StockBalanceCreateNestedManyWithoutBatchInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutBatchInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutBatchInput
+  receiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutBatchInput
+  materialKitLines?: Prisma.MaterialIssueKitLineCreateNestedManyWithoutBatchInput
+  stockMeasurements?: Prisma.StockMeasurementCreateNestedManyWithoutBatchInput
+  returnSourceLines?: Prisma.ProductionMaterialReturnLineCreateNestedManyWithoutSourceBatchInput
+  returnReceivedLine?: Prisma.ProductionMaterialReturnLineCreateNestedOneWithoutReceivedBatchInput
+}
+
+export type BatchUncheckedCreateWithoutFinishedReceiptInput = {
+  id?: string
+  itemId: string
+  batchNumber: string
+  supplierBatchNumber?: string | null
+  manufacturingDate?: Date | string | null
+  expiryDate?: Date | string | null
+  qualityStatus?: $Enums.BatchQualityStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutBatchInput
+  balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBatchInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBatchInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBatchInput
+  receiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutBatchInput
+  materialKitLines?: Prisma.MaterialIssueKitLineUncheckedCreateNestedManyWithoutBatchInput
+  stockMeasurements?: Prisma.StockMeasurementUncheckedCreateNestedManyWithoutBatchInput
+  returnSourceLines?: Prisma.ProductionMaterialReturnLineUncheckedCreateNestedManyWithoutSourceBatchInput
+  returnReceivedLine?: Prisma.ProductionMaterialReturnLineUncheckedCreateNestedOneWithoutReceivedBatchInput
+}
+
+export type BatchCreateOrConnectWithoutFinishedReceiptInput = {
+  where: Prisma.BatchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BatchCreateWithoutFinishedReceiptInput, Prisma.BatchUncheckedCreateWithoutFinishedReceiptInput>
+}
+
+export type BatchUpsertWithoutFinishedReceiptInput = {
+  update: Prisma.XOR<Prisma.BatchUpdateWithoutFinishedReceiptInput, Prisma.BatchUncheckedUpdateWithoutFinishedReceiptInput>
+  create: Prisma.XOR<Prisma.BatchCreateWithoutFinishedReceiptInput, Prisma.BatchUncheckedCreateWithoutFinishedReceiptInput>
+  where?: Prisma.BatchWhereInput
+}
+
+export type BatchUpdateToOneWithWhereWithoutFinishedReceiptInput = {
+  where?: Prisma.BatchWhereInput
+  data: Prisma.XOR<Prisma.BatchUpdateWithoutFinishedReceiptInput, Prisma.BatchUncheckedUpdateWithoutFinishedReceiptInput>
+}
+
+export type BatchUpdateWithoutFinishedReceiptInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  batchNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierBatchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutBatchNestedInput
+  item?: Prisma.ItemUpdateOneRequiredWithoutBatchesNestedInput
+  balances?: Prisma.StockBalanceUpdateManyWithoutBatchNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutBatchNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutBatchNestedInput
+  receiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutBatchNestedInput
+  materialKitLines?: Prisma.MaterialIssueKitLineUpdateManyWithoutBatchNestedInput
+  stockMeasurements?: Prisma.StockMeasurementUpdateManyWithoutBatchNestedInput
+  returnSourceLines?: Prisma.ProductionMaterialReturnLineUpdateManyWithoutSourceBatchNestedInput
+  returnReceivedLine?: Prisma.ProductionMaterialReturnLineUpdateOneWithoutReceivedBatchNestedInput
+}
+
+export type BatchUncheckedUpdateWithoutFinishedReceiptInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  batchNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierBatchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutBatchNestedInput
+  balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBatchNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutBatchNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBatchNestedInput
+  receiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutBatchNestedInput
+  materialKitLines?: Prisma.MaterialIssueKitLineUncheckedUpdateManyWithoutBatchNestedInput
+  stockMeasurements?: Prisma.StockMeasurementUncheckedUpdateManyWithoutBatchNestedInput
+  returnSourceLines?: Prisma.ProductionMaterialReturnLineUncheckedUpdateManyWithoutSourceBatchNestedInput
+  returnReceivedLine?: Prisma.ProductionMaterialReturnLineUncheckedUpdateOneWithoutReceivedBatchNestedInput
+}
+
+export type BatchCreateWithoutPackingPackagesInput = {
+  id?: string
+  batchNumber: string
+  supplierBatchNumber?: string | null
+  manufacturingDate?: Date | string | null
+  expiryDate?: Date | string | null
+  qualityStatus?: $Enums.BatchQualityStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  finishedReceipt?: Prisma.ProductionFinishedReceiptCreateNestedOneWithoutBatchInput
+  item: Prisma.ItemCreateNestedOneWithoutBatchesInput
+  balances?: Prisma.StockBalanceCreateNestedManyWithoutBatchInput
+  movements?: Prisma.StockMovementCreateNestedManyWithoutBatchInput
+  reservations?: Prisma.StockReservationCreateNestedManyWithoutBatchInput
+  receiptLines?: Prisma.GoodsReceiptLineCreateNestedManyWithoutBatchInput
+  materialKitLines?: Prisma.MaterialIssueKitLineCreateNestedManyWithoutBatchInput
+  stockMeasurements?: Prisma.StockMeasurementCreateNestedManyWithoutBatchInput
+  returnSourceLines?: Prisma.ProductionMaterialReturnLineCreateNestedManyWithoutSourceBatchInput
+  returnReceivedLine?: Prisma.ProductionMaterialReturnLineCreateNestedOneWithoutReceivedBatchInput
+}
+
+export type BatchUncheckedCreateWithoutPackingPackagesInput = {
+  id?: string
+  itemId: string
+  batchNumber: string
+  supplierBatchNumber?: string | null
+  manufacturingDate?: Date | string | null
+  expiryDate?: Date | string | null
+  qualityStatus?: $Enums.BatchQualityStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedOneWithoutBatchInput
+  balances?: Prisma.StockBalanceUncheckedCreateNestedManyWithoutBatchInput
+  movements?: Prisma.StockMovementUncheckedCreateNestedManyWithoutBatchInput
+  reservations?: Prisma.StockReservationUncheckedCreateNestedManyWithoutBatchInput
+  receiptLines?: Prisma.GoodsReceiptLineUncheckedCreateNestedManyWithoutBatchInput
+  materialKitLines?: Prisma.MaterialIssueKitLineUncheckedCreateNestedManyWithoutBatchInput
+  stockMeasurements?: Prisma.StockMeasurementUncheckedCreateNestedManyWithoutBatchInput
+  returnSourceLines?: Prisma.ProductionMaterialReturnLineUncheckedCreateNestedManyWithoutSourceBatchInput
+  returnReceivedLine?: Prisma.ProductionMaterialReturnLineUncheckedCreateNestedOneWithoutReceivedBatchInput
+}
+
+export type BatchCreateOrConnectWithoutPackingPackagesInput = {
+  where: Prisma.BatchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BatchCreateWithoutPackingPackagesInput, Prisma.BatchUncheckedCreateWithoutPackingPackagesInput>
+}
+
+export type BatchUpsertWithoutPackingPackagesInput = {
+  update: Prisma.XOR<Prisma.BatchUpdateWithoutPackingPackagesInput, Prisma.BatchUncheckedUpdateWithoutPackingPackagesInput>
+  create: Prisma.XOR<Prisma.BatchCreateWithoutPackingPackagesInput, Prisma.BatchUncheckedCreateWithoutPackingPackagesInput>
+  where?: Prisma.BatchWhereInput
+}
+
+export type BatchUpdateToOneWithWhereWithoutPackingPackagesInput = {
+  where?: Prisma.BatchWhereInput
+  data: Prisma.XOR<Prisma.BatchUpdateWithoutPackingPackagesInput, Prisma.BatchUncheckedUpdateWithoutPackingPackagesInput>
+}
+
+export type BatchUpdateWithoutPackingPackagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  batchNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierBatchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUpdateOneWithoutBatchNestedInput
+  item?: Prisma.ItemUpdateOneRequiredWithoutBatchesNestedInput
+  balances?: Prisma.StockBalanceUpdateManyWithoutBatchNestedInput
+  movements?: Prisma.StockMovementUpdateManyWithoutBatchNestedInput
+  reservations?: Prisma.StockReservationUpdateManyWithoutBatchNestedInput
+  receiptLines?: Prisma.GoodsReceiptLineUpdateManyWithoutBatchNestedInput
+  materialKitLines?: Prisma.MaterialIssueKitLineUpdateManyWithoutBatchNestedInput
+  stockMeasurements?: Prisma.StockMeasurementUpdateManyWithoutBatchNestedInput
+  returnSourceLines?: Prisma.ProductionMaterialReturnLineUpdateManyWithoutSourceBatchNestedInput
+  returnReceivedLine?: Prisma.ProductionMaterialReturnLineUpdateOneWithoutReceivedBatchNestedInput
+}
+
+export type BatchUncheckedUpdateWithoutPackingPackagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  batchNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  supplierBatchNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manufacturingDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  expiryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedUpdateOneWithoutBatchNestedInput
+  balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBatchNestedInput
+  movements?: Prisma.StockMovementUncheckedUpdateManyWithoutBatchNestedInput
+  reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBatchNestedInput
+  receiptLines?: Prisma.GoodsReceiptLineUncheckedUpdateManyWithoutBatchNestedInput
+  materialKitLines?: Prisma.MaterialIssueKitLineUncheckedUpdateManyWithoutBatchNestedInput
+  stockMeasurements?: Prisma.StockMeasurementUncheckedUpdateManyWithoutBatchNestedInput
+  returnSourceLines?: Prisma.ProductionMaterialReturnLineUncheckedUpdateManyWithoutSourceBatchNestedInput
+  returnReceivedLine?: Prisma.ProductionMaterialReturnLineUncheckedUpdateOneWithoutReceivedBatchNestedInput
 }
 
 export type BatchCreateManyItemInput = {
@@ -1484,6 +1796,8 @@ export type BatchUpdateWithoutItemInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUpdateOneWithoutBatchNestedInput
   balances?: Prisma.StockBalanceUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUpdateManyWithoutBatchNestedInput
   reservations?: Prisma.StockReservationUpdateManyWithoutBatchNestedInput
@@ -1503,6 +1817,8 @@ export type BatchUncheckedUpdateWithoutItemInput = {
   qualityStatus?: Prisma.EnumBatchQualityStatusFieldUpdateOperationsInput | $Enums.BatchQualityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutBatchNestedInput
+  finishedReceipt?: Prisma.ProductionFinishedReceiptUncheckedUpdateOneWithoutBatchNestedInput
   balances?: Prisma.StockBalanceUncheckedUpdateManyWithoutBatchNestedInput
   movements?: Prisma.StockMovementUncheckedUpdateManyWithoutBatchNestedInput
   reservations?: Prisma.StockReservationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1530,6 +1846,7 @@ export type BatchUncheckedUpdateManyWithoutItemInput = {
  */
 
 export type BatchCountOutputType = {
+  packingPackages: number
   balances: number
   movements: number
   reservations: number
@@ -1540,6 +1857,7 @@ export type BatchCountOutputType = {
 }
 
 export type BatchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  packingPackages?: boolean | BatchCountOutputTypeCountPackingPackagesArgs
   balances?: boolean | BatchCountOutputTypeCountBalancesArgs
   movements?: boolean | BatchCountOutputTypeCountMovementsArgs
   reservations?: boolean | BatchCountOutputTypeCountReservationsArgs
@@ -1557,6 +1875,13 @@ export type BatchCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
    * Select specific fields to fetch from the BatchCountOutputType
    */
   select?: Prisma.BatchCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * BatchCountOutputType without action
+ */
+export type BatchCountOutputTypeCountPackingPackagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WarehousePackingPackageWhereInput
 }
 
 /**
@@ -1619,6 +1944,8 @@ export type BatchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   qualityStatus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  packingPackages?: boolean | Prisma.Batch$packingPackagesArgs<ExtArgs>
+  finishedReceipt?: boolean | Prisma.Batch$finishedReceiptArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   balances?: boolean | Prisma.Batch$balancesArgs<ExtArgs>
   movements?: boolean | Prisma.Batch$movementsArgs<ExtArgs>
@@ -1671,6 +1998,8 @@ export type BatchSelectScalar = {
 
 export type BatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "itemId" | "batchNumber" | "supplierBatchNumber" | "manufacturingDate" | "expiryDate" | "qualityStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["batch"]>
 export type BatchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  packingPackages?: boolean | Prisma.Batch$packingPackagesArgs<ExtArgs>
+  finishedReceipt?: boolean | Prisma.Batch$finishedReceiptArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   balances?: boolean | Prisma.Batch$balancesArgs<ExtArgs>
   movements?: boolean | Prisma.Batch$movementsArgs<ExtArgs>
@@ -1692,6 +2021,8 @@ export type BatchIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type $BatchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Batch"
   objects: {
+    packingPackages: Prisma.$WarehousePackingPackagePayload<ExtArgs>[]
+    finishedReceipt: Prisma.$ProductionFinishedReceiptPayload<ExtArgs> | null
     item: Prisma.$ItemPayload<ExtArgs>
     balances: Prisma.$StockBalancePayload<ExtArgs>[]
     movements: Prisma.$StockMovementPayload<ExtArgs>[]
@@ -2106,6 +2437,8 @@ readonly fields: BatchFieldRefs;
  */
 export interface Prisma__BatchClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  packingPackages<T extends Prisma.Batch$packingPackagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Batch$packingPackagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WarehousePackingPackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  finishedReceipt<T extends Prisma.Batch$finishedReceiptArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Batch$finishedReceiptArgs<ExtArgs>>): Prisma.Prisma__ProductionFinishedReceiptClient<runtime.Types.Result.GetResult<Prisma.$ProductionFinishedReceiptPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   item<T extends Prisma.ItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ItemDefaultArgs<ExtArgs>>): Prisma.Prisma__ItemClient<runtime.Types.Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   balances<T extends Prisma.Batch$balancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Batch$balancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movements<T extends Prisma.Batch$movementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Batch$movementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2546,6 +2879,49 @@ export type BatchDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Batches to delete.
    */
   limit?: number
+}
+
+/**
+ * Batch.packingPackages
+ */
+export type Batch$packingPackagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WarehousePackingPackage
+   */
+  select?: Prisma.WarehousePackingPackageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WarehousePackingPackage
+   */
+  omit?: Prisma.WarehousePackingPackageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WarehousePackingPackageInclude<ExtArgs> | null
+  where?: Prisma.WarehousePackingPackageWhereInput
+  orderBy?: Prisma.WarehousePackingPackageOrderByWithRelationInput | Prisma.WarehousePackingPackageOrderByWithRelationInput[]
+  cursor?: Prisma.WarehousePackingPackageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WarehousePackingPackageScalarFieldEnum | Prisma.WarehousePackingPackageScalarFieldEnum[]
+}
+
+/**
+ * Batch.finishedReceipt
+ */
+export type Batch$finishedReceiptArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionFinishedReceipt
+   */
+  select?: Prisma.ProductionFinishedReceiptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionFinishedReceipt
+   */
+  omit?: Prisma.ProductionFinishedReceiptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionFinishedReceiptInclude<ExtArgs> | null
+  where?: Prisma.ProductionFinishedReceiptWhereInput
 }
 
 /**

@@ -1,0 +1,213 @@
+{
+  "phase": "33G2B2",
+  "requires": [
+    {
+      "path": "app/(erp)/warehouse/batch-trace/page.tsx",
+      "hash": "CB8AD5E9574587365CEBC67CA1FAF57A1B17E7F0D918357E18548CC3838D1D60"
+    },
+    {
+      "path": "app/(erp)/warehouse/packing-manifests/packing-confirmation-form.tsx",
+      "hash": "ECCF0E06FE7C773BC6979FB19781CF3AC6343FB2A945D7E22DBA1B21C4A51104"
+    },
+    {
+      "path": "app/(erp)/warehouse/packing-manifests/packing-form.tsx",
+      "hash": "65C3E984DA5359575DF608C48501FAD7CF03CB88ADD81C9FF8A4A50398F3C1DE"
+    },
+    {
+      "path": "app/(erp)/warehouse/packing-readiness/page.tsx",
+      "hash": "A870DF59418733AE7476E0A0EA26A6D6A33BECA1033718EC3659BD204D52C871"
+    },
+    {
+      "path": "app/(erp)/warehouse/page.tsx",
+      "hash": "1C87893AC6D71889578E92ABC8151A06C95B26405A6AF17EFDF3408D96CB6D0A"
+    },
+    {
+      "path": "app/api/warehouse/packing-confirmation/route.ts",
+      "hash": "398D489B4C688EFDD31D60A1E6E36097ED3BCE4252EA4AAB8CC6E13DF2AAE85E"
+    },
+    {
+      "path": "app/api/warehouse/packing-manifests/route.ts",
+      "hash": "22BC6705961522BEA6E0768C50C9F1F6D96BDE8BC90EE908A8B728AFF9A36607"
+    },
+    {
+      "path": "app/api/warehouse/packing-readiness/route.ts",
+      "hash": "E99210AA3374C579BB008A51689E7997718B7A2C06B89D7F006360A32F949469"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "hash": "67A2281E29C2FA31E568BE6BC4529EC41E237B51BE0160956CDA7972189F0D3F"
+    },
+    {
+      "path": "libs/api-response.ts",
+      "hash": "81A66925F87CA84FEEA8CD536E774FE7FC8E504ABCB62997711E908CF8DF991E"
+    },
+    {
+      "path": "modules/auth/api-error-response.ts",
+      "hash": "7FE1A25D60027344554881847656C08C7DCA969F69EC6056B597A87EFB928F26"
+    },
+    {
+      "path": "modules/auth/auth.middleware.ts",
+      "hash": "3F9C993457DC1173E21F7B2CEDE4C3D77B3B9A1FFBEECA341991BC2E18B5DEE4"
+    },
+    {
+      "path": "modules/permissions/access-control.ts",
+      "hash": "A12F5CE69E270334342303D5623CD6EC37FF68E23565F9E4E2BFA5724FE88260"
+    },
+    {
+      "path": "modules/permissions/page-access.ts",
+      "hash": "38D248BEAD7B6F391AFF8898B16C490F86C0259A49B11A12B6907340587F4181"
+    },
+    {
+      "path": "modules/production/finished-receipt-policy.ts",
+      "hash": "8FDF7E5E4E69037AAABCBCCD91EEEDBF3679FBCC08E7E5E5441165FE39A8356A"
+    },
+    {
+      "path": "modules/production/finished-receipt-service.ts",
+      "hash": "487320CA6B527AFEEB32BC37D2C61163C9065B57E1198323E084E8174AAB62CF"
+    },
+    {
+      "path": "modules/sales/order-policy.ts",
+      "hash": "7924D1B0F49E4B1789A48EE0DD5013B6C785549CBE5C857510AD6B4FCA235D3E"
+    },
+    {
+      "path": "modules/sales/production-release-policy.ts",
+      "hash": "2A89D09D1B1239F62BC61A48D63343DBC1DEC4BD08687E048E81C4C41B38804D"
+    },
+    {
+      "path": "modules/sales/production-release-service.ts",
+      "hash": "92E9733DFC14975DC6CB71EA2DAF0D5E45C3C0C0720E1CA2199350A9096C3108"
+    },
+    {
+      "path": "modules/warehouse/batch-trace-policy.ts",
+      "hash": "0D44D22099F9DECDD4FCFFCBC80574AF2060BAD5EE2D6A2F1A8D176307EAA3A9"
+    },
+    {
+      "path": "modules/warehouse/packing-confirmation-policy.ts",
+      "hash": "E98BB006B0F9B02D8A2B33CAC7AB43DB0D87397E2F9269E12FBD804079AD4A7B"
+    },
+    {
+      "path": "modules/warehouse/packing-manifest-policy.ts",
+      "hash": "5E73CA71BC432BB59533C9152D30D87D71ADF3E4745A12DD3EBCAE2698354F42"
+    },
+    {
+      "path": "modules/warehouse/packing-readiness-policy.ts",
+      "hash": "891588942E1099A23A259E9CE50DE04FC1307B66E30B3D06EEE54DD5F92AED58"
+    },
+    {
+      "path": "modules/warehouse/packing-readiness-service.ts",
+      "hash": "7BF94919547CDFA105AB971D226197575A3A27E53E900A85AE6F4EA43CC60DEA"
+    },
+    {
+      "path": "modules/warehouse/purchase-request-policy.ts",
+      "hash": "00A917940B930D62B8E1E11CD36B7E16C93C2B1085376DB66ACC43DD1C94FA01"
+    },
+    {
+      "path": "modules/warehouse/stock-availability-policy.ts",
+      "hash": "200ADC2DA81FC9215919F97DDE130A9090754D743BCC8861D234D6EE1EE405A3"
+    },
+    {
+      "path": "modules/warehouse/stock-count-policy.ts",
+      "hash": "C0F1A6881A9C15290273F9C16D638BC3C36784DF901B0ACF7C6BF27490C87133"
+    },
+    {
+      "path": "modules/warehouse/stock-count-service.ts",
+      "hash": "7764AF23D00E846A4B39617BD293DC8ECA5834CBC34AEBB583799AB29949D150"
+    },
+    {
+      "path": "package-lock.json",
+      "hash": "0C111CFAF8EA468A91295697EF69C8041F877FE36F7723B2351641512EA836E6"
+    },
+    {
+      "path": "package.json",
+      "hash": "8360B67A6977EB2659D221E9EAA7AF1984074D660428704F1850B1D7B1D64A60"
+    },
+    {
+      "path": "prisma/migrations/20261125190000_warehouse_stock_counts/migration.sql",
+      "hash": "2913DE428A0FAE369F16877E4C4BA6D2425FB9393A61831C8E077204D4B48FA2"
+    },
+    {
+      "path": "prisma/migrations/20261126060000_production_upstream_impact/migration.sql",
+      "hash": "94BC9DB3D9752E4119FF05727E56F68EF3A9E019B448C5E10202746A51D2B806"
+    },
+    {
+      "path": "prisma/migrations/20261126070000_warehouse_packing_manifest/migration.sql",
+      "hash": "2F007F0EE5004C303F5C7BC4E1D263802636052F289E70A2B3603BBA5F799A58"
+    },
+    {
+      "path": "prisma/migrations/20261126080000_warehouse_packing_confirmation/migration.sql",
+      "hash": "654D11F09633CE352E157513A06F93CFFB52A7B68DB99BC65F605DBD8E71FB9A"
+    },
+    {
+      "path": "tests/warehouse-packing-confirmation-route.test.cjs",
+      "hash": "B770617724DED59B1790E34A90332B703ACF856B1EE58653E29FB206B82EB75D"
+    },
+    {
+      "path": "tests/warehouse-packing-confirmation.test.cjs",
+      "hash": "376A67585178AA3CA903DFCD8F262B36EA6238611367D7A5D6A6BD47681AF11B"
+    },
+    {
+      "path": "tests/warehouse-packing-manifest.test.cjs",
+      "hash": "71CE1312084E549EB2848E768D3B03670C908D87BD6AB9E894F7FAB08C6763A6"
+    },
+    {
+      "path": "tests/warehouse-packing-readiness.test.cjs",
+      "hash": "69D2A3B6967BF4FBA5EC1B7AD6573EE52C3CD91C64CEF18BB49D570127BF14B3"
+    },
+    {
+      "path": "tsconfig.json",
+      "hash": "E1F2B4EC806C55BA0CC71369588733FE427A277990CCCFD44EF62C9B6E9FE49D"
+    }
+  ],
+  "files": [
+    {
+      "path": "app/(erp)/warehouse/packing-manifests/packing-materials-form.tsx",
+      "before": null,
+      "after": "862ABC74E0A69C430320EB6091EA502DF91D30141E4272B5C70BC990F6A01630"
+    },
+    {
+      "path": "app/(erp)/warehouse/packing-manifests/page.tsx",
+      "before": "2522234CE96991724691CA1B9DEC5D392ED0BBA27624E5884B7EA61B93EFD488",
+      "after": "C486EB90DF0E79FAEBA57F93840FF4F9E4061766A664292ABC7F2F5A966549F8"
+    },
+    {
+      "path": "app/api/warehouse/packing-materials/route.ts",
+      "before": null,
+      "after": "E132DB81654680B1ECE08F4E77E823B9628A449D5880307776BD2E8885A5F76B"
+    },
+    {
+      "path": "app/api/warehouse/packing-reversal/route.ts",
+      "before": null,
+      "after": "208A2D64A92CF12C596BF123420766BDCF4F77013DA2230E0A179373C206AC07"
+    },
+    {
+      "path": "modules/warehouse/packing-manifest-service.ts",
+      "before": "DD74E08140B45B7B1BE8488EC8913B2C88248A8FB674AF3C30DD29881970FE44",
+      "after": "DAC66267CEA7442DA6DA8F84CD13C7531421F35E7F389FD8753059731E5E292E"
+    },
+    {
+      "path": "modules/warehouse/packing-material-policy.ts",
+      "before": null,
+      "after": "A9F4A79BFD1E157E8D4B929D87B69E09B2DD8265136CC07694EDFC4370C75B4E"
+    },
+    {
+      "path": "modules/warehouse/packing-material-service.ts",
+      "before": null,
+      "after": "98D19AB1669695F023F988F9479BA7DAFD2511744E9D285B0EA3C621F1BC43AE"
+    },
+    {
+      "path": "prisma/migrations/20261126090000_warehouse_packing_materials/migration.sql",
+      "before": null,
+      "after": "2A691A7E1B3B3DC59B9434EFB43DCD39F1AF50A093A4895A6855A17108021A40"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "before": "F4517194D3AC0F4E2D27122941AE16D311C01E1C487AA41091366709A978CF41",
+      "after": "94B46FACBB9179921CAF3679D812E91D900A7B35B8FAEFBB856E560E842EDF20"
+    },
+    {
+      "path": "tests/warehouse-packing-materials.test.cjs",
+      "before": null,
+      "after": "F2F49A7C546AC5DA5EB6814E21EE8ECA0FBB2C307A0DC51BF444765398F62ECA"
+    }
+  ]
+}

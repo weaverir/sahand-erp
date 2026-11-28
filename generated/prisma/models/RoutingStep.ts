@@ -54,6 +54,7 @@ export type RoutingStepMinAggregateOutputType = {
   standardTimeMinutes: runtime.Decimal | null
   instructions: string | null
   requiresQC: boolean | null
+  independentQcRequired: boolean | null
   operatorReview: boolean | null
 }
 
@@ -71,6 +72,7 @@ export type RoutingStepMaxAggregateOutputType = {
   standardTimeMinutes: runtime.Decimal | null
   instructions: string | null
   requiresQC: boolean | null
+  independentQcRequired: boolean | null
   operatorReview: boolean | null
 }
 
@@ -88,6 +90,7 @@ export type RoutingStepCountAggregateOutputType = {
   standardTimeMinutes: number
   instructions: number
   requiresQC: number
+  independentQcRequired: number
   operatorReview: number
   _all: number
 }
@@ -121,6 +124,7 @@ export type RoutingStepMinAggregateInputType = {
   standardTimeMinutes?: true
   instructions?: true
   requiresQC?: true
+  independentQcRequired?: true
   operatorReview?: true
 }
 
@@ -138,6 +142,7 @@ export type RoutingStepMaxAggregateInputType = {
   standardTimeMinutes?: true
   instructions?: true
   requiresQC?: true
+  independentQcRequired?: true
   operatorReview?: true
 }
 
@@ -155,6 +160,7 @@ export type RoutingStepCountAggregateInputType = {
   standardTimeMinutes?: true
   instructions?: true
   requiresQC?: true
+  independentQcRequired?: true
   operatorReview?: true
   _all?: true
 }
@@ -259,6 +265,7 @@ export type RoutingStepGroupByOutputType = {
   standardTimeMinutes: runtime.Decimal | null
   instructions: string | null
   requiresQC: boolean
+  independentQcRequired: boolean
   operatorReview: boolean
   _count: RoutingStepCountAggregateOutputType | null
   _avg: RoutingStepAvgAggregateOutputType | null
@@ -299,10 +306,14 @@ export type RoutingStepWhereInput = {
   standardTimeMinutes?: Prisma.DecimalNullableFilter<"RoutingStep"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.StringNullableFilter<"RoutingStep"> | string | null
   requiresQC?: Prisma.BoolFilter<"RoutingStep"> | boolean
+  independentQcRequired?: Prisma.BoolFilter<"RoutingStep"> | boolean
   operatorReview?: Prisma.BoolFilter<"RoutingStep"> | boolean
+  qualityPlan?: Prisma.XOR<Prisma.ProductionQualityPlanNullableScalarRelationFilter, Prisma.ProductionQualityPlanWhereInput> | null
   routingVersion?: Prisma.XOR<Prisma.RoutingVersionScalarRelationFilter, Prisma.RoutingVersionWhereInput>
   stationHandoffs?: Prisma.ProductionStationHandoffListRelationFilter
   operationStandards?: Prisma.ProductionOperationStandardListRelationFilter
+  managedAssignments?: Prisma.ProductionMachineAssignmentListRelationFilter
+  operatorQualifications?: Prisma.ProductionOperatorQualificationListRelationFilter
 }
 
 export type RoutingStepOrderByWithRelationInput = {
@@ -319,10 +330,14 @@ export type RoutingStepOrderByWithRelationInput = {
   standardTimeMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   instructions?: Prisma.SortOrderInput | Prisma.SortOrder
   requiresQC?: Prisma.SortOrder
+  independentQcRequired?: Prisma.SortOrder
   operatorReview?: Prisma.SortOrder
+  qualityPlan?: Prisma.ProductionQualityPlanOrderByWithRelationInput
   routingVersion?: Prisma.RoutingVersionOrderByWithRelationInput
   stationHandoffs?: Prisma.ProductionStationHandoffOrderByRelationAggregateInput
   operationStandards?: Prisma.ProductionOperationStandardOrderByRelationAggregateInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentOrderByRelationAggregateInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationOrderByRelationAggregateInput
 }
 
 export type RoutingStepWhereUniqueInput = Prisma.AtLeast<{
@@ -343,10 +358,14 @@ export type RoutingStepWhereUniqueInput = Prisma.AtLeast<{
   standardTimeMinutes?: Prisma.DecimalNullableFilter<"RoutingStep"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.StringNullableFilter<"RoutingStep"> | string | null
   requiresQC?: Prisma.BoolFilter<"RoutingStep"> | boolean
+  independentQcRequired?: Prisma.BoolFilter<"RoutingStep"> | boolean
   operatorReview?: Prisma.BoolFilter<"RoutingStep"> | boolean
+  qualityPlan?: Prisma.XOR<Prisma.ProductionQualityPlanNullableScalarRelationFilter, Prisma.ProductionQualityPlanWhereInput> | null
   routingVersion?: Prisma.XOR<Prisma.RoutingVersionScalarRelationFilter, Prisma.RoutingVersionWhereInput>
   stationHandoffs?: Prisma.ProductionStationHandoffListRelationFilter
   operationStandards?: Prisma.ProductionOperationStandardListRelationFilter
+  managedAssignments?: Prisma.ProductionMachineAssignmentListRelationFilter
+  operatorQualifications?: Prisma.ProductionOperatorQualificationListRelationFilter
 }, "id" | "routingVersionId_sequence">
 
 export type RoutingStepOrderByWithAggregationInput = {
@@ -363,6 +382,7 @@ export type RoutingStepOrderByWithAggregationInput = {
   standardTimeMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
   instructions?: Prisma.SortOrderInput | Prisma.SortOrder
   requiresQC?: Prisma.SortOrder
+  independentQcRequired?: Prisma.SortOrder
   operatorReview?: Prisma.SortOrder
   _count?: Prisma.RoutingStepCountOrderByAggregateInput
   _avg?: Prisma.RoutingStepAvgOrderByAggregateInput
@@ -388,6 +408,7 @@ export type RoutingStepScalarWhereWithAggregatesInput = {
   standardTimeMinutes?: Prisma.DecimalNullableWithAggregatesFilter<"RoutingStep"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.StringNullableWithAggregatesFilter<"RoutingStep"> | string | null
   requiresQC?: Prisma.BoolWithAggregatesFilter<"RoutingStep"> | boolean
+  independentQcRequired?: Prisma.BoolWithAggregatesFilter<"RoutingStep"> | boolean
   operatorReview?: Prisma.BoolWithAggregatesFilter<"RoutingStep"> | boolean
 }
 
@@ -404,10 +425,14 @@ export type RoutingStepCreateInput = {
   standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: string | null
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
+  qualityPlan?: Prisma.ProductionQualityPlanCreateNestedOneWithoutRoutingStepInput
   routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutStepsInput
   stationHandoffs?: Prisma.ProductionStationHandoffCreateNestedManyWithoutRoutingStepInput
   operationStandards?: Prisma.ProductionOperationStandardCreateNestedManyWithoutRoutingStepInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutRoutingStepInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutRoutingStepInput
 }
 
 export type RoutingStepUncheckedCreateInput = {
@@ -424,9 +449,13 @@ export type RoutingStepUncheckedCreateInput = {
   standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: string | null
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUncheckedCreateNestedOneWithoutRoutingStepInput
   stationHandoffs?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutRoutingStepInput
   operationStandards?: Prisma.ProductionOperationStandardUncheckedCreateNestedManyWithoutRoutingStepInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutRoutingStepInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutRoutingStepInput
 }
 
 export type RoutingStepUpdateInput = {
@@ -442,10 +471,14 @@ export type RoutingStepUpdateInput = {
   standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUpdateOneWithoutRoutingStepNestedInput
   routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutStepsNestedInput
   stationHandoffs?: Prisma.ProductionStationHandoffUpdateManyWithoutRoutingStepNestedInput
   operationStandards?: Prisma.ProductionOperationStandardUpdateManyWithoutRoutingStepNestedInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutRoutingStepNestedInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutRoutingStepNestedInput
 }
 
 export type RoutingStepUncheckedUpdateInput = {
@@ -462,9 +495,13 @@ export type RoutingStepUncheckedUpdateInput = {
   standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUncheckedUpdateOneWithoutRoutingStepNestedInput
   stationHandoffs?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutRoutingStepNestedInput
   operationStandards?: Prisma.ProductionOperationStandardUncheckedUpdateManyWithoutRoutingStepNestedInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutRoutingStepNestedInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutRoutingStepNestedInput
 }
 
 export type RoutingStepCreateManyInput = {
@@ -481,6 +518,7 @@ export type RoutingStepCreateManyInput = {
   standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: string | null
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
 }
 
@@ -497,6 +535,7 @@ export type RoutingStepUpdateManyMutationInput = {
   standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -514,6 +553,7 @@ export type RoutingStepUncheckedUpdateManyInput = {
   standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -546,6 +586,7 @@ export type RoutingStepCountOrderByAggregateInput = {
   standardTimeMinutes?: Prisma.SortOrder
   instructions?: Prisma.SortOrder
   requiresQC?: Prisma.SortOrder
+  independentQcRequired?: Prisma.SortOrder
   operatorReview?: Prisma.SortOrder
 }
 
@@ -570,6 +611,7 @@ export type RoutingStepMaxOrderByAggregateInput = {
   standardTimeMinutes?: Prisma.SortOrder
   instructions?: Prisma.SortOrder
   requiresQC?: Prisma.SortOrder
+  independentQcRequired?: Prisma.SortOrder
   operatorReview?: Prisma.SortOrder
 }
 
@@ -587,6 +629,7 @@ export type RoutingStepMinOrderByAggregateInput = {
   standardTimeMinutes?: Prisma.SortOrder
   instructions?: Prisma.SortOrder
   requiresQC?: Prisma.SortOrder
+  independentQcRequired?: Prisma.SortOrder
   operatorReview?: Prisma.SortOrder
 }
 
@@ -600,6 +643,11 @@ export type RoutingStepSumOrderByAggregateInput = {
 export type RoutingStepScalarRelationFilter = {
   is?: Prisma.RoutingStepWhereInput
   isNot?: Prisma.RoutingStepWhereInput
+}
+
+export type RoutingStepNullableScalarRelationFilter = {
+  is?: Prisma.RoutingStepWhereInput | null
+  isNot?: Prisma.RoutingStepWhereInput | null
 }
 
 export type RoutingStepCreateNestedManyWithoutRoutingVersionInput = {
@@ -662,6 +710,22 @@ export type RoutingStepUpdateOneRequiredWithoutOperationStandardsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RoutingStepUpdateToOneWithWhereWithoutOperationStandardsInput, Prisma.RoutingStepUpdateWithoutOperationStandardsInput>, Prisma.RoutingStepUncheckedUpdateWithoutOperationStandardsInput>
 }
 
+export type RoutingStepCreateNestedOneWithoutManagedAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.RoutingStepCreateWithoutManagedAssignmentsInput, Prisma.RoutingStepUncheckedCreateWithoutManagedAssignmentsInput>
+  connectOrCreate?: Prisma.RoutingStepCreateOrConnectWithoutManagedAssignmentsInput
+  connect?: Prisma.RoutingStepWhereUniqueInput
+}
+
+export type RoutingStepUpdateOneWithoutManagedAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.RoutingStepCreateWithoutManagedAssignmentsInput, Prisma.RoutingStepUncheckedCreateWithoutManagedAssignmentsInput>
+  connectOrCreate?: Prisma.RoutingStepCreateOrConnectWithoutManagedAssignmentsInput
+  upsert?: Prisma.RoutingStepUpsertWithoutManagedAssignmentsInput
+  disconnect?: Prisma.RoutingStepWhereInput | boolean
+  delete?: Prisma.RoutingStepWhereInput | boolean
+  connect?: Prisma.RoutingStepWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RoutingStepUpdateToOneWithWhereWithoutManagedAssignmentsInput, Prisma.RoutingStepUpdateWithoutManagedAssignmentsInput>, Prisma.RoutingStepUncheckedUpdateWithoutManagedAssignmentsInput>
+}
+
 export type RoutingStepCreateNestedOneWithoutStationHandoffsInput = {
   create?: Prisma.XOR<Prisma.RoutingStepCreateWithoutStationHandoffsInput, Prisma.RoutingStepUncheckedCreateWithoutStationHandoffsInput>
   connectOrCreate?: Prisma.RoutingStepCreateOrConnectWithoutStationHandoffsInput
@@ -674,6 +738,34 @@ export type RoutingStepUpdateOneRequiredWithoutStationHandoffsNestedInput = {
   upsert?: Prisma.RoutingStepUpsertWithoutStationHandoffsInput
   connect?: Prisma.RoutingStepWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.RoutingStepUpdateToOneWithWhereWithoutStationHandoffsInput, Prisma.RoutingStepUpdateWithoutStationHandoffsInput>, Prisma.RoutingStepUncheckedUpdateWithoutStationHandoffsInput>
+}
+
+export type RoutingStepCreateNestedOneWithoutOperatorQualificationsInput = {
+  create?: Prisma.XOR<Prisma.RoutingStepCreateWithoutOperatorQualificationsInput, Prisma.RoutingStepUncheckedCreateWithoutOperatorQualificationsInput>
+  connectOrCreate?: Prisma.RoutingStepCreateOrConnectWithoutOperatorQualificationsInput
+  connect?: Prisma.RoutingStepWhereUniqueInput
+}
+
+export type RoutingStepUpdateOneRequiredWithoutOperatorQualificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.RoutingStepCreateWithoutOperatorQualificationsInput, Prisma.RoutingStepUncheckedCreateWithoutOperatorQualificationsInput>
+  connectOrCreate?: Prisma.RoutingStepCreateOrConnectWithoutOperatorQualificationsInput
+  upsert?: Prisma.RoutingStepUpsertWithoutOperatorQualificationsInput
+  connect?: Prisma.RoutingStepWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RoutingStepUpdateToOneWithWhereWithoutOperatorQualificationsInput, Prisma.RoutingStepUpdateWithoutOperatorQualificationsInput>, Prisma.RoutingStepUncheckedUpdateWithoutOperatorQualificationsInput>
+}
+
+export type RoutingStepCreateNestedOneWithoutQualityPlanInput = {
+  create?: Prisma.XOR<Prisma.RoutingStepCreateWithoutQualityPlanInput, Prisma.RoutingStepUncheckedCreateWithoutQualityPlanInput>
+  connectOrCreate?: Prisma.RoutingStepCreateOrConnectWithoutQualityPlanInput
+  connect?: Prisma.RoutingStepWhereUniqueInput
+}
+
+export type RoutingStepUpdateOneRequiredWithoutQualityPlanNestedInput = {
+  create?: Prisma.XOR<Prisma.RoutingStepCreateWithoutQualityPlanInput, Prisma.RoutingStepUncheckedCreateWithoutQualityPlanInput>
+  connectOrCreate?: Prisma.RoutingStepCreateOrConnectWithoutQualityPlanInput
+  upsert?: Prisma.RoutingStepUpsertWithoutQualityPlanInput
+  connect?: Prisma.RoutingStepWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RoutingStepUpdateToOneWithWhereWithoutQualityPlanInput, Prisma.RoutingStepUpdateWithoutQualityPlanInput>, Prisma.RoutingStepUncheckedUpdateWithoutQualityPlanInput>
 }
 
 export type RoutingStepCreateWithoutRoutingVersionInput = {
@@ -689,9 +781,13 @@ export type RoutingStepCreateWithoutRoutingVersionInput = {
   standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: string | null
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
+  qualityPlan?: Prisma.ProductionQualityPlanCreateNestedOneWithoutRoutingStepInput
   stationHandoffs?: Prisma.ProductionStationHandoffCreateNestedManyWithoutRoutingStepInput
   operationStandards?: Prisma.ProductionOperationStandardCreateNestedManyWithoutRoutingStepInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutRoutingStepInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutRoutingStepInput
 }
 
 export type RoutingStepUncheckedCreateWithoutRoutingVersionInput = {
@@ -707,9 +803,13 @@ export type RoutingStepUncheckedCreateWithoutRoutingVersionInput = {
   standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: string | null
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUncheckedCreateNestedOneWithoutRoutingStepInput
   stationHandoffs?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutRoutingStepInput
   operationStandards?: Prisma.ProductionOperationStandardUncheckedCreateNestedManyWithoutRoutingStepInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutRoutingStepInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutRoutingStepInput
 }
 
 export type RoutingStepCreateOrConnectWithoutRoutingVersionInput = {
@@ -755,6 +855,7 @@ export type RoutingStepScalarWhereInput = {
   standardTimeMinutes?: Prisma.DecimalNullableFilter<"RoutingStep"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.StringNullableFilter<"RoutingStep"> | string | null
   requiresQC?: Prisma.BoolFilter<"RoutingStep"> | boolean
+  independentQcRequired?: Prisma.BoolFilter<"RoutingStep"> | boolean
   operatorReview?: Prisma.BoolFilter<"RoutingStep"> | boolean
 }
 
@@ -771,9 +872,13 @@ export type RoutingStepCreateWithoutOperationStandardsInput = {
   standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: string | null
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
+  qualityPlan?: Prisma.ProductionQualityPlanCreateNestedOneWithoutRoutingStepInput
   routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutStepsInput
   stationHandoffs?: Prisma.ProductionStationHandoffCreateNestedManyWithoutRoutingStepInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutRoutingStepInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutRoutingStepInput
 }
 
 export type RoutingStepUncheckedCreateWithoutOperationStandardsInput = {
@@ -790,8 +895,12 @@ export type RoutingStepUncheckedCreateWithoutOperationStandardsInput = {
   standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: string | null
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUncheckedCreateNestedOneWithoutRoutingStepInput
   stationHandoffs?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutRoutingStepInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutRoutingStepInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutRoutingStepInput
 }
 
 export type RoutingStepCreateOrConnectWithoutOperationStandardsInput = {
@@ -823,9 +932,13 @@ export type RoutingStepUpdateWithoutOperationStandardsInput = {
   standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUpdateOneWithoutRoutingStepNestedInput
   routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutStepsNestedInput
   stationHandoffs?: Prisma.ProductionStationHandoffUpdateManyWithoutRoutingStepNestedInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutRoutingStepNestedInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutRoutingStepNestedInput
 }
 
 export type RoutingStepUncheckedUpdateWithoutOperationStandardsInput = {
@@ -842,8 +955,116 @@ export type RoutingStepUncheckedUpdateWithoutOperationStandardsInput = {
   standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUncheckedUpdateOneWithoutRoutingStepNestedInput
   stationHandoffs?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutRoutingStepNestedInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutRoutingStepNestedInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutRoutingStepNestedInput
+}
+
+export type RoutingStepCreateWithoutManagedAssignmentsInput = {
+  id?: string
+  sequence: number
+  operationCode: string
+  operationName: string
+  workCenterCode?: string | null
+  inputUnit?: $Enums.UnitOfMeasure | null
+  outputUnit?: $Enums.UnitOfMeasure | null
+  incomingMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  setupTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  instructions?: string | null
+  requiresQC?: boolean
+  independentQcRequired?: boolean
+  operatorReview?: boolean
+  qualityPlan?: Prisma.ProductionQualityPlanCreateNestedOneWithoutRoutingStepInput
+  routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutStepsInput
+  stationHandoffs?: Prisma.ProductionStationHandoffCreateNestedManyWithoutRoutingStepInput
+  operationStandards?: Prisma.ProductionOperationStandardCreateNestedManyWithoutRoutingStepInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutRoutingStepInput
+}
+
+export type RoutingStepUncheckedCreateWithoutManagedAssignmentsInput = {
+  id?: string
+  routingVersionId: string
+  sequence: number
+  operationCode: string
+  operationName: string
+  workCenterCode?: string | null
+  inputUnit?: $Enums.UnitOfMeasure | null
+  outputUnit?: $Enums.UnitOfMeasure | null
+  incomingMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  setupTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  instructions?: string | null
+  requiresQC?: boolean
+  independentQcRequired?: boolean
+  operatorReview?: boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUncheckedCreateNestedOneWithoutRoutingStepInput
+  stationHandoffs?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutRoutingStepInput
+  operationStandards?: Prisma.ProductionOperationStandardUncheckedCreateNestedManyWithoutRoutingStepInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutRoutingStepInput
+}
+
+export type RoutingStepCreateOrConnectWithoutManagedAssignmentsInput = {
+  where: Prisma.RoutingStepWhereUniqueInput
+  create: Prisma.XOR<Prisma.RoutingStepCreateWithoutManagedAssignmentsInput, Prisma.RoutingStepUncheckedCreateWithoutManagedAssignmentsInput>
+}
+
+export type RoutingStepUpsertWithoutManagedAssignmentsInput = {
+  update: Prisma.XOR<Prisma.RoutingStepUpdateWithoutManagedAssignmentsInput, Prisma.RoutingStepUncheckedUpdateWithoutManagedAssignmentsInput>
+  create: Prisma.XOR<Prisma.RoutingStepCreateWithoutManagedAssignmentsInput, Prisma.RoutingStepUncheckedCreateWithoutManagedAssignmentsInput>
+  where?: Prisma.RoutingStepWhereInput
+}
+
+export type RoutingStepUpdateToOneWithWhereWithoutManagedAssignmentsInput = {
+  where?: Prisma.RoutingStepWhereInput
+  data: Prisma.XOR<Prisma.RoutingStepUpdateWithoutManagedAssignmentsInput, Prisma.RoutingStepUncheckedUpdateWithoutManagedAssignmentsInput>
+}
+
+export type RoutingStepUpdateWithoutManagedAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  operationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  operationName?: Prisma.StringFieldUpdateOperationsInput | string
+  workCenterCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inputUnit?: Prisma.NullableEnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure | null
+  outputUnit?: Prisma.NullableEnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure | null
+  incomingMultiplier?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  setupTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUpdateOneWithoutRoutingStepNestedInput
+  routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutStepsNestedInput
+  stationHandoffs?: Prisma.ProductionStationHandoffUpdateManyWithoutRoutingStepNestedInput
+  operationStandards?: Prisma.ProductionOperationStandardUpdateManyWithoutRoutingStepNestedInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutRoutingStepNestedInput
+}
+
+export type RoutingStepUncheckedUpdateWithoutManagedAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  routingVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  operationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  operationName?: Prisma.StringFieldUpdateOperationsInput | string
+  workCenterCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inputUnit?: Prisma.NullableEnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure | null
+  outputUnit?: Prisma.NullableEnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure | null
+  incomingMultiplier?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  setupTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUncheckedUpdateOneWithoutRoutingStepNestedInput
+  stationHandoffs?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutRoutingStepNestedInput
+  operationStandards?: Prisma.ProductionOperationStandardUncheckedUpdateManyWithoutRoutingStepNestedInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutRoutingStepNestedInput
 }
 
 export type RoutingStepCreateWithoutStationHandoffsInput = {
@@ -859,9 +1080,13 @@ export type RoutingStepCreateWithoutStationHandoffsInput = {
   standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: string | null
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
+  qualityPlan?: Prisma.ProductionQualityPlanCreateNestedOneWithoutRoutingStepInput
   routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutStepsInput
   operationStandards?: Prisma.ProductionOperationStandardCreateNestedManyWithoutRoutingStepInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutRoutingStepInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutRoutingStepInput
 }
 
 export type RoutingStepUncheckedCreateWithoutStationHandoffsInput = {
@@ -878,8 +1103,12 @@ export type RoutingStepUncheckedCreateWithoutStationHandoffsInput = {
   standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: string | null
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUncheckedCreateNestedOneWithoutRoutingStepInput
   operationStandards?: Prisma.ProductionOperationStandardUncheckedCreateNestedManyWithoutRoutingStepInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutRoutingStepInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutRoutingStepInput
 }
 
 export type RoutingStepCreateOrConnectWithoutStationHandoffsInput = {
@@ -911,9 +1140,13 @@ export type RoutingStepUpdateWithoutStationHandoffsInput = {
   standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUpdateOneWithoutRoutingStepNestedInput
   routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutStepsNestedInput
   operationStandards?: Prisma.ProductionOperationStandardUpdateManyWithoutRoutingStepNestedInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutRoutingStepNestedInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutRoutingStepNestedInput
 }
 
 export type RoutingStepUncheckedUpdateWithoutStationHandoffsInput = {
@@ -930,8 +1163,220 @@ export type RoutingStepUncheckedUpdateWithoutStationHandoffsInput = {
   standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUncheckedUpdateOneWithoutRoutingStepNestedInput
   operationStandards?: Prisma.ProductionOperationStandardUncheckedUpdateManyWithoutRoutingStepNestedInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutRoutingStepNestedInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutRoutingStepNestedInput
+}
+
+export type RoutingStepCreateWithoutOperatorQualificationsInput = {
+  id?: string
+  sequence: number
+  operationCode: string
+  operationName: string
+  workCenterCode?: string | null
+  inputUnit?: $Enums.UnitOfMeasure | null
+  outputUnit?: $Enums.UnitOfMeasure | null
+  incomingMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  setupTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  instructions?: string | null
+  requiresQC?: boolean
+  independentQcRequired?: boolean
+  operatorReview?: boolean
+  qualityPlan?: Prisma.ProductionQualityPlanCreateNestedOneWithoutRoutingStepInput
+  routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutStepsInput
+  stationHandoffs?: Prisma.ProductionStationHandoffCreateNestedManyWithoutRoutingStepInput
+  operationStandards?: Prisma.ProductionOperationStandardCreateNestedManyWithoutRoutingStepInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutRoutingStepInput
+}
+
+export type RoutingStepUncheckedCreateWithoutOperatorQualificationsInput = {
+  id?: string
+  routingVersionId: string
+  sequence: number
+  operationCode: string
+  operationName: string
+  workCenterCode?: string | null
+  inputUnit?: $Enums.UnitOfMeasure | null
+  outputUnit?: $Enums.UnitOfMeasure | null
+  incomingMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  setupTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  instructions?: string | null
+  requiresQC?: boolean
+  independentQcRequired?: boolean
+  operatorReview?: boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUncheckedCreateNestedOneWithoutRoutingStepInput
+  stationHandoffs?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutRoutingStepInput
+  operationStandards?: Prisma.ProductionOperationStandardUncheckedCreateNestedManyWithoutRoutingStepInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutRoutingStepInput
+}
+
+export type RoutingStepCreateOrConnectWithoutOperatorQualificationsInput = {
+  where: Prisma.RoutingStepWhereUniqueInput
+  create: Prisma.XOR<Prisma.RoutingStepCreateWithoutOperatorQualificationsInput, Prisma.RoutingStepUncheckedCreateWithoutOperatorQualificationsInput>
+}
+
+export type RoutingStepUpsertWithoutOperatorQualificationsInput = {
+  update: Prisma.XOR<Prisma.RoutingStepUpdateWithoutOperatorQualificationsInput, Prisma.RoutingStepUncheckedUpdateWithoutOperatorQualificationsInput>
+  create: Prisma.XOR<Prisma.RoutingStepCreateWithoutOperatorQualificationsInput, Prisma.RoutingStepUncheckedCreateWithoutOperatorQualificationsInput>
+  where?: Prisma.RoutingStepWhereInput
+}
+
+export type RoutingStepUpdateToOneWithWhereWithoutOperatorQualificationsInput = {
+  where?: Prisma.RoutingStepWhereInput
+  data: Prisma.XOR<Prisma.RoutingStepUpdateWithoutOperatorQualificationsInput, Prisma.RoutingStepUncheckedUpdateWithoutOperatorQualificationsInput>
+}
+
+export type RoutingStepUpdateWithoutOperatorQualificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  operationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  operationName?: Prisma.StringFieldUpdateOperationsInput | string
+  workCenterCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inputUnit?: Prisma.NullableEnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure | null
+  outputUnit?: Prisma.NullableEnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure | null
+  incomingMultiplier?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  setupTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUpdateOneWithoutRoutingStepNestedInput
+  routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutStepsNestedInput
+  stationHandoffs?: Prisma.ProductionStationHandoffUpdateManyWithoutRoutingStepNestedInput
+  operationStandards?: Prisma.ProductionOperationStandardUpdateManyWithoutRoutingStepNestedInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutRoutingStepNestedInput
+}
+
+export type RoutingStepUncheckedUpdateWithoutOperatorQualificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  routingVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  operationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  operationName?: Prisma.StringFieldUpdateOperationsInput | string
+  workCenterCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inputUnit?: Prisma.NullableEnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure | null
+  outputUnit?: Prisma.NullableEnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure | null
+  incomingMultiplier?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  setupTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUncheckedUpdateOneWithoutRoutingStepNestedInput
+  stationHandoffs?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutRoutingStepNestedInput
+  operationStandards?: Prisma.ProductionOperationStandardUncheckedUpdateManyWithoutRoutingStepNestedInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutRoutingStepNestedInput
+}
+
+export type RoutingStepCreateWithoutQualityPlanInput = {
+  id?: string
+  sequence: number
+  operationCode: string
+  operationName: string
+  workCenterCode?: string | null
+  inputUnit?: $Enums.UnitOfMeasure | null
+  outputUnit?: $Enums.UnitOfMeasure | null
+  incomingMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  setupTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  instructions?: string | null
+  requiresQC?: boolean
+  independentQcRequired?: boolean
+  operatorReview?: boolean
+  routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutStepsInput
+  stationHandoffs?: Prisma.ProductionStationHandoffCreateNestedManyWithoutRoutingStepInput
+  operationStandards?: Prisma.ProductionOperationStandardCreateNestedManyWithoutRoutingStepInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutRoutingStepInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutRoutingStepInput
+}
+
+export type RoutingStepUncheckedCreateWithoutQualityPlanInput = {
+  id?: string
+  routingVersionId: string
+  sequence: number
+  operationCode: string
+  operationName: string
+  workCenterCode?: string | null
+  inputUnit?: $Enums.UnitOfMeasure | null
+  outputUnit?: $Enums.UnitOfMeasure | null
+  incomingMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  setupTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  instructions?: string | null
+  requiresQC?: boolean
+  independentQcRequired?: boolean
+  operatorReview?: boolean
+  stationHandoffs?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutRoutingStepInput
+  operationStandards?: Prisma.ProductionOperationStandardUncheckedCreateNestedManyWithoutRoutingStepInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutRoutingStepInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutRoutingStepInput
+}
+
+export type RoutingStepCreateOrConnectWithoutQualityPlanInput = {
+  where: Prisma.RoutingStepWhereUniqueInput
+  create: Prisma.XOR<Prisma.RoutingStepCreateWithoutQualityPlanInput, Prisma.RoutingStepUncheckedCreateWithoutQualityPlanInput>
+}
+
+export type RoutingStepUpsertWithoutQualityPlanInput = {
+  update: Prisma.XOR<Prisma.RoutingStepUpdateWithoutQualityPlanInput, Prisma.RoutingStepUncheckedUpdateWithoutQualityPlanInput>
+  create: Prisma.XOR<Prisma.RoutingStepCreateWithoutQualityPlanInput, Prisma.RoutingStepUncheckedCreateWithoutQualityPlanInput>
+  where?: Prisma.RoutingStepWhereInput
+}
+
+export type RoutingStepUpdateToOneWithWhereWithoutQualityPlanInput = {
+  where?: Prisma.RoutingStepWhereInput
+  data: Prisma.XOR<Prisma.RoutingStepUpdateWithoutQualityPlanInput, Prisma.RoutingStepUncheckedUpdateWithoutQualityPlanInput>
+}
+
+export type RoutingStepUpdateWithoutQualityPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  operationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  operationName?: Prisma.StringFieldUpdateOperationsInput | string
+  workCenterCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inputUnit?: Prisma.NullableEnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure | null
+  outputUnit?: Prisma.NullableEnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure | null
+  incomingMultiplier?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  setupTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutStepsNestedInput
+  stationHandoffs?: Prisma.ProductionStationHandoffUpdateManyWithoutRoutingStepNestedInput
+  operationStandards?: Prisma.ProductionOperationStandardUpdateManyWithoutRoutingStepNestedInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutRoutingStepNestedInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutRoutingStepNestedInput
+}
+
+export type RoutingStepUncheckedUpdateWithoutQualityPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  routingVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  sequence?: Prisma.IntFieldUpdateOperationsInput | number
+  operationCode?: Prisma.StringFieldUpdateOperationsInput | string
+  operationName?: Prisma.StringFieldUpdateOperationsInput | string
+  workCenterCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  inputUnit?: Prisma.NullableEnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure | null
+  outputUnit?: Prisma.NullableEnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure | null
+  incomingMultiplier?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  setupTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  stationHandoffs?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutRoutingStepNestedInput
+  operationStandards?: Prisma.ProductionOperationStandardUncheckedUpdateManyWithoutRoutingStepNestedInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutRoutingStepNestedInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutRoutingStepNestedInput
 }
 
 export type RoutingStepCreateManyRoutingVersionInput = {
@@ -947,6 +1392,7 @@ export type RoutingStepCreateManyRoutingVersionInput = {
   standardTimeMinutes?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: string | null
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
 }
 
@@ -963,9 +1409,13 @@ export type RoutingStepUpdateWithoutRoutingVersionInput = {
   standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUpdateOneWithoutRoutingStepNestedInput
   stationHandoffs?: Prisma.ProductionStationHandoffUpdateManyWithoutRoutingStepNestedInput
   operationStandards?: Prisma.ProductionOperationStandardUpdateManyWithoutRoutingStepNestedInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutRoutingStepNestedInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutRoutingStepNestedInput
 }
 
 export type RoutingStepUncheckedUpdateWithoutRoutingVersionInput = {
@@ -981,9 +1431,13 @@ export type RoutingStepUncheckedUpdateWithoutRoutingVersionInput = {
   standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  qualityPlan?: Prisma.ProductionQualityPlanUncheckedUpdateOneWithoutRoutingStepNestedInput
   stationHandoffs?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutRoutingStepNestedInput
   operationStandards?: Prisma.ProductionOperationStandardUncheckedUpdateManyWithoutRoutingStepNestedInput
+  managedAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutRoutingStepNestedInput
+  operatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutRoutingStepNestedInput
 }
 
 export type RoutingStepUncheckedUpdateManyWithoutRoutingVersionInput = {
@@ -999,6 +1453,7 @@ export type RoutingStepUncheckedUpdateManyWithoutRoutingVersionInput = {
   standardTimeMinutes?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requiresQC?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  independentQcRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
   operatorReview?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -1010,11 +1465,15 @@ export type RoutingStepUncheckedUpdateManyWithoutRoutingVersionInput = {
 export type RoutingStepCountOutputType = {
   stationHandoffs: number
   operationStandards: number
+  managedAssignments: number
+  operatorQualifications: number
 }
 
 export type RoutingStepCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   stationHandoffs?: boolean | RoutingStepCountOutputTypeCountStationHandoffsArgs
   operationStandards?: boolean | RoutingStepCountOutputTypeCountOperationStandardsArgs
+  managedAssignments?: boolean | RoutingStepCountOutputTypeCountManagedAssignmentsArgs
+  operatorQualifications?: boolean | RoutingStepCountOutputTypeCountOperatorQualificationsArgs
 }
 
 /**
@@ -1041,6 +1500,20 @@ export type RoutingStepCountOutputTypeCountOperationStandardsArgs<ExtArgs extend
   where?: Prisma.ProductionOperationStandardWhereInput
 }
 
+/**
+ * RoutingStepCountOutputType without action
+ */
+export type RoutingStepCountOutputTypeCountManagedAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionMachineAssignmentWhereInput
+}
+
+/**
+ * RoutingStepCountOutputType without action
+ */
+export type RoutingStepCountOutputTypeCountOperatorQualificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionOperatorQualificationWhereInput
+}
+
 
 export type RoutingStepSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1056,10 +1529,14 @@ export type RoutingStepSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   standardTimeMinutes?: boolean
   instructions?: boolean
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
+  qualityPlan?: boolean | Prisma.RoutingStep$qualityPlanArgs<ExtArgs>
   routingVersion?: boolean | Prisma.RoutingVersionDefaultArgs<ExtArgs>
   stationHandoffs?: boolean | Prisma.RoutingStep$stationHandoffsArgs<ExtArgs>
   operationStandards?: boolean | Prisma.RoutingStep$operationStandardsArgs<ExtArgs>
+  managedAssignments?: boolean | Prisma.RoutingStep$managedAssignmentsArgs<ExtArgs>
+  operatorQualifications?: boolean | Prisma.RoutingStep$operatorQualificationsArgs<ExtArgs>
   _count?: boolean | Prisma.RoutingStepCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["routingStep"]>
 
@@ -1077,6 +1554,7 @@ export type RoutingStepSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   standardTimeMinutes?: boolean
   instructions?: boolean
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
   routingVersion?: boolean | Prisma.RoutingVersionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["routingStep"]>
@@ -1095,6 +1573,7 @@ export type RoutingStepSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   standardTimeMinutes?: boolean
   instructions?: boolean
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
   routingVersion?: boolean | Prisma.RoutingVersionDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["routingStep"]>
@@ -1113,14 +1592,18 @@ export type RoutingStepSelectScalar = {
   standardTimeMinutes?: boolean
   instructions?: boolean
   requiresQC?: boolean
+  independentQcRequired?: boolean
   operatorReview?: boolean
 }
 
-export type RoutingStepOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "routingVersionId" | "sequence" | "operationCode" | "operationName" | "workCenterCode" | "inputUnit" | "outputUnit" | "incomingMultiplier" | "setupTimeMinutes" | "standardTimeMinutes" | "instructions" | "requiresQC" | "operatorReview", ExtArgs["result"]["routingStep"]>
+export type RoutingStepOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "routingVersionId" | "sequence" | "operationCode" | "operationName" | "workCenterCode" | "inputUnit" | "outputUnit" | "incomingMultiplier" | "setupTimeMinutes" | "standardTimeMinutes" | "instructions" | "requiresQC" | "independentQcRequired" | "operatorReview", ExtArgs["result"]["routingStep"]>
 export type RoutingStepInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  qualityPlan?: boolean | Prisma.RoutingStep$qualityPlanArgs<ExtArgs>
   routingVersion?: boolean | Prisma.RoutingVersionDefaultArgs<ExtArgs>
   stationHandoffs?: boolean | Prisma.RoutingStep$stationHandoffsArgs<ExtArgs>
   operationStandards?: boolean | Prisma.RoutingStep$operationStandardsArgs<ExtArgs>
+  managedAssignments?: boolean | Prisma.RoutingStep$managedAssignmentsArgs<ExtArgs>
+  operatorQualifications?: boolean | Prisma.RoutingStep$operatorQualificationsArgs<ExtArgs>
   _count?: boolean | Prisma.RoutingStepCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RoutingStepIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1133,9 +1616,12 @@ export type RoutingStepIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type $RoutingStepPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "RoutingStep"
   objects: {
+    qualityPlan: Prisma.$ProductionQualityPlanPayload<ExtArgs> | null
     routingVersion: Prisma.$RoutingVersionPayload<ExtArgs>
     stationHandoffs: Prisma.$ProductionStationHandoffPayload<ExtArgs>[]
     operationStandards: Prisma.$ProductionOperationStandardPayload<ExtArgs>[]
+    managedAssignments: Prisma.$ProductionMachineAssignmentPayload<ExtArgs>[]
+    operatorQualifications: Prisma.$ProductionOperatorQualificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1151,6 +1637,7 @@ export type $RoutingStepPayload<ExtArgs extends runtime.Types.Extensions.Interna
     standardTimeMinutes: runtime.Decimal | null
     instructions: string | null
     requiresQC: boolean
+    independentQcRequired: boolean
     operatorReview: boolean
   }, ExtArgs["result"]["routingStep"]>
   composites: {}
@@ -1546,9 +2033,12 @@ readonly fields: RoutingStepFieldRefs;
  */
 export interface Prisma__RoutingStepClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  qualityPlan<T extends Prisma.RoutingStep$qualityPlanArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoutingStep$qualityPlanArgs<ExtArgs>>): Prisma.Prisma__ProductionQualityPlanClient<runtime.Types.Result.GetResult<Prisma.$ProductionQualityPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   routingVersion<T extends Prisma.RoutingVersionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoutingVersionDefaultArgs<ExtArgs>>): Prisma.Prisma__RoutingVersionClient<runtime.Types.Result.GetResult<Prisma.$RoutingVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   stationHandoffs<T extends Prisma.RoutingStep$stationHandoffsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoutingStep$stationHandoffsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionStationHandoffPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   operationStandards<T extends Prisma.RoutingStep$operationStandardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoutingStep$operationStandardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionOperationStandardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  managedAssignments<T extends Prisma.RoutingStep$managedAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoutingStep$managedAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionMachineAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  operatorQualifications<T extends Prisma.RoutingStep$operatorQualificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoutingStep$operatorQualificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionOperatorQualificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1591,6 +2081,7 @@ export interface RoutingStepFieldRefs {
   readonly standardTimeMinutes: Prisma.FieldRef<"RoutingStep", 'Decimal'>
   readonly instructions: Prisma.FieldRef<"RoutingStep", 'String'>
   readonly requiresQC: Prisma.FieldRef<"RoutingStep", 'Boolean'>
+  readonly independentQcRequired: Prisma.FieldRef<"RoutingStep", 'Boolean'>
   readonly operatorReview: Prisma.FieldRef<"RoutingStep", 'Boolean'>
 }
     
@@ -1988,6 +2479,25 @@ export type RoutingStepDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * RoutingStep.qualityPlan
+ */
+export type RoutingStep$qualityPlanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionQualityPlan
+   */
+  select?: Prisma.ProductionQualityPlanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionQualityPlan
+   */
+  omit?: Prisma.ProductionQualityPlanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionQualityPlanInclude<ExtArgs> | null
+  where?: Prisma.ProductionQualityPlanWhereInput
+}
+
+/**
  * RoutingStep.stationHandoffs
  */
 export type RoutingStep$stationHandoffsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2033,6 +2543,54 @@ export type RoutingStep$operationStandardsArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.ProductionOperationStandardScalarFieldEnum | Prisma.ProductionOperationStandardScalarFieldEnum[]
+}
+
+/**
+ * RoutingStep.managedAssignments
+ */
+export type RoutingStep$managedAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionMachineAssignment
+   */
+  select?: Prisma.ProductionMachineAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionMachineAssignment
+   */
+  omit?: Prisma.ProductionMachineAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionMachineAssignmentInclude<ExtArgs> | null
+  where?: Prisma.ProductionMachineAssignmentWhereInput
+  orderBy?: Prisma.ProductionMachineAssignmentOrderByWithRelationInput | Prisma.ProductionMachineAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionMachineAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionMachineAssignmentScalarFieldEnum | Prisma.ProductionMachineAssignmentScalarFieldEnum[]
+}
+
+/**
+ * RoutingStep.operatorQualifications
+ */
+export type RoutingStep$operatorQualificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionOperatorQualification
+   */
+  select?: Prisma.ProductionOperatorQualificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionOperatorQualification
+   */
+  omit?: Prisma.ProductionOperatorQualificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionOperatorQualificationInclude<ExtArgs> | null
+  where?: Prisma.ProductionOperatorQualificationWhereInput
+  orderBy?: Prisma.ProductionOperatorQualificationOrderByWithRelationInput | Prisma.ProductionOperatorQualificationOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionOperatorQualificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionOperatorQualificationScalarFieldEnum | Prisma.ProductionOperatorQualificationScalarFieldEnum[]
 }
 
 /**

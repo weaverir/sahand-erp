@@ -1,0 +1,84 @@
+{
+  "files": [
+    {
+      "path": "modules/warehouse/stock-count-policy.ts",
+      "before": null,
+      "after": "C0F1A6881A9C15290273F9C16D638BC3C36784DF901B0ACF7C6BF27490C87133"
+    },
+    {
+      "path": "modules/warehouse/stock-count-service.ts",
+      "before": null,
+      "after": "7764AF23D00E846A4B39617BD293DC8ECA5834CBC34AEBB583799AB29949D150"
+    },
+    {
+      "path": "app/api/warehouse/stock-counts/route.ts",
+      "before": null,
+      "after": "8338D755E0F439395BA8552449B285835C6F51407B42B901751C2A8EC9493329"
+    },
+    {
+      "path": "app/(erp)/warehouse/stock-counts/count-form.tsx",
+      "before": null,
+      "after": "C30563419FB9EB340E47B45142DB457F84D71523A2EE33ECE80C52C696804850"
+    },
+    {
+      "path": "app/(erp)/warehouse/stock-counts/page.tsx",
+      "before": null,
+      "after": "4234FFEDDF7AB0414AA3E329BF904B8F84C60A04774DF0C4AE25BC957583F37E"
+    },
+    {
+      "path": "prisma/migrations/20261125190000_warehouse_stock_counts/migration.sql",
+      "before": null,
+      "after": "EF5EF7DE06AC713BD97BF13F4960FD54E1FDFE1D009FA0EA6BC5CAF09FDCDF41"
+    },
+    {
+      "path": "tests/warehouse-stock-count.test.cjs",
+      "before": null,
+      "after": "DDC8ED0498A9D6877A9CA094D18857C7BBB7CEBCA9C0E44ED4E6263E5EECE9CF"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "before": "BE0C3ACD22FD996153BA7AD639F9CDE92CD0B1B6B713D3067D84FD486E77C5D0",
+      "after": "05B3CA74C2AFFF60611345725B6A646B255CA8C2F137DF68FD049B582B565834"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "before": "28638CC2E59E5C7372D7C1B008512BE09AC260AF829E20D6A4AC53B7FE0DC180",
+      "after": "0C6833D992C8C9837A38795F15680A803CAD40B4AF5DE0BC095174B52A3C4DB4"
+    },
+    {
+      "path": "app/(erp)/warehouse/page.tsx",
+      "before": "1E462ADF45AAD1651D152BBE4734566A6ACFBCD623168A547AA648E49E04001A",
+      "after": "3B1BF2180D10D37DE7B44B53CFBFC2C7BFAF6A36AD7EAA012B5589F33236A308"
+    }
+  ],
+  "requires": [
+    {
+      "path": "modules/warehouse/purchase-request-policy.ts",
+      "hash": "00A917940B930D62B8E1E11CD36B7E16C93C2B1085376DB66ACC43DD1C94FA01"
+    },
+    {
+      "path": "modules/permissions/access-control.ts",
+      "hash": "A12F5CE69E270334342303D5623CD6EC37FF68E23565F9E4E2BFA5724FE88260"
+    },
+    {
+      "path": "modules/permissions/page-access.ts",
+      "hash": "38D248BEAD7B6F391AFF8898B16C490F86C0259A49B11A12B6907340587F4181"
+    },
+    {
+      "path": "modules/auth/auth.middleware.ts",
+      "hash": "3F9C993457DC1173E21F7B2CEDE4C3D77B3B9A1FFBEECA341991BC2E18B5DEE4"
+    },
+    {
+      "path": "modules/auth/auth.service.ts",
+      "hash": "9E089A613A36E567B636C2D605F1563D5564B9CD5FC2C34CF5D73238EC5C8579"
+    },
+    {
+      "path": "libs/api-response.ts",
+      "hash": "81A66925F87CA84FEEA8CD536E774FE7FC8E504ABCB62997711E908CF8DF991E"
+    },
+    {
+      "path": "components/layout/erp-section-home.tsx",
+      "hash": "E20EDD5277B268CD4F328EB2D393E16736016BF0CDD92B659DFB3B58240A5BFF"
+    }
+  ]
+}

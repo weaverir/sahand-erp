@@ -1,0 +1,79 @@
+{
+  "phase": "33D3B2A",
+  "files": [
+    {
+      "path": "modules/production/aps-health-policy.ts",
+      "before": null,
+      "after": "D44D5B234F5314BB86F2C999B52099351D828A341E8EDCFE159561718C4F8416"
+    },
+    {
+      "path": "modules/production/aps-health-service.ts",
+      "before": null,
+      "after": "A82754B50EAE1724876020081794E6D2E5AB2C4BF3481F5FD3147DAD3F969D16"
+    },
+    {
+      "path": "app/api/production/aps-baseline-health/route.ts",
+      "before": null,
+      "after": "F1DF5686DE86A158EEBB507E9E9926C2B7EF5260FBF88749BC62351E0E3DE4C7"
+    },
+    {
+      "path": "tests/production-aps-health.test.cjs",
+      "before": null,
+      "after": "428E04562EDCEA99E378B34916D749A403CCC20789219DB9CC34C6B68F286E7E"
+    },
+    {
+      "path": "components/production/aps-baseline-panel.tsx",
+      "before": "96BF33EBFEC5305894F73F3E00ADE06A2AC36FF19495B39A21F8471EE353A6DA",
+      "after": "E6D393275B0779C33EF6236AF185BBDDDB52601583F183239449F054D4E44F69"
+    },
+    {
+      "path": "app/(erp)/production/aps/page.tsx",
+      "before": "24A8AB6770C94999C7212016BAC925D30D0D94D971E86A9D43CFFF63485CF624",
+      "after": "9189F3FCD3D91A9414D5742B06BE095578C443DEC21AF4BAF5466D66CA7E6FB8"
+    },
+    {
+      "path": "app/(erp)/production/page.tsx",
+      "before": "6EE063E1FCF8D4E76610C22249566B26631210E7EF7A9CE1A0B5E43396230AF2",
+      "after": "75D250250A9D624D53B59A6303E87A159EF6EBDF35CEF2CEB4F59597188004B3"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "before": "BEA2F157611CACAFAFDE5D807ED31D207B68531C3AE15A22D3357F9E8C40B4B3",
+      "after": "D5155D353C2EF957279684BA5082EE470A788C3C66A337F89E87247B6F994AE7"
+    }
+  ],
+  "requires": [
+    {
+      "path": "prisma/schema.prisma",
+      "hash": "BCE9B75013C8981C610A3230260D251527743B9BD8BDA3B1E5F36B47DFECE940"
+    },
+    {
+      "path": "modules/production/aps-policy.ts",
+      "hash": "F673A969C8863566760A03032054A6518617BD0F21876EC61C61B855C8CC5BF6"
+    },
+    {
+      "path": "modules/production/aps-baseline-policy.ts",
+      "hash": "52F348330520706E225C2594C7E6F4E86B289021CD22372D9E1616425F609782"
+    },
+    {
+      "path": "modules/production/aps-baseline-service.ts",
+      "hash": "F1AA1BCF06F0F18F072C0748555F1110CAC7721CA2967C8A3283531CDC10D9E8"
+    },
+    {
+      "path": "modules/production/aps-capacity-policy.ts",
+      "hash": "4C52D653CEC6B08BDE893D3C07CAAF9327CCD450A8E00E1B3A73F99BAFF9EDE2"
+    },
+    {
+      "path": "modules/production/aps-service.ts",
+      "hash": "D3226096671258E4231D30396D8F149723223C0FE789059C343754F2DFB1B71C"
+    },
+    {
+      "path": "modules/permissions/access-control.ts",
+      "hash": "A12F5CE69E270334342303D5623CD6EC37FF68E23565F9E4E2BFA5724FE88260"
+    },
+    {
+      "path": "modules/auth/auth.middleware.ts",
+      "hash": "3F9C993457DC1173E21F7B2CEDE4C3D77B3B9A1FFBEECA341991BC2E18B5DEE4"
+    }
+  ]
+}

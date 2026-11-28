@@ -1,0 +1,108 @@
+{
+  "phase": "33D2",
+  "files": [
+    {
+      "path": "modules/production/aps-material-policy.ts",
+      "before": null,
+      "after": "C1F375770A8DB2C14841A4F9BB23394B0DCDC95BEB8D687F62DE70993B9E5F64"
+    },
+    {
+      "path": "modules/production/aps-policy.ts",
+      "before": "46697955C2C06A499A2B9DC86CD61B98A25E86C7B72333F4AEECF3CD424A4DD7",
+      "after": "F158F409017A87D0BF12BF3C318530990BBD69AED98995712E406AF89AFC99C8"
+    },
+    {
+      "path": "modules/production/aps-order-policy.ts",
+      "before": "046AE1A7A04FD3F62D3580E44A06F22232059F3410878D3488AAA4090F26AEE5",
+      "after": "F570B3EE775185FB373572A8CD8E41577D328795536DC308E5FDC3B664B16D4A"
+    },
+    {
+      "path": "modules/production/aps-service.ts",
+      "before": "6FFD069E930479300C36BFF97B16631AC328D4F69A544B080C4E8E07BB40DD32",
+      "after": "A75E5512A346E588F0130F71322F9F1C8B3CA8D813C3AC93E5FDDB9B8EDA827C"
+    },
+    {
+      "path": "app/(erp)/production/aps/page.tsx",
+      "before": "4AAD59C8FA34ED7D6FB4D58844257D8E1A0180DEB66B233D47D5271A394F0FCB",
+      "after": "AD78F5796436663A5367696B55D14258FE23FCF8B645B1393DF58AA8C8540AD8"
+    },
+    {
+      "path": "app/(erp)/production/page.tsx",
+      "before": "2BD3A7622A94DACBF95306C16F3E36E9324BFE1B18E5D807D36E883B2A11035A",
+      "after": "BBC5DD0DC4EBA80CD5A393B8D714CB2FF710DC86B48C0925248F5E1E9BB02C76"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "before": "C77B4AEE036F970A6AE8F48A97F177C3B60FE1D8F1660C9D066524A59B6BE32D",
+      "after": "887B568C028DEE0117AF327FD23BEF56C37EC06C82B2FDE5BC8515027A8E686B"
+    },
+    {
+      "path": "tests/production-aps-material-evidence.test.cjs",
+      "before": null,
+      "after": "1B4B773BAA4C7B8C6D2073CB823F3AFCE48EC2F646AB982263C29D932FF9585C"
+    },
+    {
+      "path": "tests/production-aps-service.test.cjs",
+      "before": "98FF0D927A7DB8B092C48B1046931C9AE9DD9F59772F2E877791A05FEC20B21E",
+      "after": "E2C04ECEBD73FA98539B8D508B87CF285BFECA81D55F61F16B33F1DEEB2B24E0"
+    }
+  ],
+  "requires": [
+    {
+      "path": "prisma/schema.prisma",
+      "hash": "9CF7BBC5C67D314687C2D120F07AC55B617E00D09781DE38953F1EC7230E23CF"
+    },
+    {
+      "path": "modules/warehouse/material-kit-policy.ts",
+      "hash": "CD7FE4AA537698BDFE40026DE36B3CD35BCE286768666B4A0B5BA3307C035CD2"
+    },
+    {
+      "path": "modules/warehouse/material-kit-service.ts",
+      "hash": "BE2FB0DAACB576CA0516D6C9CAA505119261D28F0C37B828AD2E1B347F5A57CB"
+    },
+    {
+      "path": "modules/warehouse/stock-availability-policy.ts",
+      "hash": "200ADC2DA81FC9215919F97DDE130A9090754D743BCC8861D234D6EE1EE405A3"
+    },
+    {
+      "path": "modules/warehouse/stock-measurement-policy.ts",
+      "hash": "041A43A5E56B8A2F838CACF9924131E1967E56D477D164E56EBED604976D6E9E"
+    },
+    {
+      "path": "modules/production/material-kit-plan.ts",
+      "hash": "5D52BD01F735CEE03A2038E238F8CE3B5D2A8832018C5D704812D518068F3DE2"
+    },
+    {
+      "path": "modules/production/assignment-planning-policy.ts",
+      "hash": "9412024820B50DB5D2827F3DA82B8F772DCEED3F791791F1C8484C9DCDE0FDA4"
+    },
+    {
+      "path": "modules/production/execution-policy.ts",
+      "hash": "7F5B0AE59321668F25C1BE1CE23C07EA74329F7032A7C53BC390C500B1986926"
+    },
+    {
+      "path": "modules/permissions/access-control.ts",
+      "hash": "A12F5CE69E270334342303D5623CD6EC37FF68E23565F9E4E2BFA5724FE88260"
+    },
+    {
+      "path": "app/api/production/aps/route.ts",
+      "hash": "43D4D8DEB56FB6DD5FCBE6910A34491DF6D9F18C2B4CDBFA2363EBDE94DEDA8B"
+    },
+    {
+      "path": "tests/production-aps-policy.test.cjs",
+      "hash": "C80F512C1134609057EC2357C4EAA68F5EDF277121B63B4257C0BB213BB3120A"
+    },
+    {
+      "path": "tests/production-aps-order-coverage.test.cjs",
+      "hash": "A0DDEA3CB1D4014A5D1D12392EA31F659BE7BB9D0AD352C8DD93FE5D5A667C72"
+    },
+    {
+      "path": "prisma/migrations/20261125120000_production_aps_permission/migration.sql",
+      "hash": "9026B65604AFBCBC5E7880DAB37973C6DC5F92C7F545BB81B4174D27645EAB02"
+    },
+    {
+      "path": "prisma/migrations/20261126010000_supply_purchase_cycle_close/migration.sql",
+      "hash": "C15CC4421BA0F8992407D927C607F1498B50A90403EC51401EE7D93BA2B3B75F"
+    }
+  ]
+}

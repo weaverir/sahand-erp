@@ -1,0 +1,4 @@
+Phase 34DR verification
+34D baseline: 140 manifest hashes verified against original payloads. Installer requires 230 unchanged prerequisites, 23 exact originals and 24 full payloads.
+All 23 prior vs new TSX sources matched under AST-based normalization removing style classes, new shared style imports and eight read-only distribution charts. 46 production TSX files syntax transpiled. New focused tests 23/23. Final CJS regression: 2556/2556 pass. Chromium 102/102 fixture layout checks (17 scenarios x 3 widths x 2 themes), no page overflow. Fixture JSX and CSS compiler Tailwind 4.1.10; project uses 4.3.3. No live Next.js/PostgreSQL or full tsc, ESLint, TS tests or Windows installer execution.
+No schema, APIs, business services, permissions, navigation paths or dependencies changed.

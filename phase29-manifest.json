@@ -1,0 +1,53 @@
+{
+  "files": [
+    {
+      "path": "app/(erp)/warehouse/batch-trace/page.tsx",
+      "before": null,
+      "after": "CB8AD5E9574587365CEBC67CA1FAF57A1B17E7F0D918357E18548CC3838D1D60"
+    },
+    {
+      "path": "app/api/warehouse/batch-trace/route.ts",
+      "before": null,
+      "after": "54CDD0FF8E5A9937CF6F7712FD5F445E8A1E60B7EE35EB95AA9817F3B8C44346"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "before": "444BB3D3C4F7DD0D6E286A753BAB321E9256C79AE91B06D991BFF3AF025A96C5",
+      "after": "5D119EF38671E401289270F9EB291466C83AC99EBE71E7C7A4124FED82243B38"
+    },
+    {
+      "path": "modules/warehouse/batch-trace-policy.ts",
+      "before": null,
+      "after": "0D44D22099F9DECDD4FCFFCBC80574AF2060BAD5EE2D6A2F1A8D176307EAA3A9"
+    },
+    {
+      "path": "modules/warehouse/batch-trace-service.ts",
+      "before": null,
+      "after": "E2877599D3EC1B155915DE1D88FF6F847B58E86E6B74DD5ED3ABBC45D45AD695"
+    },
+    {
+      "path": "tests/warehouse-batch-trace-service.test.cjs",
+      "before": null,
+      "after": "A4B01BD734459305F3B5AE8023920483AD114C8D1D0C8B774839DD298F7721BE"
+    },
+    {
+      "path": "tests/warehouse-batch-trace.test.cjs",
+      "before": null,
+      "after": "FBFA3CB7C3C726392C33F5C0C16C4B430A88410701E56687093803828B2B11F7"
+    }
+  ],
+  "requires": [
+    {
+      "path": "prisma/schema.prisma",
+      "hash": "3B285DC008656573E7B6F77102FD17944F1C597295D630FEB57D4E986AB3E677"
+    },
+    {
+      "path": "modules/permissions/access-control.ts",
+      "hash": "A12F5CE69E270334342303D5623CD6EC37FF68E23565F9E4E2BFA5724FE88260"
+    },
+    {
+      "path": "app/api/auth/permissions/route.ts",
+      "hash": "287B3078C9F0B83BB5070706DA33BDEA2FE82B3F2068AF12CB43446C87F5DB92"
+    }
+  ]
+}

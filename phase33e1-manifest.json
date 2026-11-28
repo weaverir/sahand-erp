@@ -1,0 +1,101 @@
+{
+  "phase": "33E1",
+  "files": [
+    {
+      "path": "app/(erp)/production/page.tsx",
+      "before": "A16EBDF15F9A1CC42982DF0D0408C5D29FAD237773CB749EFCF421AC569FB0E5",
+      "after": "91EE4F23258DD94ACD8C5F8F7368CA5FBE964F89A4AF76E4B00A111810759389"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "before": "4694210212D9B1C8291325618F4713A77C7EA939A31BA8303776DA75B79603A7",
+      "after": "63EC5C6008D60E9C98EB2C9EA3229B3D6413EA5D2B1188F944FACD4D8A91CA2B"
+    },
+    {
+      "path": "components/orders/order-desk.tsx",
+      "before": "087CE41BDCBE2046E60ED2A4568FF7EE9EA19E29B41F0E74644B586BBB43A8ED",
+      "after": "4B44208A54341AC90DB32CEA01A639AF2AD1E1C520AA612D15DAE4D0B584CAE3"
+    },
+    {
+      "path": "modules/sales/order-service.ts",
+      "before": "619569089185F9F8F9CA44C6B30D5E80878F95B1639544918AB2FB606D93BF94",
+      "after": "1F650EDA33DB54A353D69E2164FB27ECCF9C902F1F9FBC7439C3EEC10A2BE914"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "before": "9D8F19CCA88644C98C17146EF9F8A0FA8A7E52B36289305C7710D00ABA1B9D99",
+      "after": "358DE1D5B1EB9776BA9D73FA5FA060EF63AE570BEFCD41EE8BDD9114AC7EA755"
+    },
+    {
+      "path": "modules/sales/crm-integration-policy.ts",
+      "before": null,
+      "after": "B6CEF51A5131A7DDBC7CC67B68EB58901EF619F8CE998F766BB70DA23139ECCE"
+    },
+    {
+      "path": "modules/sales/crm-integration-service.ts",
+      "before": null,
+      "after": "021C11E2D2BC8C25EBFE1C70B88842B2AE511FE6A01865C7D78F67B8EB39EFD3"
+    },
+    {
+      "path": "app/api/integrations/crm/orders/route.ts",
+      "before": null,
+      "after": "1D4EB8735CDF6ED109BBA0D95219BBDCD4291FE8A87D892AFE0ADF99EDDFC0EF"
+    },
+    {
+      "path": "prisma/migrations/20261126040000_crm_order_intake/migration.sql",
+      "before": null,
+      "after": "DC3093F9935C9D3A7D95CFD327DFA221AC024E40369718CC734A7AB02755F1EF"
+    },
+    {
+      "path": "tests/crm-order-integration.test.cjs",
+      "before": null,
+      "after": "D745CB815383D64DC543246156E83EA2EC035568EA8AABED2EE6A0876BCEB665"
+    }
+  ],
+  "requires": [
+    {
+      "path": "modules/sales/order-policy.ts",
+      "hash": "7924D1B0F49E4B1789A48EE0DD5013B6C785549CBE5C857510AD6B4FCA235D3E"
+    },
+    {
+      "path": "modules/sales/production-release-service.ts",
+      "hash": "92E9733DFC14975DC6CB71EA2DAF0D5E45C3C0C0720E1CA2199350A9096C3108"
+    },
+    {
+      "path": "modules/permissions/access-control.ts",
+      "hash": "A12F5CE69E270334342303D5623CD6EC37FF68E23565F9E4E2BFA5724FE88260"
+    },
+    {
+      "path": "modules/permissions/page-access.ts",
+      "hash": "38D248BEAD7B6F391AFF8898B16C490F86C0259A49B11A12B6907340587F4181"
+    },
+    {
+      "path": "modules/warehouse/purchase-request-policy.ts",
+      "hash": "00A917940B930D62B8E1E11CD36B7E16C93C2B1085376DB66ACC43DD1C94FA01"
+    },
+    {
+      "path": "libs/api-response.ts",
+      "hash": "81A66925F87CA84FEEA8CD536E774FE7FC8E504ABCB62997711E908CF8DF991E"
+    },
+    {
+      "path": "app/api/sales/orders/route.ts",
+      "hash": "5AFEDCBB55AF92A08A08C63D70E9F6AE9D3A2DAFFA34ABBB6BE4D869E29ABB2F"
+    },
+    {
+      "path": "app/api/production/incoming-orders/route.ts",
+      "hash": "647E01F3C7DB12C6D64A323DB7E14DF2C7EE952409B390B3E55D2572FC540EDD"
+    },
+    {
+      "path": "prisma/migrations/20261126030000_aps_timeline_reads/migration.sql",
+      "hash": "7F3864348ACD77F04C01DE6FC3BFB0957E95EF8115B585920C09BB583B35456E"
+    },
+    {
+      "path": "prisma/migrations/20261125200000_sales_production_review/migration.sql",
+      "hash": "1956916303B1848D3D46EE5EB4EBDC20BE37316D7811F7C5A8653B2BB5E33FBC"
+    },
+    {
+      "path": "modules/sales/schedule-notification-service.ts",
+      "hash": "5B8056C1482FFAF0B45D1DC655A36F806045D9C7AB5B4EE42770B2EAE04B1626"
+    }
+  ]
+}

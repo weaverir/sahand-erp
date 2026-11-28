@@ -1,0 +1,9 @@
+const test = require('node:test'); const assert=require('node:assert/strict');
+const {parseGoodsReceiptDraft,assertReceiptQuantityUnit,validateReceiptPostingLinks} = require('../modules/warehouse/goods-receipt-policy.ts');
+const base={receiptNumber:'GR-2026-001',supplierId:'supplier_12345',destinationLocationId:'location_12345',lines:[{itemId:'item_123456',batchNumber:'CT-001',quantity:'100'}]};
+test('valid receipt normalizes strict input',()=>{const r=parseGoodsReceiptDraft(base);assert.equal(r.ok,true);assert.equal(r.value.lines[0].quantity,'100')});
+test('rejects unknown fields',()=>assert.equal(parseGoodsReceiptDraft({...base, force:true}).ok,false));
+test('rejects negative, exponent, zero and overprecision',()=>{for(const q of ['-1','1e3','0','0.00001','Infinity'])assert.equal(parseGoodsReceiptDraft({...base,lines:[{...base.lines[0],quantity:q}]}).ok,false)});
+test('blocks duplicate item/batch and too many rows',()=>{assert.equal(parseGoodsReceiptDraft({...base,lines:[base.lines[0],base.lines[0]]}).ok,false);assert.equal(parseGoodsReceiptDraft({...base,lines:Array(31).fill(base.lines[0])}).ok,false)});
+test('requires integer piece and allows measured decimal',()=>{assert.throws(()=>assertReceiptQuantityUnit('1.1','PIECE'));assert.doesNotThrow(()=>assertReceiptQuantityUnit('1.25','METER'))});
+test('posting rejects mismatched movement',()=>{const lines=[{id:'line_12345',itemId:'item_12345',batchId:'batch_12345',quantity:'10'}];const m={description:'RECEIPT_LINE:line_12345',itemId:'item_12345',batchId:'batch_12345',quantity:'10',movementType:'RECEIPT',status:'DRAFT',sourceLocationId:null,destinationLocationId:'loc_12345'};assert.doesNotThrow(()=>validateReceiptPostingLinks(lines,[m]));assert.throws(()=>validateReceiptPostingLinks(lines,[{...m,quantity:'9'}]));assert.throws(()=>validateReceiptPostingLinks(lines,[{...m,status:'POSTED'}]))});

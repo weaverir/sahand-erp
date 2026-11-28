@@ -3,6 +3,7 @@ import "server-only";
 
 import { prisma } from "@/libs/prisma";
 import { DataScope } from "@/generated/prisma/client";
+import type { Prisma } from "@/generated/prisma/client";
 
 type PermissionCheck = {
   userId: string;
@@ -49,10 +50,10 @@ export async function checkPermission({
   userId,
   permission,
   assignmentId,
-}: PermissionCheck): Promise<PermissionResult> {
+}: PermissionCheck, client: Pick<Prisma.TransactionClient, "user"> = prisma): Promise<PermissionResult> {
   const now = new Date();
 
-  const user = await prisma.user.findFirst({
+  const user = await client.user.findFirst({
     where: {
       id: userId,
       isActive: true,
@@ -189,7 +190,7 @@ export async function checkPermission({
       userRole.role.key === "system_admin"
   );
 
-  if (isSystemAdmin && !businessDecision) {
+  if (isSystemAdmin && !businessDecision && permission !== "correspondence.oversight.view" && !permission.startsWith("correspondence.task.") && !permission.startsWith("correspondence.referral.") && !/\.(?:task_)?notification\.receive$/.test(permission)) {
     return {
       allowed: true,
       scopes: [DataScope.ALL],
@@ -264,9 +265,9 @@ export async function checkPermission({
  *
  * فقط مجوزهای ماژول‌های فعال بررسی می‌شوند.
  */
-export async function getUserPermissions(
+export async function getUserPermissionSnapshot(
   userId: string
-): Promise<string[]> {
+): Promise<{ permissions: string[]; globalPermissions: string[] }> {
   const permissions = await prisma.permission.findMany({
     where: {
       module: {
@@ -282,7 +283,7 @@ export async function getUserPermissions(
   });
 
   if (permissions.length === 0) {
-    return [];
+    return { permissions: [], globalPermissions: [] };
   }
 
   const results = await Promise.all(
@@ -295,13 +296,20 @@ export async function getUserPermissions(
       return {
         key,
         allowed: result.allowed,
+        global: result.allowed && result.scopes.includes(DataScope.ALL),
       };
     })
   );
 
-  return results
-    .filter((item) => item.allowed)
-    .map((item) => item.key);
+  return {
+    permissions: results.filter((item) => item.allowed).map((item) => item.key),
+    globalPermissions: results.filter((item) => item.global).map((item) => item.key),
+  };
+}
+
+// Compatibility with existing consumers of the original key-only function.
+export async function getUserPermissions(userId: string): Promise<string[]> {
+  return (await getUserPermissionSnapshot(userId)).permissions;
 }
 
 /**

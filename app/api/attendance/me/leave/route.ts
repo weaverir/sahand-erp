@@ -3,6 +3,8 @@ import { Prisma } from '@/generated/prisma/client';
 import { prisma } from '@/libs/prisma';
 import { authenticateRequest, assertSameOriginRequest } from '@/modules/auth/auth.middleware';
 import { validateLeaveSubmission } from '@/modules/attendance/leave-request-policy';
+import { assertAttendanceIntervalWritable } from '@/modules/attendance/monthly-period-write-guard';
+import { ClosedMonthlyPeriodError } from '@/modules/attendance/monthly-period-lock-policy';
 import { resolveLeaveMinutes } from '@/modules/attendance/leave-schedule-resolver';
 
 const reply = (body: object, status = 200) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -38,7 +40,8 @@ export async function POST(request: NextRequest) {
   }
   try {
     const result=await prisma.$transaction(async tx=>{
-      const assignment=await tx.employeeAssignment.findFirst({where:{userId,status:'ACTIVE'},orderBy:[{isPrimary:'desc'},{startDate:'desc'}],select:{id:true,managerAssignmentId:true,organizationUnitId:true}});
+      const now = new Date();
+      const assignment=await tx.employeeAssignment.findFirst({where:{userId,status:'ACTIVE',startDate:{lte:now},OR:[{endDate:null},{endDate:{gt:now}}]},orderBy:[{isPrimary:'desc'},{startDate:'desc'}],select:{id:true,managerAssignmentId:true,organizationUnitId:true}});
       if(!assignment) throw new Error('NO_ASSIGNMENT');
       const duplicate=await tx.leaveRequest.findFirst({where:{employeeUserId:userId,status:{in:['PENDING','PARTIALLY_APPROVED','APPROVED']},startAt:{lt:input.endAt},endAt:{gt:input.startAt}},select:{id:true}});
       if(duplicate) throw new Error('OVERLAP');
@@ -47,10 +50,12 @@ export async function POST(request: NextRequest) {
       const unit=await tx.organizationUnit.findUnique({where:{id:assignment.organizationUnitId},select:{name:true,code:true}});
       const isProduction=['production','prod'].includes(unit?.code?.trim().toLowerCase()??'') || unit?.name?.trim()==='تولید';
       const roles=isProduction?(['SECTION_SUPERVISOR','PRODUCTION_MANAGER'] as const):(['HR_MANAGER','CEO_OR_DEPUTY'] as const);
+      await assertAttendanceIntervalWritable(tx,input.startAt,input.endAt);
       return tx.leaveRequest.create({data:{employeeUserId:userId,employeeAssignmentId:assignment.id,leaveTypeKey:input.leaveTypeKey,startAt:input.startAt,endAt:input.endAt,requestedMinutes:calculatedMinutes,reason:input.reason,status:'PENDING',submittedAt:new Date(),approvalSteps:{create:roles.map((requiredRole,i)=>({stepOrder:i+1,requiredRole}))}},select:{id:true,status:true}});
     },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});
     return reply({request:{...result,requestedMinutes:calculatedMinutes}},201);
   } catch(e) {
+    if(e instanceof ClosedMonthlyPeriodError) return reply({error:e.message},409);
     if(e instanceof Error && e.message==='NO_ASSIGNMENT') return reply({error:'مسئولیت سازمانی فعال ندارید.'},409);
     if(e instanceof Error && e.message==='OVERLAP') return reply({error:'در این بازه درخواست باز یا تأییدشده دارید.'},409);
     if(e instanceof Prisma.PrismaClientKnownRequestError && e.code==='P2034') return reply({error:'تداخل همزمان؛ دوباره تلاش کنید.'},409);

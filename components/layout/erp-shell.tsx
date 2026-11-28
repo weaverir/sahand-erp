@@ -14,7 +14,6 @@ import {
   PackageSearch,
   PackagePlus,
   Boxes,
-  Bell,
   Building2,
   Cable,
   Calculator,
@@ -44,6 +43,8 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { useThemeStore } from "@/stores/theme.store";
 import { useUIStore } from "@/stores/ui.store";
+import NotificationBell from "@/components/notifications/notification-bell";
+import ScheduleNotificationBell from "@/components/orders/schedule-notification-bell";
 interface ErpShellProps {
   children: ReactNode;
 }
@@ -59,6 +60,9 @@ interface NavItem {
   icon: LucideIcon;
   permission?: string | readonly string[];
   requiredPermissions?: readonly string[];
+  requiredGlobalPermissions?: readonly string[];
+  anyGlobalPermissions?: readonly string[];
+  group?: ProductionGroupId;
 }
 /**
 * * Tailwind theme handling:*
@@ -72,16 +76,19 @@ interface NavItem {
 /* Navigation Configuration */
 const mainNavigation: NavItem[] = [
   { title: "داشبورد", href: "/dashboard", icon: LayoutDashboard, permission: "dashboard.dashboard.view" },
-  { title: "نامه‌نگاری سازمانی", href: "/correspondence", icon: ClipboardList },
+  { title: "نامه‌نگاری سازمانی و کارتابل", href: "/correspondence", icon: ClipboardList },
+  { title: "وظایف و دستورات مدیریتی", href: "/tasks", icon: ClipboardCheck, permission: "correspondence.task.view" },
   { title: "ترددهای من", href: "/attendance/my", icon: Clock3 },
   { title: "درخواست و مانده مرخصی من", href: "/attendance/leave", icon: CalendarDays },
+  { title: "کارتابل تأیید مرخصی", href: "/attendance/leave/reviews", icon: ClipboardCheck },
 ];
 const hrNavigation: NavItem[] = [
+  { title: "نظارت بر مکاتبات", href: "/correspondence/oversight", icon: ClipboardList, requiredGlobalPermissions: ["correspondence.oversight.view"] },
   { title: "داشبورد حضور و غیاب", href: "/hr/attendance", icon: Clock3, permission: "attendance.attendance.view" },
   { title: "کارکرد ماهانه", href: "/hr/attendance/monthly", icon: CalendarDays, permission: "attendance.attendance.view" },
   { title: "بررسی اصلاحات تردد", href: "/hr/attendance/corrections", icon: ClipboardCheck, permission: "attendance.attendance.update" },
   { title: "مانده و افتتاحیه مرخصی", href: "/hr/leave", icon: CalendarDays, permission: "attendance.attendance.view" },
-  { title: "بررسی درخواست‌های مرخصی", href: "/hr/leave/requests", icon: ClipboardCheck, permission: "attendance.attendance.view" },
+  { title: "نظارت و بررسی مرخصی", href: "/hr/leave/requests", icon: ClipboardCheck, permission: "attendance.attendance.view" },
   { title: "مدیریت شیفت و برنامه هفتگی", href: "/hr/shifts", icon: Clock3, permission: "attendance.shift.view" },
   { title: "مدیریت تقویم تعطیلات", href: "/hr/holidays", icon: CalendarDays, permission: "attendance.attendance.view" },
   { title: "تأیید پرونده‌های استخدامی", href: "/hr/recruitment", icon: UserCheck, permission: ["hr.recruitment.view", "hr.recruitment.initial.review.hr", "hr.recruitment.documents.review.hr"] },
@@ -97,56 +104,104 @@ const organizationNavigation: NavItem[] = [
     permission: "organization.chart.view",
   },
 ];
+type ProductionGroupId = "planning" | "operations" | "quality" | "equipment";
+const productionGroups: { id: ProductionGroupId; title: string; icon: LucideIcon }[] = [
+  { id: "planning", title: "برنامه‌ریزی و مهندسی", icon: CalendarDays },
+  { id: "operations", title: "عملیات تولید", icon: Factory },
+  { id: "quality", title: "کیفیت و راندمان", icon: BarChart3 },
+  { id: "equipment", title: "تجهیزات و نگهداری", icon: Settings2 },
+];
 const productionNavigation: NavItem[] = [
   { title: "نمای کلی تولید", href: "/production", icon: Factory, permission: "production.work_order.view" },
-  { title: "کالاها و ساختار BOM", href: "/items", icon: Cable, permission: "items.items.view" },
+  { title: "سفارش‌ها و تأیید تولید / اعلان موعد", href: "/production/incoming-orders", group: "planning", icon: ClipboardCheck, requiredGlobalPermissions: ["production.work_order.view", "production.sales_review.view"] },
+  { title: "کالاها و ساختار BOM", href: "/items", group: "planning", icon: Cable, permission: "items.items.view" },
   {
     title: "بررسی نیاز مواد (MRP)",
-    href: "/production/mrp",
+    href: "/production/mrp", group: "planning",
     icon: ClipboardCheck,
     requiredPermissions: ["items.items.view", "production.work_order.view", "warehouse.stock.view"],
   },
-  { title: "دستگاه‌های تولید", href: "/production/machines", icon: Factory, permission: "production.work_order.view" },
-  { title: "اپراتور و برنامه دستگاه", href: "/production/shifts", icon: Users, permission: "production.work_order.view" },
-  { title: "تعریف فرآیند هر محصول", href: "/production/routings", icon: ClipboardList, permission: "production.work_order.view" },
-  { title: "تحویل QR بین ایستگاه‌ها", href: "/production/stations", icon: ClipboardCheck, permission: "production.work_order.view" },
-  { title: "مصرف و ضایعات ایستگاه‌ها", href: "/production/consumption", icon: ClipboardCheck, permission: "production.work_order.view" },
-  { title: "تحلیل کیفیت و علت ضایعات", href: "/production/quality", icon: ShieldCheck, permission: "production.work_order.view" },
-  { title: "داشبورد پایش تولید", href: "/production/overview", icon: BarChart3, permission: "production.work_order.view" },
-  { title: "استاندارد عملیات و راندمان", href: "/production/standards", icon: Calculator, permission: "production.work_order.view" },
-  { title: "برگشت مانده مواد به انبار", href: "/production/returns", icon: ArrowLeftRight, permission: "production.work_order.view" },
+  { title: "دستگاه‌های تولید", href: "/production/machines", group: "operations", icon: Factory, permission: "production.work_order.view" },
+  { title: "اپراتور و برنامه دستگاه", href: "/production/shifts", group: "operations", icon: Users, permission: "production.work_order.view" },
+  { title: "تعریف فرآیند هر محصول", href: "/production/routings", group: "planning", icon: ClipboardList, permission: "production.work_order.view" },
+  { title: "تحویل QR و اجرای برنامه ایستگاه‌ها", href: "/production/stations", group: "operations", icon: ClipboardCheck, permission: "production.work_order.view" },
+  { title: "مصرف و ضایعات ایستگاه‌ها", href: "/production/consumption", group: "operations", icon: ClipboardCheck, permission: "production.work_order.view" },
+  { title: "تحلیل کیفیت و علت ضایعات", href: "/production/quality", icon: ShieldCheck, group: "quality", permission: "production.work_order.view" },
+  { title: "داشبورد پایش تولید", href: "/production/overview", group: "quality", icon: BarChart3, permission: "production.work_order.view" },
+  { title: "استاندارد عملیات و راندمان", href: "/production/standards", group: "planning", icon: Calculator, permission: "production.work_order.view" },
+  { title: "برگشت مانده مواد به انبار", href: "/production/returns", group: "operations", icon: ArrowLeftRight, permission: "production.work_order.view" },
+  { title: "تخصیص هوشمند اپراتور و دستگاه", href: "/production/shifts/planning", group: "operations", icon: Users, requiredGlobalPermissions: ["production.work_order.view"] },
+  { title: "کنترل کیفیت مستقل تولید", href: "/production/inspections", group: "quality", icon: ShieldCheck, requiredGlobalPermissions: ["production.work_order.view"], anyGlobalPermissions: ["production.quality.plan.approve", "production.quality.approve"] },
+  { title: "مغایرت مواد و BOM", href: "/production/material-variance", group: "quality", icon: ClipboardCheck, requiredGlobalPermissions: ["production.work_order.view", "warehouse.stock.view", "items.items.view"] },
+  { title: "اهداف روزانه تولید", href: "/production/daily-targets", group: "quality", icon: BarChart3, requiredGlobalPermissions: ["production.work_order.view", "production.performance.target.view"] },
+  { title: "راندمان هدف روزانه", href: "/production/daily-performance", group: "quality", icon: BarChart3, requiredGlobalPermissions: ["production.work_order.view", "production.performance.target.view", "production.performance.view"] },
+  { title: "راندمان اپراتورها", href: "/production/operator-performance", group: "quality", icon: BarChart3, requiredGlobalPermissions: ["production.work_order.view", "production.performance.view"] },
+  { title: "تحویل محصول نهایی به انبار", href: "/production/finished-receipts", group: "operations", icon: PackagePlus, requiredGlobalPermissions: ["production.work_order.view", "warehouse.stock.view", "items.items.view"], anyGlobalPermissions: ["production.finished_receipt.request", "production.finished_receipt.receive", "production.finished_receipt.quality"] },
+  { title: "برنامه‌ریزی و نسخه مصوب / اعتبار منابع (APS)", href: "/production/aps", group: "planning", icon: CalendarDays, requiredGlobalPermissions: ["production.work_order.view", "production.aps.view"] },
+  { title: "تعمیرات و نگهداری (CMMS)", href: "/production/maintenance", group: "equipment", icon: Settings2, requiredGlobalPermissions: ["production.work_order.view", "production.maintenance.view"] },
+  { title: "اتصال و پایش دستگاه‌های صنعتی", href: "/production/device-telemetry", group: "equipment", icon: Network, requiredGlobalPermissions: ["production.work_order.view", "production.telemetry.view"] },
 ];
 const salesNavigation: NavItem[] = [
   { title: "نمای کلی فروش", href: "/sales", icon: ShoppingCart, permission: "sales.sales_order.view" },
+  { title: "سفارش‌های مشتری (CRM) و اعلان تغییر موعد تولید", href: "/sales/orders", icon: ClipboardList, requiredGlobalPermissions: ["sales.sales_order.view"] },
 ];
 const warehouseNavigation: NavItem[] = [
   { title: "نمای کلی انبار", href: "/warehouse", icon: Warehouse, permission: "warehouse.stock.view" },
   { title: "موجودی کالا", href: "/warehouse/stock", icon: PackageSearch, permission: "warehouse.stock.view" },
-  { title: "رزروهای فعال", href: "/warehouse/reservations", icon: ClipboardList, permission: "warehouse.stock.view" },
+  { title: "رزروهای فعال (فروش و تولید)", href: "/warehouse/reservations", icon: ClipboardList, permission: "warehouse.stock.view" },
   { title: "گردش‌های انبار", href: "/warehouse/movements", icon: ArrowLeftRight, permission: "warehouse.stock.view" },
+  { title: "ردیابی بچ و تطبیق موجودی", href: "/warehouse/batch-trace", icon: PackageSearch, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view"] },
+  { title: "بسته‌بندی سفارش", href: "/warehouse/packing-manifests", icon: ClipboardCheck, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "sales.sales_order.view", "production.work_order.view", "warehouse.packing.view"] },
+  { title: "پیش‌بررسی بسته‌بندی سفارش", href: "/warehouse/packing-readiness", icon: ClipboardCheck, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "sales.sales_order.view", "production.work_order.view"] },
+  { title: "انبارگردانی و شمارش فیزیکی", href: "/warehouse/stock-counts", icon: ClipboardCheck, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.stock_count.view"] },
   { title: "رسید کالا", href: "/warehouse/receipts", icon: PackagePlus, permission: "warehouse.goods_receipt.view" },
   { title: "کنترل کیفیت ورودی", href: "/warehouse/quality", icon: ClipboardCheck, permission: "warehouse.goods_receipt.view" },
   { title: "اندازه‌گیری رول و وزن", href: "/warehouse/measurements", icon: ClipboardCheck, permission: "warehouse.stock.view" },
   { title: "تأمین‌کنندگان", href: "/warehouse/suppliers", icon: Building2, permission: "warehouse.goods_receipt.create" },
+  { title: "تأمین کسری و پیگیری خرید", href: "/warehouse/production-supply", icon: ClipboardList, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.purchase_request.view"] },
+  { title: "درخواست خرید", href: "/warehouse/purchase-requests", icon: ClipboardList, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.purchase_request.view"] },
+  { title: "سفارش خرید", href: "/warehouse/purchase-orders", icon: ShoppingCart, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.purchase_request.view", "warehouse.purchase_order.view"] },
   { title: "برنامه کیت‌های ۱۰۰تایی", href: "/warehouse/issue-plan", icon: Boxes, requiredPermissions: ["warehouse.stock.view", "production.work_order.view"] },
-  { title: "حواله و تحویل QR کیت‌ها", href: "/warehouse/material-kits", icon: Boxes, requiredPermissions: ["warehouse.stock.view", "production.work_order.view"] },
+  { title: "حواله و تحویل QR کیت‌ها / تکمیل مواد", href: "/warehouse/material-kits", icon: Boxes, requiredPermissions: ["warehouse.stock.view", "production.work_order.view"] },
   { title: "دریافت برگشت QR تولید", href: "/warehouse/production-returns", icon: PackagePlus, permission: "warehouse.stock.view" },
 ];
 const accountingNavigation: NavItem[] = [
   { title: "نمای کلی حسابداری", href: "/accounting", icon: Calculator, permission: "accounting.payroll.view" },
 ];
 
+type NavigationPermissions = {
+  keys: Set<string>;
+  global: Set<string>;
+};
+function parseNavigationPermissions(value: unknown): NavigationPermissions {
+  const data = value && typeof value === "object"
+    ? value as { permissions?: unknown; globalPermissions?: unknown }
+    : {};
+  const keys = new Set<string>(Array.isArray(data.permissions)
+    ? data.permissions.filter((key: unknown): key is string => typeof key === "string")
+    : []);
+  const global = new Set<string>(Array.isArray(data.globalPermissions)
+    ? data.globalPermissions.filter((key: unknown): key is string => typeof key === "string" && keys.has(key))
+    : []);
+  return { keys, global };
+}
 function hasNavigationPermission(
   item: NavItem,
-  permissions: Set<string>
+  permissions: NavigationPermissions
 ): boolean {
-  if (item.requiredPermissions?.some((key) => !permissions.has(key))) {
+  if (item.requiredPermissions?.some((key) => !permissions.keys.has(key))) {
+    return false;
+  }
+  if (item.requiredGlobalPermissions?.some((key) => !permissions.global.has(key))) {
+    return false;
+  }
+  if (item.anyGlobalPermissions && !item.anyGlobalPermissions.some((key) => permissions.global.has(key))) {
     return false;
   }
   if (!item.permission) return true;
   return Array.isArray(item.permission)
-    ? item.permission.some((key) => permissions.has(key))
-    : permissions.has(item.permission as string);
+    ? item.permission.some((key) => permissions.keys.has(key))
+    : permissions.keys.has(item.permission as string);
 }
 function isActive(pathname: string, href: string) {
   return (
@@ -154,9 +209,19 @@ function isActive(pathname: string, href: string) {
     pathname.startsWith(`${href}/`)
   );
 }
+// Normalize common Persian/Arabic keyboard variants without changing permissions or URLs.
+function normalizeNavSearch(value: string) {
+  return value.toLocaleLowerCase("fa").replace(/ي|ى/g, "ی").replace(/ك/g, "ک")
+    .replace(/[\u200c\u200d]/g, " ").replace(/\s+/g, " ").trim();
+}
+function matchesNavSearch(item: NavItem, search: string) {
+  const query = normalizeNavSearch(search);
+  return normalizeNavSearch(item.title).includes(query) ||
+    Boolean(item.group && productionGroups.some(group => group.id === item.group && normalizeNavSearch(group.title).includes(query)));
+}
 /* Tailwind UI Classes */
 const navBase = [
-  "group relative flex w-full items-center gap-3",
+  "erp-workspace-nav group relative flex w-full items-center gap-3",
   "rounded-xl px-3.5 py-3 text-right text-[13px]",
   "font-medium transition-all duration-300 ease-out",
   "focus-visible:outline-2 focus-visible:outline-blue-400",
@@ -179,7 +244,7 @@ const navActive = [
   "group-data-[theme=dark]/theme:shadow-blue-950/30",
 ].join(" ");
 const iconButton = [
-  "relative inline-flex size-10 shrink-0",
+  "erp-workspace-tool relative inline-flex size-10 shrink-0",
   "items-center justify-center rounded-xl",
   "border border-slate-200/70",
   "bg-white/60 text-slate-600",
@@ -199,6 +264,60 @@ const iconButton = [
   "group-data-[theme=dark]/theme:hover:text-blue-200",
 ].join(" ");
 /* Animated Navigation Section */
+function SidebarNavLink({ item, active, focusable, onNavigate }: {
+  item: NavItem;
+  active: boolean;
+  focusable: boolean;
+  onNavigate: () => void;
+}) {
+  const Icon = item.icon;
+  return (
+    <Link
+      href={item.href}
+      onClick={onNavigate}
+      tabIndex={focusable ? 0 : -1}
+      aria-current={active ? "page" : undefined}
+      className={[navBase, "py-2.5 text-xs", active ? navActive : navInactive].join(" ")}
+    >
+      <Icon size={16} className="shrink-0 transition-transform duration-300 group-hover:scale-110" />
+      <span className="min-w-0 flex-1">{item.title}</span>
+      {active && <ArrowDownLeft size={13} className="shrink-0 text-blue-400" />}
+    </Link>
+  );
+}
+function ProductionNavGroup({ group, items, activeHref, pathname, parentExpanded, searching, onNavigate }: {
+  group: (typeof productionGroups)[number];
+  items: NavItem[];
+  activeHref: string | undefined;
+  pathname: string;
+  parentExpanded: boolean;
+  searching: boolean;
+  onNavigate: () => void;
+}) {
+  const [override, setOverride] = useState<{ pathname: string; open: boolean } | null>(null);
+  const active = items.some(item => item.href === activeHref);
+  const expanded = searching || (override?.pathname === pathname ? override.open : active);
+  if (!items.length) return null;
+  const id = `erp-production-group-${group.id}`;
+  const Icon = group.icon;
+  return (
+    <div className="space-y-1">
+      <button type="button" aria-expanded={expanded} aria-controls={id}
+        tabIndex={parentExpanded ? 0 : -1}
+        disabled={searching}
+        onClick={() => setOverride({ pathname, open: !expanded })}
+        className={[navBase, "py-2.5 text-xs", active ? navActive : navInactive].join(" ")}>
+        <Icon size={16} className="shrink-0" />
+        <span className="min-w-0 flex-1">{group.title}</span>
+        <ChevronDown size={14} className={`shrink-0 text-slate-400 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`} />
+      </button>
+      <div id={id} hidden={!expanded} className="mr-2 space-y-1 border-r border-slate-200/80 pr-2 group-data-[theme=dark]/theme:border-white/10">
+        {items.map(item => <SidebarNavLink key={item.href} item={item} active={item.href === activeHref} focusable={parentExpanded && expanded} onNavigate={onNavigate} />)}
+      </div>
+    </div>
+  );
+}
+
 function AnimatedNavSection({
   id,
   title,
@@ -215,19 +334,15 @@ function AnimatedNavSection({
   items: NavItem[];
   pathname: string;
   search: string;
-  permissions: Set<string>;
+  permissions: NavigationPermissions;
   onNavigate: () => void;
 }) {
-  const filteredItems = items.filter(
-    (item) =>
-      hasNavigationPermission(item, permissions) &&
-      item.title
-        .toLocaleLowerCase("fa")
-        .includes(search.trim().toLocaleLowerCase("fa"))
-  );
-  const sectionIsActive = filteredItems.some((item) =>
-    isActive(pathname, item.href)
-  );
+  const accessibleItems = items.filter(item => hasNavigationPermission(item, permissions));
+  const filteredItems = accessibleItems.filter(item => matchesNavSearch(item, search));
+  // Resolve the most specific route across all visible-permission items, not just one group.
+  const activeHref = accessibleItems.filter(item => isActive(pathname, item.href))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  const sectionIsActive = filteredItems.some(item => item.href === activeHref);
   // Remember manual collapse/expand per route without synchronously setting state in an effect.
   const [expandedOverride, setExpandedOverride] = useState<{
     pathname: string;
@@ -280,6 +395,7 @@ function AnimatedNavSection({
       <div
         id={id}
         aria-hidden={!expanded}
+        inert={!expanded}
         className={[
           "grid transition-[grid-template-rows,opacity]",
           "duration-300 ease-out",
@@ -290,43 +406,20 @@ function AnimatedNavSection({
       >
         <div className="min-h-0 overflow-hidden">
           <nav className="mr-5 mt-2 mb-3 space-y-1 border-r border-slate-200/80 pr-3 group-data-[theme=dark]/theme:border-white/10">
-            {filteredItems.map((item) => {
-              const Icon = item.icon;
-              const active = isActive(pathname, item.href) &&
-                !filteredItems.some((other) =>
-                  other.href !== item.href &&
-                  other.href.startsWith(`${item.href}/`) &&
-                  isActive(pathname, other.href)
-                );
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={onNavigate}
-                  tabIndex={expanded ? 0 : -1}
-                  aria-current={active ? "page" : undefined}
-                  className={[
-                    navBase,
-                    "py-2.5 text-xs",
-                    active ? navActive : navInactive,
-                  ].join(" ")}
-                >
-                  <Icon
-                    size={16}
-                    className="shrink-0 transition-transform duration-300 group-hover:scale-110"
-                  />
-                  <span className="min-w-0 flex-1">
-                    {item.title}
-                  </span>
-                  {active && (
-                    <ArrowDownLeft
-                      size={13}
-                      className="shrink-0 text-blue-400"
-                    />
-                  )}
-                </Link>
-              );
-            })}
+            {id === "erp-production-submenu" ? (
+              <>
+                {filteredItems.filter(item => !item.group).map(item => (
+                  <SidebarNavLink key={item.href} item={item} active={item.href === activeHref} focusable={expanded} onNavigate={onNavigate} />
+                ))}
+                {productionGroups.map(group => (
+                  <ProductionNavGroup key={group.id} group={group} items={filteredItems.filter(item => item.group === group.id)} activeHref={activeHref} pathname={pathname} parentExpanded={expanded} searching={Boolean(search.trim())} onNavigate={onNavigate} />
+                ))}
+              </>
+            ) : (
+              filteredItems.map(item => (
+                <SidebarNavLink key={item.href} item={item} active={item.href === activeHref} focusable={expanded} onNavigate={onNavigate} />
+              ))
+            )}
           </nav>
         </div>
       </div>
@@ -415,7 +508,7 @@ export default function ErpShell({
   const [user, setUser] =
     useState<CurrentUser | null>(null);
   const [permissions, setPermissions] =
-    useState<Set<string>>(new Set());
+    useState<NavigationPermissions>(() => parseNavigationPermissions(null));
   const [userLoading, setUserLoading] =
     useState(true);
   const [loggingOut, setLoggingOut] =
@@ -435,9 +528,31 @@ export default function ErpShell({
   }, [pathname, closeMobileMenu]);
   useEffect(() => {
     if (!mobileMenuOpen) return;
+    const drawer = document.getElementById("erp-main-sidebar");
+    if (!drawer || window.innerWidth >= 1024) {
+      closeMobileMenu();
+      return;
+    }
+    document.getElementById("erp-mobile-menu-close")?.focus();
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.preventDefault();
         closeMobileMenu();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(drawer.querySelectorAll<HTMLElement>(
+        'a[href], button, input, select, textarea, [tabindex]'
+      )).filter(element => element.tabIndex >= 0 && !element.matches(":disabled") &&
+        !element.closest("[inert], [hidden]") && element.getClientRects().length > 0 &&
+        window.getComputedStyle(element).visibility === "visible");
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) { event.preventDefault(); drawer.focus(); return; }
+      if (!focusable.includes(document.activeElement as HTMLElement) ||
+          (event.shiftKey ? document.activeElement === first : document.activeElement === last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
       }
     };
     const handleResize = () => {
@@ -452,6 +567,14 @@ export default function ErpShell({
     window.addEventListener("resize", handleResize);
     return () => {
       document.body.style.overflow = previousOverflow;
+      if (window.innerWidth < 1024 &&
+          (drawer.contains(document.activeElement) || document.activeElement === document.body)) {
+        window.requestAnimationFrame(() => {
+          if (drawer.getAttribute("aria-modal") !== "true") {
+            document.getElementById("erp-mobile-menu-trigger")?.focus();
+          }
+        });
+      }
       window.removeEventListener(
         "keydown",
         handleEscape
@@ -493,20 +616,14 @@ export default function ErpShell({
         }
         if (!cancelled) {
           setUser(userResult.data as CurrentUser);
-          const keys = Array.isArray(
-            permissionResult?.data?.permissions
-          )
-            ? permissionResult.data.permissions.filter(
-                (value: unknown): value is string =>
-                  typeof value === "string"
-              )
-            : [];
-          setPermissions(new Set(keys));
+          setPermissions(permissionResponse.ok && permissionResult?.success
+            ? parseNavigationPermissions(permissionResult.data)
+            : parseNavigationPermissions(null));
         }
       } catch {
         if (!cancelled) {
           setUser(null);
-          setPermissions(new Set());
+          setPermissions(parseNavigationPermissions(null));
         }
       } finally {
         if (!cancelled) {
@@ -537,14 +654,7 @@ export default function ErpShell({
           result?.success &&
           Array.isArray(keys)
         ) {
-          setPermissions(
-            new Set(
-              keys.filter(
-                (key: unknown): key is string =>
-                  typeof key === "string"
-              )
-            )
-          );
+          setPermissions(parseNavigationPermissions(result.data));
         }
       } catch {
         // Keep the last known menu while offline.
@@ -636,15 +746,14 @@ export default function ErpShell({
     allNavigation
       .filter((item) => hasNavigationPermission(item, permissions) && isActive(pathname, item.href))
       .sort((a, b) => b.href.length - a.href.length)[0]?.title ?? "سامانه مدیریت سهند";
-  const visibleMainItems = mainNavigation.filter(
-    (item) =>
-      hasNavigationPermission(item, permissions) &&
-      item.title
-        .toLocaleLowerCase("fa")
-        .includes(
-          search.trim().toLocaleLowerCase("fa")
-        )
-  );
+  const visibleMainItems = mainNavigation.filter(item =>
+    hasNavigationPermission(item, permissions) && matchesNavSearch(item, search));
+  const searchResultCount = allNavigation.filter(item =>
+    hasNavigationPermission(item, permissions) && matchesNavSearch(item, search)).length;
+  const handleNavigate = useCallback(() => {
+    setSearch("");
+    closeMobileMenu();
+  }, [closeMobileMenu]);
   const displayName =
     user?.fullName?.trim() ||
     (userLoading
@@ -663,14 +772,17 @@ export default function ErpShell({
     <div
       dir="rtl"
       data-theme={theme}
-      className="group/theme relative isolate min-h-screen overflow-x-clip bg-slate-50 text-slate-900 transition-colors duration-500 data-[theme=dark]:bg-[#090e24] data-[theme=dark]:text-slate-100"
+      className="erp-workspace group/theme relative isolate min-h-screen overflow-x-clip bg-slate-50 text-slate-900 transition-colors duration-500 data-[theme=dark]:bg-[#090e24] data-[theme=dark]:text-slate-100"
     >
-      <div className="relative z-10 flex min-h-screen w-full gap-0 p-3 sm:p-4 lg:gap-5 lg:p-5">
+      <div className="erp-workspace-frame relative z-10 flex min-h-screen w-full gap-0 p-3 sm:p-4 lg:gap-5 lg:p-5">
+        {!mobileMenuOpen && <a href="#erp-page-content" className="erp-workspace-skip">رفتن به محتوای صفحه</a>}
         {/* Mobile Overlay */}
         {mobileMenuOpen && (
           <button
             type="button"
             aria-label="بستن منو"
+            tabIndex={-1}
+            aria-hidden="true"
             onClick={closeMobileMenu}
             className="fixed inset-0 z-[80] bg-slate-950/75 backdrop-blur-sm lg:hidden"
           />
@@ -678,11 +790,15 @@ export default function ErpShell({
         {/* Sidebar */}
         <aside
           id="erp-main-sidebar"
+          role={mobileMenuOpen ? "dialog" : undefined}
+          aria-modal={mobileMenuOpen ? true : undefined}
+          aria-label="منوی سامانه سهند"
+          tabIndex={-1}
           onClick={(event) => {
             event.stopPropagation();
           }}
           className={[
-            "fixed bottom-3 right-3 top-3 z-[90]",
+            "erp-workspace-sidebar fixed bottom-3 right-3 top-3 z-[90]",
             "flex w-[min(340px,calc(100vw-24px))]",
             "flex-col overflow-x-hidden overflow-y-auto",
             "rounded-3xl border border-slate-200/70",
@@ -730,6 +846,7 @@ export default function ErpShell({
             </div>
             <button
               type="button"
+              id="erp-mobile-menu-close"
               className={`${iconButton} lg:hidden`}
               onClick={closeMobileMenu}
               aria-label="بستن منو"
@@ -737,11 +854,27 @@ export default function ErpShell({
               <X size={19} />
             </button>
           </div>
+          <div className="erp-workspace-search-wrap">
+            <label htmlFor="erp-navigation-search" className="erp-workspace-search-label">جستجوی مسیرها</label>
+            <div className="erp-workspace-search">
+              <Search size={17} aria-hidden="true" className="shrink-0" />
+              <input id="erp-navigation-search" type="search" autoComplete="off"
+                value={search} onChange={event => setSearch(event.target.value)}
+                placeholder="نام صفحه یا بخش..." />
+              {search && <button type="button" aria-label="پاک کردن جستجو" onClick={() => {
+                setSearch("");
+                document.getElementById("erp-navigation-search")?.focus();
+              }}><X size={16} aria-hidden="true" /></button>}
+            </div>
+            {search.trim() && <p role="status" className="erp-workspace-search-status">
+              {searchResultCount ? `${searchResultCount.toLocaleString("fa-IR")} مسیر قابل دسترسی` : "مسیر قابل دسترسی با این عنوان پیدا نشد."}
+            </p>}
+          </div>
           {/* Main Navigation */}
           <div className="mb-3 px-3 text-[11px] font-bold tracking-wide text-slate-400 group-data-[theme=dark]/theme:text-slate-500">
             منوی اصلی
           </div>
-          <nav className="space-y-1">
+          <nav className="space-y-1" aria-label="منوی اصلی">
             {visibleMainItems.map((item) => {
               const Icon = item.icon;
               const active = isActive(
@@ -752,7 +885,7 @@ export default function ErpShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={closeMobileMenu}
+                  onClick={handleNavigate}
                   aria-current={
                     active ? "page" : undefined
                   }
@@ -799,7 +932,7 @@ export default function ErpShell({
               pathname={pathname}
               search={search}
               permissions={permissions}
-              onNavigate={closeMobileMenu}
+              onNavigate={handleNavigate}
             />
             <AnimatedNavSection
               id="erp-sales-submenu"
@@ -809,7 +942,7 @@ export default function ErpShell({
               pathname={pathname}
               search={search}
               permissions={permissions}
-              onNavigate={closeMobileMenu}
+              onNavigate={handleNavigate}
             />
             <AnimatedNavSection
               id="erp-warehouse-submenu"
@@ -819,7 +952,7 @@ export default function ErpShell({
               pathname={pathname}
               search={search}
               permissions={permissions}
-              onNavigate={closeMobileMenu}
+              onNavigate={handleNavigate}
             />
             <AnimatedNavSection
               id="erp-accounting-submenu"
@@ -829,7 +962,7 @@ export default function ErpShell({
               pathname={pathname}
               search={search}
               permissions={permissions}
-              onNavigate={closeMobileMenu}
+              onNavigate={handleNavigate}
             />
           </nav>
           <div className="mb-3 mt-6 border-t border-slate-200/70 px-3 pt-5 text-[11px] font-bold tracking-wide text-slate-400 group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:text-slate-500">
@@ -844,7 +977,7 @@ export default function ErpShell({
               pathname={pathname}
               search={search}
               permissions={permissions}
-              onNavigate={closeMobileMenu}
+              onNavigate={handleNavigate}
             />
             <AnimatedNavSection
               id="erp-organization-submenu"
@@ -854,7 +987,7 @@ export default function ErpShell({
               pathname={pathname}
               search={search}
               permissions={permissions}
-              onNavigate={closeMobileMenu}
+              onNavigate={handleNavigate}
             />
           </nav>
           {/* Reserved for future management modules: intentionally no links. */}
@@ -942,21 +1075,22 @@ export default function ErpShell({
           </div>
         </aside>
         {/* Main Content */}
-        <main className="min-w-0 flex-1">
+        <main className="erp-workspace-main min-w-0 flex-1" inert={mobileMenuOpen}>
           {/* Top Navbar */}
-          <header className="relative mb-5 flex min-h-[82px] flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-200/70 bg-white/75 px-4 py-4 shadow-xl shadow-slate-900/5 backdrop-blur-2xl transition-all duration-500 sm:px-6 group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:bg-[#151b37]/75 group-data-[theme=dark]/theme:shadow-black/10">
+          <header className="erp-workspace-header relative mb-5 flex min-h-[82px] flex-wrap items-center justify-between gap-4 rounded-3xl border border-slate-200/70 bg-white/75 px-4 py-4 shadow-xl shadow-slate-900/5 backdrop-blur-2xl transition-all duration-500 sm:px-6 group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:bg-[#151b37]/75 group-data-[theme=dark]/theme:shadow-black/10">
             <div className="min-w-0 flex-1">
-              <h1 className="truncate text-lg font-black tracking-tight text-slate-900 sm:text-xl group-data-[theme=dark]/theme:text-white">
+              <h1 className="erp-workspace-title text-lg font-black tracking-tight text-slate-900 sm:text-xl group-data-[theme=dark]/theme:text-white">
                 {currentPage}
               </h1>
               <p className="mt-1.5 text-xs leading-5 text-slate-500 group-data-[theme=dark]/theme:text-slate-400">
                 مرکز کنترل و مدیریت یکپارچه سهند
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <div className="erp-workspace-actions flex flex-wrap items-center gap-2 sm:gap-3">
               {/* Mobile Menu */}
               <button
                 type="button"
+                id="erp-mobile-menu-trigger"
                 className={`${iconButton} lg:hidden`}
                 onClick={toggleMobileMenu}
                 aria-label={
@@ -973,22 +1107,6 @@ export default function ErpShell({
                   <Menu size={19} />
                 )}
               </button>
-              {/* Search */}
-              <label className="hidden h-10 items-center gap-2 rounded-xl border border-slate-200/70 bg-white/60 px-3 text-slate-400 transition-all duration-300 focus-within:border-blue-400/50 focus-within:ring-2 focus-within:ring-blue-500/10 md:flex group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:bg-white/[0.055]">
-                <Search
-                  size={16}
-                  className="shrink-0"
-                />
-                <input
-                  value={search}
-                  onChange={(event) => {
-                    setSearch(event.target.value);
-                  }}
-                  placeholder="جستجو در منو..."
-                  aria-label="جستجو در منو"
-                  className="w-36 border-0 bg-transparent text-xs text-slate-900 outline-none placeholder:text-slate-400 lg:w-44 group-data-[theme=dark]/theme:text-white"
-                />
-              </label>
               {/* Date */}
               <IranDateTime />
               {/* Theme */}
@@ -1008,18 +1126,16 @@ export default function ErpShell({
                 </span>
               </button>
               {/* Notifications */}
-              <button
-                type="button"
-                className={iconButton}
-                aria-label="اعلان‌ها"
-                title="اعلان‌ها"
-              >
-                <Bell size={18} />
-              </button>
+              {user && !loggingOut && <NotificationBell key={user.id} className={iconButton}/>}
+              {user && !loggingOut && permissions.global.has("sales.sales_order.view") ? (
+                <ScheduleNotificationBell key={`${user.id}:sales`} desk="sales" className={iconButton}/>
+              ) : user && !loggingOut && permissions.global.has("production.work_order.view") && permissions.global.has("production.sales_review.view") ? (
+                <ScheduleNotificationBell key={`${user.id}:production`} desk="production" className={iconButton}/>
+              ) : null}
             </div>
           </header>
           {/* Page Content */}
-          <div className="relative min-w-0 pb-6">
+          <div id="erp-page-content" tabIndex={-1} className="erp-workspace-content relative min-w-0 pb-6">
             {children}
           </div>
         </main>

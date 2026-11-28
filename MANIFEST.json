@@ -1,45 +1,17 @@
-{
-  "status": "integration-testing-required",
-  "guarded_tables": [
-    "MonthlyWorkSummary",
-    "AttendanceRecord",
-    "AttendanceEvent",
-    "AttendanceVerification",
-    "AttendanceAdjustment",
-    "EmployeeShiftSchedule",
-    "EmployeeShiftScheduleSegment",
-    "EmployeeShiftScheduleRevision",
-    "ShiftAssignment",
-    "HolidayCalendarDay",
-    "HolidayCalendar",
-    "LeaveRequest",
-    "LeaveApprovalStep",
-    "LeaveLedgerEntry",
-    "LeaveOpeningBalance",
-    "EmployeeProfile",
-    "WorkShift",
-    "WorkShiftDay"
-  ],
-  "files": [
-    "INSTALLATION.md",
-    "tests/night-work-policy.test.ts",
-    "tests/monthly-close-readiness.test.ts",
-    "tests/monthly-randomized-oracle.test.ts",
-    "tests/holiday-overtime-policy.test.ts",
-    "tests/holiday-work-policy.test.ts",
-    "prisma/schema.prisma",
-    "modules/attendance/monthly-work-save.ts",
-    "modules/attendance/night-work-policy.ts",
-    "modules/attendance/monthly-work-save-policy.ts",
-    "modules/attendance/monthly-work-db.ts",
-    "modules/attendance/monthly-close-readiness.ts",
-    "modules/attendance/monthly-work-aggregation.ts",
-    "modules/attendance/holiday-overtime-policy.ts",
-    "prisma/migrations/20261122120000_monthly_holiday_overtime/migration.sql",
-    "prisma/migrations/20261122140000_monthly_close_database_guards/migration.sql",
-    "prisma/migrations/20261122130000_monthly_night_work/migration.sql",
-    "app/(erp)/hr/attendance/monthly/page.tsx",
-    "app/api/attendance/hr/monthly/route.ts",
-    "app/api/attendance/hr/monthly/status/route.ts"
-  ]
-}
+[
+  {
+    "path": "components/production/production-ui.tsx",
+    "before": [
+      "d3f5e7fb84ebc845cd4d7e66e2117a88599632abe6b0217685da120ed51f1a09",
+      "1b03dd73aceeb3197a3d84152d41c682138c6ae3f95284b74de1d18562e325e9"
+    ],
+    "after": "2785870184d4d740f249935d03644b955bd7fb4dcd3899695f3f2cb1639a782d"
+  },
+  {
+    "path": "tests/erp-workspace-ui.test.cjs",
+    "before": [
+      "973a6e38f5da54fc3e6713fe2f217b13b640ab94e571f28ab7290b3940e02a05"
+    ],
+    "after": "36b42fd0b5637831463581461e2f5b6adeb1b921145e81e1a82b422eaf3d899f"
+  }
+]

@@ -1,3 +1,4 @@
+import { assertManagerChain, ManagerChainError } from "@/modules/organization/manager-chain";
 import { assertEmployeeShiftCompatibility, OrganizationShiftConflictError, assertTransferShiftResolved } from "@/modules/shifts/organization-shift-guard";
 import { runShiftWrite } from "@/modules/shifts/shift-write-transaction";
 
@@ -198,6 +199,8 @@ export async function POST(
         }
       }
 
+      await assertManagerChain(tx, previous, managerAssignmentId, new Date(Math.max(Date.now(), +startDate)));
+
       if (assignmentType === "PRIMARY") {
         await tx.employeeAssignment.updateMany({
           where: {
@@ -286,6 +289,7 @@ export async function POST(
       message: "انتقال سازمانی با موفقیت انجام شد.",
     });
   } catch (error) {
+    if (error instanceof ManagerChainError) return errorResponse(error.message, error.statusCode);
     if (error instanceof OrganizationShiftConflictError) return errorResponse(error.message, 409);
     if (typeof error === "object" && error !== null && "code" in error && error.code === "P2034") return errorResponse("اطلاعات هم‌زمان تغییر کرده است. دوباره تلاش کنید.", 409);
     if (error instanceof Error) {

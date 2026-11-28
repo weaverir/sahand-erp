@@ -1,0 +1,74 @@
+{
+  "phase": "33F3A",
+  "files": [
+    {
+      "path": "modules/production/daily-performance-policy.ts",
+      "before": "331138F853ADA17CE29D94D2851B173D006E7A77E5C2576BE71B3D63BD246AD8",
+      "after": "D7C5E5F11B55D18F07593FAE554DA103328149ADE79AC7FC417CEF276C33312F"
+    },
+    {
+      "path": "modules/production/daily-performance-query.ts",
+      "before": "34B48B1B7C8868CB603E1750A28A3D620F863D5841CFADC56ABDD23E9259621F",
+      "after": "CC7769912BF900F4AE1B097C76600D470695C81EC84B80272E76A258446CC377"
+    },
+    {
+      "path": "modules/production/daily-performance-service.ts",
+      "before": "00A05067EF154F78EA73CBE2F787121BCAA6B415AC24CDEF0AEDBEB60D4B8199",
+      "after": "AB369AA7E31AFBC702F7E262372938A9CD724DB80F4C976D5F708268F3B3DC9D"
+    },
+    {
+      "path": "modules/production/daily-performance-summary.ts",
+      "before": null,
+      "after": "68F4D4ADB48FCA804F7822862849136E2D9936B8E71814B47AB21D3EB082C0F6"
+    },
+    {
+      "path": "app/(erp)/production/daily-performance/page.tsx",
+      "before": "9A255F836A9F38B40E44C92277153C10A196B113E3BF1ACDACD76150C444C6E3",
+      "after": "7CDAB9C17D51965A6F97D686F9F5E6022ADD9837040459F86B3CBFC9CFEAD4A0"
+    },
+    {
+      "path": "tests/production-daily-performance-service.test.cjs",
+      "before": "D6F929B611CC4266048CCFA3769A85E4F063FAA842962274873F92F0CFA5B873",
+      "after": "DC617DE5D28358CDECFF0685326105DBF8E9731D1616BB4373F17762087CDEE4"
+    },
+    {
+      "path": "tests/production-daily-performance-summary.test.cjs",
+      "before": null,
+      "after": "F6FDCCDB05ED2EC37757A1B44F8F79D97F12D7E6B4FB2EF5C9BBF6D136FC6CFA"
+    }
+  ],
+  "requires": [
+    {
+      "path": "prisma/schema.prisma",
+      "hash": "AA2F77DBD285F8933B2053686379F569819C3EFDB10D3497748F50C2B5EF3E5E"
+    },
+    {
+      "path": "modules/production/daily-target-policy.ts",
+      "hash": "28512E24993B2B3C5E93EACF8EEE5797B4AF351F93C321441F9C3D5242999D16"
+    },
+    {
+      "path": "modules/production/daily-target-service.ts",
+      "hash": "6DEC8D6958850F61AFA04E21F734534A6C496114B93C8D92C0FE10785A20C164"
+    },
+    {
+      "path": "modules/production/operator-performance-policy.ts",
+      "hash": "8D646F476EC3BC8F0DD73E3E6163B94793F79EF0A0CA11735F26B2DBC289AFAD"
+    },
+    {
+      "path": "modules/production/execution-policy.ts",
+      "hash": "7F5B0AE59321668F25C1BE1CE23C07EA74329F7032A7C53BC390C500B1986926"
+    },
+    {
+      "path": "app/api/production/daily-performance/route.ts",
+      "hash": "0B78299DBE73424338FC76957E21727AA428E935C9E74097FD8DD7E6A2CFD3E2"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "hash": "8FB461D7A0DCF145501A7F2D55DC4C8293BE10046289BBF516A29D4851A97FD8"
+    },
+    {
+      "path": "app/(erp)/production/page.tsx",
+      "hash": "7FE30FA899C0D70A3E3F075BA35BFCCDD2EDD6DFA3AD3A0E71CBBF39706CCB4A"
+    }
+  ]
+}

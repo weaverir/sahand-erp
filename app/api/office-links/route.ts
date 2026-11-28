@@ -1,0 +1,9 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { authenticateRequest, assertSameOriginRequest } from '@/modules/auth/auth.middleware';
+import { authExceptionResponse } from '@/modules/auth/api-error-response';
+import { LinkError, parseLinkQuery, parseLinkCommand } from '@/modules/office-links/policy';
+import { readOfficeLinks, attachOfficeLink } from '@/modules/office-links/service';
+const headers={'Cache-Control':'private, no-store'};
+function failure(e:unknown){if(e instanceof LinkError)return NextResponse.json({error:e.message},{status:e.statusCode,headers});const r=authExceptionResponse(e);r.headers.set('Cache-Control','private, no-store');return r;}
+export async function GET(request:NextRequest){try{const user=await authenticateRequest(request);return NextResponse.json({data:await readOfficeLinks(user.id,parseLinkQuery(request.nextUrl.searchParams))},{headers});}catch(e){return failure(e);}}
+export async function POST(request:NextRequest){try{assertSameOriginRequest(request);const user=await authenticateRequest(request);if(request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')throw new LinkError('نوع محتوا نامعتبر است.',415);const reader=request.body?.getReader();if(!reader)throw new LinkError('بدنه نامعتبر است.');const decoder=new TextDecoder('utf-8',{fatal:true});let raw='',size=0;try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>4096){await reader.cancel();throw new LinkError('حجم درخواست بیش از حد مجاز است.',413);}raw+=decoder.decode(value,{stream:true});}raw+=decoder.decode();}catch(e){if(e instanceof LinkError)throw e;throw new LinkError('بدنه نامعتبر است.');}finally{reader.releaseLock();}let body:unknown;try{body=JSON.parse(raw);}catch{throw new LinkError('JSON نامعتبر است.');}return NextResponse.json({data:await attachOfficeLink(user.id,parseLinkCommand(body))},{headers});}catch(e){return failure(e);}}

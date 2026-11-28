@@ -268,6 +268,7 @@ export type SalesOrderLineWhereInput = {
   discountPercent?: Prisma.DecimalFilter<"SalesOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"SalesOrderLine"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SalesOrderLine"> | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageListRelationFilter
   salesOrder?: Prisma.XOR<Prisma.SalesOrderScalarRelationFilter, Prisma.SalesOrderWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   workOrders?: Prisma.WorkOrderListRelationFilter
@@ -285,6 +286,7 @@ export type SalesOrderLineOrderByWithRelationInput = {
   discountPercent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  packingPackages?: Prisma.WarehousePackingPackageOrderByRelationAggregateInput
   salesOrder?: Prisma.SalesOrderOrderByWithRelationInput
   item?: Prisma.ItemOrderByWithRelationInput
   workOrders?: Prisma.WorkOrderOrderByRelationAggregateInput
@@ -306,6 +308,7 @@ export type SalesOrderLineWhereUniqueInput = Prisma.AtLeast<{
   discountPercent?: Prisma.DecimalFilter<"SalesOrderLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"SalesOrderLine"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SalesOrderLine"> | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageListRelationFilter
   salesOrder?: Prisma.XOR<Prisma.SalesOrderScalarRelationFilter, Prisma.SalesOrderWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   workOrders?: Prisma.WorkOrderListRelationFilter
@@ -355,6 +358,7 @@ export type SalesOrderLineCreateInput = {
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutSalesOrderLineInput
   salesOrder: Prisma.SalesOrderCreateNestedOneWithoutLinesInput
   item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutSalesOrderLineInput
@@ -372,6 +376,7 @@ export type SalesOrderLineUncheckedCreateInput = {
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutSalesOrderLineInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutSalesOrderLineInput
   deliveryLines?: Prisma.DeliveryLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
@@ -385,6 +390,7 @@ export type SalesOrderLineUpdateInput = {
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutSalesOrderLineNestedInput
   salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutLinesNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutSalesOrderLineNestedInput
@@ -402,6 +408,7 @@ export type SalesOrderLineUncheckedUpdateInput = {
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutSalesOrderLineNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutSalesOrderLineNestedInput
   deliveryLines?: Prisma.DeliveryLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
@@ -635,6 +642,20 @@ export type SalesOrderLineUpdateOneRequiredWithoutDeliveryLinesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderLineUpdateToOneWithWhereWithoutDeliveryLinesInput, Prisma.SalesOrderLineUpdateWithoutDeliveryLinesInput>, Prisma.SalesOrderLineUncheckedUpdateWithoutDeliveryLinesInput>
 }
 
+export type SalesOrderLineCreateNestedOneWithoutPackingPackagesInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutPackingPackagesInput, Prisma.SalesOrderLineUncheckedCreateWithoutPackingPackagesInput>
+  connectOrCreate?: Prisma.SalesOrderLineCreateOrConnectWithoutPackingPackagesInput
+  connect?: Prisma.SalesOrderLineWhereUniqueInput
+}
+
+export type SalesOrderLineUpdateOneRequiredWithoutPackingPackagesNestedInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutPackingPackagesInput, Prisma.SalesOrderLineUncheckedCreateWithoutPackingPackagesInput>
+  connectOrCreate?: Prisma.SalesOrderLineCreateOrConnectWithoutPackingPackagesInput
+  upsert?: Prisma.SalesOrderLineUpsertWithoutPackingPackagesInput
+  connect?: Prisma.SalesOrderLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderLineUpdateToOneWithWhereWithoutPackingPackagesInput, Prisma.SalesOrderLineUpdateWithoutPackingPackagesInput>, Prisma.SalesOrderLineUncheckedUpdateWithoutPackingPackagesInput>
+}
+
 export type SalesOrderLineCreateWithoutItemInput = {
   id?: string
   lineNumber: number
@@ -644,6 +665,7 @@ export type SalesOrderLineCreateWithoutItemInput = {
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutSalesOrderLineInput
   salesOrder: Prisma.SalesOrderCreateNestedOneWithoutLinesInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutSalesOrderLineInput
   deliveryLines?: Prisma.DeliveryLineCreateNestedManyWithoutSalesOrderLineInput
@@ -659,6 +681,7 @@ export type SalesOrderLineUncheckedCreateWithoutItemInput = {
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutSalesOrderLineInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutSalesOrderLineInput
   deliveryLines?: Prisma.DeliveryLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
@@ -714,6 +737,7 @@ export type SalesOrderLineCreateWithoutWorkOrdersInput = {
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutSalesOrderLineInput
   salesOrder: Prisma.SalesOrderCreateNestedOneWithoutLinesInput
   item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
   deliveryLines?: Prisma.DeliveryLineCreateNestedManyWithoutSalesOrderLineInput
@@ -730,6 +754,7 @@ export type SalesOrderLineUncheckedCreateWithoutWorkOrdersInput = {
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutSalesOrderLineInput
   deliveryLines?: Prisma.DeliveryLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
@@ -758,6 +783,7 @@ export type SalesOrderLineUpdateWithoutWorkOrdersInput = {
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutSalesOrderLineNestedInput
   salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutLinesNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
   deliveryLines?: Prisma.DeliveryLineUpdateManyWithoutSalesOrderLineNestedInput
@@ -774,6 +800,7 @@ export type SalesOrderLineUncheckedUpdateWithoutWorkOrdersInput = {
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutSalesOrderLineNestedInput
   deliveryLines?: Prisma.DeliveryLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
@@ -786,6 +813,7 @@ export type SalesOrderLineCreateWithoutSalesOrderInput = {
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutSalesOrderLineInput
   item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutSalesOrderLineInput
   deliveryLines?: Prisma.DeliveryLineCreateNestedManyWithoutSalesOrderLineInput
@@ -801,6 +829,7 @@ export type SalesOrderLineUncheckedCreateWithoutSalesOrderInput = {
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutSalesOrderLineInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutSalesOrderLineInput
   deliveryLines?: Prisma.DeliveryLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
@@ -840,6 +869,7 @@ export type SalesOrderLineCreateWithoutDeliveryLinesInput = {
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageCreateNestedManyWithoutSalesOrderLineInput
   salesOrder: Prisma.SalesOrderCreateNestedOneWithoutLinesInput
   item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
   workOrders?: Prisma.WorkOrderCreateNestedManyWithoutSalesOrderLineInput
@@ -856,6 +886,7 @@ export type SalesOrderLineUncheckedCreateWithoutDeliveryLinesInput = {
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedCreateNestedManyWithoutSalesOrderLineInput
   workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutSalesOrderLineInput
 }
 
@@ -884,6 +915,7 @@ export type SalesOrderLineUpdateWithoutDeliveryLinesInput = {
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutSalesOrderLineNestedInput
   salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutLinesNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutSalesOrderLineNestedInput
@@ -900,7 +932,84 @@ export type SalesOrderLineUncheckedUpdateWithoutDeliveryLinesInput = {
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutSalesOrderLineNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+}
+
+export type SalesOrderLineCreateWithoutPackingPackagesInput = {
+  id?: string
+  lineNumber: number
+  description?: string | null
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  salesOrder: Prisma.SalesOrderCreateNestedOneWithoutLinesInput
+  item: Prisma.ItemCreateNestedOneWithoutSalesOrderLinesInput
+  workOrders?: Prisma.WorkOrderCreateNestedManyWithoutSalesOrderLineInput
+  deliveryLines?: Prisma.DeliveryLineCreateNestedManyWithoutSalesOrderLineInput
+}
+
+export type SalesOrderLineUncheckedCreateWithoutPackingPackagesInput = {
+  id?: string
+  salesOrderId: string
+  itemId: string
+  lineNumber: number
+  description?: string | null
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  workOrders?: Prisma.WorkOrderUncheckedCreateNestedManyWithoutSalesOrderLineInput
+  deliveryLines?: Prisma.DeliveryLineUncheckedCreateNestedManyWithoutSalesOrderLineInput
+}
+
+export type SalesOrderLineCreateOrConnectWithoutPackingPackagesInput = {
+  where: Prisma.SalesOrderLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutPackingPackagesInput, Prisma.SalesOrderLineUncheckedCreateWithoutPackingPackagesInput>
+}
+
+export type SalesOrderLineUpsertWithoutPackingPackagesInput = {
+  update: Prisma.XOR<Prisma.SalesOrderLineUpdateWithoutPackingPackagesInput, Prisma.SalesOrderLineUncheckedUpdateWithoutPackingPackagesInput>
+  create: Prisma.XOR<Prisma.SalesOrderLineCreateWithoutPackingPackagesInput, Prisma.SalesOrderLineUncheckedCreateWithoutPackingPackagesInput>
+  where?: Prisma.SalesOrderLineWhereInput
+}
+
+export type SalesOrderLineUpdateToOneWithWhereWithoutPackingPackagesInput = {
+  where?: Prisma.SalesOrderLineWhereInput
+  data: Prisma.XOR<Prisma.SalesOrderLineUpdateWithoutPackingPackagesInput, Prisma.SalesOrderLineUncheckedUpdateWithoutPackingPackagesInput>
+}
+
+export type SalesOrderLineUpdateWithoutPackingPackagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutLinesNestedInput
+  item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
+  workOrders?: Prisma.WorkOrderUpdateManyWithoutSalesOrderLineNestedInput
+  deliveryLines?: Prisma.DeliveryLineUpdateManyWithoutSalesOrderLineNestedInput
+}
+
+export type SalesOrderLineUncheckedUpdateWithoutPackingPackagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutSalesOrderLineNestedInput
+  deliveryLines?: Prisma.DeliveryLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
 
 export type SalesOrderLineCreateManyItemInput = {
@@ -924,6 +1033,7 @@ export type SalesOrderLineUpdateWithoutItemInput = {
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutSalesOrderLineNestedInput
   salesOrder?: Prisma.SalesOrderUpdateOneRequiredWithoutLinesNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutSalesOrderLineNestedInput
   deliveryLines?: Prisma.DeliveryLineUpdateManyWithoutSalesOrderLineNestedInput
@@ -939,6 +1049,7 @@ export type SalesOrderLineUncheckedUpdateWithoutItemInput = {
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutSalesOrderLineNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutSalesOrderLineNestedInput
   deliveryLines?: Prisma.DeliveryLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
@@ -976,6 +1087,7 @@ export type SalesOrderLineUpdateWithoutSalesOrderInput = {
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUpdateManyWithoutSalesOrderLineNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutSalesOrderLinesNestedInput
   workOrders?: Prisma.WorkOrderUpdateManyWithoutSalesOrderLineNestedInput
   deliveryLines?: Prisma.DeliveryLineUpdateManyWithoutSalesOrderLineNestedInput
@@ -991,6 +1103,7 @@ export type SalesOrderLineUncheckedUpdateWithoutSalesOrderInput = {
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackages?: Prisma.WarehousePackingPackageUncheckedUpdateManyWithoutSalesOrderLineNestedInput
   workOrders?: Prisma.WorkOrderUncheckedUpdateManyWithoutSalesOrderLineNestedInput
   deliveryLines?: Prisma.DeliveryLineUncheckedUpdateManyWithoutSalesOrderLineNestedInput
 }
@@ -1013,11 +1126,13 @@ export type SalesOrderLineUncheckedUpdateManyWithoutSalesOrderInput = {
  */
 
 export type SalesOrderLineCountOutputType = {
+  packingPackages: number
   workOrders: number
   deliveryLines: number
 }
 
 export type SalesOrderLineCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  packingPackages?: boolean | SalesOrderLineCountOutputTypeCountPackingPackagesArgs
   workOrders?: boolean | SalesOrderLineCountOutputTypeCountWorkOrdersArgs
   deliveryLines?: boolean | SalesOrderLineCountOutputTypeCountDeliveryLinesArgs
 }
@@ -1030,6 +1145,13 @@ export type SalesOrderLineCountOutputTypeDefaultArgs<ExtArgs extends runtime.Typ
    * Select specific fields to fetch from the SalesOrderLineCountOutputType
    */
   select?: Prisma.SalesOrderLineCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * SalesOrderLineCountOutputType without action
+ */
+export type SalesOrderLineCountOutputTypeCountPackingPackagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WarehousePackingPackageWhereInput
 }
 
 /**
@@ -1058,6 +1180,7 @@ export type SalesOrderLineSelect<ExtArgs extends runtime.Types.Extensions.Intern
   discountPercent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  packingPackages?: boolean | Prisma.SalesOrderLine$packingPackagesArgs<ExtArgs>
   salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   workOrders?: boolean | Prisma.SalesOrderLine$workOrdersArgs<ExtArgs>
@@ -1110,6 +1233,7 @@ export type SalesOrderLineSelectScalar = {
 
 export type SalesOrderLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "salesOrderId" | "itemId" | "lineNumber" | "description" | "quantity" | "unitPrice" | "discountPercent" | "createdAt" | "updatedAt", ExtArgs["result"]["salesOrderLine"]>
 export type SalesOrderLineInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  packingPackages?: boolean | Prisma.SalesOrderLine$packingPackagesArgs<ExtArgs>
   salesOrder?: boolean | Prisma.SalesOrderDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   workOrders?: boolean | Prisma.SalesOrderLine$workOrdersArgs<ExtArgs>
@@ -1128,6 +1252,7 @@ export type SalesOrderLineIncludeUpdateManyAndReturn<ExtArgs extends runtime.Typ
 export type $SalesOrderLinePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SalesOrderLine"
   objects: {
+    packingPackages: Prisma.$WarehousePackingPackagePayload<ExtArgs>[]
     salesOrder: Prisma.$SalesOrderPayload<ExtArgs>
     item: Prisma.$ItemPayload<ExtArgs>
     workOrders: Prisma.$WorkOrderPayload<ExtArgs>[]
@@ -1538,6 +1663,7 @@ readonly fields: SalesOrderLineFieldRefs;
  */
 export interface Prisma__SalesOrderLineClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  packingPackages<T extends Prisma.SalesOrderLine$packingPackagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrderLine$packingPackagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WarehousePackingPackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salesOrder<T extends Prisma.SalesOrderDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrderDefaultArgs<ExtArgs>>): Prisma.Prisma__SalesOrderClient<runtime.Types.Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   item<T extends Prisma.ItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ItemDefaultArgs<ExtArgs>>): Prisma.Prisma__ItemClient<runtime.Types.Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   workOrders<T extends Prisma.SalesOrderLine$workOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrderLine$workOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1974,6 +2100,30 @@ export type SalesOrderLineDeleteManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many SalesOrderLines to delete.
    */
   limit?: number
+}
+
+/**
+ * SalesOrderLine.packingPackages
+ */
+export type SalesOrderLine$packingPackagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WarehousePackingPackage
+   */
+  select?: Prisma.WarehousePackingPackageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WarehousePackingPackage
+   */
+  omit?: Prisma.WarehousePackingPackageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WarehousePackingPackageInclude<ExtArgs> | null
+  where?: Prisma.WarehousePackingPackageWhereInput
+  orderBy?: Prisma.WarehousePackingPackageOrderByWithRelationInput | Prisma.WarehousePackingPackageOrderByWithRelationInput[]
+  cursor?: Prisma.WarehousePackingPackageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WarehousePackingPackageScalarFieldEnum | Prisma.WarehousePackingPackageScalarFieldEnum[]
 }
 
 /**

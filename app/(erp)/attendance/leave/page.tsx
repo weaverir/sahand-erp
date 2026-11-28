@@ -30,6 +30,7 @@ import {
   XCircle,
 } from "lucide-react";
 
+import { LeaveApprovalTimeline } from "@/components/attendance/leave-approval-timeline";
 import { jalaliToGregorian } from "@/modules/attendance/jalali-date";
 
 /* ---------------------------------------------
@@ -44,8 +45,11 @@ type Leave = {
   requestedMinutes: number;
   status: string;
   approvalSteps: {
+    stepOrder: number;
     requiredRole: string;
     decision: string | null;
+    decidedAt?: string | null;
+    note?: string | null;
   }[];
 };
 
@@ -72,22 +76,22 @@ type LeaveData = {
 --------------------------------------------- */
 
 const glass =
-  "relative overflow-hidden rounded-[24px] border border-white/[0.12] " +
-  "bg-gradient-to-br from-white/[0.12] via-white/[0.055] to-white/[0.025] " +
+  "relative overflow-hidden rounded-[24px] border border-[var(--border)] " +
+  "bg-[var(--surface)] " +
   "shadow-[0_12px_40px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.12)] " +
   "backdrop-blur-2xl";
 
 const glassInner =
-  "rounded-2xl border border-white/[0.08] " +
-  "bg-gradient-to-br from-white/[0.075] to-white/[0.025] " +
+  "rounded-2xl border border-[var(--border)] " +
+  "bg-[var(--surface-strong)] " +
   "shadow-[inset_0_1px_0_rgba(255,255,255,0.055)]";
 
 const inputClass =
-  "w-full rounded-xl border border-white/[0.12] " +
-  "bg-[#07132b]/65 px-4 py-3 text-sm text-white " +
+  "w-full rounded-xl border border-[var(--border)] " +
+  "!bg-[var(--bg-secondary)] px-4 py-3 text-sm text-[var(--text)] " +
   "outline-none transition-all duration-200 " +
-  "placeholder:text-slate-500 " +
-  "focus:border-sky-400/50 focus:bg-[#0b1b38]/80 " +
+  "placeholder:text-[var(--muted)] " +
+  "focus:border-sky-400/50 focus:bg-[var(--surface-strong)] " +
   "focus:ring-4 focus:ring-sky-400/10 " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -103,8 +107,8 @@ const primaryButton =
 
 const secondaryButton =
   "inline-flex items-center justify-center gap-2 rounded-xl " +
-  "border border-white/[0.12] bg-white/[0.06] " +
-  "px-4 py-3 text-sm font-medium text-slate-200 " +
+  "border border-[var(--border)] bg-[var(--surface-strong)] " +
+  "px-4 py-3 text-sm font-medium text-[var(--text)] " +
   "shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] " +
   "transition-all duration-200 " +
   "hover:border-sky-300/30 hover:bg-white/[0.1] " +
@@ -133,15 +137,6 @@ const statusLabels: Record<string, string> = {
   CANCELLED: "لغوشده",
 };
 
-const roleLabels: Record<string, string> = {
-  hr_manager: "مدیر منابع انسانی",
-  ceo: "مدیرعامل",
-  ceo_deputy: "قائم‌مقام مدیرعامل",
-  department_manager: "مدیر واحد",
-  unit_manager: "مدیر واحد",
-  supervisor: "سرپرست",
-};
-
 const defaultLeaveTypes = [
   "annual",
   "hourly",
@@ -153,10 +148,6 @@ function leaveLabel(key: string) {
   return leaveTypeLabels[key.toLowerCase()] || key;
 }
 
-function roleLabel(key: string) {
-  return roleLabels[key.toLowerCase()] || key;
-}
-
 function statusLabel(key: string) {
   return statusLabels[key] || key;
 }
@@ -164,22 +155,22 @@ function statusLabel(key: string) {
 function statusStyle(status: string) {
   switch (status) {
     case "APPROVED":
-      return "border-emerald-400/20 bg-emerald-400/10 text-emerald-300";
+      return "border-emerald-400/20 bg-emerald-400/10 text-[var(--green)]";
 
     case "REJECTED":
-      return "border-rose-400/20 bg-rose-400/10 text-rose-300";
+      return "border-rose-400/20 bg-rose-400/10 text-[var(--red)]";
 
     case "PENDING":
-      return "border-amber-400/20 bg-amber-400/10 text-amber-300";
+      return "border-amber-400/20 bg-amber-400/10 text-[var(--orange)]";
 
     case "PARTIALLY_APPROVED":
-      return "border-sky-400/20 bg-sky-400/10 text-sky-300";
+      return "border-sky-400/20 bg-sky-400/10 text-[var(--accent)]";
 
     case "CANCELLED":
-      return "border-slate-400/20 bg-slate-400/10 text-slate-400";
+      return "border-slate-400/20 bg-slate-400/10 text-[var(--muted)]";
 
     default:
-      return "border-white/10 bg-white/5 text-slate-300";
+      return "border-white/10 bg-white/5 text-[var(--text)]";
   }
 }
 
@@ -266,14 +257,14 @@ function BalanceCard({
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[var(--muted)]">
             مرخصی {leaveLabel(balance.leaveTypeKey)}
           </p>
 
           <p
             className={
               "mt-3 text-lg font-bold sm:text-xl " +
-              (negative ? "text-rose-300" : "text-slate-100")
+              (negative ? "text-[var(--red)]" : "text-[var(--text)]")
             }
           >
             {formatMinutes(balance.minutes)}
@@ -284,15 +275,15 @@ function BalanceCard({
           className={
             "flex h-11 w-11 items-center justify-center rounded-xl border " +
             (negative
-              ? "border-rose-400/15 bg-rose-400/10 text-rose-300"
-              : "border-sky-400/15 bg-sky-400/10 text-sky-300")
+              ? "border-rose-400/15 bg-rose-400/10 text-[var(--red)]"
+              : "border-sky-400/15 bg-sky-400/10 text-[var(--accent)]")
           }
         >
           <Wallet className="h-5 w-5" />
         </div>
       </div>
 
-      <div className="mt-4 h-1 overflow-hidden rounded-full bg-white/[0.07]">
+      <div className="mt-4 h-1 overflow-hidden rounded-full bg-[var(--surface-hover)]">
         <div
           className={
             "h-full w-full rounded-full bg-gradient-to-l " +
@@ -554,7 +545,7 @@ export default function MyLeavePage() {
   return (
     <main
       dir="rtl"
-      className="relative isolate min-h-full space-y-6 overflow-hidden p-4 text-slate-100 sm:p-6"
+      className="relative isolate min-h-full space-y-6 overflow-hidden p-4 text-[var(--text)] sm:p-6"
     >
       {/* Ambient lighting */}
       <div
@@ -568,10 +559,10 @@ export default function MyLeavePage() {
       {/* Header */}
       <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="mb-3 flex items-center gap-2 text-xs text-slate-400">
+          <div className="mb-3 flex items-center gap-2 text-xs text-[var(--muted)]">
             <span>پرتال کارکنان</span>
             <ChevronLeft className="h-3.5 w-3.5" />
-            <span className="text-sky-300">
+            <span className="text-[var(--accent)]">
               درخواست و مانده مرخصی
             </span>
           </div>
@@ -580,7 +571,7 @@ export default function MyLeavePage() {
             <div
               className={`${glassInner} flex h-12 w-12 items-center justify-center`}
             >
-              <CalendarCheck2 className="h-6 w-6 text-sky-300" />
+              <CalendarCheck2 className="h-6 w-6 text-[var(--accent)]" />
             </div>
 
             <div>
@@ -588,7 +579,7 @@ export default function MyLeavePage() {
                 درخواست و مانده مرخصی من
               </h1>
 
-              <p className="mt-1 text-xs text-slate-400 sm:text-sm">
+              <p className="mt-1 text-xs text-[var(--muted)] sm:text-sm">
                 مشاهده مانده، ثبت درخواست و پیگیری مراحل تأیید
               </p>
             </div>
@@ -614,7 +605,7 @@ export default function MyLeavePage() {
           role="alert"
           className="flex items-start gap-3 rounded-2xl border border-rose-400/20 bg-rose-500/10 p-4 backdrop-blur-xl"
         >
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-300" />
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[var(--red)]" />
           <p className="text-sm text-rose-200">{error}</p>
         </div>
       )}
@@ -624,7 +615,7 @@ export default function MyLeavePage() {
           role="status"
           className="flex items-start gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 p-4 backdrop-blur-xl"
         >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--green)]" />
           <p className="text-sm text-emerald-200">{message}</p>
         </div>
       )}
@@ -636,22 +627,22 @@ export default function MyLeavePage() {
         <div className="relative mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-2 font-semibold">
-              <Wallet className="h-5 w-5 text-sky-300" />
+              <Wallet className="h-5 w-5 text-[var(--accent)]" />
               مانده مرخصی‌های من
             </h2>
 
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-[var(--muted)]">
               مانده‌های محاسبه‌شده بر اساس تراکنش‌های ثبت‌شده
             </p>
           </div>
 
-          <span className="rounded-full border border-sky-400/15 bg-sky-400/[0.07] px-3 py-1.5 text-xs text-sky-300">
+          <span className="rounded-full border border-sky-400/15 bg-sky-400/[0.07] px-3 py-1.5 text-xs text-[var(--accent)]">
             اطلاعات پرسنلی
           </span>
         </div>
 
         {loading && !data ? (
-          <div className="flex min-h-28 items-center justify-center gap-3 text-slate-400">
+          <div className="flex min-h-28 items-center justify-center gap-3 text-[var(--muted)]">
             <Loader2 className="h-5 w-5 animate-spin" />
             در حال دریافت مانده‌ها...
           </div>
@@ -666,14 +657,14 @@ export default function MyLeavePage() {
           </div>
         ) : (
           <div className={`${glassInner} relative flex items-start gap-3 p-4`}>
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
+            <Info className="mt-0.5 h-5 w-5 shrink-0 text-[var(--orange)]" />
 
             <div>
-              <p className="text-sm font-medium text-slate-200">
+              <p className="text-sm font-medium text-[var(--text)]">
                 مانده مرخصی ثبت نشده است
               </p>
 
-              <p className="mt-2 text-xs leading-6 text-slate-400">
+              <p className="mt-2 text-xs leading-6 text-[var(--muted)]">
                 برای ثبت مانده افتتاحیه مرخصی با واحد منابع انسانی
                 هماهنگ کنید.
               </p>
@@ -681,10 +672,10 @@ export default function MyLeavePage() {
           </div>
         )}
 
-        <div className="relative mt-4 flex items-start gap-2 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
+        <div className="relative mt-4 flex items-start gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
 
-          <p className="text-xs leading-6 text-slate-400">
+          <p className="text-xs leading-6 text-[var(--muted)]">
             مانده بر اساس تراکنش‌های ثبت‌شده محاسبه می‌شود.
             ممکن است اعتبار ماه جاری هنوز محاسبه نشده باشد.
           </p>
@@ -697,11 +688,11 @@ export default function MyLeavePage() {
 
         <div className="relative mb-6">
           <h2 className="flex items-center gap-2 text-base font-semibold">
-            <FilePlus2 className="h-5 w-5 text-sky-300" />
+            <FilePlus2 className="h-5 w-5 text-[var(--accent)]" />
             ثبت درخواست مرخصی جدید
           </h2>
 
-          <p className="mt-2 text-xs text-slate-400">
+          <p className="mt-2 text-xs text-[var(--muted)]">
             اطلاعات مرخصی را وارد کرده و پیش از ارسال، مدت آن را
             محاسبه کنید.
           </p>
@@ -715,7 +706,7 @@ export default function MyLeavePage() {
           <div className="space-y-2">
             <label
               htmlFor="leave-type"
-              className="block text-sm font-medium text-slate-200"
+              className="block text-sm font-medium text-[var(--text)]"
             >
               نوع مرخصی
             </label>
@@ -742,8 +733,8 @@ export default function MyLeavePage() {
           {/* Dates */}
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block space-y-2">
-              <span className="flex items-center gap-2 text-sm font-medium text-slate-200">
-                <CalendarDays className="h-4 w-4 text-sky-300" />
+              <span className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
+                <CalendarDays className="h-4 w-4 text-[var(--accent)]" />
                 از تاریخ شمسی
               </span>
 
@@ -762,8 +753,8 @@ export default function MyLeavePage() {
             </label>
 
             <label className="block space-y-2">
-              <span className="flex items-center gap-2 text-sm font-medium text-slate-200">
-                <CalendarDays className="h-4 w-4 text-sky-300" />
+              <span className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
+                <CalendarDays className="h-4 w-4 text-[var(--accent)]" />
                 تا تاریخ شمسی
               </span>
 
@@ -782,8 +773,8 @@ export default function MyLeavePage() {
             </label>
 
             <label className="block space-y-2">
-              <span className="flex items-center gap-2 text-sm font-medium text-slate-200">
-                <Clock3 className="h-4 w-4 text-sky-300" />
+              <span className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
+                <Clock3 className="h-4 w-4 text-[var(--accent)]" />
                 ساعت شروع
               </span>
 
@@ -802,8 +793,8 @@ export default function MyLeavePage() {
             </label>
 
             <label className="block space-y-2">
-              <span className="flex items-center gap-2 text-sm font-medium text-slate-200">
-                <Clock3 className="h-4 w-4 text-sky-300" />
+              <span className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
+                <Clock3 className="h-4 w-4 text-[var(--accent)]" />
                 ساعت پایان
               </span>
 
@@ -824,7 +815,7 @@ export default function MyLeavePage() {
 
           {/* Reason */}
           <label className="block space-y-2">
-            <span className="text-sm font-medium text-slate-200">
+            <span className="text-sm font-medium text-[var(--text)]">
               توضیحات درخواست
             </span>
 
@@ -841,16 +832,16 @@ export default function MyLeavePage() {
               className={`${inputClass} resize-y leading-7`}
             />
 
-            <span className="block text-left text-xs text-slate-500">
+            <span className="block text-left text-xs text-[var(--muted)]">
               {reason.length.toLocaleString("fa-IR")} / ۱۰۰۰
             </span>
           </label>
 
           {/* Calculation info */}
           <div className="flex items-start gap-3 rounded-xl border border-sky-400/10 bg-sky-400/[0.05] p-4">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-sky-300" />
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" />
 
-            <p className="text-xs leading-7 text-slate-400">
+            <p className="text-xs leading-7 text-[var(--muted)]">
               مدت مرخصی در سرور و بر اساس شیفت هفتگی
               تأییدشده و تعطیلات ثبت‌شده محاسبه می‌شود.
               در صورت نبود برنامه کاری تأییدشده،
@@ -862,7 +853,7 @@ export default function MyLeavePage() {
           {preview && (
             <div className={`${glassInner} space-y-4 p-4`}>
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-sky-300" />
+                <Sparkles className="h-4 w-4 text-[var(--accent)]" />
 
                 <h3 className="text-sm font-semibold">
                   نتیجه محاسبه مرخصی
@@ -870,20 +861,20 @@ export default function MyLeavePage() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-xl border border-white/[0.07] bg-white/[0.035] p-3">
-                  <p className="text-xs text-slate-400">
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
+                  <p className="text-xs text-[var(--muted)]">
                     مدت قابل کسر
                   </p>
 
-                  <p className="mt-2 text-sm font-bold text-sky-300">
+                  <p className="mt-2 text-sm font-bold text-[var(--accent)]">
                     {formatMinutes(preview.requestedMinutes)}
                   </p>
                 </div>
 
                 {preview.initialized ? (
                   <>
-                    <div className="rounded-xl border border-white/[0.07] bg-white/[0.035] p-3">
-                      <p className="text-xs text-slate-400">
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
+                      <p className="text-xs text-[var(--muted)]">
                         مانده فعلی
                       </p>
 
@@ -895,11 +886,11 @@ export default function MyLeavePage() {
                     </div>
 
                     <div className="rounded-xl border border-emerald-400/15 bg-emerald-400/[0.05] p-3">
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-[var(--muted)]">
                         مانده احتمالی پس از تأیید
                       </p>
 
-                      <p className="mt-2 text-sm font-bold text-emerald-300">
+                      <p className="mt-2 text-sm font-bold text-[var(--green)]">
                         {preview.remainingMinutes === null
                           ? "نامشخص"
                           : formatMinutes(preview.remainingMinutes)}
@@ -908,14 +899,14 @@ export default function MyLeavePage() {
                   </>
                 ) : (
                   <div className="rounded-xl border border-amber-400/15 bg-amber-400/[0.05] p-3 sm:col-span-2">
-                    <p className="text-sm text-amber-300">
+                    <p className="text-sm text-[var(--orange)]">
                       مانده افتتاحیه ثبت نشده یا نامشخص است.
                     </p>
                   </div>
                 )}
               </div>
 
-              <p className="flex items-start gap-2 text-xs leading-6 text-slate-400">
+              <p className="flex items-start gap-2 text-xs leading-6 text-[var(--muted)]">
                 <Info className="mt-0.5 h-4 w-4 shrink-0" />
                 این پیش‌نمایش قطعی نیست. هنگام ارسال درخواست،
                 محاسبات دوباره در سرور انجام می‌شود.
@@ -924,7 +915,7 @@ export default function MyLeavePage() {
           )}
 
           {/* Actions */}
-          <div className="flex flex-col gap-3 border-t border-white/[0.08] pt-5 sm:flex-row sm:justify-end">
+          <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-5 sm:flex-row sm:justify-end">
             <button
               type="button"
               disabled={busy}
@@ -934,7 +925,7 @@ export default function MyLeavePage() {
               {busy ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Calculator className="h-4 w-4 text-sky-300" />
+                <Calculator className="h-4 w-4 text-[var(--accent)]" />
               )}
               محاسبه و پیش‌نمایش
             </button>
@@ -966,29 +957,29 @@ export default function MyLeavePage() {
 
         <div className="relative mb-5">
           <h2 className="flex items-center gap-2 font-semibold">
-            <History className="h-5 w-5 text-sky-300" />
+            <History className="h-5 w-5 text-[var(--accent)]" />
             سوابق درخواست‌های مرخصی
           </h2>
 
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-[var(--muted)]">
             مشاهده وضعیت درخواست‌ها و مراحل تأیید
           </p>
         </div>
 
         {loading && !data ? (
-          <div className="flex min-h-36 items-center justify-center gap-3 text-sm text-slate-400">
+          <div className="flex min-h-36 items-center justify-center gap-3 text-sm text-[var(--muted)]">
             <Loader2 className="h-5 w-5 animate-spin" />
             در حال دریافت سوابق...
           </div>
         ) : !data?.requests.length ? (
           <div className={`${glassInner} flex min-h-40 flex-col items-center justify-center gap-3 p-5 text-center`}>
-            <FileClock className="h-8 w-8 text-slate-500" />
+            <FileClock className="h-8 w-8 text-[var(--muted)]" />
 
             <p className="text-sm font-medium">
               درخواستی ثبت نشده است
             </p>
 
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[var(--muted)]">
               درخواست‌های جدید شما در این بخش نمایش داده می‌شوند.
             </p>
           </div>
@@ -1009,7 +1000,7 @@ export default function MyLeavePage() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/15 bg-sky-400/10">
-                        <CalendarCheck2 className="h-5 w-5 text-sky-300" />
+                        <CalendarCheck2 className="h-5 w-5 text-[var(--accent)]" />
                       </div>
 
                       <div>
@@ -1017,7 +1008,7 @@ export default function MyLeavePage() {
                           مرخصی {leaveLabel(request.leaveTypeKey)}
                         </h3>
 
-                        <p className="mt-1 text-xs text-slate-400">
+                        <p className="mt-1 text-xs text-[var(--muted)]">
                           {formatMinutes(request.requestedMinutes)}
                         </p>
                       </div>
@@ -1027,87 +1018,39 @@ export default function MyLeavePage() {
                   </div>
 
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
-                      <p className="mb-2 text-xs text-slate-500">
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
+                      <p className="mb-2 text-xs text-[var(--muted)]">
                         شروع مرخصی
                       </p>
 
-                      <p className="text-sm text-slate-200">
+                      <p className="text-sm text-[var(--text)]">
                         {formatDateTime(request.startAt)}
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3">
-                      <p className="mb-2 text-xs text-slate-500">
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3">
+                      <p className="mb-2 text-xs text-[var(--muted)]">
                         پایان مرخصی
                       </p>
 
-                      <p className="text-sm text-slate-200">
+                      <p className="text-sm text-[var(--text)]">
                         {formatDateTime(request.endAt)}
                       </p>
                     </div>
                   </div>
 
-                  {/* Approval steps */}
-                  {request.approvalSteps.length > 0 && (
-                    <div className="mt-4 border-t border-white/[0.07] pt-4">
-                      <p className="mb-3 flex items-center gap-2 text-xs font-medium text-slate-400">
-                        <ShieldCheck className="h-4 w-4 text-sky-300" />
-                        مراحل تأیید
-                      </p>
-
-                      <div className="flex flex-wrap gap-2">
-                        {request.approvalSteps.map((step, index) => {
-                          const approved =
-                            step.decision === "APPROVED";
-
-                          const rejected =
-                            step.decision === "REJECTED";
-
-                          return (
-                            <div
-                              key={`${step.requiredRole}-${index}`}
-                              className={
-                                "flex items-center gap-2 rounded-xl border px-3 py-2 text-xs " +
-                                (approved
-                                  ? "border-emerald-400/15 bg-emerald-400/[0.07] text-emerald-300"
-                                  : rejected
-                                    ? "border-rose-400/15 bg-rose-400/[0.07] text-rose-300"
-                                    : "border-amber-400/15 bg-amber-400/[0.07] text-amber-300")
-                              }
-                            >
-                              {approved ? (
-                                <CheckCircle2 className="h-4 w-4" />
-                              ) : rejected ? (
-                                <XCircle className="h-4 w-4" />
-                              ) : (
-                                <Clock3 className="h-4 w-4" />
-                              )}
-
-                              <span>{roleLabel(step.requiredRole)}</span>
-
-                              <span className="opacity-70">
-                                {approved
-                                  ? "تأیید شد"
-                                  : rejected
-                                    ? "رد شد"
-                                    : "در انتظار"}
-                              </span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
+                  <div className="mt-4">
+                    <LeaveApprovalTimeline status={request.status} steps={request.approvalSteps} />
+                  </div>
 
                   {/* Withdraw */}
                   {canWithdraw && (
-                    <div className="mt-4 flex justify-end border-t border-white/[0.07] pt-4">
+                    <div className="mt-4 flex justify-end border-t border-[var(--border)] pt-4">
                       <button
                         type="button"
                         disabled={busy}
                         onClick={() => void withdraw(request.id)}
-                        className="inline-flex items-center gap-2 rounded-xl border border-rose-400/20 bg-rose-400/[0.07] px-4 py-2.5 text-xs font-medium text-rose-300 transition hover:bg-rose-400/[0.14] disabled:opacity-40"
+                        className="inline-flex items-center gap-2 rounded-xl border border-rose-400/20 bg-rose-400/[0.07] px-4 py-2.5 text-xs font-medium text-[var(--red)] transition hover:bg-rose-400/[0.14] disabled:opacity-40"
                       >
                         <XCircle className="h-4 w-4" />
                         انصراف از درخواست

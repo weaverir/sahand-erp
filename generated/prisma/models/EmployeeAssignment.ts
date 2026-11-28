@@ -262,6 +262,8 @@ export type EmployeeAssignmentWhereInput = {
   notes?: Prisma.StringNullableFilter<"EmployeeAssignment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"EmployeeAssignment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EmployeeAssignment"> | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskListRelationFilter
+  officeTasksAssigned?: Prisma.OfficeTaskListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   organizationUnit?: Prisma.XOR<Prisma.OrganizationUnitScalarRelationFilter, Prisma.OrganizationUnitWhereInput>
   position?: Prisma.XOR<Prisma.OrganizationPositionNullableScalarRelationFilter, Prisma.OrganizationPositionWhereInput> | null
@@ -295,6 +297,8 @@ export type EmployeeAssignmentOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  officeTasksCreated?: Prisma.OfficeTaskOrderByRelationAggregateInput
+  officeTasksAssigned?: Prisma.OfficeTaskOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   organizationUnit?: Prisma.OrganizationUnitOrderByWithRelationInput
   position?: Prisma.OrganizationPositionOrderByWithRelationInput
@@ -331,6 +335,8 @@ export type EmployeeAssignmentWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"EmployeeAssignment"> | string | null
   createdAt?: Prisma.DateTimeFilter<"EmployeeAssignment"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"EmployeeAssignment"> | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskListRelationFilter
+  officeTasksAssigned?: Prisma.OfficeTaskListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   organizationUnit?: Prisma.XOR<Prisma.OrganizationUnitScalarRelationFilter, Prisma.OrganizationUnitWhereInput>
   position?: Prisma.XOR<Prisma.OrganizationPositionNullableScalarRelationFilter, Prisma.OrganizationPositionWhereInput> | null
@@ -401,6 +407,8 @@ export type EmployeeAssignmentCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -434,6 +442,8 @@ export type EmployeeAssignmentUncheckedCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -457,6 +467,8 @@ export type EmployeeAssignmentUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -490,6 +502,8 @@ export type EmployeeAssignmentUncheckedUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -987,6 +1001,34 @@ export type EmployeeAssignmentUpdateOneRequiredWithoutLeaveRequestsNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.EmployeeAssignmentUpdateToOneWithWhereWithoutLeaveRequestsInput, Prisma.EmployeeAssignmentUpdateWithoutLeaveRequestsInput>, Prisma.EmployeeAssignmentUncheckedUpdateWithoutLeaveRequestsInput>
 }
 
+export type EmployeeAssignmentCreateNestedOneWithoutOfficeTasksCreatedInput = {
+  create?: Prisma.XOR<Prisma.EmployeeAssignmentCreateWithoutOfficeTasksCreatedInput, Prisma.EmployeeAssignmentUncheckedCreateWithoutOfficeTasksCreatedInput>
+  connectOrCreate?: Prisma.EmployeeAssignmentCreateOrConnectWithoutOfficeTasksCreatedInput
+  connect?: Prisma.EmployeeAssignmentWhereUniqueInput
+}
+
+export type EmployeeAssignmentCreateNestedOneWithoutOfficeTasksAssignedInput = {
+  create?: Prisma.XOR<Prisma.EmployeeAssignmentCreateWithoutOfficeTasksAssignedInput, Prisma.EmployeeAssignmentUncheckedCreateWithoutOfficeTasksAssignedInput>
+  connectOrCreate?: Prisma.EmployeeAssignmentCreateOrConnectWithoutOfficeTasksAssignedInput
+  connect?: Prisma.EmployeeAssignmentWhereUniqueInput
+}
+
+export type EmployeeAssignmentUpdateOneRequiredWithoutOfficeTasksCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.EmployeeAssignmentCreateWithoutOfficeTasksCreatedInput, Prisma.EmployeeAssignmentUncheckedCreateWithoutOfficeTasksCreatedInput>
+  connectOrCreate?: Prisma.EmployeeAssignmentCreateOrConnectWithoutOfficeTasksCreatedInput
+  upsert?: Prisma.EmployeeAssignmentUpsertWithoutOfficeTasksCreatedInput
+  connect?: Prisma.EmployeeAssignmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EmployeeAssignmentUpdateToOneWithWhereWithoutOfficeTasksCreatedInput, Prisma.EmployeeAssignmentUpdateWithoutOfficeTasksCreatedInput>, Prisma.EmployeeAssignmentUncheckedUpdateWithoutOfficeTasksCreatedInput>
+}
+
+export type EmployeeAssignmentUpdateOneRequiredWithoutOfficeTasksAssignedNestedInput = {
+  create?: Prisma.XOR<Prisma.EmployeeAssignmentCreateWithoutOfficeTasksAssignedInput, Prisma.EmployeeAssignmentUncheckedCreateWithoutOfficeTasksAssignedInput>
+  connectOrCreate?: Prisma.EmployeeAssignmentCreateOrConnectWithoutOfficeTasksAssignedInput
+  upsert?: Prisma.EmployeeAssignmentUpsertWithoutOfficeTasksAssignedInput
+  connect?: Prisma.EmployeeAssignmentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EmployeeAssignmentUpdateToOneWithWhereWithoutOfficeTasksAssignedInput, Prisma.EmployeeAssignmentUpdateWithoutOfficeTasksAssignedInput>, Prisma.EmployeeAssignmentUncheckedUpdateWithoutOfficeTasksAssignedInput>
+}
+
 export type EmployeeAssignmentCreateWithoutUserInput = {
   id?: string
   responsibilityTitle?: string | null
@@ -998,6 +1040,8 @@ export type EmployeeAssignmentCreateWithoutUserInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
   location?: Prisma.OrganizationLocationCreateNestedOneWithoutAssignmentsInput
@@ -1029,6 +1073,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutUserInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -1099,6 +1145,8 @@ export type EmployeeAssignmentCreateWithoutLocationInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -1130,6 +1178,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutLocationInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -1179,6 +1229,8 @@ export type EmployeeAssignmentCreateWithoutOrganizationUnitInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
   location?: Prisma.OrganizationLocationCreateNestedOneWithoutAssignmentsInput
@@ -1210,6 +1262,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutOrganizationUnitInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -1259,6 +1313,8 @@ export type EmployeeAssignmentCreateWithoutPositionInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   location?: Prisma.OrganizationLocationCreateNestedOneWithoutAssignmentsInput
@@ -1290,6 +1346,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutPositionInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -1339,6 +1397,8 @@ export type EmployeeAssignmentCreateWithoutSubordinateAssignmentsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -1371,6 +1431,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutSubordinateAssignmentsInput 
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
   permissions?: Prisma.EmployeeAssignmentPermissionUncheckedCreateNestedManyWithoutAssignmentInput
@@ -1398,6 +1460,8 @@ export type EmployeeAssignmentCreateWithoutManagerAssignmentInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -1429,6 +1493,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutManagerAssignmentInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -1473,6 +1539,8 @@ export type EmployeeAssignmentUpdateWithoutSubordinateAssignmentsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -1505,6 +1573,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutSubordinateAssignmentsInput 
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
   permissions?: Prisma.EmployeeAssignmentPermissionUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -1543,6 +1613,8 @@ export type EmployeeAssignmentCreateWithoutRolesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -1575,6 +1647,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutRolesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   permissions?: Prisma.EmployeeAssignmentPermissionUncheckedCreateNestedManyWithoutAssignmentInput
@@ -1613,6 +1687,8 @@ export type EmployeeAssignmentUpdateWithoutRolesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -1645,6 +1721,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutRolesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   permissions?: Prisma.EmployeeAssignmentPermissionUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -1667,6 +1745,8 @@ export type EmployeeAssignmentCreateWithoutPermissionsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -1699,6 +1779,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutPermissionsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -1737,6 +1819,8 @@ export type EmployeeAssignmentUpdateWithoutPermissionsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -1769,6 +1853,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutPermissionsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -1791,6 +1877,8 @@ export type EmployeeAssignmentCreateWithoutOutgoingRelationshipsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -1823,6 +1911,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutOutgoingRelationshipsInput =
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -1850,6 +1940,8 @@ export type EmployeeAssignmentCreateWithoutIncomingRelationshipsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -1882,6 +1974,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutIncomingRelationshipsInput =
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -1920,6 +2014,8 @@ export type EmployeeAssignmentUpdateWithoutOutgoingRelationshipsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -1952,6 +2048,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutOutgoingRelationshipsInput =
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -1985,6 +2083,8 @@ export type EmployeeAssignmentUpdateWithoutIncomingRelationshipsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -2017,6 +2117,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutIncomingRelationshipsInput =
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -2039,6 +2141,8 @@ export type EmployeeAssignmentCreateWithoutHistoryInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -2071,6 +2175,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutHistoryInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
   permissions?: Prisma.EmployeeAssignmentPermissionUncheckedCreateNestedManyWithoutAssignmentInput
@@ -2109,6 +2215,8 @@ export type EmployeeAssignmentUpdateWithoutHistoryInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -2141,6 +2249,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutHistoryInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
   permissions?: Prisma.EmployeeAssignmentPermissionUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -2163,6 +2273,8 @@ export type EmployeeAssignmentCreateWithoutShiftAssignmentsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -2195,6 +2307,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutShiftAssignmentsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -2233,6 +2347,8 @@ export type EmployeeAssignmentUpdateWithoutShiftAssignmentsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -2265,6 +2381,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutShiftAssignmentsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -2287,6 +2405,8 @@ export type EmployeeAssignmentCreateWithoutAttendanceRecordsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -2319,6 +2439,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutAttendanceRecordsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -2357,6 +2479,8 @@ export type EmployeeAssignmentUpdateWithoutAttendanceRecordsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -2389,6 +2513,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutAttendanceRecordsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -2411,6 +2537,8 @@ export type EmployeeAssignmentCreateWithoutAttendanceChallengesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -2443,6 +2571,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutAttendanceChallengesInput = 
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -2481,6 +2611,8 @@ export type EmployeeAssignmentUpdateWithoutAttendanceChallengesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -2513,6 +2645,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutAttendanceChallengesInput = 
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -2535,6 +2669,8 @@ export type EmployeeAssignmentCreateWithoutLeaveRequestsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
   user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
   organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
   position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
@@ -2567,6 +2703,8 @@ export type EmployeeAssignmentUncheckedCreateWithoutLeaveRequestsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
@@ -2605,6 +2743,8 @@ export type EmployeeAssignmentUpdateWithoutLeaveRequestsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -2637,6 +2777,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutLeaveRequestsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -2646,6 +2788,270 @@ export type EmployeeAssignmentUncheckedUpdateWithoutLeaveRequestsInput = {
   incomingRelationships?: Prisma.OrganizationRelationshipUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutEmployeeAssignmentNestedInput
   attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutEmployeeAssignmentNestedInput
+}
+
+export type EmployeeAssignmentCreateWithoutOfficeTasksCreatedInput = {
+  id?: string
+  responsibilityTitle?: string | null
+  status?: $Enums.EmployeeAssignmentStatus
+  assignmentType?: $Enums.EmployeeAssignmentType
+  isPrimary?: boolean
+  startDate: Date | string
+  endDate?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetAssignmentInput
+  user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
+  organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
+  position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
+  location?: Prisma.OrganizationLocationCreateNestedOneWithoutAssignmentsInput
+  managerAssignment?: Prisma.EmployeeAssignmentCreateNestedOneWithoutSubordinateAssignmentsInput
+  subordinateAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutManagerAssignmentInput
+  history?: Prisma.OrganizationAssignmentHistoryCreateNestedManyWithoutAssignmentInput
+  roles?: Prisma.EmployeeAssignmentRoleCreateNestedManyWithoutAssignmentInput
+  permissions?: Prisma.EmployeeAssignmentPermissionCreateNestedManyWithoutAssignmentInput
+  shiftAssignments?: Prisma.ShiftAssignmentCreateNestedManyWithoutEmployeeAssignmentInput
+  outgoingRelationships?: Prisma.OrganizationRelationshipCreateNestedManyWithoutSourceAssignmentInput
+  incomingRelationships?: Prisma.OrganizationRelationshipCreateNestedManyWithoutTargetAssignmentInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutEmployeeAssignmentInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutEmployeeAssignmentInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeAssignmentInput
+}
+
+export type EmployeeAssignmentUncheckedCreateWithoutOfficeTasksCreatedInput = {
+  id?: string
+  userId: string
+  organizationUnitId: string
+  positionId?: string | null
+  responsibilityTitle?: string | null
+  locationId?: string | null
+  managerAssignmentId?: string | null
+  status?: $Enums.EmployeeAssignmentStatus
+  assignmentType?: $Enums.EmployeeAssignmentType
+  isPrimary?: boolean
+  startDate: Date | string
+  endDate?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetAssignmentInput
+  subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
+  history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
+  roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
+  permissions?: Prisma.EmployeeAssignmentPermissionUncheckedCreateNestedManyWithoutAssignmentInput
+  shiftAssignments?: Prisma.ShiftAssignmentUncheckedCreateNestedManyWithoutEmployeeAssignmentInput
+  outgoingRelationships?: Prisma.OrganizationRelationshipUncheckedCreateNestedManyWithoutSourceAssignmentInput
+  incomingRelationships?: Prisma.OrganizationRelationshipUncheckedCreateNestedManyWithoutTargetAssignmentInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutEmployeeAssignmentInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutEmployeeAssignmentInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeAssignmentInput
+}
+
+export type EmployeeAssignmentCreateOrConnectWithoutOfficeTasksCreatedInput = {
+  where: Prisma.EmployeeAssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.EmployeeAssignmentCreateWithoutOfficeTasksCreatedInput, Prisma.EmployeeAssignmentUncheckedCreateWithoutOfficeTasksCreatedInput>
+}
+
+export type EmployeeAssignmentCreateWithoutOfficeTasksAssignedInput = {
+  id?: string
+  responsibilityTitle?: string | null
+  status?: $Enums.EmployeeAssignmentStatus
+  assignmentType?: $Enums.EmployeeAssignmentType
+  isPrimary?: boolean
+  startDate: Date | string
+  endDate?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorAssignmentInput
+  user: Prisma.UserCreateNestedOneWithoutEmployeeAssignmentsInput
+  organizationUnit: Prisma.OrganizationUnitCreateNestedOneWithoutAssignmentsInput
+  position?: Prisma.OrganizationPositionCreateNestedOneWithoutAssignmentsInput
+  location?: Prisma.OrganizationLocationCreateNestedOneWithoutAssignmentsInput
+  managerAssignment?: Prisma.EmployeeAssignmentCreateNestedOneWithoutSubordinateAssignmentsInput
+  subordinateAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutManagerAssignmentInput
+  history?: Prisma.OrganizationAssignmentHistoryCreateNestedManyWithoutAssignmentInput
+  roles?: Prisma.EmployeeAssignmentRoleCreateNestedManyWithoutAssignmentInput
+  permissions?: Prisma.EmployeeAssignmentPermissionCreateNestedManyWithoutAssignmentInput
+  shiftAssignments?: Prisma.ShiftAssignmentCreateNestedManyWithoutEmployeeAssignmentInput
+  outgoingRelationships?: Prisma.OrganizationRelationshipCreateNestedManyWithoutSourceAssignmentInput
+  incomingRelationships?: Prisma.OrganizationRelationshipCreateNestedManyWithoutTargetAssignmentInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutEmployeeAssignmentInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutEmployeeAssignmentInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeAssignmentInput
+}
+
+export type EmployeeAssignmentUncheckedCreateWithoutOfficeTasksAssignedInput = {
+  id?: string
+  userId: string
+  organizationUnitId: string
+  positionId?: string | null
+  responsibilityTitle?: string | null
+  locationId?: string | null
+  managerAssignmentId?: string | null
+  status?: $Enums.EmployeeAssignmentStatus
+  assignmentType?: $Enums.EmployeeAssignmentType
+  isPrimary?: boolean
+  startDate: Date | string
+  endDate?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorAssignmentInput
+  subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutManagerAssignmentInput
+  history?: Prisma.OrganizationAssignmentHistoryUncheckedCreateNestedManyWithoutAssignmentInput
+  roles?: Prisma.EmployeeAssignmentRoleUncheckedCreateNestedManyWithoutAssignmentInput
+  permissions?: Prisma.EmployeeAssignmentPermissionUncheckedCreateNestedManyWithoutAssignmentInput
+  shiftAssignments?: Prisma.ShiftAssignmentUncheckedCreateNestedManyWithoutEmployeeAssignmentInput
+  outgoingRelationships?: Prisma.OrganizationRelationshipUncheckedCreateNestedManyWithoutSourceAssignmentInput
+  incomingRelationships?: Prisma.OrganizationRelationshipUncheckedCreateNestedManyWithoutTargetAssignmentInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutEmployeeAssignmentInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutEmployeeAssignmentInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeAssignmentInput
+}
+
+export type EmployeeAssignmentCreateOrConnectWithoutOfficeTasksAssignedInput = {
+  where: Prisma.EmployeeAssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.EmployeeAssignmentCreateWithoutOfficeTasksAssignedInput, Prisma.EmployeeAssignmentUncheckedCreateWithoutOfficeTasksAssignedInput>
+}
+
+export type EmployeeAssignmentUpsertWithoutOfficeTasksCreatedInput = {
+  update: Prisma.XOR<Prisma.EmployeeAssignmentUpdateWithoutOfficeTasksCreatedInput, Prisma.EmployeeAssignmentUncheckedUpdateWithoutOfficeTasksCreatedInput>
+  create: Prisma.XOR<Prisma.EmployeeAssignmentCreateWithoutOfficeTasksCreatedInput, Prisma.EmployeeAssignmentUncheckedCreateWithoutOfficeTasksCreatedInput>
+  where?: Prisma.EmployeeAssignmentWhereInput
+}
+
+export type EmployeeAssignmentUpdateToOneWithWhereWithoutOfficeTasksCreatedInput = {
+  where?: Prisma.EmployeeAssignmentWhereInput
+  data: Prisma.XOR<Prisma.EmployeeAssignmentUpdateWithoutOfficeTasksCreatedInput, Prisma.EmployeeAssignmentUncheckedUpdateWithoutOfficeTasksCreatedInput>
+}
+
+export type EmployeeAssignmentUpdateWithoutOfficeTasksCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  responsibilityTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumEmployeeAssignmentStatusFieldUpdateOperationsInput | $Enums.EmployeeAssignmentStatus
+  assignmentType?: Prisma.EnumEmployeeAssignmentTypeFieldUpdateOperationsInput | $Enums.EmployeeAssignmentType
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
+  organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
+  position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
+  location?: Prisma.OrganizationLocationUpdateOneWithoutAssignmentsNestedInput
+  managerAssignment?: Prisma.EmployeeAssignmentUpdateOneWithoutSubordinateAssignmentsNestedInput
+  subordinateAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutManagerAssignmentNestedInput
+  history?: Prisma.OrganizationAssignmentHistoryUpdateManyWithoutAssignmentNestedInput
+  roles?: Prisma.EmployeeAssignmentRoleUpdateManyWithoutAssignmentNestedInput
+  permissions?: Prisma.EmployeeAssignmentPermissionUpdateManyWithoutAssignmentNestedInput
+  shiftAssignments?: Prisma.ShiftAssignmentUpdateManyWithoutEmployeeAssignmentNestedInput
+  outgoingRelationships?: Prisma.OrganizationRelationshipUpdateManyWithoutSourceAssignmentNestedInput
+  incomingRelationships?: Prisma.OrganizationRelationshipUpdateManyWithoutTargetAssignmentNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutEmployeeAssignmentNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutEmployeeAssignmentNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeAssignmentNestedInput
+}
+
+export type EmployeeAssignmentUncheckedUpdateWithoutOfficeTasksCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationUnitId?: Prisma.StringFieldUpdateOperationsInput | string
+  positionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibilityTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  managerAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumEmployeeAssignmentStatusFieldUpdateOperationsInput | $Enums.EmployeeAssignmentStatus
+  assignmentType?: Prisma.EnumEmployeeAssignmentTypeFieldUpdateOperationsInput | $Enums.EmployeeAssignmentType
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
+  subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
+  history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
+  roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
+  permissions?: Prisma.EmployeeAssignmentPermissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  shiftAssignments?: Prisma.ShiftAssignmentUncheckedUpdateManyWithoutEmployeeAssignmentNestedInput
+  outgoingRelationships?: Prisma.OrganizationRelationshipUncheckedUpdateManyWithoutSourceAssignmentNestedInput
+  incomingRelationships?: Prisma.OrganizationRelationshipUncheckedUpdateManyWithoutTargetAssignmentNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutEmployeeAssignmentNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutEmployeeAssignmentNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeAssignmentNestedInput
+}
+
+export type EmployeeAssignmentUpsertWithoutOfficeTasksAssignedInput = {
+  update: Prisma.XOR<Prisma.EmployeeAssignmentUpdateWithoutOfficeTasksAssignedInput, Prisma.EmployeeAssignmentUncheckedUpdateWithoutOfficeTasksAssignedInput>
+  create: Prisma.XOR<Prisma.EmployeeAssignmentCreateWithoutOfficeTasksAssignedInput, Prisma.EmployeeAssignmentUncheckedCreateWithoutOfficeTasksAssignedInput>
+  where?: Prisma.EmployeeAssignmentWhereInput
+}
+
+export type EmployeeAssignmentUpdateToOneWithWhereWithoutOfficeTasksAssignedInput = {
+  where?: Prisma.EmployeeAssignmentWhereInput
+  data: Prisma.XOR<Prisma.EmployeeAssignmentUpdateWithoutOfficeTasksAssignedInput, Prisma.EmployeeAssignmentUncheckedUpdateWithoutOfficeTasksAssignedInput>
+}
+
+export type EmployeeAssignmentUpdateWithoutOfficeTasksAssignedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  responsibilityTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumEmployeeAssignmentStatusFieldUpdateOperationsInput | $Enums.EmployeeAssignmentStatus
+  assignmentType?: Prisma.EnumEmployeeAssignmentTypeFieldUpdateOperationsInput | $Enums.EmployeeAssignmentType
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
+  organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
+  position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
+  location?: Prisma.OrganizationLocationUpdateOneWithoutAssignmentsNestedInput
+  managerAssignment?: Prisma.EmployeeAssignmentUpdateOneWithoutSubordinateAssignmentsNestedInput
+  subordinateAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutManagerAssignmentNestedInput
+  history?: Prisma.OrganizationAssignmentHistoryUpdateManyWithoutAssignmentNestedInput
+  roles?: Prisma.EmployeeAssignmentRoleUpdateManyWithoutAssignmentNestedInput
+  permissions?: Prisma.EmployeeAssignmentPermissionUpdateManyWithoutAssignmentNestedInput
+  shiftAssignments?: Prisma.ShiftAssignmentUpdateManyWithoutEmployeeAssignmentNestedInput
+  outgoingRelationships?: Prisma.OrganizationRelationshipUpdateManyWithoutSourceAssignmentNestedInput
+  incomingRelationships?: Prisma.OrganizationRelationshipUpdateManyWithoutTargetAssignmentNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutEmployeeAssignmentNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutEmployeeAssignmentNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeAssignmentNestedInput
+}
+
+export type EmployeeAssignmentUncheckedUpdateWithoutOfficeTasksAssignedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationUnitId?: Prisma.StringFieldUpdateOperationsInput | string
+  positionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  responsibilityTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  managerAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumEmployeeAssignmentStatusFieldUpdateOperationsInput | $Enums.EmployeeAssignmentStatus
+  assignmentType?: Prisma.EnumEmployeeAssignmentTypeFieldUpdateOperationsInput | $Enums.EmployeeAssignmentType
+  isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
+  history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
+  roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
+  permissions?: Prisma.EmployeeAssignmentPermissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  shiftAssignments?: Prisma.ShiftAssignmentUncheckedUpdateManyWithoutEmployeeAssignmentNestedInput
+  outgoingRelationships?: Prisma.OrganizationRelationshipUncheckedUpdateManyWithoutSourceAssignmentNestedInput
+  incomingRelationships?: Prisma.OrganizationRelationshipUncheckedUpdateManyWithoutTargetAssignmentNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutEmployeeAssignmentNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutEmployeeAssignmentNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeAssignmentNestedInput
 }
 
 export type EmployeeAssignmentCreateManyUserInput = {
@@ -2676,6 +3082,8 @@ export type EmployeeAssignmentUpdateWithoutUserInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
   location?: Prisma.OrganizationLocationUpdateOneWithoutAssignmentsNestedInput
@@ -2707,6 +3115,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutUserInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -2764,6 +3174,8 @@ export type EmployeeAssignmentUpdateWithoutLocationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -2795,6 +3207,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutLocationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -2852,6 +3266,8 @@ export type EmployeeAssignmentUpdateWithoutOrganizationUnitInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
   location?: Prisma.OrganizationLocationUpdateOneWithoutAssignmentsNestedInput
@@ -2883,6 +3299,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutOrganizationUnitInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -2940,6 +3358,8 @@ export type EmployeeAssignmentUpdateWithoutPositionInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   location?: Prisma.OrganizationLocationUpdateOneWithoutAssignmentsNestedInput
@@ -2971,6 +3391,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutPositionInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -3028,6 +3450,8 @@ export type EmployeeAssignmentUpdateWithoutManagerAssignmentInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetAssignmentNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutEmployeeAssignmentsNestedInput
   organizationUnit?: Prisma.OrganizationUnitUpdateOneRequiredWithoutAssignmentsNestedInput
   position?: Prisma.OrganizationPositionUpdateOneWithoutAssignmentsNestedInput
@@ -3059,6 +3483,8 @@ export type EmployeeAssignmentUncheckedUpdateWithoutManagerAssignmentInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorAssignmentNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetAssignmentNestedInput
   subordinateAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentNestedInput
   history?: Prisma.OrganizationAssignmentHistoryUncheckedUpdateManyWithoutAssignmentNestedInput
   roles?: Prisma.EmployeeAssignmentRoleUncheckedUpdateManyWithoutAssignmentNestedInput
@@ -3094,6 +3520,8 @@ export type EmployeeAssignmentUncheckedUpdateManyWithoutManagerAssignmentInput =
  */
 
 export type EmployeeAssignmentCountOutputType = {
+  officeTasksCreated: number
+  officeTasksAssigned: number
   subordinateAssignments: number
   history: number
   roles: number
@@ -3107,6 +3535,8 @@ export type EmployeeAssignmentCountOutputType = {
 }
 
 export type EmployeeAssignmentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  officeTasksCreated?: boolean | EmployeeAssignmentCountOutputTypeCountOfficeTasksCreatedArgs
+  officeTasksAssigned?: boolean | EmployeeAssignmentCountOutputTypeCountOfficeTasksAssignedArgs
   subordinateAssignments?: boolean | EmployeeAssignmentCountOutputTypeCountSubordinateAssignmentsArgs
   history?: boolean | EmployeeAssignmentCountOutputTypeCountHistoryArgs
   roles?: boolean | EmployeeAssignmentCountOutputTypeCountRolesArgs
@@ -3127,6 +3557,20 @@ export type EmployeeAssignmentCountOutputTypeDefaultArgs<ExtArgs extends runtime
    * Select specific fields to fetch from the EmployeeAssignmentCountOutputType
    */
   select?: Prisma.EmployeeAssignmentCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * EmployeeAssignmentCountOutputType without action
+ */
+export type EmployeeAssignmentCountOutputTypeCountOfficeTasksCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfficeTaskWhereInput
+}
+
+/**
+ * EmployeeAssignmentCountOutputType without action
+ */
+export type EmployeeAssignmentCountOutputTypeCountOfficeTasksAssignedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfficeTaskWhereInput
 }
 
 /**
@@ -3216,6 +3660,8 @@ export type EmployeeAssignmentSelect<ExtArgs extends runtime.Types.Extensions.In
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  officeTasksCreated?: boolean | Prisma.EmployeeAssignment$officeTasksCreatedArgs<ExtArgs>
+  officeTasksAssigned?: boolean | Prisma.EmployeeAssignment$officeTasksAssignedArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   organizationUnit?: boolean | Prisma.OrganizationUnitDefaultArgs<ExtArgs>
   position?: boolean | Prisma.EmployeeAssignment$positionArgs<ExtArgs>
@@ -3300,6 +3746,8 @@ export type EmployeeAssignmentSelectScalar = {
 
 export type EmployeeAssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "organizationUnitId" | "positionId" | "responsibilityTitle" | "locationId" | "managerAssignmentId" | "status" | "assignmentType" | "isPrimary" | "startDate" | "endDate" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["employeeAssignment"]>
 export type EmployeeAssignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  officeTasksCreated?: boolean | Prisma.EmployeeAssignment$officeTasksCreatedArgs<ExtArgs>
+  officeTasksAssigned?: boolean | Prisma.EmployeeAssignment$officeTasksAssignedArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   organizationUnit?: boolean | Prisma.OrganizationUnitDefaultArgs<ExtArgs>
   position?: boolean | Prisma.EmployeeAssignment$positionArgs<ExtArgs>
@@ -3335,6 +3783,8 @@ export type EmployeeAssignmentIncludeUpdateManyAndReturn<ExtArgs extends runtime
 export type $EmployeeAssignmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "EmployeeAssignment"
   objects: {
+    officeTasksCreated: Prisma.$OfficeTaskPayload<ExtArgs>[]
+    officeTasksAssigned: Prisma.$OfficeTaskPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs>
     organizationUnit: Prisma.$OrganizationUnitPayload<ExtArgs>
     position: Prisma.$OrganizationPositionPayload<ExtArgs> | null
@@ -3761,6 +4211,8 @@ readonly fields: EmployeeAssignmentFieldRefs;
  */
 export interface Prisma__EmployeeAssignmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  officeTasksCreated<T extends Prisma.EmployeeAssignment$officeTasksCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmployeeAssignment$officeTasksCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  officeTasksAssigned<T extends Prisma.EmployeeAssignment$officeTasksAssignedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmployeeAssignment$officeTasksAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   organizationUnit<T extends Prisma.OrganizationUnitDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationUnitDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationUnitClient<runtime.Types.Result.GetResult<Prisma.$OrganizationUnitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   position<T extends Prisma.EmployeeAssignment$positionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmployeeAssignment$positionArgs<ExtArgs>>): Prisma.Prisma__OrganizationPositionClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPositionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -4213,6 +4665,54 @@ export type EmployeeAssignmentDeleteManyArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many EmployeeAssignments to delete.
    */
   limit?: number
+}
+
+/**
+ * EmployeeAssignment.officeTasksCreated
+ */
+export type EmployeeAssignment$officeTasksCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfficeTask
+   */
+  select?: Prisma.OfficeTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfficeTask
+   */
+  omit?: Prisma.OfficeTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfficeTaskInclude<ExtArgs> | null
+  where?: Prisma.OfficeTaskWhereInput
+  orderBy?: Prisma.OfficeTaskOrderByWithRelationInput | Prisma.OfficeTaskOrderByWithRelationInput[]
+  cursor?: Prisma.OfficeTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfficeTaskScalarFieldEnum | Prisma.OfficeTaskScalarFieldEnum[]
+}
+
+/**
+ * EmployeeAssignment.officeTasksAssigned
+ */
+export type EmployeeAssignment$officeTasksAssignedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfficeTask
+   */
+  select?: Prisma.OfficeTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfficeTask
+   */
+  omit?: Prisma.OfficeTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfficeTaskInclude<ExtArgs> | null
+  where?: Prisma.OfficeTaskWhereInput
+  orderBy?: Prisma.OfficeTaskOrderByWithRelationInput | Prisma.OfficeTaskOrderByWithRelationInput[]
+  cursor?: Prisma.OfficeTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfficeTaskScalarFieldEnum | Prisma.OfficeTaskScalarFieldEnum[]
 }
 
 /**

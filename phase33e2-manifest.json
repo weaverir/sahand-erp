@@ -1,0 +1,74 @@
+{
+  "phase": "33E2",
+  "files": [
+    {
+      "path": "app/api/integrations/crm/catalog/route.ts",
+      "before": null,
+      "after": "32C009D5D16844779A0F79DFDB8D6FFF76F33D48366340BC41164B5D147045E0"
+    },
+    {
+      "path": "modules/sales/crm-catalog-policy.ts",
+      "before": null,
+      "after": "4653EFB075E381B85D91F84911AFA6B5A3CED1FF0D72999F2B43CC29808767F8"
+    },
+    {
+      "path": "modules/sales/crm-catalog-service.ts",
+      "before": null,
+      "after": "952B49BC6AF40056DC1190D366DBC3D64BE54D1EC63507DD93BD6E1ECC92D924"
+    },
+    {
+      "path": "modules/sales/crm-integration-service.ts",
+      "before": "021C11E2D2BC8C25EBFE1C70B88842B2AE511FE6A01865C7D78F67B8EB39EFD3",
+      "after": "EF04DDBD7B5A88479590DAA756E4D199EA0122BB496FB01EF967D1566439ED85"
+    },
+    {
+      "path": "tests/crm-catalog.test.cjs",
+      "before": null,
+      "after": "09003DD8464281A006F1AA92F2A74C05C00044AF3F63E4BCEC988EA34B81CC09"
+    },
+    {
+      "path": "scripts/crm-server-client.mjs",
+      "before": null,
+      "after": "2A867E5A81C0F592FB8C58A10D04E9AF2BE9E0637844997889674664F4F0407F"
+    },
+    {
+      "path": "tests/crm-server-client.test.cjs",
+      "before": null,
+      "after": "C8503BC2AD01BF90D0ADFCB68B7E16505A03CC11143B6CA72DA1FC67105EAAF0"
+    }
+  ],
+  "requires": [
+    {
+      "path": "modules/sales/order-policy.ts",
+      "hash": "7924D1B0F49E4B1789A48EE0DD5013B6C785549CBE5C857510AD6B4FCA235D3E"
+    },
+    {
+      "path": "modules/permissions/access-control.ts",
+      "hash": "A12F5CE69E270334342303D5623CD6EC37FF68E23565F9E4E2BFA5724FE88260"
+    },
+    {
+      "path": "libs/api-response.ts",
+      "hash": "81A66925F87CA84FEEA8CD536E774FE7FC8E504ABCB62997711E908CF8DF991E"
+    },
+    {
+      "path": "modules/sales/order-service.ts",
+      "hash": "1F650EDA33DB54A353D69E2164FB27ECCF9C902F1F9FBC7439C3EEC10A2BE914"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "hash": "358DE1D5B1EB9776BA9D73FA5FA060EF63AE570BEFCD41EE8BDD9114AC7EA755"
+    },
+    {
+      "path": "modules/sales/crm-integration-policy.ts",
+      "hash": "B6CEF51A5131A7DDBC7CC67B68EB58901EF619F8CE998F766BB70DA23139ECCE"
+    },
+    {
+      "path": "app/api/integrations/crm/orders/route.ts",
+      "hash": "1D4EB8735CDF6ED109BBA0D95219BBDCD4291FE8A87D892AFE0ADF99EDDFC0EF"
+    },
+    {
+      "path": "prisma/migrations/20261126040000_crm_order_intake/migration.sql",
+      "hash": "DC3093F9935C9D3A7D95CFD327DFA221AC024E40369718CC734A7AB02755F1EF"
+    }
+  ]
+}

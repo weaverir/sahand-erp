@@ -256,6 +256,7 @@ export type StockReservationWhereInput = {
   isActive?: Prisma.BoolFilter<"StockReservation"> | boolean
   createdAt?: Prisma.DateTimeFilter<"StockReservation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StockReservation"> | Date | string
+  packingPackage?: Prisma.XOR<Prisma.WarehousePackingPackageNullableScalarRelationFilter, Prisma.WarehousePackingPackageWhereInput> | null
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   location?: Prisma.XOR<Prisma.StockLocationScalarRelationFilter, Prisma.StockLocationWhereInput>
   batch?: Prisma.XOR<Prisma.BatchNullableScalarRelationFilter, Prisma.BatchWhereInput> | null
@@ -273,6 +274,7 @@ export type StockReservationOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  packingPackage?: Prisma.WarehousePackingPackageOrderByWithRelationInput
   item?: Prisma.ItemOrderByWithRelationInput
   location?: Prisma.StockLocationOrderByWithRelationInput
   batch?: Prisma.BatchOrderByWithRelationInput
@@ -293,6 +295,7 @@ export type StockReservationWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"StockReservation"> | boolean
   createdAt?: Prisma.DateTimeFilter<"StockReservation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StockReservation"> | Date | string
+  packingPackage?: Prisma.XOR<Prisma.WarehousePackingPackageNullableScalarRelationFilter, Prisma.WarehousePackingPackageWhereInput> | null
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   location?: Prisma.XOR<Prisma.StockLocationScalarRelationFilter, Prisma.StockLocationWhereInput>
   batch?: Prisma.XOR<Prisma.BatchNullableScalarRelationFilter, Prisma.BatchWhereInput> | null
@@ -341,6 +344,7 @@ export type StockReservationCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackage?: Prisma.WarehousePackingPackageCreateNestedOneWithoutProducedReservationInput
   item: Prisma.ItemCreateNestedOneWithoutReservationsInput
   location: Prisma.StockLocationCreateNestedOneWithoutReservationsInput
   batch?: Prisma.BatchCreateNestedOneWithoutReservationsInput
@@ -358,6 +362,7 @@ export type StockReservationUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUncheckedCreateNestedOneWithoutProducedReservationInput
   materialKitLine?: Prisma.MaterialIssueKitLineUncheckedCreateNestedOneWithoutReservationInput
 }
 
@@ -369,6 +374,7 @@ export type StockReservationUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUpdateOneWithoutProducedReservationNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutReservationsNestedInput
   location?: Prisma.StockLocationUpdateOneRequiredWithoutReservationsNestedInput
   batch?: Prisma.BatchUpdateOneWithoutReservationsNestedInput
@@ -386,6 +392,7 @@ export type StockReservationUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUncheckedUpdateOneWithoutProducedReservationNestedInput
   materialKitLine?: Prisma.MaterialIssueKitLineUncheckedUpdateOneWithoutReservationNestedInput
 }
 
@@ -485,6 +492,11 @@ export type StockReservationSumOrderByAggregateInput = {
 export type StockReservationScalarRelationFilter = {
   is?: Prisma.StockReservationWhereInput
   isNot?: Prisma.StockReservationWhereInput
+}
+
+export type StockReservationNullableScalarRelationFilter = {
+  is?: Prisma.StockReservationWhereInput | null
+  isNot?: Prisma.StockReservationWhereInput | null
 }
 
 export type StockReservationCreateNestedManyWithoutItemInput = {
@@ -627,6 +639,22 @@ export type StockReservationUpdateOneRequiredWithoutMaterialKitLineNestedInput =
   update?: Prisma.XOR<Prisma.XOR<Prisma.StockReservationUpdateToOneWithWhereWithoutMaterialKitLineInput, Prisma.StockReservationUpdateWithoutMaterialKitLineInput>, Prisma.StockReservationUncheckedUpdateWithoutMaterialKitLineInput>
 }
 
+export type StockReservationCreateNestedOneWithoutPackingPackageInput = {
+  create?: Prisma.XOR<Prisma.StockReservationCreateWithoutPackingPackageInput, Prisma.StockReservationUncheckedCreateWithoutPackingPackageInput>
+  connectOrCreate?: Prisma.StockReservationCreateOrConnectWithoutPackingPackageInput
+  connect?: Prisma.StockReservationWhereUniqueInput
+}
+
+export type StockReservationUpdateOneWithoutPackingPackageNestedInput = {
+  create?: Prisma.XOR<Prisma.StockReservationCreateWithoutPackingPackageInput, Prisma.StockReservationUncheckedCreateWithoutPackingPackageInput>
+  connectOrCreate?: Prisma.StockReservationCreateOrConnectWithoutPackingPackageInput
+  upsert?: Prisma.StockReservationUpsertWithoutPackingPackageInput
+  disconnect?: Prisma.StockReservationWhereInput | boolean
+  delete?: Prisma.StockReservationWhereInput | boolean
+  connect?: Prisma.StockReservationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StockReservationUpdateToOneWithWhereWithoutPackingPackageInput, Prisma.StockReservationUpdateWithoutPackingPackageInput>, Prisma.StockReservationUncheckedUpdateWithoutPackingPackageInput>
+}
+
 export type StockReservationCreateWithoutItemInput = {
   id?: string
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -635,6 +663,7 @@ export type StockReservationCreateWithoutItemInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackage?: Prisma.WarehousePackingPackageCreateNestedOneWithoutProducedReservationInput
   location: Prisma.StockLocationCreateNestedOneWithoutReservationsInput
   batch?: Prisma.BatchCreateNestedOneWithoutReservationsInput
   materialKitLine?: Prisma.MaterialIssueKitLineCreateNestedOneWithoutReservationInput
@@ -650,6 +679,7 @@ export type StockReservationUncheckedCreateWithoutItemInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUncheckedCreateNestedOneWithoutProducedReservationInput
   materialKitLine?: Prisma.MaterialIssueKitLineUncheckedCreateNestedOneWithoutReservationInput
 }
 
@@ -703,6 +733,7 @@ export type StockReservationCreateWithoutLocationInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackage?: Prisma.WarehousePackingPackageCreateNestedOneWithoutProducedReservationInput
   item: Prisma.ItemCreateNestedOneWithoutReservationsInput
   batch?: Prisma.BatchCreateNestedOneWithoutReservationsInput
   materialKitLine?: Prisma.MaterialIssueKitLineCreateNestedOneWithoutReservationInput
@@ -718,6 +749,7 @@ export type StockReservationUncheckedCreateWithoutLocationInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUncheckedCreateNestedOneWithoutProducedReservationInput
   materialKitLine?: Prisma.MaterialIssueKitLineUncheckedCreateNestedOneWithoutReservationInput
 }
 
@@ -755,6 +787,7 @@ export type StockReservationCreateWithoutBatchInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackage?: Prisma.WarehousePackingPackageCreateNestedOneWithoutProducedReservationInput
   item: Prisma.ItemCreateNestedOneWithoutReservationsInput
   location: Prisma.StockLocationCreateNestedOneWithoutReservationsInput
   materialKitLine?: Prisma.MaterialIssueKitLineCreateNestedOneWithoutReservationInput
@@ -770,6 +803,7 @@ export type StockReservationUncheckedCreateWithoutBatchInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUncheckedCreateNestedOneWithoutProducedReservationInput
   materialKitLine?: Prisma.MaterialIssueKitLineUncheckedCreateNestedOneWithoutReservationInput
 }
 
@@ -807,6 +841,7 @@ export type StockReservationCreateWithoutMaterialKitLineInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackage?: Prisma.WarehousePackingPackageCreateNestedOneWithoutProducedReservationInput
   item: Prisma.ItemCreateNestedOneWithoutReservationsInput
   location: Prisma.StockLocationCreateNestedOneWithoutReservationsInput
   batch?: Prisma.BatchCreateNestedOneWithoutReservationsInput
@@ -823,6 +858,7 @@ export type StockReservationUncheckedCreateWithoutMaterialKitLineInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUncheckedCreateNestedOneWithoutProducedReservationInput
 }
 
 export type StockReservationCreateOrConnectWithoutMaterialKitLineInput = {
@@ -849,6 +885,7 @@ export type StockReservationUpdateWithoutMaterialKitLineInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUpdateOneWithoutProducedReservationNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutReservationsNestedInput
   location?: Prisma.StockLocationUpdateOneRequiredWithoutReservationsNestedInput
   batch?: Prisma.BatchUpdateOneWithoutReservationsNestedInput
@@ -865,6 +902,79 @@ export type StockReservationUncheckedUpdateWithoutMaterialKitLineInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUncheckedUpdateOneWithoutProducedReservationNestedInput
+}
+
+export type StockReservationCreateWithoutPackingPackageInput = {
+  id?: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  referenceType: string
+  referenceId: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  item: Prisma.ItemCreateNestedOneWithoutReservationsInput
+  location: Prisma.StockLocationCreateNestedOneWithoutReservationsInput
+  batch?: Prisma.BatchCreateNestedOneWithoutReservationsInput
+  materialKitLine?: Prisma.MaterialIssueKitLineCreateNestedOneWithoutReservationInput
+}
+
+export type StockReservationUncheckedCreateWithoutPackingPackageInput = {
+  id?: string
+  itemId: string
+  locationId: string
+  batchId?: string | null
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  referenceType: string
+  referenceId: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  materialKitLine?: Prisma.MaterialIssueKitLineUncheckedCreateNestedOneWithoutReservationInput
+}
+
+export type StockReservationCreateOrConnectWithoutPackingPackageInput = {
+  where: Prisma.StockReservationWhereUniqueInput
+  create: Prisma.XOR<Prisma.StockReservationCreateWithoutPackingPackageInput, Prisma.StockReservationUncheckedCreateWithoutPackingPackageInput>
+}
+
+export type StockReservationUpsertWithoutPackingPackageInput = {
+  update: Prisma.XOR<Prisma.StockReservationUpdateWithoutPackingPackageInput, Prisma.StockReservationUncheckedUpdateWithoutPackingPackageInput>
+  create: Prisma.XOR<Prisma.StockReservationCreateWithoutPackingPackageInput, Prisma.StockReservationUncheckedCreateWithoutPackingPackageInput>
+  where?: Prisma.StockReservationWhereInput
+}
+
+export type StockReservationUpdateToOneWithWhereWithoutPackingPackageInput = {
+  where?: Prisma.StockReservationWhereInput
+  data: Prisma.XOR<Prisma.StockReservationUpdateWithoutPackingPackageInput, Prisma.StockReservationUncheckedUpdateWithoutPackingPackageInput>
+}
+
+export type StockReservationUpdateWithoutPackingPackageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  referenceType?: Prisma.StringFieldUpdateOperationsInput | string
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  item?: Prisma.ItemUpdateOneRequiredWithoutReservationsNestedInput
+  location?: Prisma.StockLocationUpdateOneRequiredWithoutReservationsNestedInput
+  batch?: Prisma.BatchUpdateOneWithoutReservationsNestedInput
+  materialKitLine?: Prisma.MaterialIssueKitLineUpdateOneWithoutReservationNestedInput
+}
+
+export type StockReservationUncheckedUpdateWithoutPackingPackageInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  referenceType?: Prisma.StringFieldUpdateOperationsInput | string
+  referenceId?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  materialKitLine?: Prisma.MaterialIssueKitLineUncheckedUpdateOneWithoutReservationNestedInput
 }
 
 export type StockReservationCreateManyItemInput = {
@@ -887,6 +997,7 @@ export type StockReservationUpdateWithoutItemInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUpdateOneWithoutProducedReservationNestedInput
   location?: Prisma.StockLocationUpdateOneRequiredWithoutReservationsNestedInput
   batch?: Prisma.BatchUpdateOneWithoutReservationsNestedInput
   materialKitLine?: Prisma.MaterialIssueKitLineUpdateOneWithoutReservationNestedInput
@@ -902,6 +1013,7 @@ export type StockReservationUncheckedUpdateWithoutItemInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUncheckedUpdateOneWithoutProducedReservationNestedInput
   materialKitLine?: Prisma.MaterialIssueKitLineUncheckedUpdateOneWithoutReservationNestedInput
 }
 
@@ -937,6 +1049,7 @@ export type StockReservationUpdateWithoutLocationInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUpdateOneWithoutProducedReservationNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutReservationsNestedInput
   batch?: Prisma.BatchUpdateOneWithoutReservationsNestedInput
   materialKitLine?: Prisma.MaterialIssueKitLineUpdateOneWithoutReservationNestedInput
@@ -952,6 +1065,7 @@ export type StockReservationUncheckedUpdateWithoutLocationInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUncheckedUpdateOneWithoutProducedReservationNestedInput
   materialKitLine?: Prisma.MaterialIssueKitLineUncheckedUpdateOneWithoutReservationNestedInput
 }
 
@@ -987,6 +1101,7 @@ export type StockReservationUpdateWithoutBatchInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUpdateOneWithoutProducedReservationNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutReservationsNestedInput
   location?: Prisma.StockLocationUpdateOneRequiredWithoutReservationsNestedInput
   materialKitLine?: Prisma.MaterialIssueKitLineUpdateOneWithoutReservationNestedInput
@@ -1002,6 +1117,7 @@ export type StockReservationUncheckedUpdateWithoutBatchInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  packingPackage?: Prisma.WarehousePackingPackageUncheckedUpdateOneWithoutProducedReservationNestedInput
   materialKitLine?: Prisma.MaterialIssueKitLineUncheckedUpdateOneWithoutReservationNestedInput
 }
 
@@ -1030,6 +1146,7 @@ export type StockReservationSelect<ExtArgs extends runtime.Types.Extensions.Inte
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  packingPackage?: boolean | Prisma.StockReservation$packingPackageArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StockLocationDefaultArgs<ExtArgs>
   batch?: boolean | Prisma.StockReservation$batchArgs<ExtArgs>
@@ -1083,6 +1200,7 @@ export type StockReservationSelectScalar = {
 
 export type StockReservationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "itemId" | "locationId" | "batchId" | "quantity" | "referenceType" | "referenceId" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["stockReservation"]>
 export type StockReservationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  packingPackage?: boolean | Prisma.StockReservation$packingPackageArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StockLocationDefaultArgs<ExtArgs>
   batch?: boolean | Prisma.StockReservation$batchArgs<ExtArgs>
@@ -1102,6 +1220,7 @@ export type StockReservationIncludeUpdateManyAndReturn<ExtArgs extends runtime.T
 export type $StockReservationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "StockReservation"
   objects: {
+    packingPackage: Prisma.$WarehousePackingPackagePayload<ExtArgs> | null
     item: Prisma.$ItemPayload<ExtArgs>
     location: Prisma.$StockLocationPayload<ExtArgs>
     batch: Prisma.$BatchPayload<ExtArgs> | null
@@ -1512,6 +1631,7 @@ readonly fields: StockReservationFieldRefs;
  */
 export interface Prisma__StockReservationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  packingPackage<T extends Prisma.StockReservation$packingPackageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockReservation$packingPackageArgs<ExtArgs>>): Prisma.Prisma__WarehousePackingPackageClient<runtime.Types.Result.GetResult<Prisma.$WarehousePackingPackagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   item<T extends Prisma.ItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ItemDefaultArgs<ExtArgs>>): Prisma.Prisma__ItemClient<runtime.Types.Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   location<T extends Prisma.StockLocationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLocationDefaultArgs<ExtArgs>>): Prisma.Prisma__StockLocationClient<runtime.Types.Result.GetResult<Prisma.$StockLocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   batch<T extends Prisma.StockReservation$batchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockReservation$batchArgs<ExtArgs>>): Prisma.Prisma__BatchClient<runtime.Types.Result.GetResult<Prisma.$BatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -1948,6 +2068,25 @@ export type StockReservationDeleteManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many StockReservations to delete.
    */
   limit?: number
+}
+
+/**
+ * StockReservation.packingPackage
+ */
+export type StockReservation$packingPackageArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WarehousePackingPackage
+   */
+  select?: Prisma.WarehousePackingPackageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WarehousePackingPackage
+   */
+  omit?: Prisma.WarehousePackingPackageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WarehousePackingPackageInclude<ExtArgs> | null
+  where?: Prisma.WarehousePackingPackageWhereInput
 }
 
 /**

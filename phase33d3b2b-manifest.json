@@ -1,0 +1,125 @@
+{
+  "phase": "33D3B2B",
+  "files": [
+    {
+      "path": "modules/production/aps-custody-policy.ts",
+      "before": null,
+      "after": "58CB47FA6D5EA03BE4CADFDF3A6472693A9DBB5C7E076C6F9E4AF9F5F705EE28"
+    },
+    {
+      "path": "tests/production-aps-custody.test.cjs",
+      "before": null,
+      "after": "832E009F69BA5F9833EA84C71A49618041488338A188DF8BBCD66E40BA873C3B"
+    },
+    {
+      "path": "modules/production/execution-service.ts",
+      "before": "EFD13A0E471C9BC4A00CC8C134F5523B82D2668DE3AD537B83D6F1CEDAAFEB89",
+      "after": "8491B5963EE300AB58ABC447A5F22AC9B30A8207401F472BA9C3A727D6E8B746"
+    },
+    {
+      "path": "tests/production-managed-assignment.test.cjs",
+      "before": "0410EAE0B77322A79F2ADDFC4A1BB799FFAB4851CC02E3347CAFAAB52FD24C2A",
+      "after": "7E677575E64E06852DFDE594E84894EBAEB3963E724F7745B8260B5F166D551F"
+    },
+    {
+      "path": "app/(erp)/production/aps/page.tsx",
+      "before": "9189F3FCD3D91A9414D5742B06BE095578C443DEC21AF4BAF5466D66CA7E6FB8",
+      "after": "B9972B7BEEBC25B86CB7D94711CE809D1F799CC3B595BD8A84C9CAD29261529C"
+    },
+    {
+      "path": "app/(erp)/production/execution/execution-client.tsx",
+      "before": "8220B4FD8FD5AA17140A0EB97780382F5AE39420B4F5CD0CD89467989FE492BB",
+      "after": "E488A46D903F059FC0BEC2BFFED6CD3DA74A324024EE5D8691B775C7B71EAD8E"
+    },
+    {
+      "path": "app/(erp)/production/page.tsx",
+      "before": "75D250250A9D624D53B59A6303E87A159EF6EBDF35CEF2CEB4F59597188004B3",
+      "after": "28285F7F4B6E034D231483CF5303CF40F9C4EECAAD6A590CD7A3B1EA8B3FD765"
+    },
+    {
+      "path": "app/(erp)/production/stations/scan/scan-client.tsx",
+      "before": "A85FCBA0777FE94C95AC93578F8C7C2B60347DE16A0522B98A800A0438F04F20",
+      "after": "00AD6FFC951BBFFEA87995ED6619B421070785E7D61C67D25650E8FDD7A66BB4"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "before": "D5155D353C2EF957279684BA5082EE470A788C3C66A337F89E87247B6F994AE7",
+      "after": "0AC9DD88727D98E64F01B07974018A512E6FD8F11448B3F9BD95A8515F6C03BB"
+    },
+    {
+      "path": "components/production/aps-baseline-panel.tsx",
+      "before": "E6D393275B0779C33EF6236AF185BBDDDB52601583F183239449F054D4E44F69",
+      "after": "5901E2CBCE388020897B9FA8CD1E4C68F7DDE67F107CCE1B4144BBCBA866C7FE"
+    }
+  ],
+  "requires": [
+    {
+      "path": "prisma/schema.prisma",
+      "hash": "BCE9B75013C8981C610A3230260D251527743B9BD8BDA3B1E5F36B47DFECE940"
+    },
+    {
+      "path": "modules/production/aps-policy.ts",
+      "hash": "F673A969C8863566760A03032054A6518617BD0F21876EC61C61B855C8CC5BF6"
+    },
+    {
+      "path": "modules/production/aps-capacity-policy.ts",
+      "hash": "4C52D653CEC6B08BDE893D3C07CAAF9327CCD450A8E00E1B3A73F99BAFF9EDE2"
+    },
+    {
+      "path": "modules/production/aps-health-policy.ts",
+      "hash": "D44D5B234F5314BB86F2C999B52099351D828A341E8EDCFE159561718C4F8416"
+    },
+    {
+      "path": "modules/production/aps-baseline-policy.ts",
+      "hash": "52F348330520706E225C2594C7E6F4E86B289021CD22372D9E1616425F609782"
+    },
+    {
+      "path": "modules/production/aps-baseline-service.ts",
+      "hash": "F1AA1BCF06F0F18F072C0748555F1110CAC7721CA2967C8A3283531CDC10D9E8"
+    },
+    {
+      "path": "modules/production/aps-service.ts",
+      "hash": "D3226096671258E4231D30396D8F149723223C0FE789059C343754F2DFB1B71C"
+    },
+    {
+      "path": "modules/production/assignment-planning-service.ts",
+      "hash": "490D55E5C2D3A1C8E956A5DC6D068669591944A26878649AEC88B3FF0A6A3829"
+    },
+    {
+      "path": "modules/production/assignment-planning-policy.ts",
+      "hash": "9412024820B50DB5D2827F3DA82B8F772DCEED3F791791F1C8484C9DCDE0FDA4"
+    },
+    {
+      "path": "modules/production/execution-policy.ts",
+      "hash": "7F5B0AE59321668F25C1BE1CE23C07EA74329F7032A7C53BC390C500B1986926"
+    },
+    {
+      "path": "modules/production/operator-transfer-policy.ts",
+      "hash": "F1E130788AE6B0E4699F88059F015051CDFCB3A93A4487FE7868B65ACDEA71F5"
+    },
+    {
+      "path": "modules/production/routing-policy.ts",
+      "hash": "5A95CDBB12C6C10FA6873667FA2CA9E3FB84ACC542B2F4A1787134B0389DCA90"
+    },
+    {
+      "path": "modules/production/quality-inspection-service.ts",
+      "hash": "147AAAAC25427823773683A60D558D167050993C0040978DDCB890D6932E4CF2"
+    },
+    {
+      "path": "modules/production/quality-inspection-policy.ts",
+      "hash": "E3A9BDCA7678151176966CA830B5B2191B7351F3AF28F9A399A4D63C5BE2ACC2"
+    },
+    {
+      "path": "app/api/production/execution/handoffs/route.ts",
+      "hash": "3D76BCF58664BB6655B52B693DF94B3BF19AA6B8FDC0DEEBC60D494EA9E06950"
+    },
+    {
+      "path": "app/api/production/execution/handoffs/[id]/accept/route.ts",
+      "hash": "FC8F6CBC8C90C1A690791F6E1244B700589B62EF4997C4353F75801A6E5C338E"
+    },
+    {
+      "path": "app/api/production/execution/scan/route.ts",
+      "hash": "89184EBA6D3EF5124BAA3F505CE6D9FF256C8EACC8F8CF2B5AC3E4BAD67D0EF4"
+    }
+  ]
+}

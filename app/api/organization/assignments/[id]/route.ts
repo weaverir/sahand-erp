@@ -1,3 +1,4 @@
+import { assertManagerChain, ManagerChainError } from "@/modules/organization/manager-chain";
 import { assertEmployeeShiftCompatibility, OrganizationShiftConflictError } from "@/modules/shifts/organization-shift-guard";
 import { runShiftWrite } from "@/modules/shifts/shift-write-transaction";
 
@@ -133,6 +134,7 @@ export async function GET(
     });
 
   } catch (error) {
+    if (error instanceof ManagerChainError) return errorResponse(error.message, error.statusCode);
     if (error instanceof OrganizationShiftConflictError) return errorResponse(error.message, 409);
     if (typeof error === "object" && error !== null && "code" in error && error.code === "P2034") return errorResponse("اطلاعات هم‌زمان تغییر کرده است. دوباره تلاش کنید.", 409);
     const status = getStatus(error);
@@ -199,6 +201,7 @@ export async function PATCH(
       "responsibilityTitle",
       "locationId",
       "managerAssignmentId",
+      "expectedManagerAssignmentId",
       "assignmentType",
       "isPrimary",
       "startDate",
@@ -217,6 +220,14 @@ export async function PATCH(
         400
       );
     }
+
+    if (body.managerAssignmentId !== undefined && !authorization.permission.scopes.includes("ALL")) {
+      return errorResponse("برای تغییر مدیر مستقیم، مجوز سراسری مدیریت انتصاب لازم است.", 403);
+    }
+    if (body.expectedManagerAssignmentId !== undefined && (body.managerAssignmentId === undefined || (body.expectedManagerAssignmentId !== null && typeof body.expectedManagerAssignmentId !== "string"))) {
+      return errorResponse("نسخه مدیر مستقیم نامعتبر است.", 400);
+    }
+    if (body.managerAssignmentId === "") return errorResponse("شناسه مدیر مستقیم نامعتبر است.", 400);
 
     // اعتبارسنجی مسئولیت اصلی
     if (
@@ -314,6 +325,13 @@ export async function PATCH(
 
         if (!existing) {
           throw new Error("ASSIGNMENT_NOT_FOUND");
+        }
+
+        if (body.expectedManagerAssignmentId !== undefined && body.expectedManagerAssignmentId !== existing.managerAssignmentId) {
+          throw new ManagerChainError("مدیر مستقیم هم‌زمان تغییر کرده است. فهرست را به‌روز کنید.", 409);
+        }
+        if (body.expectedManagerAssignmentId !== undefined && existing.status !== "ACTIVE") {
+          throw new ManagerChainError("فقط انتصاب فعال قابل ویرایش است.", 409);
         }
 
         // ==================================
@@ -507,6 +525,10 @@ export async function PATCH(
         if (endDate && endDate < startDate) {
           throw new Error("INVALID_DATE_RANGE");
         }
+        if (body.managerAssignmentId !== undefined && managerAssignmentId !== existing.managerAssignmentId) {
+          await assertManagerChain(tx, existing, managerAssignmentId, new Date(Math.max(Date.now(), +startDate)));
+        }
+
 
         // ==================================
         // تعیین وضعیت مسئولیت اصلی
@@ -769,6 +791,7 @@ data: {
     });
 
   } catch (error) {
+    if (error instanceof ManagerChainError) return errorResponse(error.message, error.statusCode);
     if (error instanceof OrganizationShiftConflictError) return errorResponse(error.message, 409);
     if (typeof error === "object" && error !== null && "code" in error && error.code === "P2034") return errorResponse("اطلاعات هم‌زمان تغییر کرده است. دوباره تلاش کنید.", 409);
     if (error instanceof Error) {

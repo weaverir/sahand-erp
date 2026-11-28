@@ -1,0 +1,130 @@
+{
+  "phase": "33F3B",
+  "requires": [
+    {
+      "path": "modules/production/daily-target-policy.ts",
+      "hash": "28512E24993B2B3C5E93EACF8EEE5797B4AF351F93C321441F9C3D5242999D16"
+    },
+    {
+      "path": "modules/production/daily-target-service.ts",
+      "hash": "6DEC8D6958850F61AFA04E21F734534A6C496114B93C8D92C0FE10785A20C164"
+    },
+    {
+      "path": "modules/production/daily-performance-query.ts",
+      "hash": "CC7769912BF900F4AE1B097C76600D470695C81EC84B80272E76A258446CC377"
+    },
+    {
+      "path": "modules/production/operator-performance-policy.ts",
+      "hash": "8D646F476EC3BC8F0DD73E3E6163B94793F79EF0A0CA11735F26B2DBC289AFAD"
+    },
+    {
+      "path": "modules/production/execution-policy.ts",
+      "hash": "7F5B0AE59321668F25C1BE1CE23C07EA74329F7032A7C53BC390C500B1986926"
+    },
+    {
+      "path": "modules/production/routing-policy.ts",
+      "hash": "5A95CDBB12C6C10FA6873667FA2CA9E3FB84ACC542B2F4A1787134B0389DCA90"
+    },
+    {
+      "path": "modules/attendance/attendance-calculator.ts",
+      "hash": "988D7E818414F3858A8AC5D18DD2EB409A94E914584B5756B7FBCB0267F22FEA"
+    },
+    {
+      "path": "modules/auth/auth.middleware.ts",
+      "hash": "3F9C993457DC1173E21F7B2CEDE4C3D77B3B9A1FFBEECA341991BC2E18B5DEE4"
+    },
+    {
+      "path": "modules/permissions/access-control.ts",
+      "hash": "A12F5CE69E270334342303D5623CD6EC37FF68E23565F9E4E2BFA5724FE88260"
+    },
+    {
+      "path": "modules/warehouse/purchase-request-policy.ts",
+      "hash": "00A917940B930D62B8E1E11CD36B7E16C93C2B1085376DB66ACC43DD1C94FA01"
+    },
+    {
+      "path": "prisma/migrations/20261126050000_production_daily_targets/migration.sql",
+      "hash": "D124B5782F3E8CCB425EBE8785BF7B942C53D9C7A5CDB08B6D570E6F7EE5024B"
+    },
+    {
+      "path": "app/api/production/daily-performance/route.ts",
+      "hash": "0B78299DBE73424338FC76957E21727AA428E935C9E74097FD8DD7E6A2CFD3E2"
+    }
+  ],
+  "files": [
+    {
+      "path": "prisma/schema.prisma",
+      "before": "AA2F77DBD285F8933B2053686379F569819C3EFDB10D3497748F50C2B5EF3E5E",
+      "after": "B4B8310F4C53A44D5B9A517B149516080C2AB2D866BB0CF8B44DA8D78D793E94"
+    },
+    {
+      "path": "prisma/migrations/20261126060000_production_upstream_impact/migration.sql",
+      "before": null,
+      "after": "94BC9DB3D9752E4119FF05727E56F68EF3A9E019B448C5E10202746A51D2B806"
+    },
+    {
+      "path": "modules/production/upstream-impact-policy.ts",
+      "before": null,
+      "after": "4D4D96288440C1F92CE58106D5D376942C6F7D176D3D22BA663CAD0D61AC7A62"
+    },
+    {
+      "path": "modules/production/upstream-impact-evidence.ts",
+      "before": null,
+      "after": "7554EC514E89D3498E6B774E7DF6C16927119E77958DCAABEFA45CE16B9E585E"
+    },
+    {
+      "path": "modules/production/upstream-impact-service.ts",
+      "before": null,
+      "after": "0979971533D07A73C7CF5AD7303FBD0D194768BFAB8938530695A9B23C7A4357"
+    },
+    {
+      "path": "modules/production/daily-performance-policy.ts",
+      "before": "D7C5E5F11B55D18F07593FAE554DA103328149ADE79AC7FC417CEF276C33312F",
+      "after": "D8F98CCAF5F8451CB44B81CD9FFDEC6F77D919A16F911E812EE0ED6018FC788C"
+    },
+    {
+      "path": "modules/production/daily-performance-service.ts",
+      "before": "AB369AA7E31AFBC702F7E262372938A9CD724DB80F4C976D5F708268F3B3DC9D",
+      "after": "A5038A8F6A1B7F7FEB7312A356F420208B4E0A05E2CEF326031A0B055C27A714"
+    },
+    {
+      "path": "modules/production/daily-performance-summary.ts",
+      "before": "68F4D4ADB48FCA804F7822862849136E2D9936B8E71814B47AB21D3EB082C0F6",
+      "after": "56D3DE29A8E239613B4AD9AF59E79891E98D53D1EF745603910CF51CBFBB1BCE"
+    },
+    {
+      "path": "app/api/production/upstream-impact/route.ts",
+      "before": null,
+      "after": "237A439C1C4E06521E08D73EFCA3C11CD7EEB5C77230C0E95E230CEC8058A0DD"
+    },
+    {
+      "path": "app/(erp)/production/daily-performance/page.tsx",
+      "before": "7CDAB9C17D51965A6F97D686F9F5E6022ADD9837040459F86B3CBFC9CFEAD4A0",
+      "after": "7D895FFF472995CDEF8507A3A8A0E56A1CEFF7E348B9C2BE2C801E2AC8AE8CDC"
+    },
+    {
+      "path": "app/(erp)/production/daily-performance/upstream-impact-panel.tsx",
+      "before": null,
+      "after": "BE69A4460F874A17F5DF0A925A602BACA4C0B9862CF570BF18B76B4A90CB2156"
+    },
+    {
+      "path": "tests/production-upstream-impact.test.cjs",
+      "before": null,
+      "after": "AA283CC4625A1CACD76ABDAA1443E7FA717FFC57A9C692CADC591D71393ACDE9"
+    },
+    {
+      "path": "tests/production-daily-performance.test.cjs",
+      "before": "FA2393372B1141FE48942C534EB5CC8F03901D6E76738995F401360A22869600",
+      "after": "6BA4444F22E0F66B5E3F50378D05857874F14ADABD63811BA43EB3C6A9B8398C"
+    },
+    {
+      "path": "tests/production-daily-performance-service.test.cjs",
+      "before": "DC617DE5D28358CDECFF0685326105DBF8E9731D1616BB4373F17762087CDEE4",
+      "after": "B0FF7EDDC52CB009E861897CE91F43ACCB4AE27F410B60A80C4D5BE8B5C4F7EC"
+    },
+    {
+      "path": "tests/production-daily-performance-summary.test.cjs",
+      "before": "F6FDCCDB05ED2EC37757A1B44F8F79D97F12D7E6B4FB2EF5C9BBF6D136FC6CFA",
+      "after": "AB71C05EAFC53A07D3E9A9DEB9F065AA2697A091A1180B6B97B50E4D974A1E80"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "phase": "22C",
+  "migration": "20261125080000_production_managed_assignments",
+  "files": [
+    {
+      "path": "prisma/schema.prisma",
+      "before": "D00062AEB6771263839EB002B374599447CE41712B60E954B70F8DC4F2542A81",
+      "after": "49271205C4BA0F02C5745BD14E03F4094DFF48A19D26E7D7D23F66B8572F218B"
+    },
+    {
+      "path": "modules/production/execution-service.ts",
+      "before": "860A0ECE65AB9A57D8CA0D5261EF829FE666FA929297D32031C8FFA8072C4649",
+      "after": "F42006FAF67A32DB5ADCBA2FC260DB02716F15CA35B3E25296555E840DF42AF9"
+    },
+    {
+      "path": "modules/permissions/access-control.ts",
+      "before": "B2D34B7A27C7CEE471DDCA1FD59EC58E3119F09735D598EABC85A6433977CE74",
+      "after": "844268C2DD268635F1BAB97BDBF8660A1BCEC74EFA2B7774230032E975FA9219"
+    },
+    {
+      "path": "app/api/production/execution/scan/route.ts",
+      "before": "3C701B1144FD57ECC51C9665B6BA4C7813EED82CD576A1CC17E6615A50E7D801",
+      "after": "B6E127A5124947BB53204C9E2D1B1CB4A17B6C0024FA9CDACD1B59A72926B8A7"
+    },
+    {
+      "path": "app/(erp)/production/page.tsx",
+      "before": "BF107AEA27CC010FD9F85A50FE10249AB2A5B30AD37B1951A1D640841B100B74",
+      "after": "9B6F051460E20EE8EF67D13555934F1364C4019F938EE27D5928FA0E54CF3DD1"
+    },
+    {
+      "path": "prisma/migrations/20261125080000_production_managed_assignments/migration.sql",
+      "before": null,
+      "after": "37D5503A4A0BD4BD9614AE74A25CFA695F1FFE06F7535CEC592E7FC6F520DC2E"
+    },
+    {
+      "path": "modules/production/assignment-planning-policy.ts",
+      "before": null,
+      "after": "9412024820B50DB5D2827F3DA82B8F772DCEED3F791791F1C8484C9DCDE0FDA4"
+    },
+    {
+      "path": "modules/production/assignment-planning-service.ts",
+      "before": null,
+      "after": "DDEBBB0C63C80C3F4F890B900BB5B2F8ED2B649BAFDC1E1735D1E4661B4F25CC"
+    },
+    {
+      "path": "app/api/production/execution/planning/route.ts",
+      "before": null,
+      "after": "EBAF47F14BE7E89F9F9A9C687CFC6F0EA819A7EC7A6187A86226A24775A617F8"
+    },
+    {
+      "path": "app/(erp)/production/shifts/planning/page.tsx",
+      "before": null,
+      "after": "5A7AAEF7C188C7D9777146F8154075D04E5BCAB3AD17412116C314BA13ACFCBF"
+    },
+    {
+      "path": "app/(erp)/production/shifts/planning/planning-client.tsx",
+      "before": null,
+      "after": "FAB75BDA041413799C79ADBADB704AF4EC04E5F4B65AB266EF774D2AC74335EF"
+    },
+    {
+      "path": "tests/production-managed-assignment.test.cjs",
+      "before": null,
+      "after": "0410EAE0B77322A79F2ADDFC4A1BB799FFAB4851CC02E3347CAFAAB52FD24C2A"
+    },
+    {
+      "path": "tests/production-managed-assignment-service.test.cjs",
+      "before": null,
+      "after": "F8D91884123FDE84FD9FEE916E16D6EE2B7641C0196AC12171CC679C6345907F"
+    }
+  ]
+}

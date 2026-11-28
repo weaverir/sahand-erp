@@ -64,6 +64,7 @@ export type StockMeasurementStatus = (typeof StockMeasurementStatus)[keyof typeo
 
 export const MaterialKitStatus = {
   PREPARED: 'PREPARED',
+  WAITING_MATERIALS: 'WAITING_MATERIALS',
   ISSUED: 'ISSUED',
   ACCEPTED: 'ACCEPTED',
   CANCELLED: 'CANCELLED'
@@ -109,6 +110,24 @@ export const ProductionStandardStatus = {
 } as const
 
 export type ProductionStandardStatus = (typeof ProductionStandardStatus)[keyof typeof ProductionStandardStatus]
+
+
+export const ProductionMaintenanceStatus = {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  AWAITING_RELEASE: 'AWAITING_RELEASE',
+  CLOSED: 'CLOSED'
+} as const
+
+export type ProductionMaintenanceStatus = (typeof ProductionMaintenanceStatus)[keyof typeof ProductionMaintenanceStatus]
+
+
+export const ProductionMaintenanceKind = {
+  CORRECTIVE: 'CORRECTIVE',
+  PREVENTIVE: 'PREVENTIVE'
+} as const
+
+export type ProductionMaintenanceKind = (typeof ProductionMaintenanceKind)[keyof typeof ProductionMaintenanceKind]
 
 
 export const ProductionMachineStatus = {
@@ -273,7 +292,8 @@ export const SalesOrderStatus = {
   IN_PRODUCTION: 'IN_PRODUCTION',
   PARTIALLY_DELIVERED: 'PARTIALLY_DELIVERED',
   DELIVERED: 'DELIVERED',
-  CANCELLED: 'CANCELLED'
+  CANCELLED: 'CANCELLED',
+  DISPATCHED: 'DISPATCHED'
 } as const
 
 export type SalesOrderStatus = (typeof SalesOrderStatus)[keyof typeof SalesOrderStatus]
@@ -617,10 +637,35 @@ export const CorrespondenceAction = {
   SENT: 'SENT',
   FORWARDED: 'FORWARDED',
   REJECTED: 'REJECTED',
-  CLOSED: 'CLOSED'
+  CLOSED: 'CLOSED',
+  REFERRED: 'REFERRED',
+  REPLIED: 'REPLIED',
+  PARALLEL_REFERRED: 'PARALLEL_REFERRED',
+  REFERRAL_REPLIED: 'REFERRAL_REPLIED',
+  REFERRAL_INTERIM_REPLIED: 'REFERRAL_INTERIM_REPLIED'
 } as const
 
 export type CorrespondenceAction = (typeof CorrespondenceAction)[keyof typeof CorrespondenceAction]
+
+
+export const CorrespondenceReferralStatus = {
+  PENDING: 'PENDING',
+  REPLIED: 'REPLIED',
+  INFORMATIONAL: 'INFORMATIONAL'
+} as const
+
+export type CorrespondenceReferralStatus = (typeof CorrespondenceReferralStatus)[keyof typeof CorrespondenceReferralStatus]
+
+
+export const CorrespondenceReferralKind = {
+  ACTION: 'ACTION',
+  INFORMATION: 'INFORMATION',
+  REVIEW: 'REVIEW',
+  APPROVAL: 'APPROVAL',
+  FOLLOW_UP: 'FOLLOW_UP'
+} as const
+
+export type CorrespondenceReferralKind = (typeof CorrespondenceReferralKind)[keyof typeof CorrespondenceReferralKind]
 
 
 export const AttendanceMonthlyPeriodStatus = {
@@ -672,3 +717,119 @@ export const LeaveLedgerEntryType = {
 } as const
 
 export type LeaveLedgerEntryType = (typeof LeaveLedgerEntryType)[keyof typeof LeaveLedgerEntryType]
+
+
+export const ProductionAllocationMode = {
+  LEGACY: 'LEGACY',
+  MANUAL: 'MANUAL',
+  SUGGESTED: 'SUGGESTED',
+  AUTO: 'AUTO'
+} as const
+
+export type ProductionAllocationMode = (typeof ProductionAllocationMode)[keyof typeof ProductionAllocationMode]
+
+
+export const ProductionQcMethod = {
+  FULL: 'FULL',
+  SAMPLE: 'SAMPLE'
+} as const
+
+export type ProductionQcMethod = (typeof ProductionQcMethod)[keyof typeof ProductionQcMethod]
+
+
+export const ProductionFinishedReceiptStatus = {
+  REQUESTED: 'REQUESTED',
+  REJECTED: 'REJECTED',
+  RECEIVED: 'RECEIVED',
+  APPROVED: 'APPROVED',
+  BLOCKED: 'BLOCKED'
+} as const
+
+export type ProductionFinishedReceiptStatus = (typeof ProductionFinishedReceiptStatus)[keyof typeof ProductionFinishedReceiptStatus]
+
+
+export const ProductionDeviceObservedState = {
+  RUNNING: 'RUNNING',
+  IDLE: 'IDLE',
+  FAULT: 'FAULT',
+  UNKNOWN: 'UNKNOWN'
+} as const
+
+export type ProductionDeviceObservedState = (typeof ProductionDeviceObservedState)[keyof typeof ProductionDeviceObservedState]
+
+
+export const WarehousePurchaseRequestStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type WarehousePurchaseRequestStatus = (typeof WarehousePurchaseRequestStatus)[keyof typeof WarehousePurchaseRequestStatus]
+
+
+export const WarehousePurchaseOrderStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type WarehousePurchaseOrderStatus = (typeof WarehousePurchaseOrderStatus)[keyof typeof WarehousePurchaseOrderStatus]
+
+
+export const WarehouseStockCountStatus = {
+  OPEN: 'OPEN',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type WarehouseStockCountStatus = (typeof WarehouseStockCountStatus)[keyof typeof WarehouseStockCountStatus]
+
+
+export const SalesProductionStage = {
+  SALES_PENDING: 'SALES_PENDING',
+  SALES_REJECTED: 'SALES_REJECTED',
+  PRODUCTION_PENDING: 'PRODUCTION_PENDING',
+  SCHEDULE_PROPOSED: 'SCHEDULE_PROPOSED',
+  PRODUCTION_RETURNED: 'PRODUCTION_RETURNED'
+} as const
+
+export type SalesProductionStage = (typeof SalesProductionStage)[keyof typeof SalesProductionStage]
+
+
+export const OfficeTaskStatus = {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  SUBMITTED: 'SUBMITTED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type OfficeTaskStatus = (typeof OfficeTaskStatus)[keyof typeof OfficeTaskStatus]
+
+
+export const OfficeTaskAction = {
+  CREATE: 'CREATE',
+  PROGRESS: 'PROGRESS',
+  SUBMIT: 'SUBMIT',
+  RETURN: 'RETURN',
+  APPROVE: 'APPROVE',
+  CANCEL: 'CANCEL'
+} as const
+
+export type OfficeTaskAction = (typeof OfficeTaskAction)[keyof typeof OfficeTaskAction]
+
+
+export const OfficeRecordKind = {
+  WORK_ORDER: 'WORK_ORDER',
+  SALES_ORDER: 'SALES_ORDER',
+  PURCHASE_REQUEST: 'PURCHASE_REQUEST',
+  MAINTENANCE: 'MAINTENANCE',
+  PERSONNEL: 'PERSONNEL',
+  QUALITY_INSPECTION: 'QUALITY_INSPECTION'
+} as const
+
+export type OfficeRecordKind = (typeof OfficeRecordKind)[keyof typeof OfficeRecordKind]

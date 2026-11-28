@@ -308,6 +308,8 @@ export type WorkOrderWhereInput = {
   notes?: Prisma.StringNullableFilter<"WorkOrder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"WorkOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WorkOrder"> | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineListRelationFilter
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestListRelationFilter
   productProfile?: Prisma.XOR<Prisma.ProductProfileScalarRelationFilter, Prisma.ProductProfileWhereInput>
   bomVersion?: Prisma.XOR<Prisma.BomVersionScalarRelationFilter, Prisma.BomVersionWhereInput>
   routingVersion?: Prisma.XOR<Prisma.RoutingVersionScalarRelationFilter, Prisma.RoutingVersionWhereInput>
@@ -337,6 +339,8 @@ export type WorkOrderOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  apsBaselines?: Prisma.ProductionApsBaselineOrderByRelationAggregateInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestOrderByRelationAggregateInput
   productProfile?: Prisma.ProductProfileOrderByWithRelationInput
   bomVersion?: Prisma.BomVersionOrderByWithRelationInput
   routingVersion?: Prisma.RoutingVersionOrderByWithRelationInput
@@ -369,6 +373,8 @@ export type WorkOrderWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"WorkOrder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"WorkOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WorkOrder"> | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineListRelationFilter
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestListRelationFilter
   productProfile?: Prisma.XOR<Prisma.ProductProfileScalarRelationFilter, Prisma.ProductProfileWhereInput>
   bomVersion?: Prisma.XOR<Prisma.BomVersionScalarRelationFilter, Prisma.BomVersionWhereInput>
   routingVersion?: Prisma.XOR<Prisma.RoutingVersionScalarRelationFilter, Prisma.RoutingVersionWhereInput>
@@ -444,6 +450,8 @@ export type WorkOrderCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutWorkOrderInput
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutWorkOrdersInput
   bomVersion: Prisma.BomVersionCreateNestedOneWithoutWorkOrdersInput
   routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutWorkOrdersInput
@@ -473,6 +481,8 @@ export type WorkOrderUncheckedCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutWorkOrderInput
   productionRuns?: Prisma.ProductionRunUncheckedCreateNestedManyWithoutWorkOrderInput
   inspections?: Prisma.QCInspectionUncheckedCreateNestedManyWithoutWorkOrderInput
   materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutWorkOrderInput
@@ -494,6 +504,8 @@ export type WorkOrderUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutWorkOrderNestedInput
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutWorkOrdersNestedInput
   bomVersion?: Prisma.BomVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
   routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
@@ -523,6 +535,8 @@ export type WorkOrderUncheckedUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutWorkOrderNestedInput
   productionRuns?: Prisma.ProductionRunUncheckedUpdateManyWithoutWorkOrderNestedInput
   inspections?: Prisma.QCInspectionUncheckedUpdateManyWithoutWorkOrderNestedInput
   materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutWorkOrderNestedInput
@@ -666,6 +680,11 @@ export type WorkOrderSumOrderByAggregateInput = {
 export type WorkOrderScalarRelationFilter = {
   is?: Prisma.WorkOrderWhereInput
   isNot?: Prisma.WorkOrderWhereInput
+}
+
+export type WorkOrderNullableScalarRelationFilter = {
+  is?: Prisma.WorkOrderWhereInput | null
+  isNot?: Prisma.WorkOrderWhereInput | null
 }
 
 export type WorkOrderCreateNestedManyWithoutProductProfileInput = {
@@ -896,6 +915,36 @@ export type WorkOrderUpdateOneRequiredWithoutProductionShiftSessionsNestedInput 
   update?: Prisma.XOR<Prisma.XOR<Prisma.WorkOrderUpdateToOneWithWhereWithoutProductionShiftSessionsInput, Prisma.WorkOrderUpdateWithoutProductionShiftSessionsInput>, Prisma.WorkOrderUncheckedUpdateWithoutProductionShiftSessionsInput>
 }
 
+export type WorkOrderCreateNestedOneWithoutLinkedPurchaseRequestsInput = {
+  create?: Prisma.XOR<Prisma.WorkOrderCreateWithoutLinkedPurchaseRequestsInput, Prisma.WorkOrderUncheckedCreateWithoutLinkedPurchaseRequestsInput>
+  connectOrCreate?: Prisma.WorkOrderCreateOrConnectWithoutLinkedPurchaseRequestsInput
+  connect?: Prisma.WorkOrderWhereUniqueInput
+}
+
+export type WorkOrderUpdateOneWithoutLinkedPurchaseRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkOrderCreateWithoutLinkedPurchaseRequestsInput, Prisma.WorkOrderUncheckedCreateWithoutLinkedPurchaseRequestsInput>
+  connectOrCreate?: Prisma.WorkOrderCreateOrConnectWithoutLinkedPurchaseRequestsInput
+  upsert?: Prisma.WorkOrderUpsertWithoutLinkedPurchaseRequestsInput
+  disconnect?: Prisma.WorkOrderWhereInput | boolean
+  delete?: Prisma.WorkOrderWhereInput | boolean
+  connect?: Prisma.WorkOrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkOrderUpdateToOneWithWhereWithoutLinkedPurchaseRequestsInput, Prisma.WorkOrderUpdateWithoutLinkedPurchaseRequestsInput>, Prisma.WorkOrderUncheckedUpdateWithoutLinkedPurchaseRequestsInput>
+}
+
+export type WorkOrderCreateNestedOneWithoutApsBaselinesInput = {
+  create?: Prisma.XOR<Prisma.WorkOrderCreateWithoutApsBaselinesInput, Prisma.WorkOrderUncheckedCreateWithoutApsBaselinesInput>
+  connectOrCreate?: Prisma.WorkOrderCreateOrConnectWithoutApsBaselinesInput
+  connect?: Prisma.WorkOrderWhereUniqueInput
+}
+
+export type WorkOrderUpdateOneRequiredWithoutApsBaselinesNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkOrderCreateWithoutApsBaselinesInput, Prisma.WorkOrderUncheckedCreateWithoutApsBaselinesInput>
+  connectOrCreate?: Prisma.WorkOrderCreateOrConnectWithoutApsBaselinesInput
+  upsert?: Prisma.WorkOrderUpsertWithoutApsBaselinesInput
+  connect?: Prisma.WorkOrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkOrderUpdateToOneWithWhereWithoutApsBaselinesInput, Prisma.WorkOrderUpdateWithoutApsBaselinesInput>, Prisma.WorkOrderUncheckedUpdateWithoutApsBaselinesInput>
+}
+
 export type WorkOrderCreateWithoutProductProfileInput = {
   id?: string
   orderNumber: string
@@ -911,6 +960,8 @@ export type WorkOrderCreateWithoutProductProfileInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutWorkOrderInput
   bomVersion: Prisma.BomVersionCreateNestedOneWithoutWorkOrdersInput
   routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutWorkOrdersInput
   salesOrderLine?: Prisma.SalesOrderLineCreateNestedOneWithoutWorkOrdersInput
@@ -938,6 +989,8 @@ export type WorkOrderUncheckedCreateWithoutProductProfileInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutWorkOrderInput
   productionRuns?: Prisma.ProductionRunUncheckedCreateNestedManyWithoutWorkOrderInput
   inspections?: Prisma.QCInspectionUncheckedCreateNestedManyWithoutWorkOrderInput
   materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutWorkOrderInput
@@ -1009,6 +1062,8 @@ export type WorkOrderCreateWithoutBomVersionInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutWorkOrderInput
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutWorkOrdersInput
   routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutWorkOrdersInput
   salesOrderLine?: Prisma.SalesOrderLineCreateNestedOneWithoutWorkOrdersInput
@@ -1036,6 +1091,8 @@ export type WorkOrderUncheckedCreateWithoutBomVersionInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutWorkOrderInput
   productionRuns?: Prisma.ProductionRunUncheckedCreateNestedManyWithoutWorkOrderInput
   inspections?: Prisma.QCInspectionUncheckedCreateNestedManyWithoutWorkOrderInput
   materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutWorkOrderInput
@@ -1083,6 +1140,8 @@ export type WorkOrderCreateWithoutRoutingVersionInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutWorkOrderInput
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutWorkOrdersInput
   bomVersion: Prisma.BomVersionCreateNestedOneWithoutWorkOrdersInput
   salesOrderLine?: Prisma.SalesOrderLineCreateNestedOneWithoutWorkOrdersInput
@@ -1110,6 +1169,8 @@ export type WorkOrderUncheckedCreateWithoutRoutingVersionInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutWorkOrderInput
   productionRuns?: Prisma.ProductionRunUncheckedCreateNestedManyWithoutWorkOrderInput
   inspections?: Prisma.QCInspectionUncheckedCreateNestedManyWithoutWorkOrderInput
   materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutWorkOrderInput
@@ -1157,6 +1218,8 @@ export type WorkOrderCreateWithoutProductionRunsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutWorkOrderInput
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutWorkOrdersInput
   bomVersion: Prisma.BomVersionCreateNestedOneWithoutWorkOrdersInput
   routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutWorkOrdersInput
@@ -1185,6 +1248,8 @@ export type WorkOrderUncheckedCreateWithoutProductionRunsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutWorkOrderInput
   inspections?: Prisma.QCInspectionUncheckedCreateNestedManyWithoutWorkOrderInput
   materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutWorkOrderInput
   productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutWorkOrderInput
@@ -1221,6 +1286,8 @@ export type WorkOrderUpdateWithoutProductionRunsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutWorkOrderNestedInput
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutWorkOrdersNestedInput
   bomVersion?: Prisma.BomVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
   routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
@@ -1249,6 +1316,8 @@ export type WorkOrderUncheckedUpdateWithoutProductionRunsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutWorkOrderNestedInput
   inspections?: Prisma.QCInspectionUncheckedUpdateManyWithoutWorkOrderNestedInput
   materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutWorkOrderNestedInput
   productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutWorkOrderNestedInput
@@ -1269,6 +1338,8 @@ export type WorkOrderCreateWithoutInspectionsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutWorkOrderInput
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutWorkOrdersInput
   bomVersion: Prisma.BomVersionCreateNestedOneWithoutWorkOrdersInput
   routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutWorkOrdersInput
@@ -1297,6 +1368,8 @@ export type WorkOrderUncheckedCreateWithoutInspectionsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutWorkOrderInput
   productionRuns?: Prisma.ProductionRunUncheckedCreateNestedManyWithoutWorkOrderInput
   materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutWorkOrderInput
   productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutWorkOrderInput
@@ -1333,6 +1406,8 @@ export type WorkOrderUpdateWithoutInspectionsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutWorkOrderNestedInput
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutWorkOrdersNestedInput
   bomVersion?: Prisma.BomVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
   routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
@@ -1361,6 +1436,8 @@ export type WorkOrderUncheckedUpdateWithoutInspectionsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutWorkOrderNestedInput
   productionRuns?: Prisma.ProductionRunUncheckedUpdateManyWithoutWorkOrderNestedInput
   materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutWorkOrderNestedInput
   productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutWorkOrderNestedInput
@@ -1381,6 +1458,8 @@ export type WorkOrderCreateWithoutSalesOrderLineInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutWorkOrderInput
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutWorkOrdersInput
   bomVersion: Prisma.BomVersionCreateNestedOneWithoutWorkOrdersInput
   routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutWorkOrdersInput
@@ -1408,6 +1487,8 @@ export type WorkOrderUncheckedCreateWithoutSalesOrderLineInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutWorkOrderInput
   productionRuns?: Prisma.ProductionRunUncheckedCreateNestedManyWithoutWorkOrderInput
   inspections?: Prisma.QCInspectionUncheckedCreateNestedManyWithoutWorkOrderInput
   materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutWorkOrderInput
@@ -1455,6 +1536,8 @@ export type WorkOrderCreateWithoutMaterialKitsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutWorkOrderInput
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutWorkOrdersInput
   bomVersion: Prisma.BomVersionCreateNestedOneWithoutWorkOrdersInput
   routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutWorkOrdersInput
@@ -1483,6 +1566,8 @@ export type WorkOrderUncheckedCreateWithoutMaterialKitsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutWorkOrderInput
   productionRuns?: Prisma.ProductionRunUncheckedCreateNestedManyWithoutWorkOrderInput
   inspections?: Prisma.QCInspectionUncheckedCreateNestedManyWithoutWorkOrderInput
   productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutWorkOrderInput
@@ -1519,6 +1604,8 @@ export type WorkOrderUpdateWithoutMaterialKitsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutWorkOrderNestedInput
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutWorkOrdersNestedInput
   bomVersion?: Prisma.BomVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
   routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
@@ -1547,6 +1634,8 @@ export type WorkOrderUncheckedUpdateWithoutMaterialKitsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutWorkOrderNestedInput
   productionRuns?: Prisma.ProductionRunUncheckedUpdateManyWithoutWorkOrderNestedInput
   inspections?: Prisma.QCInspectionUncheckedUpdateManyWithoutWorkOrderNestedInput
   productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutWorkOrderNestedInput
@@ -1567,6 +1656,8 @@ export type WorkOrderCreateWithoutProductionShiftSessionsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutWorkOrderInput
   productProfile: Prisma.ProductProfileCreateNestedOneWithoutWorkOrdersInput
   bomVersion: Prisma.BomVersionCreateNestedOneWithoutWorkOrdersInput
   routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutWorkOrdersInput
@@ -1595,6 +1686,8 @@ export type WorkOrderUncheckedCreateWithoutProductionShiftSessionsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutWorkOrderInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutWorkOrderInput
   productionRuns?: Prisma.ProductionRunUncheckedCreateNestedManyWithoutWorkOrderInput
   inspections?: Prisma.QCInspectionUncheckedCreateNestedManyWithoutWorkOrderInput
   materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutWorkOrderInput
@@ -1631,6 +1724,8 @@ export type WorkOrderUpdateWithoutProductionShiftSessionsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutWorkOrderNestedInput
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutWorkOrdersNestedInput
   bomVersion?: Prisma.BomVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
   routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
@@ -1659,9 +1754,251 @@ export type WorkOrderUncheckedUpdateWithoutProductionShiftSessionsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutWorkOrderNestedInput
   productionRuns?: Prisma.ProductionRunUncheckedUpdateManyWithoutWorkOrderNestedInput
   inspections?: Prisma.QCInspectionUncheckedUpdateManyWithoutWorkOrderNestedInput
   materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutWorkOrderNestedInput
+}
+
+export type WorkOrderCreateWithoutLinkedPurchaseRequestsInput = {
+  id?: string
+  orderNumber: string
+  plannedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.WorkOrderStatus
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
+  actualStartAt?: Date | string | null
+  actualEndAt?: Date | string | null
+  productSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bomSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  routingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutWorkOrderInput
+  productProfile: Prisma.ProductProfileCreateNestedOneWithoutWorkOrdersInput
+  bomVersion: Prisma.BomVersionCreateNestedOneWithoutWorkOrdersInput
+  routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutWorkOrdersInput
+  salesOrderLine?: Prisma.SalesOrderLineCreateNestedOneWithoutWorkOrdersInput
+  productionRuns?: Prisma.ProductionRunCreateNestedManyWithoutWorkOrderInput
+  inspections?: Prisma.QCInspectionCreateNestedManyWithoutWorkOrderInput
+  materialKits?: Prisma.MaterialIssueKitCreateNestedManyWithoutWorkOrderInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionCreateNestedManyWithoutWorkOrderInput
+}
+
+export type WorkOrderUncheckedCreateWithoutLinkedPurchaseRequestsInput = {
+  id?: string
+  orderNumber: string
+  productProfileId: string
+  bomVersionId: string
+  routingVersionId: string
+  salesOrderLineId?: string | null
+  plannedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.WorkOrderStatus
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
+  actualStartAt?: Date | string | null
+  actualEndAt?: Date | string | null
+  productSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bomSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  routingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutWorkOrderInput
+  productionRuns?: Prisma.ProductionRunUncheckedCreateNestedManyWithoutWorkOrderInput
+  inspections?: Prisma.QCInspectionUncheckedCreateNestedManyWithoutWorkOrderInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutWorkOrderInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutWorkOrderInput
+}
+
+export type WorkOrderCreateOrConnectWithoutLinkedPurchaseRequestsInput = {
+  where: Prisma.WorkOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkOrderCreateWithoutLinkedPurchaseRequestsInput, Prisma.WorkOrderUncheckedCreateWithoutLinkedPurchaseRequestsInput>
+}
+
+export type WorkOrderUpsertWithoutLinkedPurchaseRequestsInput = {
+  update: Prisma.XOR<Prisma.WorkOrderUpdateWithoutLinkedPurchaseRequestsInput, Prisma.WorkOrderUncheckedUpdateWithoutLinkedPurchaseRequestsInput>
+  create: Prisma.XOR<Prisma.WorkOrderCreateWithoutLinkedPurchaseRequestsInput, Prisma.WorkOrderUncheckedCreateWithoutLinkedPurchaseRequestsInput>
+  where?: Prisma.WorkOrderWhereInput
+}
+
+export type WorkOrderUpdateToOneWithWhereWithoutLinkedPurchaseRequestsInput = {
+  where?: Prisma.WorkOrderWhereInput
+  data: Prisma.XOR<Prisma.WorkOrderUpdateWithoutLinkedPurchaseRequestsInput, Prisma.WorkOrderUncheckedUpdateWithoutLinkedPurchaseRequestsInput>
+}
+
+export type WorkOrderUpdateWithoutLinkedPurchaseRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumWorkOrderStatusFieldUpdateOperationsInput | $Enums.WorkOrderStatus
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  productSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bomSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  routingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutWorkOrderNestedInput
+  productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutWorkOrdersNestedInput
+  bomVersion?: Prisma.BomVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
+  routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
+  salesOrderLine?: Prisma.SalesOrderLineUpdateOneWithoutWorkOrdersNestedInput
+  productionRuns?: Prisma.ProductionRunUpdateManyWithoutWorkOrderNestedInput
+  inspections?: Prisma.QCInspectionUpdateManyWithoutWorkOrderNestedInput
+  materialKits?: Prisma.MaterialIssueKitUpdateManyWithoutWorkOrderNestedInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUpdateManyWithoutWorkOrderNestedInput
+}
+
+export type WorkOrderUncheckedUpdateWithoutLinkedPurchaseRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  productProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  bomVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  routingVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plannedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumWorkOrderStatusFieldUpdateOperationsInput | $Enums.WorkOrderStatus
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  productSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bomSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  routingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutWorkOrderNestedInput
+  productionRuns?: Prisma.ProductionRunUncheckedUpdateManyWithoutWorkOrderNestedInput
+  inspections?: Prisma.QCInspectionUncheckedUpdateManyWithoutWorkOrderNestedInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutWorkOrderNestedInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutWorkOrderNestedInput
+}
+
+export type WorkOrderCreateWithoutApsBaselinesInput = {
+  id?: string
+  orderNumber: string
+  plannedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.WorkOrderStatus
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
+  actualStartAt?: Date | string | null
+  actualEndAt?: Date | string | null
+  productSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bomSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  routingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutWorkOrderInput
+  productProfile: Prisma.ProductProfileCreateNestedOneWithoutWorkOrdersInput
+  bomVersion: Prisma.BomVersionCreateNestedOneWithoutWorkOrdersInput
+  routingVersion: Prisma.RoutingVersionCreateNestedOneWithoutWorkOrdersInput
+  salesOrderLine?: Prisma.SalesOrderLineCreateNestedOneWithoutWorkOrdersInput
+  productionRuns?: Prisma.ProductionRunCreateNestedManyWithoutWorkOrderInput
+  inspections?: Prisma.QCInspectionCreateNestedManyWithoutWorkOrderInput
+  materialKits?: Prisma.MaterialIssueKitCreateNestedManyWithoutWorkOrderInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionCreateNestedManyWithoutWorkOrderInput
+}
+
+export type WorkOrderUncheckedCreateWithoutApsBaselinesInput = {
+  id?: string
+  orderNumber: string
+  productProfileId: string
+  bomVersionId: string
+  routingVersionId: string
+  salesOrderLineId?: string | null
+  plannedQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.WorkOrderStatus
+  plannedStartAt?: Date | string | null
+  plannedEndAt?: Date | string | null
+  actualStartAt?: Date | string | null
+  actualEndAt?: Date | string | null
+  productSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bomSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  routingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutWorkOrderInput
+  productionRuns?: Prisma.ProductionRunUncheckedCreateNestedManyWithoutWorkOrderInput
+  inspections?: Prisma.QCInspectionUncheckedCreateNestedManyWithoutWorkOrderInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutWorkOrderInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutWorkOrderInput
+}
+
+export type WorkOrderCreateOrConnectWithoutApsBaselinesInput = {
+  where: Prisma.WorkOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkOrderCreateWithoutApsBaselinesInput, Prisma.WorkOrderUncheckedCreateWithoutApsBaselinesInput>
+}
+
+export type WorkOrderUpsertWithoutApsBaselinesInput = {
+  update: Prisma.XOR<Prisma.WorkOrderUpdateWithoutApsBaselinesInput, Prisma.WorkOrderUncheckedUpdateWithoutApsBaselinesInput>
+  create: Prisma.XOR<Prisma.WorkOrderCreateWithoutApsBaselinesInput, Prisma.WorkOrderUncheckedCreateWithoutApsBaselinesInput>
+  where?: Prisma.WorkOrderWhereInput
+}
+
+export type WorkOrderUpdateToOneWithWhereWithoutApsBaselinesInput = {
+  where?: Prisma.WorkOrderWhereInput
+  data: Prisma.XOR<Prisma.WorkOrderUpdateWithoutApsBaselinesInput, Prisma.WorkOrderUncheckedUpdateWithoutApsBaselinesInput>
+}
+
+export type WorkOrderUpdateWithoutApsBaselinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  plannedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumWorkOrderStatusFieldUpdateOperationsInput | $Enums.WorkOrderStatus
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  productSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bomSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  routingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutWorkOrderNestedInput
+  productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutWorkOrdersNestedInput
+  bomVersion?: Prisma.BomVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
+  routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
+  salesOrderLine?: Prisma.SalesOrderLineUpdateOneWithoutWorkOrdersNestedInput
+  productionRuns?: Prisma.ProductionRunUpdateManyWithoutWorkOrderNestedInput
+  inspections?: Prisma.QCInspectionUpdateManyWithoutWorkOrderNestedInput
+  materialKits?: Prisma.MaterialIssueKitUpdateManyWithoutWorkOrderNestedInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUpdateManyWithoutWorkOrderNestedInput
+}
+
+export type WorkOrderUncheckedUpdateWithoutApsBaselinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  productProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  bomVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  routingVersionId?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  plannedQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumWorkOrderStatusFieldUpdateOperationsInput | $Enums.WorkOrderStatus
+  plannedStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  plannedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  actualEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  productSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  bomSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  routingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutWorkOrderNestedInput
+  productionRuns?: Prisma.ProductionRunUncheckedUpdateManyWithoutWorkOrderNestedInput
+  inspections?: Prisma.QCInspectionUncheckedUpdateManyWithoutWorkOrderNestedInput
+  materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutWorkOrderNestedInput
+  productionShiftSessions?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutWorkOrderNestedInput
 }
 
 export type WorkOrderCreateManyProductProfileInput = {
@@ -1699,6 +2036,8 @@ export type WorkOrderUpdateWithoutProductProfileInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutWorkOrderNestedInput
   bomVersion?: Prisma.BomVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
   routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
   salesOrderLine?: Prisma.SalesOrderLineUpdateOneWithoutWorkOrdersNestedInput
@@ -1726,6 +2065,8 @@ export type WorkOrderUncheckedUpdateWithoutProductProfileInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutWorkOrderNestedInput
   productionRuns?: Prisma.ProductionRunUncheckedUpdateManyWithoutWorkOrderNestedInput
   inspections?: Prisma.QCInspectionUncheckedUpdateManyWithoutWorkOrderNestedInput
   materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutWorkOrderNestedInput
@@ -1787,6 +2128,8 @@ export type WorkOrderUpdateWithoutBomVersionInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutWorkOrderNestedInput
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutWorkOrdersNestedInput
   routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
   salesOrderLine?: Prisma.SalesOrderLineUpdateOneWithoutWorkOrdersNestedInput
@@ -1814,6 +2157,8 @@ export type WorkOrderUncheckedUpdateWithoutBomVersionInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutWorkOrderNestedInput
   productionRuns?: Prisma.ProductionRunUncheckedUpdateManyWithoutWorkOrderNestedInput
   inspections?: Prisma.QCInspectionUncheckedUpdateManyWithoutWorkOrderNestedInput
   materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutWorkOrderNestedInput
@@ -1875,6 +2220,8 @@ export type WorkOrderUpdateWithoutRoutingVersionInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutWorkOrderNestedInput
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutWorkOrdersNestedInput
   bomVersion?: Prisma.BomVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
   salesOrderLine?: Prisma.SalesOrderLineUpdateOneWithoutWorkOrdersNestedInput
@@ -1902,6 +2249,8 @@ export type WorkOrderUncheckedUpdateWithoutRoutingVersionInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutWorkOrderNestedInput
   productionRuns?: Prisma.ProductionRunUncheckedUpdateManyWithoutWorkOrderNestedInput
   inspections?: Prisma.QCInspectionUncheckedUpdateManyWithoutWorkOrderNestedInput
   materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutWorkOrderNestedInput
@@ -1963,6 +2312,8 @@ export type WorkOrderUpdateWithoutSalesOrderLineInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutWorkOrderNestedInput
   productProfile?: Prisma.ProductProfileUpdateOneRequiredWithoutWorkOrdersNestedInput
   bomVersion?: Prisma.BomVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
   routingVersion?: Prisma.RoutingVersionUpdateOneRequiredWithoutWorkOrdersNestedInput
@@ -1990,6 +2341,8 @@ export type WorkOrderUncheckedUpdateWithoutSalesOrderLineInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  apsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutWorkOrderNestedInput
+  linkedPurchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutWorkOrderNestedInput
   productionRuns?: Prisma.ProductionRunUncheckedUpdateManyWithoutWorkOrderNestedInput
   inspections?: Prisma.QCInspectionUncheckedUpdateManyWithoutWorkOrderNestedInput
   materialKits?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutWorkOrderNestedInput
@@ -2022,6 +2375,8 @@ export type WorkOrderUncheckedUpdateManyWithoutSalesOrderLineInput = {
  */
 
 export type WorkOrderCountOutputType = {
+  apsBaselines: number
+  linkedPurchaseRequests: number
   productionRuns: number
   inspections: number
   materialKits: number
@@ -2029,6 +2384,8 @@ export type WorkOrderCountOutputType = {
 }
 
 export type WorkOrderCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  apsBaselines?: boolean | WorkOrderCountOutputTypeCountApsBaselinesArgs
+  linkedPurchaseRequests?: boolean | WorkOrderCountOutputTypeCountLinkedPurchaseRequestsArgs
   productionRuns?: boolean | WorkOrderCountOutputTypeCountProductionRunsArgs
   inspections?: boolean | WorkOrderCountOutputTypeCountInspectionsArgs
   materialKits?: boolean | WorkOrderCountOutputTypeCountMaterialKitsArgs
@@ -2043,6 +2400,20 @@ export type WorkOrderCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ex
    * Select specific fields to fetch from the WorkOrderCountOutputType
    */
   select?: Prisma.WorkOrderCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * WorkOrderCountOutputType without action
+ */
+export type WorkOrderCountOutputTypeCountApsBaselinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductionApsBaselineWhereInput
+}
+
+/**
+ * WorkOrderCountOutputType without action
+ */
+export type WorkOrderCountOutputTypeCountLinkedPurchaseRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WarehousePurchaseRequestWhereInput
 }
 
 /**
@@ -2093,6 +2464,8 @@ export type WorkOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  apsBaselines?: boolean | Prisma.WorkOrder$apsBaselinesArgs<ExtArgs>
+  linkedPurchaseRequests?: boolean | Prisma.WorkOrder$linkedPurchaseRequestsArgs<ExtArgs>
   productProfile?: boolean | Prisma.ProductProfileDefaultArgs<ExtArgs>
   bomVersion?: boolean | Prisma.BomVersionDefaultArgs<ExtArgs>
   routingVersion?: boolean | Prisma.RoutingVersionDefaultArgs<ExtArgs>
@@ -2177,6 +2550,8 @@ export type WorkOrderSelectScalar = {
 
 export type WorkOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderNumber" | "productProfileId" | "bomVersionId" | "routingVersionId" | "salesOrderLineId" | "plannedQuantity" | "status" | "plannedStartAt" | "plannedEndAt" | "actualStartAt" | "actualEndAt" | "productSnapshot" | "bomSnapshot" | "routingSnapshot" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["workOrder"]>
 export type WorkOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  apsBaselines?: boolean | Prisma.WorkOrder$apsBaselinesArgs<ExtArgs>
+  linkedPurchaseRequests?: boolean | Prisma.WorkOrder$linkedPurchaseRequestsArgs<ExtArgs>
   productProfile?: boolean | Prisma.ProductProfileDefaultArgs<ExtArgs>
   bomVersion?: boolean | Prisma.BomVersionDefaultArgs<ExtArgs>
   routingVersion?: boolean | Prisma.RoutingVersionDefaultArgs<ExtArgs>
@@ -2203,6 +2578,8 @@ export type WorkOrderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type $WorkOrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "WorkOrder"
   objects: {
+    apsBaselines: Prisma.$ProductionApsBaselinePayload<ExtArgs>[]
+    linkedPurchaseRequests: Prisma.$WarehousePurchaseRequestPayload<ExtArgs>[]
     productProfile: Prisma.$ProductProfilePayload<ExtArgs>
     bomVersion: Prisma.$BomVersionPayload<ExtArgs>
     routingVersion: Prisma.$RoutingVersionPayload<ExtArgs>
@@ -2625,6 +3002,8 @@ readonly fields: WorkOrderFieldRefs;
  */
 export interface Prisma__WorkOrderClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  apsBaselines<T extends Prisma.WorkOrder$apsBaselinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkOrder$apsBaselinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductionApsBaselinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  linkedPurchaseRequests<T extends Prisma.WorkOrder$linkedPurchaseRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkOrder$linkedPurchaseRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WarehousePurchaseRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   productProfile<T extends Prisma.ProductProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductProfileClient<runtime.Types.Result.GetResult<Prisma.$ProductProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   bomVersion<T extends Prisma.BomVersionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BomVersionDefaultArgs<ExtArgs>>): Prisma.Prisma__BomVersionClient<runtime.Types.Result.GetResult<Prisma.$BomVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   routingVersion<T extends Prisma.RoutingVersionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.RoutingVersionDefaultArgs<ExtArgs>>): Prisma.Prisma__RoutingVersionClient<runtime.Types.Result.GetResult<Prisma.$RoutingVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
@@ -3073,6 +3452,54 @@ export type WorkOrderDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many WorkOrders to delete.
    */
   limit?: number
+}
+
+/**
+ * WorkOrder.apsBaselines
+ */
+export type WorkOrder$apsBaselinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductionApsBaseline
+   */
+  select?: Prisma.ProductionApsBaselineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductionApsBaseline
+   */
+  omit?: Prisma.ProductionApsBaselineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductionApsBaselineInclude<ExtArgs> | null
+  where?: Prisma.ProductionApsBaselineWhereInput
+  orderBy?: Prisma.ProductionApsBaselineOrderByWithRelationInput | Prisma.ProductionApsBaselineOrderByWithRelationInput[]
+  cursor?: Prisma.ProductionApsBaselineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductionApsBaselineScalarFieldEnum | Prisma.ProductionApsBaselineScalarFieldEnum[]
+}
+
+/**
+ * WorkOrder.linkedPurchaseRequests
+ */
+export type WorkOrder$linkedPurchaseRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WarehousePurchaseRequest
+   */
+  select?: Prisma.WarehousePurchaseRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WarehousePurchaseRequest
+   */
+  omit?: Prisma.WarehousePurchaseRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WarehousePurchaseRequestInclude<ExtArgs> | null
+  where?: Prisma.WarehousePurchaseRequestWhereInput
+  orderBy?: Prisma.WarehousePurchaseRequestOrderByWithRelationInput | Prisma.WarehousePurchaseRequestOrderByWithRelationInput[]
+  cursor?: Prisma.WarehousePurchaseRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WarehousePurchaseRequestScalarFieldEnum | Prisma.WarehousePurchaseRequestScalarFieldEnum[]
 }
 
 /**

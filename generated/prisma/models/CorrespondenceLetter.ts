@@ -272,7 +272,10 @@ export type CorrespondenceLetterWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"CorrespondenceLetter"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CorrespondenceLetter"> | Date | string
   version?: Prisma.IntFilter<"CorrespondenceLetter"> | number
+  recordLinks?: Prisma.OfficeRecordLinkListRelationFilter
+  officeTasks?: Prisma.OfficeTaskListRelationFilter
   actions?: Prisma.CorrespondenceHistoryListRelationFilter
+  referrals?: Prisma.CorrespondenceReferralListRelationFilter
 }
 
 export type CorrespondenceLetterOrderByWithRelationInput = {
@@ -288,7 +291,10 @@ export type CorrespondenceLetterOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   version?: Prisma.SortOrder
+  recordLinks?: Prisma.OfficeRecordLinkOrderByRelationAggregateInput
+  officeTasks?: Prisma.OfficeTaskOrderByRelationAggregateInput
   actions?: Prisma.CorrespondenceHistoryOrderByRelationAggregateInput
+  referrals?: Prisma.CorrespondenceReferralOrderByRelationAggregateInput
 }
 
 export type CorrespondenceLetterWhereUniqueInput = Prisma.AtLeast<{
@@ -307,7 +313,10 @@ export type CorrespondenceLetterWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"CorrespondenceLetter"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CorrespondenceLetter"> | Date | string
   version?: Prisma.IntFilter<"CorrespondenceLetter"> | number
+  recordLinks?: Prisma.OfficeRecordLinkListRelationFilter
+  officeTasks?: Prisma.OfficeTaskListRelationFilter
   actions?: Prisma.CorrespondenceHistoryListRelationFilter
+  referrals?: Prisma.CorrespondenceReferralListRelationFilter
 }, "id">
 
 export type CorrespondenceLetterOrderByWithAggregationInput = {
@@ -361,7 +370,10 @@ export type CorrespondenceLetterCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  recordLinks?: Prisma.OfficeRecordLinkCreateNestedManyWithoutLetterInput
+  officeTasks?: Prisma.OfficeTaskCreateNestedManyWithoutLetterInput
   actions?: Prisma.CorrespondenceHistoryCreateNestedManyWithoutLetterInput
+  referrals?: Prisma.CorrespondenceReferralCreateNestedManyWithoutLetterInput
 }
 
 export type CorrespondenceLetterUncheckedCreateInput = {
@@ -377,7 +389,10 @@ export type CorrespondenceLetterUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  recordLinks?: Prisma.OfficeRecordLinkUncheckedCreateNestedManyWithoutLetterInput
+  officeTasks?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutLetterInput
   actions?: Prisma.CorrespondenceHistoryUncheckedCreateNestedManyWithoutLetterInput
+  referrals?: Prisma.CorrespondenceReferralUncheckedCreateNestedManyWithoutLetterInput
 }
 
 export type CorrespondenceLetterUpdateInput = {
@@ -393,7 +408,10 @@ export type CorrespondenceLetterUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  recordLinks?: Prisma.OfficeRecordLinkUpdateManyWithoutLetterNestedInput
+  officeTasks?: Prisma.OfficeTaskUpdateManyWithoutLetterNestedInput
   actions?: Prisma.CorrespondenceHistoryUpdateManyWithoutLetterNestedInput
+  referrals?: Prisma.CorrespondenceReferralUpdateManyWithoutLetterNestedInput
 }
 
 export type CorrespondenceLetterUncheckedUpdateInput = {
@@ -409,7 +427,10 @@ export type CorrespondenceLetterUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  recordLinks?: Prisma.OfficeRecordLinkUncheckedUpdateManyWithoutLetterNestedInput
+  officeTasks?: Prisma.OfficeTaskUncheckedUpdateManyWithoutLetterNestedInput
   actions?: Prisma.CorrespondenceHistoryUncheckedUpdateManyWithoutLetterNestedInput
+  referrals?: Prisma.CorrespondenceReferralUncheckedUpdateManyWithoutLetterNestedInput
 }
 
 export type CorrespondenceLetterCreateManyInput = {
@@ -515,6 +536,11 @@ export type CorrespondenceLetterScalarRelationFilter = {
   isNot?: Prisma.CorrespondenceLetterWhereInput
 }
 
+export type CorrespondenceLetterNullableScalarRelationFilter = {
+  is?: Prisma.CorrespondenceLetterWhereInput | null
+  isNot?: Prisma.CorrespondenceLetterWhereInput | null
+}
+
 export type EnumCorrespondencePriorityFieldUpdateOperationsInput = {
   set?: $Enums.CorrespondencePriority
 }
@@ -537,6 +563,52 @@ export type CorrespondenceLetterUpdateOneRequiredWithoutActionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CorrespondenceLetterUpdateToOneWithWhereWithoutActionsInput, Prisma.CorrespondenceLetterUpdateWithoutActionsInput>, Prisma.CorrespondenceLetterUncheckedUpdateWithoutActionsInput>
 }
 
+export type CorrespondenceLetterCreateNestedOneWithoutReferralsInput = {
+  create?: Prisma.XOR<Prisma.CorrespondenceLetterCreateWithoutReferralsInput, Prisma.CorrespondenceLetterUncheckedCreateWithoutReferralsInput>
+  connectOrCreate?: Prisma.CorrespondenceLetterCreateOrConnectWithoutReferralsInput
+  connect?: Prisma.CorrespondenceLetterWhereUniqueInput
+}
+
+export type CorrespondenceLetterUpdateOneRequiredWithoutReferralsNestedInput = {
+  create?: Prisma.XOR<Prisma.CorrespondenceLetterCreateWithoutReferralsInput, Prisma.CorrespondenceLetterUncheckedCreateWithoutReferralsInput>
+  connectOrCreate?: Prisma.CorrespondenceLetterCreateOrConnectWithoutReferralsInput
+  upsert?: Prisma.CorrespondenceLetterUpsertWithoutReferralsInput
+  connect?: Prisma.CorrespondenceLetterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CorrespondenceLetterUpdateToOneWithWhereWithoutReferralsInput, Prisma.CorrespondenceLetterUpdateWithoutReferralsInput>, Prisma.CorrespondenceLetterUncheckedUpdateWithoutReferralsInput>
+}
+
+export type CorrespondenceLetterCreateNestedOneWithoutOfficeTasksInput = {
+  create?: Prisma.XOR<Prisma.CorrespondenceLetterCreateWithoutOfficeTasksInput, Prisma.CorrespondenceLetterUncheckedCreateWithoutOfficeTasksInput>
+  connectOrCreate?: Prisma.CorrespondenceLetterCreateOrConnectWithoutOfficeTasksInput
+  connect?: Prisma.CorrespondenceLetterWhereUniqueInput
+}
+
+export type CorrespondenceLetterUpdateOneWithoutOfficeTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.CorrespondenceLetterCreateWithoutOfficeTasksInput, Prisma.CorrespondenceLetterUncheckedCreateWithoutOfficeTasksInput>
+  connectOrCreate?: Prisma.CorrespondenceLetterCreateOrConnectWithoutOfficeTasksInput
+  upsert?: Prisma.CorrespondenceLetterUpsertWithoutOfficeTasksInput
+  disconnect?: Prisma.CorrespondenceLetterWhereInput | boolean
+  delete?: Prisma.CorrespondenceLetterWhereInput | boolean
+  connect?: Prisma.CorrespondenceLetterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CorrespondenceLetterUpdateToOneWithWhereWithoutOfficeTasksInput, Prisma.CorrespondenceLetterUpdateWithoutOfficeTasksInput>, Prisma.CorrespondenceLetterUncheckedUpdateWithoutOfficeTasksInput>
+}
+
+export type CorrespondenceLetterCreateNestedOneWithoutRecordLinksInput = {
+  create?: Prisma.XOR<Prisma.CorrespondenceLetterCreateWithoutRecordLinksInput, Prisma.CorrespondenceLetterUncheckedCreateWithoutRecordLinksInput>
+  connectOrCreate?: Prisma.CorrespondenceLetterCreateOrConnectWithoutRecordLinksInput
+  connect?: Prisma.CorrespondenceLetterWhereUniqueInput
+}
+
+export type CorrespondenceLetterUpdateOneWithoutRecordLinksNestedInput = {
+  create?: Prisma.XOR<Prisma.CorrespondenceLetterCreateWithoutRecordLinksInput, Prisma.CorrespondenceLetterUncheckedCreateWithoutRecordLinksInput>
+  connectOrCreate?: Prisma.CorrespondenceLetterCreateOrConnectWithoutRecordLinksInput
+  upsert?: Prisma.CorrespondenceLetterUpsertWithoutRecordLinksInput
+  disconnect?: Prisma.CorrespondenceLetterWhereInput | boolean
+  delete?: Prisma.CorrespondenceLetterWhereInput | boolean
+  connect?: Prisma.CorrespondenceLetterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CorrespondenceLetterUpdateToOneWithWhereWithoutRecordLinksInput, Prisma.CorrespondenceLetterUpdateWithoutRecordLinksInput>, Prisma.CorrespondenceLetterUncheckedUpdateWithoutRecordLinksInput>
+}
+
 export type CorrespondenceLetterCreateWithoutActionsInput = {
   id?: string
   subject: string
@@ -550,6 +622,9 @@ export type CorrespondenceLetterCreateWithoutActionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  recordLinks?: Prisma.OfficeRecordLinkCreateNestedManyWithoutLetterInput
+  officeTasks?: Prisma.OfficeTaskCreateNestedManyWithoutLetterInput
+  referrals?: Prisma.CorrespondenceReferralCreateNestedManyWithoutLetterInput
 }
 
 export type CorrespondenceLetterUncheckedCreateWithoutActionsInput = {
@@ -565,6 +640,9 @@ export type CorrespondenceLetterUncheckedCreateWithoutActionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  recordLinks?: Prisma.OfficeRecordLinkUncheckedCreateNestedManyWithoutLetterInput
+  officeTasks?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutLetterInput
+  referrals?: Prisma.CorrespondenceReferralUncheckedCreateNestedManyWithoutLetterInput
 }
 
 export type CorrespondenceLetterCreateOrConnectWithoutActionsInput = {
@@ -596,6 +674,9 @@ export type CorrespondenceLetterUpdateWithoutActionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  recordLinks?: Prisma.OfficeRecordLinkUpdateManyWithoutLetterNestedInput
+  officeTasks?: Prisma.OfficeTaskUpdateManyWithoutLetterNestedInput
+  referrals?: Prisma.CorrespondenceReferralUpdateManyWithoutLetterNestedInput
 }
 
 export type CorrespondenceLetterUncheckedUpdateWithoutActionsInput = {
@@ -611,6 +692,273 @@ export type CorrespondenceLetterUncheckedUpdateWithoutActionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  recordLinks?: Prisma.OfficeRecordLinkUncheckedUpdateManyWithoutLetterNestedInput
+  officeTasks?: Prisma.OfficeTaskUncheckedUpdateManyWithoutLetterNestedInput
+  referrals?: Prisma.CorrespondenceReferralUncheckedUpdateManyWithoutLetterNestedInput
+}
+
+export type CorrespondenceLetterCreateWithoutReferralsInput = {
+  id?: string
+  subject: string
+  body: string
+  priority?: $Enums.CorrespondencePriority
+  status?: $Enums.CorrespondenceStatus
+  senderUserId: string
+  senderAssignmentId: string
+  currentReviewerAssignmentId?: string | null
+  persianMonth: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version?: number
+  recordLinks?: Prisma.OfficeRecordLinkCreateNestedManyWithoutLetterInput
+  officeTasks?: Prisma.OfficeTaskCreateNestedManyWithoutLetterInput
+  actions?: Prisma.CorrespondenceHistoryCreateNestedManyWithoutLetterInput
+}
+
+export type CorrespondenceLetterUncheckedCreateWithoutReferralsInput = {
+  id?: string
+  subject: string
+  body: string
+  priority?: $Enums.CorrespondencePriority
+  status?: $Enums.CorrespondenceStatus
+  senderUserId: string
+  senderAssignmentId: string
+  currentReviewerAssignmentId?: string | null
+  persianMonth: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version?: number
+  recordLinks?: Prisma.OfficeRecordLinkUncheckedCreateNestedManyWithoutLetterInput
+  officeTasks?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutLetterInput
+  actions?: Prisma.CorrespondenceHistoryUncheckedCreateNestedManyWithoutLetterInput
+}
+
+export type CorrespondenceLetterCreateOrConnectWithoutReferralsInput = {
+  where: Prisma.CorrespondenceLetterWhereUniqueInput
+  create: Prisma.XOR<Prisma.CorrespondenceLetterCreateWithoutReferralsInput, Prisma.CorrespondenceLetterUncheckedCreateWithoutReferralsInput>
+}
+
+export type CorrespondenceLetterUpsertWithoutReferralsInput = {
+  update: Prisma.XOR<Prisma.CorrespondenceLetterUpdateWithoutReferralsInput, Prisma.CorrespondenceLetterUncheckedUpdateWithoutReferralsInput>
+  create: Prisma.XOR<Prisma.CorrespondenceLetterCreateWithoutReferralsInput, Prisma.CorrespondenceLetterUncheckedCreateWithoutReferralsInput>
+  where?: Prisma.CorrespondenceLetterWhereInput
+}
+
+export type CorrespondenceLetterUpdateToOneWithWhereWithoutReferralsInput = {
+  where?: Prisma.CorrespondenceLetterWhereInput
+  data: Prisma.XOR<Prisma.CorrespondenceLetterUpdateWithoutReferralsInput, Prisma.CorrespondenceLetterUncheckedUpdateWithoutReferralsInput>
+}
+
+export type CorrespondenceLetterUpdateWithoutReferralsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumCorrespondencePriorityFieldUpdateOperationsInput | $Enums.CorrespondencePriority
+  status?: Prisma.EnumCorrespondenceStatusFieldUpdateOperationsInput | $Enums.CorrespondenceStatus
+  senderUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  senderAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  currentReviewerAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  persianMonth?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  recordLinks?: Prisma.OfficeRecordLinkUpdateManyWithoutLetterNestedInput
+  officeTasks?: Prisma.OfficeTaskUpdateManyWithoutLetterNestedInput
+  actions?: Prisma.CorrespondenceHistoryUpdateManyWithoutLetterNestedInput
+}
+
+export type CorrespondenceLetterUncheckedUpdateWithoutReferralsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumCorrespondencePriorityFieldUpdateOperationsInput | $Enums.CorrespondencePriority
+  status?: Prisma.EnumCorrespondenceStatusFieldUpdateOperationsInput | $Enums.CorrespondenceStatus
+  senderUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  senderAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  currentReviewerAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  persianMonth?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  recordLinks?: Prisma.OfficeRecordLinkUncheckedUpdateManyWithoutLetterNestedInput
+  officeTasks?: Prisma.OfficeTaskUncheckedUpdateManyWithoutLetterNestedInput
+  actions?: Prisma.CorrespondenceHistoryUncheckedUpdateManyWithoutLetterNestedInput
+}
+
+export type CorrespondenceLetterCreateWithoutOfficeTasksInput = {
+  id?: string
+  subject: string
+  body: string
+  priority?: $Enums.CorrespondencePriority
+  status?: $Enums.CorrespondenceStatus
+  senderUserId: string
+  senderAssignmentId: string
+  currentReviewerAssignmentId?: string | null
+  persianMonth: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version?: number
+  recordLinks?: Prisma.OfficeRecordLinkCreateNestedManyWithoutLetterInput
+  actions?: Prisma.CorrespondenceHistoryCreateNestedManyWithoutLetterInput
+  referrals?: Prisma.CorrespondenceReferralCreateNestedManyWithoutLetterInput
+}
+
+export type CorrespondenceLetterUncheckedCreateWithoutOfficeTasksInput = {
+  id?: string
+  subject: string
+  body: string
+  priority?: $Enums.CorrespondencePriority
+  status?: $Enums.CorrespondenceStatus
+  senderUserId: string
+  senderAssignmentId: string
+  currentReviewerAssignmentId?: string | null
+  persianMonth: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version?: number
+  recordLinks?: Prisma.OfficeRecordLinkUncheckedCreateNestedManyWithoutLetterInput
+  actions?: Prisma.CorrespondenceHistoryUncheckedCreateNestedManyWithoutLetterInput
+  referrals?: Prisma.CorrespondenceReferralUncheckedCreateNestedManyWithoutLetterInput
+}
+
+export type CorrespondenceLetterCreateOrConnectWithoutOfficeTasksInput = {
+  where: Prisma.CorrespondenceLetterWhereUniqueInput
+  create: Prisma.XOR<Prisma.CorrespondenceLetterCreateWithoutOfficeTasksInput, Prisma.CorrespondenceLetterUncheckedCreateWithoutOfficeTasksInput>
+}
+
+export type CorrespondenceLetterUpsertWithoutOfficeTasksInput = {
+  update: Prisma.XOR<Prisma.CorrespondenceLetterUpdateWithoutOfficeTasksInput, Prisma.CorrespondenceLetterUncheckedUpdateWithoutOfficeTasksInput>
+  create: Prisma.XOR<Prisma.CorrespondenceLetterCreateWithoutOfficeTasksInput, Prisma.CorrespondenceLetterUncheckedCreateWithoutOfficeTasksInput>
+  where?: Prisma.CorrespondenceLetterWhereInput
+}
+
+export type CorrespondenceLetterUpdateToOneWithWhereWithoutOfficeTasksInput = {
+  where?: Prisma.CorrespondenceLetterWhereInput
+  data: Prisma.XOR<Prisma.CorrespondenceLetterUpdateWithoutOfficeTasksInput, Prisma.CorrespondenceLetterUncheckedUpdateWithoutOfficeTasksInput>
+}
+
+export type CorrespondenceLetterUpdateWithoutOfficeTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumCorrespondencePriorityFieldUpdateOperationsInput | $Enums.CorrespondencePriority
+  status?: Prisma.EnumCorrespondenceStatusFieldUpdateOperationsInput | $Enums.CorrespondenceStatus
+  senderUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  senderAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  currentReviewerAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  persianMonth?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  recordLinks?: Prisma.OfficeRecordLinkUpdateManyWithoutLetterNestedInput
+  actions?: Prisma.CorrespondenceHistoryUpdateManyWithoutLetterNestedInput
+  referrals?: Prisma.CorrespondenceReferralUpdateManyWithoutLetterNestedInput
+}
+
+export type CorrespondenceLetterUncheckedUpdateWithoutOfficeTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumCorrespondencePriorityFieldUpdateOperationsInput | $Enums.CorrespondencePriority
+  status?: Prisma.EnumCorrespondenceStatusFieldUpdateOperationsInput | $Enums.CorrespondenceStatus
+  senderUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  senderAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  currentReviewerAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  persianMonth?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  recordLinks?: Prisma.OfficeRecordLinkUncheckedUpdateManyWithoutLetterNestedInput
+  actions?: Prisma.CorrespondenceHistoryUncheckedUpdateManyWithoutLetterNestedInput
+  referrals?: Prisma.CorrespondenceReferralUncheckedUpdateManyWithoutLetterNestedInput
+}
+
+export type CorrespondenceLetterCreateWithoutRecordLinksInput = {
+  id?: string
+  subject: string
+  body: string
+  priority?: $Enums.CorrespondencePriority
+  status?: $Enums.CorrespondenceStatus
+  senderUserId: string
+  senderAssignmentId: string
+  currentReviewerAssignmentId?: string | null
+  persianMonth: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version?: number
+  officeTasks?: Prisma.OfficeTaskCreateNestedManyWithoutLetterInput
+  actions?: Prisma.CorrespondenceHistoryCreateNestedManyWithoutLetterInput
+  referrals?: Prisma.CorrespondenceReferralCreateNestedManyWithoutLetterInput
+}
+
+export type CorrespondenceLetterUncheckedCreateWithoutRecordLinksInput = {
+  id?: string
+  subject: string
+  body: string
+  priority?: $Enums.CorrespondencePriority
+  status?: $Enums.CorrespondenceStatus
+  senderUserId: string
+  senderAssignmentId: string
+  currentReviewerAssignmentId?: string | null
+  persianMonth: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  version?: number
+  officeTasks?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutLetterInput
+  actions?: Prisma.CorrespondenceHistoryUncheckedCreateNestedManyWithoutLetterInput
+  referrals?: Prisma.CorrespondenceReferralUncheckedCreateNestedManyWithoutLetterInput
+}
+
+export type CorrespondenceLetterCreateOrConnectWithoutRecordLinksInput = {
+  where: Prisma.CorrespondenceLetterWhereUniqueInput
+  create: Prisma.XOR<Prisma.CorrespondenceLetterCreateWithoutRecordLinksInput, Prisma.CorrespondenceLetterUncheckedCreateWithoutRecordLinksInput>
+}
+
+export type CorrespondenceLetterUpsertWithoutRecordLinksInput = {
+  update: Prisma.XOR<Prisma.CorrespondenceLetterUpdateWithoutRecordLinksInput, Prisma.CorrespondenceLetterUncheckedUpdateWithoutRecordLinksInput>
+  create: Prisma.XOR<Prisma.CorrespondenceLetterCreateWithoutRecordLinksInput, Prisma.CorrespondenceLetterUncheckedCreateWithoutRecordLinksInput>
+  where?: Prisma.CorrespondenceLetterWhereInput
+}
+
+export type CorrespondenceLetterUpdateToOneWithWhereWithoutRecordLinksInput = {
+  where?: Prisma.CorrespondenceLetterWhereInput
+  data: Prisma.XOR<Prisma.CorrespondenceLetterUpdateWithoutRecordLinksInput, Prisma.CorrespondenceLetterUncheckedUpdateWithoutRecordLinksInput>
+}
+
+export type CorrespondenceLetterUpdateWithoutRecordLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumCorrespondencePriorityFieldUpdateOperationsInput | $Enums.CorrespondencePriority
+  status?: Prisma.EnumCorrespondenceStatusFieldUpdateOperationsInput | $Enums.CorrespondenceStatus
+  senderUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  senderAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  currentReviewerAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  persianMonth?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  officeTasks?: Prisma.OfficeTaskUpdateManyWithoutLetterNestedInput
+  actions?: Prisma.CorrespondenceHistoryUpdateManyWithoutLetterNestedInput
+  referrals?: Prisma.CorrespondenceReferralUpdateManyWithoutLetterNestedInput
+}
+
+export type CorrespondenceLetterUncheckedUpdateWithoutRecordLinksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumCorrespondencePriorityFieldUpdateOperationsInput | $Enums.CorrespondencePriority
+  status?: Prisma.EnumCorrespondenceStatusFieldUpdateOperationsInput | $Enums.CorrespondenceStatus
+  senderUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  senderAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  currentReviewerAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  persianMonth?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  version?: Prisma.IntFieldUpdateOperationsInput | number
+  officeTasks?: Prisma.OfficeTaskUncheckedUpdateManyWithoutLetterNestedInput
+  actions?: Prisma.CorrespondenceHistoryUncheckedUpdateManyWithoutLetterNestedInput
+  referrals?: Prisma.CorrespondenceReferralUncheckedUpdateManyWithoutLetterNestedInput
 }
 
 
@@ -619,11 +967,17 @@ export type CorrespondenceLetterUncheckedUpdateWithoutActionsInput = {
  */
 
 export type CorrespondenceLetterCountOutputType = {
+  recordLinks: number
+  officeTasks: number
   actions: number
+  referrals: number
 }
 
 export type CorrespondenceLetterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  recordLinks?: boolean | CorrespondenceLetterCountOutputTypeCountRecordLinksArgs
+  officeTasks?: boolean | CorrespondenceLetterCountOutputTypeCountOfficeTasksArgs
   actions?: boolean | CorrespondenceLetterCountOutputTypeCountActionsArgs
+  referrals?: boolean | CorrespondenceLetterCountOutputTypeCountReferralsArgs
 }
 
 /**
@@ -639,8 +993,29 @@ export type CorrespondenceLetterCountOutputTypeDefaultArgs<ExtArgs extends runti
 /**
  * CorrespondenceLetterCountOutputType without action
  */
+export type CorrespondenceLetterCountOutputTypeCountRecordLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfficeRecordLinkWhereInput
+}
+
+/**
+ * CorrespondenceLetterCountOutputType without action
+ */
+export type CorrespondenceLetterCountOutputTypeCountOfficeTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfficeTaskWhereInput
+}
+
+/**
+ * CorrespondenceLetterCountOutputType without action
+ */
 export type CorrespondenceLetterCountOutputTypeCountActionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CorrespondenceHistoryWhereInput
+}
+
+/**
+ * CorrespondenceLetterCountOutputType without action
+ */
+export type CorrespondenceLetterCountOutputTypeCountReferralsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CorrespondenceReferralWhereInput
 }
 
 
@@ -657,7 +1032,10 @@ export type CorrespondenceLetterSelect<ExtArgs extends runtime.Types.Extensions.
   createdAt?: boolean
   updatedAt?: boolean
   version?: boolean
+  recordLinks?: boolean | Prisma.CorrespondenceLetter$recordLinksArgs<ExtArgs>
+  officeTasks?: boolean | Prisma.CorrespondenceLetter$officeTasksArgs<ExtArgs>
   actions?: boolean | Prisma.CorrespondenceLetter$actionsArgs<ExtArgs>
+  referrals?: boolean | Prisma.CorrespondenceLetter$referralsArgs<ExtArgs>
   _count?: boolean | Prisma.CorrespondenceLetterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["correspondenceLetter"]>
 
@@ -708,7 +1086,10 @@ export type CorrespondenceLetterSelectScalar = {
 
 export type CorrespondenceLetterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subject" | "body" | "priority" | "status" | "senderUserId" | "senderAssignmentId" | "currentReviewerAssignmentId" | "persianMonth" | "createdAt" | "updatedAt" | "version", ExtArgs["result"]["correspondenceLetter"]>
 export type CorrespondenceLetterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  recordLinks?: boolean | Prisma.CorrespondenceLetter$recordLinksArgs<ExtArgs>
+  officeTasks?: boolean | Prisma.CorrespondenceLetter$officeTasksArgs<ExtArgs>
   actions?: boolean | Prisma.CorrespondenceLetter$actionsArgs<ExtArgs>
+  referrals?: boolean | Prisma.CorrespondenceLetter$referralsArgs<ExtArgs>
   _count?: boolean | Prisma.CorrespondenceLetterCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CorrespondenceLetterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -717,7 +1098,10 @@ export type CorrespondenceLetterIncludeUpdateManyAndReturn<ExtArgs extends runti
 export type $CorrespondenceLetterPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CorrespondenceLetter"
   objects: {
+    recordLinks: Prisma.$OfficeRecordLinkPayload<ExtArgs>[]
+    officeTasks: Prisma.$OfficeTaskPayload<ExtArgs>[]
     actions: Prisma.$CorrespondenceHistoryPayload<ExtArgs>[]
+    referrals: Prisma.$CorrespondenceReferralPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1126,7 +1510,10 @@ readonly fields: CorrespondenceLetterFieldRefs;
  */
 export interface Prisma__CorrespondenceLetterClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  recordLinks<T extends Prisma.CorrespondenceLetter$recordLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CorrespondenceLetter$recordLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeRecordLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  officeTasks<T extends Prisma.CorrespondenceLetter$officeTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CorrespondenceLetter$officeTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   actions<T extends Prisma.CorrespondenceLetter$actionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CorrespondenceLetter$actionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CorrespondenceHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  referrals<T extends Prisma.CorrespondenceLetter$referralsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CorrespondenceLetter$referralsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CorrespondenceReferralPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1556,6 +1943,54 @@ export type CorrespondenceLetterDeleteManyArgs<ExtArgs extends runtime.Types.Ext
 }
 
 /**
+ * CorrespondenceLetter.recordLinks
+ */
+export type CorrespondenceLetter$recordLinksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfficeRecordLink
+   */
+  select?: Prisma.OfficeRecordLinkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfficeRecordLink
+   */
+  omit?: Prisma.OfficeRecordLinkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfficeRecordLinkInclude<ExtArgs> | null
+  where?: Prisma.OfficeRecordLinkWhereInput
+  orderBy?: Prisma.OfficeRecordLinkOrderByWithRelationInput | Prisma.OfficeRecordLinkOrderByWithRelationInput[]
+  cursor?: Prisma.OfficeRecordLinkWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfficeRecordLinkScalarFieldEnum | Prisma.OfficeRecordLinkScalarFieldEnum[]
+}
+
+/**
+ * CorrespondenceLetter.officeTasks
+ */
+export type CorrespondenceLetter$officeTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfficeTask
+   */
+  select?: Prisma.OfficeTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfficeTask
+   */
+  omit?: Prisma.OfficeTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfficeTaskInclude<ExtArgs> | null
+  where?: Prisma.OfficeTaskWhereInput
+  orderBy?: Prisma.OfficeTaskOrderByWithRelationInput | Prisma.OfficeTaskOrderByWithRelationInput[]
+  cursor?: Prisma.OfficeTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfficeTaskScalarFieldEnum | Prisma.OfficeTaskScalarFieldEnum[]
+}
+
+/**
  * CorrespondenceLetter.actions
  */
 export type CorrespondenceLetter$actionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1577,6 +2012,30 @@ export type CorrespondenceLetter$actionsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.CorrespondenceHistoryScalarFieldEnum | Prisma.CorrespondenceHistoryScalarFieldEnum[]
+}
+
+/**
+ * CorrespondenceLetter.referrals
+ */
+export type CorrespondenceLetter$referralsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CorrespondenceReferral
+   */
+  select?: Prisma.CorrespondenceReferralSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CorrespondenceReferral
+   */
+  omit?: Prisma.CorrespondenceReferralOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CorrespondenceReferralInclude<ExtArgs> | null
+  where?: Prisma.CorrespondenceReferralWhereInput
+  orderBy?: Prisma.CorrespondenceReferralOrderByWithRelationInput | Prisma.CorrespondenceReferralOrderByWithRelationInput[]
+  cursor?: Prisma.CorrespondenceReferralWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CorrespondenceReferralScalarFieldEnum | Prisma.CorrespondenceReferralScalarFieldEnum[]
 }
 
 /**

@@ -155,6 +155,10 @@ function permissionLabel(permission: Catalog["permissions"][number]) {
     "hr.personnel.delete": "حذف پرونده پرسنلی",
     "organization.access.view": "مشاهده مجوزهای دسترسی",
     "organization.access.manage": "مدیریت مجوزهای دسترسی",
+    "correspondence.referral.skip_up": "ارجاع با عبور از مدیر مستقیم",
+    "correspondence.referral.down": "ارجاع به زیرمجموعه",
+    "correspondence.referral.cross_unit": "ارجاع به واحد دیگر",
+    "correspondence.referral.same_unit": "ارجاع به همکار خارج از زنجیره",
   };
 
   if (exactLabels[permission.key]) {

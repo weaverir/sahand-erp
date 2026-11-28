@@ -1,0 +1,49 @@
+{
+  "phase": "33F2A",
+  "files": [
+    {
+      "path": "modules/production/daily-performance-policy.ts",
+      "before": null,
+      "after": "331138F853ADA17CE29D94D2851B173D006E7A77E5C2576BE71B3D63BD246AD8"
+    },
+    {
+      "path": "tests/production-daily-performance.test.cjs",
+      "before": null,
+      "after": "FA2393372B1141FE48942C534EB5CC8F03901D6E76738995F401360A22869600"
+    }
+  ],
+  "requires": [
+    {
+      "path": "modules/production/daily-target-policy.ts",
+      "hash": "28512E24993B2B3C5E93EACF8EEE5797B4AF351F93C321441F9C3D5242999D16"
+    },
+    {
+      "path": "modules/production/operator-performance-policy.ts",
+      "hash": "8D646F476EC3BC8F0DD73E3E6163B94793F79EF0A0CA11735F26B2DBC289AFAD"
+    },
+    {
+      "path": "modules/production/execution-policy.ts",
+      "hash": "7F5B0AE59321668F25C1BE1CE23C07EA74329F7032A7C53BC390C500B1986926"
+    },
+    {
+      "path": "modules/attendance/attendance-calculator.ts",
+      "hash": "988D7E818414F3858A8AC5D18DD2EB409A94E914584B5756B7FBCB0267F22FEA"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "hash": "AA2F77DBD285F8933B2053686379F569819C3EFDB10D3497748F50C2B5EF3E5E"
+    },
+    {
+      "path": "modules/production/daily-target-service.ts",
+      "hash": "6DEC8D6958850F61AFA04E21F734534A6C496114B93C8D92C0FE10785A20C164"
+    },
+    {
+      "path": "modules/production/operator-performance-service.ts",
+      "hash": "49FF5A918F2507301367A653D1FC421AF7AA4C322894378825DDC0A2BCBA672F"
+    },
+    {
+      "path": "modules/production/scrap-analytics-service.ts",
+      "hash": "5B7AA4CF48AAF8BD54A6FF42EDC610C571D75560BAD23C1A06AB294E3C59EEEA"
+    }
+  ]
+}

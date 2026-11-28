@@ -1,0 +1,98 @@
+{
+  "files": [
+    {
+      "path": "app/(erp)/production/page.tsx",
+      "before": "7EE6537047212B6DF45CE8CDF71128504832C42B42EE18B52CBB0064DE9E63B3",
+      "after": "257EB61D41B02DAA8D5074FAB94D5777C8DCFB3473DE85819EC0997C44C1F14E"
+    },
+    {
+      "path": "components/orders/order-desk.tsx",
+      "before": "4AA3BD3269360E9E1943DB7AA69B2D831A3B97BFA3E05FBEF0BF78F1F9506B95",
+      "after": "BC8403F6F4B6ACE805B19C88253A5D98D8B1EB5A5F3A39A057C1ABFE375D272B"
+    },
+    {
+      "path": "components/orders/production-release-panel.tsx",
+      "before": "C21E0FDD8FD117333F999064EC6B7429933860491FAC091F46BE9F57E599B831",
+      "after": "048D96D00523A55AC82EB1A0C020F838F946F30AFDB8EE188DA01572022C0977"
+    },
+    {
+      "path": "modules/sales/order-policy.ts",
+      "before": "396AFD30B0296F2D56D715A904EA8496001D79C175EDE7A683D82B4B3EC87E61",
+      "after": "B1199C43306BCFD75A0B4337543C7F09DE85EE90D3D0A205A8F0676EA5D9AD14"
+    },
+    {
+      "path": "modules/sales/order-service.ts",
+      "before": "41E63CA8FA2DE6334FB8C00F1C14A667CC1BDB8EE89DA0F8A4501D6E6A6642C1",
+      "after": "010921FF4EB22A8717B8BF209E4C5CA854F35467EA33BBF3A109B2C70CDA2B2A"
+    },
+    {
+      "path": "modules/sales/production-release-policy.ts",
+      "before": "9A7386545B6874C27054E378275128546846C320BF3B1DEA73D4EC9A2E489168",
+      "after": "C338F6C65AD749A5C9EA1957B94402B528C9A8CF63859763E328CE1C8BF7A816"
+    },
+    {
+      "path": "modules/sales/production-release-service.ts",
+      "before": "3041B7850267D4DD82A6FC8E1A50ECC2CE627E84016CD5F79981701210D18AE5",
+      "after": "4887A613CCEA71A6AF0F813D74505532724FBBA832450B593DB46A0A268F07C6"
+    },
+    {
+      "path": "tests/sales-production-release.test.cjs",
+      "before": "0BEB39AA2DA0C371FF13D45AF4B6DDC2982F9B2397B07CD26753F2D3629EB20B",
+      "after": "01EA9AF72C8F4DC6A1879EB5F889C30C99FAD7D924796C4B95E5133A288D7A44"
+    }
+  ],
+  "requires": [
+    {
+      "path": "prisma/schema.prisma",
+      "hash": "53CF707615871B20555C4B0FA7EFCD25E8A8AA58437A881BCAEDBF73E3EE53EF"
+    },
+    {
+      "path": "prisma/migrations/20261125210000_sales_production_release/migration.sql",
+      "hash": "BCDAEF61E573BF60C5FA84DF3B25F7156A753FDA5B58FFD7F0FEEA834F19EB55"
+    },
+    {
+      "path": "modules/warehouse/material-kit-service.ts",
+      "hash": "F4A56F744269BA6A5E0701BA6B7204EDA59F00F3B32334DC417659703A318A3F"
+    },
+    {
+      "path": "modules/warehouse/material-kit-policy.ts",
+      "hash": "AA068C07D2565295B6EBEC8E4B51F057E6382EF2C532AE3A880AEBE1A8DF7BA2"
+    },
+    {
+      "path": "modules/warehouse/stock-availability-policy.ts",
+      "hash": "200ADC2DA81FC9215919F97DDE130A9090754D743BCC8861D234D6EE1EE405A3"
+    },
+    {
+      "path": "modules/warehouse/stock-measurement-policy.ts",
+      "hash": "041A43A5E56B8A2F838CACF9924131E1967E56D477D164E56EBED604976D6E9E"
+    },
+    {
+      "path": "modules/warehouse/auto-kit-service.ts",
+      "hash": "DEECA8B9A4A605261E69064E2506FA20AEBFCAA029C425E324796B0D1658AB77"
+    },
+    {
+      "path": "modules/production/material-kit-plan.ts",
+      "hash": "5D52BD01F735CEE03A2038E238F8CE3B5D2A8832018C5D704812D518068F3DE2"
+    },
+    {
+      "path": "app/api/production/order-release/route.ts",
+      "hash": "491A5371A547D73AE78CAFC534E60B9C367E58C42E65F09F083E3408F7177045"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "hash": "1DEBF20EE5911FF9157BDC8DE2B4045EA6AFB2354723732F2308F2020621918F"
+    },
+    {
+      "path": "components/orders/production-workspace.tsx",
+      "hash": "49D30FCB508A2D7A77C72376B56772BE0DA628FBC0B989D42F2E62ED3ECCE0BD"
+    },
+    {
+      "path": "app/(erp)/production/incoming-orders/page.tsx",
+      "hash": "C44B18DD3EF27EEC6F6B224EFB18444E8CA68646254F245255105739111975A6"
+    },
+    {
+      "path": "app/(erp)/sales/orders/page.tsx",
+      "hash": "7077A5425F8706E5FAAD358720F5146DDA1844412E410945DEC51A25F82C4E6A"
+    }
+  ]
+}

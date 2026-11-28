@@ -1,0 +1,77 @@
+{
+  "phase": "33D4A",
+  "files": [
+    {
+      "path": "modules/sales/order-policy.ts",
+      "before": "55F0CBC3386E3142F13E2B34BAC7252A87B581A02697C2F92F530C108D7CDD63",
+      "after": "E7234CDB670F3DD2B3F1384C904114E7E0C6F5BA5D2976ABC2C23E37A9AF449E"
+    },
+    {
+      "path": "modules/sales/order-service.ts",
+      "before": "3702F8ACFB4ACFFC990D89B56A8B8B6715482AC84C65011FCFDF19F71B5FC760",
+      "after": "8A3E0CA11D63CCCF61B2AA67CA122CB0DDC8CF1935033A4AA36B29F7E38E2284"
+    },
+    {
+      "path": "components/orders/order-desk.tsx",
+      "before": "26BCBE37CC504C5232150B863790660E173F5611B1FF7A73CAC0C0C483B6850C",
+      "after": "7DEFE3FD909131179E3F3EA3DAA6C77F426F7D1BFC430D7F07D5819EA1F8A939"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "before": "0AC9DD88727D98E64F01B07974018A512E6FD8F11448B3F9BD95A8515F6C03BB",
+      "after": "5639E7609121CA2F9926D4499E5B535FD69E695B591F9D4AE44D471F93247422"
+    },
+    {
+      "path": "app/(erp)/production/page.tsx",
+      "before": "28285F7F4B6E034D231483CF5303CF40F9C4EECAAD6A590CD7A3B1EA8B3FD765",
+      "after": "8840B5BBE2193970B05FC152F7EB0D2E1BD2FDE4E301A282F4577FD83C63DF58"
+    },
+    {
+      "path": "tests/sales-production-timeline.test.cjs",
+      "before": null,
+      "after": "2F6AF1B9DA4C5D334558CF17CE369E284E90A2AD382776552C1B7B759DD1E995"
+    }
+  ],
+  "requires": [
+    {
+      "path": "prisma/schema.prisma",
+      "hash": "BCE9B75013C8981C610A3230260D251527743B9BD8BDA3B1E5F36B47DFECE940"
+    },
+    {
+      "path": "modules/sales/production-release-service.ts",
+      "hash": "92E9733DFC14975DC6CB71EA2DAF0D5E45C3C0C0720E1CA2199350A9096C3108"
+    },
+    {
+      "path": "modules/production/aps-baseline-policy.ts",
+      "hash": "52F348330520706E225C2594C7E6F4E86B289021CD22372D9E1616425F609782"
+    },
+    {
+      "path": "modules/production/aps-baseline-service.ts",
+      "hash": "F1AA1BCF06F0F18F072C0748555F1110CAC7721CA2967C8A3283531CDC10D9E8"
+    },
+    {
+      "path": "modules/production/aps-health-service.ts",
+      "hash": "A82754B50EAE1724876020081794E6D2E5AB2C4BF3481F5FD3147DAD3F969D16"
+    },
+    {
+      "path": "modules/production/aps-capacity-policy.ts",
+      "hash": "4C52D653CEC6B08BDE893D3C07CAAF9327CCD450A8E00E1B3A73F99BAFF9EDE2"
+    },
+    {
+      "path": "app/api/sales/orders/route.ts",
+      "hash": "5AFEDCBB55AF92A08A08C63D70E9F6AE9D3A2DAFFA34ABBB6BE4D869E29ABB2F"
+    },
+    {
+      "path": "app/api/production/incoming-orders/route.ts",
+      "hash": "647E01F3C7DB12C6D64A323DB7E14DF2C7EE952409B390B3E55D2572FC540EDD"
+    },
+    {
+      "path": "app/(erp)/sales/orders/page.tsx",
+      "hash": "7077A5425F8706E5FAAD358720F5146DDA1844412E410945DEC51A25F82C4E6A"
+    },
+    {
+      "path": "app/(erp)/production/incoming-orders/page.tsx",
+      "hash": "C44B18DD3EF27EEC6F6B224EFB18444E8CA68646254F245255105739111975A6"
+    }
+  ]
+}

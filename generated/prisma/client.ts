@@ -405,6 +405,11 @@ export type CorrespondenceLetter = Prisma.CorrespondenceLetterModel
  */
 export type CorrespondenceHistory = Prisma.CorrespondenceHistoryModel
 /**
+ * Model CorrespondenceReferral
+ * 
+ */
+export type CorrespondenceReferral = Prisma.CorrespondenceReferralModel
+/**
  * Model CorrespondenceMonthlyQuota
  * 
  */
@@ -509,3 +514,153 @@ export type ProductionMaterialReturnLine = Prisma.ProductionMaterialReturnLineMo
  * 
  */
 export type ProductionScrapCase = Prisma.ProductionScrapCaseModel
+/**
+ * Model ProductionOperatorCapacity
+ * 
+ */
+export type ProductionOperatorCapacity = Prisma.ProductionOperatorCapacityModel
+/**
+ * Model ProductionOperatorQualification
+ * 
+ */
+export type ProductionOperatorQualification = Prisma.ProductionOperatorQualificationModel
+/**
+ * Model ProductionQualityPlan
+ * 
+ */
+export type ProductionQualityPlan = Prisma.ProductionQualityPlanModel
+/**
+ * Model ProductionQualityInspection
+ * 
+ */
+export type ProductionQualityInspection = Prisma.ProductionQualityInspectionModel
+/**
+ * Model ProductionFinishedReceipt
+ * 
+ */
+export type ProductionFinishedReceipt = Prisma.ProductionFinishedReceiptModel
+/**
+ * Model ProductionMaintenanceTicket
+ * 
+ */
+export type ProductionMaintenanceTicket = Prisma.ProductionMaintenanceTicketModel
+/**
+ * Model ProductionMaintenanceEvent
+ * 
+ */
+export type ProductionMaintenanceEvent = Prisma.ProductionMaintenanceEventModel
+/**
+ * Model ProductionDeviceTelemetry
+ * 
+ */
+export type ProductionDeviceTelemetry = Prisma.ProductionDeviceTelemetryModel
+/**
+ * Model WarehousePurchaseRequest
+ * 
+ */
+export type WarehousePurchaseRequest = Prisma.WarehousePurchaseRequestModel
+/**
+ * Model WarehousePurchaseOrder
+ * 
+ */
+export type WarehousePurchaseOrder = Prisma.WarehousePurchaseOrderModel
+/**
+ * Model WarehouseStockCount
+ * 
+ */
+export type WarehouseStockCount = Prisma.WarehouseStockCountModel
+/**
+ * Model SalesProductionReview
+ * 
+ */
+export type SalesProductionReview = Prisma.SalesProductionReviewModel
+/**
+ * Model SalesProductionRelease
+ * 
+ */
+export type SalesProductionRelease = Prisma.SalesProductionReleaseModel
+/**
+ * Model ProductionSupplyRequest
+ * 
+ */
+export type ProductionSupplyRequest = Prisma.ProductionSupplyRequestModel
+/**
+ * Model ProductionApsBaseline
+ * 
+ */
+export type ProductionApsBaseline = Prisma.ProductionApsBaselineModel
+/**
+ * Model ApsTimelineRead
+ * 
+ */
+export type ApsTimelineRead = Prisma.ApsTimelineReadModel
+/**
+ * Model CrmOrderIntake
+ * 
+ */
+export type CrmOrderIntake = Prisma.CrmOrderIntakeModel
+/**
+ * Model ProductionDailyTarget
+ * 
+ */
+export type ProductionDailyTarget = Prisma.ProductionDailyTargetModel
+/**
+ * Model ProductionUpstreamImpact
+ * 
+ */
+export type ProductionUpstreamImpact = Prisma.ProductionUpstreamImpactModel
+/**
+ * Model WarehousePackingManifest
+ * 
+ */
+export type WarehousePackingManifest = Prisma.WarehousePackingManifestModel
+/**
+ * Model WarehousePackingPackage
+ * 
+ */
+export type WarehousePackingPackage = Prisma.WarehousePackingPackageModel
+/**
+ * Model WarehousePackingConfirmation
+ * 
+ */
+export type WarehousePackingConfirmation = Prisma.WarehousePackingConfirmationModel
+/**
+ * Model WarehousePackingMaterialPosting
+ * 
+ */
+export type WarehousePackingMaterialPosting = Prisma.WarehousePackingMaterialPostingModel
+/**
+ * Model WarehouseOrderDispatch
+ * 
+ */
+export type WarehouseOrderDispatch = Prisma.WarehouseOrderDispatchModel
+/**
+ * Model OfficeTask
+ * 
+ */
+export type OfficeTask = Prisma.OfficeTaskModel
+/**
+ * Model OfficeTaskEvent
+ * 
+ */
+export type OfficeTaskEvent = Prisma.OfficeTaskEventModel
+/**
+ * Model OfficeRecordLink
+ * 
+ */
+export type OfficeRecordLink = Prisma.OfficeRecordLinkModel
+/**
+ * Model NotificationReceipt
+ * 
+ */
+export type NotificationReceipt = Prisma.NotificationReceiptModel
+/**
+ * Model NotificationOutboxState
+ * 
+ */
+export type NotificationOutboxState = Prisma.NotificationOutboxStateModel
+/**
+ * Model NotificationOutbox
+ * 
+ */
+export type NotificationOutbox = Prisma.NotificationOutboxModel

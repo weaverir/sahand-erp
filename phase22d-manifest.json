@@ -1,0 +1,74 @@
+{
+  "files": [
+    {
+      "path": "prisma/schema.prisma",
+      "before": "49271205C4BA0F02C5745BD14E03F4094DFF48A19D26E7D7D23F66B8572F218B",
+      "after": "1E4A7B3CD87D28155A6756D6C587E1C1A1E5697B3F8BF52E2C278EA46206C55A"
+    },
+    {
+      "path": "modules/production/execution-service.ts",
+      "before": "F42006FAF67A32DB5ADCBA2FC260DB02716F15CA35B3E25296555E840DF42AF9",
+      "after": "D07D28F319965F489DBCDC36F01592A7098969BDD2E56A231EBBFB2A243FBF3D"
+    },
+    {
+      "path": "modules/production/routing-service.ts",
+      "before": "84AE05120178EBC4CA48DF23C16AD2B22C9826136B6E1C433AFB45968ACCB26F",
+      "after": "7066BB73E7CF9D858E44799A0DE3C8F3597BEA78EE40CEBF48C09F77D50B91C4"
+    },
+    {
+      "path": "app/api/production/execution/scan/route.ts",
+      "before": "B6E127A5124947BB53204C9E2D1B1CB4A17B6C0024FA9CDACD1B59A72926B8A7",
+      "after": "89184EBA6D3EF5124BAA3F505CE6D9FF256C8EACC8F8CF2B5AC3E4BAD67D0EF4"
+    },
+    {
+      "path": "app/(erp)/production/page.tsx",
+      "before": "9B6F051460E20EE8EF67D13555934F1364C4019F938EE27D5928FA0E54CF3DD1",
+      "after": "388D3CC818A9FCD4802B0E4001D52C85E04E7AADAAF7655978C80F1D513A37B3"
+    },
+    {
+      "path": "app/(erp)/production/stations/scan/scan-client.tsx",
+      "before": "CC29951924286FA9A69930E4218CC1ABE1289C0FD70EA83C1E27F53FFF426412",
+      "after": "A85FCBA0777FE94C95AC93578F8C7C2B60347DE16A0522B98A800A0438F04F20"
+    },
+    {
+      "path": "prisma/migrations/20261125090000_production_independent_quality/migration.sql",
+      "before": null,
+      "after": "B3D0B9D2E1FEE9192341EF91294418A21EDA4EB1F4DF53019AC4FA2F97478F26"
+    },
+    {
+      "path": "modules/production/quality-inspection-policy.ts",
+      "before": null,
+      "after": "E3A9BDCA7678151176966CA830B5B2191B7351F3AF28F9A399A4D63C5BE2ACC2"
+    },
+    {
+      "path": "modules/production/quality-inspection-service.ts",
+      "before": null,
+      "after": "147AAAAC25427823773683A60D558D167050993C0040978DDCB890D6932E4CF2"
+    },
+    {
+      "path": "app/api/production/inspections/route.ts",
+      "before": null,
+      "after": "568B1E127D096CF2820B43BAFBD02C48F3686151E4B3CD21B563B665509BEABD"
+    },
+    {
+      "path": "app/(erp)/production/inspections/page.tsx",
+      "before": null,
+      "after": "8620894F49F552ADE95B594F06042373801417BC85038E06A5930C971BBD2A51"
+    },
+    {
+      "path": "app/(erp)/production/inspections/inspection-client.tsx",
+      "before": null,
+      "after": "11F30996F6A829AA71A5FBAC788CE15C666B8DC0E258713F7C608FCE507CB2EE"
+    },
+    {
+      "path": "tests/production-independent-quality.test.cjs",
+      "before": null,
+      "after": "C0B20A3A49368EFD8B44E0E3071C0FEEC39B05897DA153605EBA06B486025E73"
+    },
+    {
+      "path": "tests/production-independent-quality-service.test.cjs",
+      "before": null,
+      "after": "B04F09E420CAA02E65B3052FC2F3FA986F91D0AED9E33826C590CFF525AE72F4"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "phase": "33C2B",
+  "files": [
+    {
+      "path": "modules/warehouse/production-supply-purchase-policy.ts",
+      "before": null,
+      "after": "CA29A1CBC4CA704297DF3BEAE177C5DD50194D9C6BCB2F3A87835A2BEAAD22BD"
+    },
+    {
+      "path": "modules/warehouse/production-supply-purchase-service.ts",
+      "before": null,
+      "after": "6B641BA9533D30A3ED484174656E9038D0C8A8F767B64E7338F08220F9A02302"
+    },
+    {
+      "path": "app/api/warehouse/production-supply-purchases/route.ts",
+      "before": null,
+      "after": "DD47D8FE36240009E39FA42250E63E65D86606A8178264E7513A5AF72A29BB3D"
+    },
+    {
+      "path": "app/(erp)/warehouse/production-supply/[requestId]/supply-purchase-form.tsx",
+      "before": null,
+      "after": "8B225BF3A6B347F3746D68B0C8E84F7F9104DB14771CDF31E6A2B34F77BA5001"
+    },
+    {
+      "path": "tests/production-supply-purchase.test.cjs",
+      "before": null,
+      "after": "C4894568366E57694DF0A9FB4DB7A199C1E845667C4E93F5AEA62D6625130318"
+    },
+    {
+      "path": "prisma/migrations/20261126000000_supply_purchase_link/migration.sql",
+      "before": null,
+      "after": "AC9DBDE550DF705EAC087589E75ABCBB97B556325EC3BC790B2C8BA1923C4F6E"
+    },
+    {
+      "path": "modules/warehouse/production-supply-progress-service.ts",
+      "before": "D2FE4905FB9D03FBF1D2021E62523190A94CD787BFBC2AD4CC3393D9953A437E",
+      "after": "888C64E6ACEF62D7C31D64F53051E38DE82731D44A62D17312DC1151D2323E95"
+    },
+    {
+      "path": "modules/warehouse/purchase-request-service.ts",
+      "before": "8928E2D19646D351500B1ECEF204CFDE6966DC573AE71831888425C2306C32CC",
+      "after": "8BC29828A219625EDACE0805D66B868A8FF75508C7A76BE72794F04EDDACE034"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "before": "F56FF3840626EE439D68C8EA1D9E49F769F138A155B6C9BA18D9D984EA728217",
+      "after": "FEE5DD7417111FA3904214D181E94ECB197549D2AF353205101A0033B8901068"
+    },
+    {
+      "path": "app/(erp)/warehouse/production-supply/[requestId]/page.tsx",
+      "before": "874F7116587D00ED29BF265BFD3BCF68855990E982858912C3EA3ABF57A78A39",
+      "after": "33008F7730AE88C745E72476784AAD5E15E7F0FF690793D4376862E68496F1C7"
+    },
+    {
+      "path": "app/(erp)/warehouse/production-supply/page.tsx",
+      "before": "4314504189D24694A6EA1DBFE077E24344A2B7D035A5C11572BA1D29BE7610D9",
+      "after": "80A8B398997D9515D2DB30555831E09DABDB36806F42CFA963AD8C8F60916C8C"
+    },
+    {
+      "path": "app/(erp)/warehouse/purchase-requests/page.tsx",
+      "before": "76D365D35DD03DCB60E78ECDE1CDCBC9C3FFA431D9F5FBE4066FA92872903E7B",
+      "after": "CF759DC1930178A82EB011282C8207308F1123847B3ABA1151D66E8D8A184EFD"
+    },
+    {
+      "path": "app/(erp)/warehouse/page.tsx",
+      "before": "023783D64556C9F786F1EC8D890843AFDB5D8D6A73A279EC7DF341AA1BAA2372",
+      "after": "22B5B5BBF8687D01FE73F2D4BA0B75E200EC212274FE4C7A850ACC1A1062F688"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "before": "985E29E5C392DC1E8B3599BC268C5C457D446433312509A163CACDD291EC5C81",
+      "after": "D6B4E3FDB06B24062E4CFB1492D37856F6A9E47139DA4336B513944CE4B033A2"
+    }
+  ],
+  "requires": [
+    {
+      "path": "modules/production/material-kit-plan.ts",
+      "hash": "5D52BD01F735CEE03A2038E238F8CE3B5D2A8832018C5D704812D518068F3DE2"
+    },
+    {
+      "path": "modules/sales/order-policy.ts",
+      "hash": "55F0CBC3386E3142F13E2B34BAC7252A87B581A02697C2F92F530C108D7CDD63"
+    },
+    {
+      "path": "modules/sales/production-release-policy.ts",
+      "hash": "2A89D09D1B1239F62BC61A48D63343DBC1DEC4BD08687E048E81C4C41B38804D"
+    },
+    {
+      "path": "modules/sales/production-release-service.ts",
+      "hash": "92E9733DFC14975DC6CB71EA2DAF0D5E45C3C0C0720E1CA2199350A9096C3108"
+    },
+    {
+      "path": "modules/warehouse/material-kit-policy.ts",
+      "hash": "CD7FE4AA537698BDFE40026DE36B3CD35BCE286768666B4A0B5BA3307C035CD2"
+    },
+    {
+      "path": "modules/warehouse/material-kit-service.ts",
+      "hash": "BE2FB0DAACB576CA0516D6C9CAA505119261D28F0C37B828AD2E1B347F5A57CB"
+    },
+    {
+      "path": "modules/warehouse/mrp-purchase-policy.ts",
+      "hash": "720CAB5D5A0AF3B8693AF246F495A0E32E2C7CBFED5D2979689E334B86FF1108"
+    },
+    {
+      "path": "modules/warehouse/mrp-purchase-service.ts",
+      "hash": "6E88F636F21D198B03B13E9F165E3F5CD56DD4419B106425359102E816B0F231"
+    },
+    {
+      "path": "modules/warehouse/production-supply-progress-policy.ts",
+      "hash": "958F315243095E9C1AB2DB65E6399BB66966E3C97829B79871F752A9A3EA3482"
+    },
+    {
+      "path": "modules/warehouse/production-supply-service.ts",
+      "hash": "DDD5542F551190E21E4F7099A3ED5260E2DC3502B98856AA169B3A0BA6021988"
+    },
+    {
+      "path": "modules/warehouse/purchase-order-policy.ts",
+      "hash": "E6BDA679F6B81486D2BA87760A6E504E8B5C4DFA8781100FED01E8ECE783EBFF"
+    },
+    {
+      "path": "modules/warehouse/purchase-receipt-policy.ts",
+      "hash": "3DB5F8080FEB1F43175947C7D6A51FD592F9B528B363CA0A0749AC25979B4F88"
+    },
+    {
+      "path": "modules/warehouse/purchase-request-policy.ts",
+      "hash": "00A917940B930D62B8E1E11CD36B7E16C93C2B1085376DB66ACC43DD1C94FA01"
+    },
+    {
+      "path": "modules/warehouse/stock-availability-policy.ts",
+      "hash": "200ADC2DA81FC9215919F97DDE130A9090754D743BCC8861D234D6EE1EE405A3"
+    },
+    {
+      "path": "modules/warehouse/stock-measurement-policy.ts",
+      "hash": "041A43A5E56B8A2F838CACF9924131E1967E56D477D164E56EBED604976D6E9E"
+    },
+    {
+      "path": "prisma/migrations/20261125230000_production_supply_requests/migration.sql",
+      "hash": "A7E838427D98B90B502CEE75C4EDD479A282DBBFBDEE3980B0E586A2FFD10117"
+    },
+    {
+      "path": "tests/production-supply-progress.test.cjs",
+      "hash": "94C848D4B1417BCB97A74359EFF6649AE8F25D13719B8C534E1FBA8F85AFB96E"
+    }
+  ]
+}
