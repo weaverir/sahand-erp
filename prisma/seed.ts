@@ -262,6 +262,11 @@ async function main() {
     }
   }
 
+  // CRM ownership permission is independent from ordinary customer editing.
+  const crmSalesModule = await prisma.module.findUniqueOrThrow({ where: { key: "sales" } });
+  await prisma.permission.upsert({ where: { key: "sales.customer.assign" }, update: {}, create: { key: "sales.customer.assign", name: "تخصیص و اشتراک مشتریان", moduleId: crmSalesModule.id, resource: "customer", action: "assign" } });
+  permissionCount++;
+
   // Register the five narrowly scoped task permissions on a fresh database too.
   // No implicit system-admin grant; do not restore an explicitly denied HR grant.
   const taskModule = await prisma.module.findUniqueOrThrow({ where: { key: "correspondence" } });

@@ -50,7 +50,7 @@ export async function GET(request: NextRequest, context: { params: Promise<{ use
         take: pageSize,
         select: {
           id: true, workDate: true, timeZone: true, status: true, employeeAssignmentId: true,
-          scheduledStartAt: true, scheduledEndAt: true, requiredMinutes: true,
+          scheduledStartAt: true, scheduledEndAt: true, requiredMinutes: true, workAllocation: true,
           firstCheckInAt: true, lastCheckOutAt: true, workedMinutes: true, breakMinutes: true,
           overtimeMinutes: true, lateMinutes: true, earlyLeaveMinutes: true, approvedAt: true,
           events: { orderBy: [{ occurredAt: "asc" }, { id: "asc" }], select: { id: true, eventType: true, occurredAt: true, source: true } },

@@ -44,14 +44,14 @@ export async function GET(request: NextRequest) {
         select: {
           employeeUserId: true,
           employee: { select: { fullName: true, employeeProfile: { select: { personnelCode: true, employmentStatus: true } } } },
-          requiredMinutes: true, workedMinutes: true, holidayWorkMinutes: true, holidayOvertimeMinutes: true, nightWorkMinutes: true, approvedLeaveMinutes: true,
+          classifiedAllocation: true, requiredMinutes: true, workedMinutes: true, holidayWorkMinutes: true, holidayOvertimeMinutes: true, nightWorkMinutes: true, approvedLeaveMinutes: true,
           overtimeMinutes: true, uncoveredMinutes: true, unresolvedCount: true,
           calculationVersion: true, calculatedAt: true,
         },
       }),
     ]);
     return NextResponse.json({
-      period: { status: period.status, revision: period.revision, calculatedAt: period.calculatedAt, closedAt: period.closedAt },
+      period: { id: period.id, status: period.status, revision: period.revision, calculatedAt: period.calculatedAt, closedAt: period.closedAt },
       rows: summaries.map(({ employee, ...summary }) => ({
         ...summary, fullName: employee.fullName,
         personnelCode: employee.employeeProfile?.personnelCode ?? null,

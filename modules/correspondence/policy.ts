@@ -1,6 +1,6 @@
 /** Pure business rules for hierarchical correspondence; no DB writes. */
 export type LetterPriority = "NORMAL" | "URGENT";
-export type LetterDecision = "APPROVE_AND_FORWARD" | "REJECT" | "CLOSE_AT_TOP" | "REFER" | "REPLY_AND_CLOSE";
+export type LetterDecision = "APPROVE_AND_FORWARD" | "REJECT" | "CLOSE_AT_TOP" | "REFER" | "REPLY_AND_CLOSE" | "RETURN_RESPONSE" | "CLOSE_AFTER_RESPONSE";
 
 export interface ReportingAssignment {
   id: string;
@@ -109,4 +109,31 @@ export function validateReferralAction(input: {
   if (input.decision === "REFER" && (!input.targetUserId || input.targetUserId === input.actorUserId || input.targetUserId === input.senderUserId)) {
     throw new CorrespondencePolicyError("INVALID_TARGET", "گیرنده پاراف باید شخص دیگری غیر از فرستنده و ارجاع‌دهنده باشد.");
   }
+}
+
+/** Return policy is fixed at creation; legacy rows have no policy. */
+export const returnModes = ["DIRECT", "CHAIN", "SELECTIVE"] as const;
+export type ReturnMode = typeof returnModes[number];
+export const returnPermission = (mode: ReturnMode) => `correspondence.return.${mode.toLowerCase()}`;
+export const MAX_ROUTE_DEPTH = 128;
+export function isReturnMode(value: unknown): value is ReturnMode {
+  return returnModes.some(mode => mode === value);
+}
+export function assertRecordedPath(path: readonly string[], sender: string, current: string) {
+  if (path.length < 2 || path.length > MAX_ROUTE_DEPTH || path[0] !== sender || path.at(-1) !== current || new Set(path).size !== path.length || path.some(id => !id)) {
+    throw new CorrespondencePolicyError("INVALID_PATH", "مسیر ثبت‌شده نامه نامعتبر است؛ بررسی مدیریتی لازم است.");
+  }
+}
+export function returnCandidates(mode: ReturnMode, path: readonly string[]): string[] {
+  if (mode === "DIRECT") return [path[0]];
+  if (mode === "CHAIN") return [path[path.length - 2]];
+  return path.slice(0, -1).reverse();
+}
+export function planReturn(mode: ReturnMode, path: readonly string[], selected?: string) {
+  const candidates = returnCandidates(mode, path);
+  const target = mode === "SELECTIVE" ? selected : candidates[0];
+  if (!target || !candidates.includes(target) || (mode !== "SELECTIVE" && selected !== undefined)) {
+    throw new CorrespondencePolicyError("INVALID_RETURN_TARGET", "مقصد پاسخ باید مطابق مسیر ثبت‌شده و شیوه بازگشت نامه باشد.");
+  }
+  return { target, final: target === path[0], nextPath: target === path[0] ? [...path] : path.slice(0, path.indexOf(target) + 1) };
 }

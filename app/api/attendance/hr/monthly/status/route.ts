@@ -70,6 +70,30 @@ export async function POST(request: NextRequest) {
       } else if (period.status !== "OPEN" && period.status !== "REOPENED") {
         return fail("دوره در وضعیت قابل ارسال برای بررسی نیست.", 409);
       }
+      // A historical review snapshot is not a legacy monthly summary. Never
+      // allow the legacy close path to treat it as an integrated final result.
+      const reviewSnapshot = await tx.monthlyWorkReviewSnapshot.findFirst({where:{periodId:period.id},select:{id:true}});
+      if (reviewSnapshot) return fail("نسخه‌های بازبینی جدید هنوز به بستن قطعی دوره متصل نشده‌اند.",409);
+      const overtimeDecision = await tx.scheduledOvertimeDecision.findFirst({where:{periodId:period.id},select:{id:true}});
+      if (overtimeDecision) return fail("تجمیع تصمیم مستقل اضافه‌کاری هنوز فعال نیست؛ تأیید نهایی دوره مجاز نیست.",409);
+      const specialDecision = await tx.specialOvertimeDecision.findFirst({where:{periodId:period.id},select:{id:true}});
+      if (specialDecision) return fail("تجمیع تصمیم ساعات ویژه هنوز فعال نیست؛ تأیید نهایی دوره مجاز نیست.",409);
+      // Existing monthly summaries do not yet contain the new classified buckets.
+      // Recheck live records, not only old summaries, before allowing finalization.
+      const bounds = await tx.attendanceMonthlyPeriod.findUniqueOrThrow({ where: { id: period.id }, select: { startsAt: true, endsAt: true } });
+      const first = new Date(bounds.startsAt.getTime() + 210 * 60000);
+      const exclusive = new Date(bounds.endsAt.getTime() + 210 * 60000);
+      const unresolvedReturn = await tx.leaveRequest.findFirst({where:{status:"APPROVED",startAt:{lt:bounds.endsAt},endAt:{gt:bounds.startsAt},earlyReturn:{path:["status"],equals:"REVIEW_REQUIRED"}},select:{id:true}});
+      if (unresolvedReturn) return fail("بازگشت زودهنگام مرخصی تعیین تکلیف نشده است.",409);
+      const exceptional = await tx.exceptionalShift.findFirst({where:{status:"APPROVED",workDate:{gte:first,lt:exclusive}},select:{id:true}});
+      if (exceptional) return fail("تأیید نهایی دوره دارای شیفت استثنایی تا تکمیل یکپارچگی کارکرد و مرخصی مجاز نیست.",409);
+      const unintegrated = await tx.attendanceRecord.findFirst({ where: {
+        requiredMinutes: 0, events: { some: {} }, OR: [
+          { workDate: { gte: first, lt: exclusive } },
+          { workDate: { lt: first }, lastCheckOutAt: { gt: bounds.startsAt }, firstCheckInAt: { lt: bounds.endsAt } },
+        ],
+      }, select: { id: true } });
+      if (unintegrated) return fail("تجمیع ماهانه حضور بدون شیفت هنوز فعال نیست؛ بستن این دوره مجاز نیست.", 409);
       const employees = await tx.employeeProfile.findMany({
         where: {
           hireDate: { lt: (await tx.attendanceMonthlyPeriod.findUniqueOrThrow({ where: { id: period.id }, select: { endsAt: true } })).endsAt },

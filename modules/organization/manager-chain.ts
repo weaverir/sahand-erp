@@ -18,7 +18,15 @@ export async function assertManagerChain(
   let next: string | null = managerId;
   while (next) {
     if (seenIds.has(next) || seenIds.size >= 100) throw new ManagerChainError("زنجیره مدیران دارای چرخه یا طول نامعتبر است.");
-    const manager = await tx.employeeAssignment.findUnique({
+    const manager: {
+      id: string;
+      userId: string;
+      managerAssignmentId: string | null;
+      status: string;
+      startDate: Date;
+      endDate: Date | null;
+      user: { isActive: boolean; accessLevel: string };
+    } | null = await tx.employeeAssignment.findUnique({
       where: { id: next },
       select: { id: true, userId: true, managerAssignmentId: true, status: true, startDate: true, endDate: true, user: { select: { isActive: true, accessLevel: true } } },
     });

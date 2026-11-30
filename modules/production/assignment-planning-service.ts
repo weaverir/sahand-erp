@@ -7,6 +7,7 @@ import { assessCandidate, MAX_MACHINES, rankCandidates, scheduleCovers, verified
 
 import { activeCapacity, activeCapacityQuery, assignmentCapacityConflict, type ApsCapacity } from "./aps-capacity-policy";
 import { ApsError } from "./aps-policy";
+import { productionHolidaySchedule } from "./production-holiday-schedule";
 
 export class AssignmentPlanningError extends Error {
   constructor(message: string, public readonly statusCode = 409) { super(message); this.name = "AssignmentPlanningError"; }
@@ -46,19 +47,20 @@ async function evaluate(tx: Prisma.TransactionClient, c: Context, operatorUserId
   const live = session.startsAt <= now && now < session.endsAt;
   const day = session.workDate;
   const previousDay = new Date(+day - 86400000);
+  const holiday=await productionHolidaySchedule(tx,operatorUserId,session);
   const [operator, membership, qualification, capacity, segments, bookings, records, access] = await Promise.all([
     tx.user.findUnique({where:{id:operatorUserId},select:employeeSelect}),
     tx.employeeAssignment.findFirst({where:{userId:operatorUserId,status:"ACTIVE",startDate:{lte:session.startsAt},OR:[{endDate:null},{endDate:{gte:session.endsAt}}]},select:{id:true}}),
     tx.productionOperatorQualification.findUnique({where:{machineId_operatorUserId_routingStepId:{machineId:machine.id,operatorUserId,routingStepId:step.id}},select:{enabled:true}}),
     tx.productionOperatorCapacity.findUnique({where:{operatorUserId},select:{maxMachines:true}}),
-    tx.employeeShiftScheduleSegment.findMany({where:{schedule:{employeeUserId:operatorUserId,status:"APPROVED"},workDate:day,workShiftId:session.workShiftId,startsAt:{lt:session.endsAt},endsAt:{gt:session.startsAt}},select:{startsAt:true,endsAt:true},take:101}),
+    holiday===null ? tx.employeeShiftScheduleSegment.findMany({where:{schedule:{employeeUserId:operatorUserId,status:"APPROVED"},workDate:day,workShiftId:session.workShiftId,startsAt:{lt:session.endsAt},endsAt:{gt:session.startsAt}},select:{startsAt:true,endsAt:true},take:101}) : Promise.resolve(holiday.segments),
     tx.productionMachineAssignment.findMany({where:{...(excludeId?{id:{not:excludeId}}:{}),OR:[{machineId:machine.id},{operatorUserId}],session:{startsAt:{lt:session.endsAt},endsAt:{gt:session.startsAt}}},select:{sessionId:true,routingStepId:true,machineId:true,operatorUserId:true},take:101}),
     live ? tx.attendanceRecord.findMany({where:{employeeAssignment:{userId:operatorUserId},workDate:{gte:previousDay,lte:day}},select:{status:true,workDate:true,events:{orderBy:[{occurredAt:"asc"},{createdAt:"asc"},{id:"asc"}],take:1001,select:{eventType:true,occurredAt:true,source:true,geofencePassed:true,verifications:{select:{verificationType:true,status:true}}}}},take:21}) : Promise.resolve([]),
     checkPermission({userId:operatorUserId,permission:"production.work_order.view"},tx),
   ]);
   if (segments.length>100 || bookings.length>100 || records.length>20) fail("اطلاعات بیش از سقف بررسی است؛ بررسی دستی لازم است.");
   const present=live && verifiedPresence(records,now) && records.some(r=>+r.workDate===+day && verifiedPresence([r],now));
-  return {operatorUserId,fullName:operator?.fullName ?? "نامشخص",qualified:qualification?.enabled===true,live,present,
+  return {operatorUserId,fullName:operator?.fullName ?? "نامشخص",qualified:qualification?.enabled===true,live,present,exceptionalShiftId:holiday?.exceptionalShiftId??null,
     ...assessCandidate({sessionId:session.id,machineId:machine.id,operatorUserId,machineActive:machine.status==="ACTIVE",machineManaged:machine.managedAssignments,
       orderActive:["RELEASED","IN_PROGRESS"].includes(session.workOrder.status),stepMatches:step.routingVersionId===session.workOrder.routingVersionId && (!step.workCenterCode||step.workCenterCode===machine.workCenterCode),
       operatorActive:operator?.isActive===true&&operator.accessLevel==="ERP"&&(!operator.employeeProfile||operator.employeeProfile.employmentStatus==="ACTIVE")&&!!membership&&access.allowed,qualified:qualification?.enabled===true,scheduleCovered:scheduleCovers(segments,session.startsAt,session.endsAt,now),sessionEnded:now>=session.endsAt,live,present,maxMachines:capacity?.maxMachines??1,bookings})};
@@ -151,7 +153,7 @@ export async function allocateManaged(raw:unknown,actor:string) {
     if(!chosen?.eligible) fail(chosen?.reasons.join(" ")||"اپراتور واجد شرایط نیست.");
     const data={...key,operatorUserId:chosen.operatorUserId,allocationMode:mode} as const;
     const result=old?await tx.productionMachineAssignment.update({where:{id:old.id},data:{operatorUserId:chosen.operatorUserId},select:{id:true,operatorUserId:true}}):await tx.productionMachineAssignment.create({data:{...data,assignedByUserId:actor},select:{id:true,operatorUserId:true}});
-    await tx.auditLog.create({data:{actorUserId:actor,action:old?"PRODUCTION_OPERATOR_REASSIGNED":"PRODUCTION_MACHINE_ASSIGNED",entityType:"ProductionMachineAssignment",entityId:result.id,details:{...data,previousOperatorUserId:old?.operatorUserId??null,reason,live:chosen.live,presenceVerified:chosen.present,usedMachines:chosen.usedMachines,maxMachines:chosen.maxMachines}}});
+    await tx.auditLog.create({data:{actorUserId:actor,action:old?"PRODUCTION_OPERATOR_REASSIGNED":"PRODUCTION_MACHINE_ASSIGNED",entityType:"ProductionMachineAssignment",entityId:result.id,details:{...data,previousOperatorUserId:old?.operatorUserId??null,reason,live:chosen.live,presenceVerified:chosen.present,exceptionalShiftId:chosen.exceptionalShiftId,usedMachines:chosen.usedMachines,maxMachines:chosen.maxMachines}}});
     return result;
   });
 }
@@ -159,7 +161,14 @@ export async function allocateManaged(raw:unknown,actor:string) {
 export async function requireManagedCustody(tx:Prisma.TransactionClient, assignmentId:string, routingStepId:string) {
   const a=await tx.productionMachineAssignment.findUnique({where:{id:assignmentId},select:{id:true,sessionId:true,machineId:true,operatorUserId:true,routingStepId:true,machine:{select:{managedAssignments:true}}}});
   if(!a) fail("تخصیص مقصد یافت نشد.",404);
-  if(!a.routingStepId) { if(a.machine.managedAssignments) fail("دستگاه به تخصیص هوشمند معتبر نیاز دارد."); return; }
+  if(!a.routingStepId) {
+    if(a.machine.managedAssignments) fail("دستگاه به تخصیص هوشمند معتبر نیاز دارد.");
+    const session=await tx.productionShiftSession.findUnique({where:{id:a.sessionId},select:{workDate:true,startsAt:true,endsAt:true}});
+    if(!session) fail("جلسه شیفت یافت نشد.",404);
+    const holiday=await productionHolidaySchedule(tx,a.operatorUserId,session);
+    if(holiday!==null&&!holiday.exceptionalShiftId)fail("شیفت استثنایی الزامی معتبر برای تحویل پک وجود ندارد.");
+    return;
+  }
   if(a.routingStepId!==routingStepId) fail("تخصیص برای این عملیات نیست.");
   const c=await context(tx,{sessionId:a.sessionId,machineId:a.machineId,routingStepId});
   const now=new Date();

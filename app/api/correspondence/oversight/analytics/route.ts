@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
     const now = new Date();
     const { filter, start, end } = parseOversightQuery(request.nextUrl.searchParams, now);
     const report = await prisma.$transaction(async tx => {
-      const letters = await tx.correspondenceLetter.findMany({ where: { createdAt: { gte: start, lt: end, lte: now } }, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take: LETTER_LIMIT + 1, select: { id: true, subject: true, status: true, priority: true, createdAt: true, currentReviewerAssignmentId: true } });
+      const letters = await tx.correspondenceLetter.findMany({ where: { createdAt: { gte: start, lt: end, lte: now } }, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take: LETTER_LIMIT + 1, select: { id: true, subject: true, status: true, priority: true, createdAt: true, currentReviewerAssignmentId: true, revisionPending: true } });
       if (letters.length > LETTER_LIMIT) throw new OversightCapacityError("تعداد نامه‌ها بیش از حد مجاز است؛ بازه تاریخ را کوتاه‌تر کنید.");
       const referrals = letters.length ? await tx.correspondenceReferral.findMany({ where: { letter: { createdAt: { gte: start, lt: end, lte: now } }, createdAt: { lte: now } }, orderBy: [{ createdAt: "asc" }, { id: "asc" }], take: REFERRAL_LIMIT + 1, select: { id: true, letterId: true, targetUserId: true, targetName: true, targetUnit: true, status: true, createdAt: true, dueAt: true, repliedAt: true } }) : [];
       if (referrals.length > REFERRAL_LIMIT) throw new OversightCapacityError("تعداد پاراف‌ها بیش از حد مجاز است؛ بازه تاریخ را کوتاه‌تر کنید.");

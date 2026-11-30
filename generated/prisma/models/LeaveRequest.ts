@@ -81,6 +81,8 @@ export type LeaveRequestCountAggregateOutputType = {
   endAt: number
   requestedMinutes: number
   approvedMinutes: number
+  leaveScheduleSnapshot: number
+  earlyReturn: number
   status: number
   reason: number
   submittedAt: number
@@ -147,6 +149,8 @@ export type LeaveRequestCountAggregateInputType = {
   endAt?: true
   requestedMinutes?: true
   approvedMinutes?: true
+  leaveScheduleSnapshot?: true
+  earlyReturn?: true
   status?: true
   reason?: true
   submittedAt?: true
@@ -252,6 +256,8 @@ export type LeaveRequestGroupByOutputType = {
   endAt: Date
   requestedMinutes: number
   approvedMinutes: number | null
+  leaveScheduleSnapshot: runtime.JsonValue | null
+  earlyReturn: runtime.JsonValue | null
   status: $Enums.LeaveRequestStatus
   reason: string | null
   submittedAt: Date | null
@@ -293,6 +299,8 @@ export type LeaveRequestWhereInput = {
   endAt?: Prisma.DateTimeFilter<"LeaveRequest"> | Date | string
   requestedMinutes?: Prisma.IntFilter<"LeaveRequest"> | number
   approvedMinutes?: Prisma.IntNullableFilter<"LeaveRequest"> | number | null
+  leaveScheduleSnapshot?: Prisma.JsonNullableFilter<"LeaveRequest">
+  earlyReturn?: Prisma.JsonNullableFilter<"LeaveRequest">
   status?: Prisma.EnumLeaveRequestStatusFilter<"LeaveRequest"> | $Enums.LeaveRequestStatus
   reason?: Prisma.StringNullableFilter<"LeaveRequest"> | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"LeaveRequest"> | Date | string | null
@@ -315,6 +323,8 @@ export type LeaveRequestOrderByWithRelationInput = {
   endAt?: Prisma.SortOrder
   requestedMinutes?: Prisma.SortOrder
   approvedMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
+  leaveScheduleSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  earlyReturn?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -340,6 +350,8 @@ export type LeaveRequestWhereUniqueInput = Prisma.AtLeast<{
   endAt?: Prisma.DateTimeFilter<"LeaveRequest"> | Date | string
   requestedMinutes?: Prisma.IntFilter<"LeaveRequest"> | number
   approvedMinutes?: Prisma.IntNullableFilter<"LeaveRequest"> | number | null
+  leaveScheduleSnapshot?: Prisma.JsonNullableFilter<"LeaveRequest">
+  earlyReturn?: Prisma.JsonNullableFilter<"LeaveRequest">
   status?: Prisma.EnumLeaveRequestStatusFilter<"LeaveRequest"> | $Enums.LeaveRequestStatus
   reason?: Prisma.StringNullableFilter<"LeaveRequest"> | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"LeaveRequest"> | Date | string | null
@@ -362,6 +374,8 @@ export type LeaveRequestOrderByWithAggregationInput = {
   endAt?: Prisma.SortOrder
   requestedMinutes?: Prisma.SortOrder
   approvedMinutes?: Prisma.SortOrderInput | Prisma.SortOrder
+  leaveScheduleSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  earlyReturn?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -388,6 +402,8 @@ export type LeaveRequestScalarWhereWithAggregatesInput = {
   endAt?: Prisma.DateTimeWithAggregatesFilter<"LeaveRequest"> | Date | string
   requestedMinutes?: Prisma.IntWithAggregatesFilter<"LeaveRequest"> | number
   approvedMinutes?: Prisma.IntNullableWithAggregatesFilter<"LeaveRequest"> | number | null
+  leaveScheduleSnapshot?: Prisma.JsonNullableWithAggregatesFilter<"LeaveRequest">
+  earlyReturn?: Prisma.JsonNullableWithAggregatesFilter<"LeaveRequest">
   status?: Prisma.EnumLeaveRequestStatusWithAggregatesFilter<"LeaveRequest"> | $Enums.LeaveRequestStatus
   reason?: Prisma.StringNullableWithAggregatesFilter<"LeaveRequest"> | string | null
   submittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"LeaveRequest"> | Date | string | null
@@ -404,6 +420,8 @@ export type LeaveRequestCreateInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -426,6 +444,8 @@ export type LeaveRequestUncheckedCreateInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -444,6 +464,8 @@ export type LeaveRequestUpdateInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -466,6 +488,8 @@ export type LeaveRequestUncheckedUpdateInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -486,6 +510,8 @@ export type LeaveRequestCreateManyInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -502,6 +528,8 @@ export type LeaveRequestUpdateManyMutationInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -520,6 +548,8 @@ export type LeaveRequestUncheckedUpdateManyInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -548,6 +578,8 @@ export type LeaveRequestCountOrderByAggregateInput = {
   endAt?: Prisma.SortOrder
   requestedMinutes?: Prisma.SortOrder
   approvedMinutes?: Prisma.SortOrder
+  leaveScheduleSnapshot?: Prisma.SortOrder
+  earlyReturn?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reason?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
@@ -738,6 +770,8 @@ export type LeaveRequestCreateWithoutEmployeeInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -758,6 +792,8 @@ export type LeaveRequestUncheckedCreateWithoutEmployeeInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -807,6 +843,8 @@ export type LeaveRequestScalarWhereInput = {
   endAt?: Prisma.DateTimeFilter<"LeaveRequest"> | Date | string
   requestedMinutes?: Prisma.IntFilter<"LeaveRequest"> | number
   approvedMinutes?: Prisma.IntNullableFilter<"LeaveRequest"> | number | null
+  leaveScheduleSnapshot?: Prisma.JsonNullableFilter<"LeaveRequest">
+  earlyReturn?: Prisma.JsonNullableFilter<"LeaveRequest">
   status?: Prisma.EnumLeaveRequestStatusFilter<"LeaveRequest"> | $Enums.LeaveRequestStatus
   reason?: Prisma.StringNullableFilter<"LeaveRequest"> | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"LeaveRequest"> | Date | string | null
@@ -823,6 +861,8 @@ export type LeaveRequestCreateWithoutEmployeeAssignmentInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -843,6 +883,8 @@ export type LeaveRequestUncheckedCreateWithoutEmployeeAssignmentInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -887,6 +929,8 @@ export type LeaveRequestCreateWithoutApprovalStepsInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -908,6 +952,8 @@ export type LeaveRequestUncheckedCreateWithoutApprovalStepsInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -941,6 +987,8 @@ export type LeaveRequestUpdateWithoutApprovalStepsInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -962,6 +1010,8 @@ export type LeaveRequestUncheckedUpdateWithoutApprovalStepsInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -979,6 +1029,8 @@ export type LeaveRequestCreateWithoutLedgerEntriesInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -1000,6 +1052,8 @@ export type LeaveRequestUncheckedCreateWithoutLedgerEntriesInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -1033,6 +1087,8 @@ export type LeaveRequestUpdateWithoutLedgerEntriesInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1054,6 +1110,8 @@ export type LeaveRequestUncheckedUpdateWithoutLedgerEntriesInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1072,6 +1130,8 @@ export type LeaveRequestCreateManyEmployeeInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -1088,6 +1148,8 @@ export type LeaveRequestUpdateWithoutEmployeeInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1108,6 +1170,8 @@ export type LeaveRequestUncheckedUpdateWithoutEmployeeInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1127,6 +1191,8 @@ export type LeaveRequestUncheckedUpdateManyWithoutEmployeeInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1144,6 +1210,8 @@ export type LeaveRequestCreateManyEmployeeAssignmentInput = {
   endAt: Date | string
   requestedMinutes: number
   approvedMinutes?: number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.LeaveRequestStatus
   reason?: string | null
   submittedAt?: Date | string | null
@@ -1160,6 +1228,8 @@ export type LeaveRequestUpdateWithoutEmployeeAssignmentInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1180,6 +1250,8 @@ export type LeaveRequestUncheckedUpdateWithoutEmployeeAssignmentInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1199,6 +1271,8 @@ export type LeaveRequestUncheckedUpdateManyWithoutEmployeeAssignmentInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   approvedMinutes?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  leaveScheduleSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  earlyReturn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumLeaveRequestStatusFieldUpdateOperationsInput | $Enums.LeaveRequestStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1257,6 +1331,8 @@ export type LeaveRequestSelect<ExtArgs extends runtime.Types.Extensions.Internal
   endAt?: boolean
   requestedMinutes?: boolean
   approvedMinutes?: boolean
+  leaveScheduleSnapshot?: boolean
+  earlyReturn?: boolean
   status?: boolean
   reason?: boolean
   submittedAt?: boolean
@@ -1280,6 +1356,8 @@ export type LeaveRequestSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   endAt?: boolean
   requestedMinutes?: boolean
   approvedMinutes?: boolean
+  leaveScheduleSnapshot?: boolean
+  earlyReturn?: boolean
   status?: boolean
   reason?: boolean
   submittedAt?: boolean
@@ -1300,6 +1378,8 @@ export type LeaveRequestSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   endAt?: boolean
   requestedMinutes?: boolean
   approvedMinutes?: boolean
+  leaveScheduleSnapshot?: boolean
+  earlyReturn?: boolean
   status?: boolean
   reason?: boolean
   submittedAt?: boolean
@@ -1320,6 +1400,8 @@ export type LeaveRequestSelectScalar = {
   endAt?: boolean
   requestedMinutes?: boolean
   approvedMinutes?: boolean
+  leaveScheduleSnapshot?: boolean
+  earlyReturn?: boolean
   status?: boolean
   reason?: boolean
   submittedAt?: boolean
@@ -1329,7 +1411,7 @@ export type LeaveRequestSelectScalar = {
   updatedAt?: boolean
 }
 
-export type LeaveRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeUserId" | "employeeAssignmentId" | "leaveTypeKey" | "startAt" | "endAt" | "requestedMinutes" | "approvedMinutes" | "status" | "reason" | "submittedAt" | "decidedAt" | "cancelledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["leaveRequest"]>
+export type LeaveRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeUserId" | "employeeAssignmentId" | "leaveTypeKey" | "startAt" | "endAt" | "requestedMinutes" | "approvedMinutes" | "leaveScheduleSnapshot" | "earlyReturn" | "status" | "reason" | "submittedAt" | "decidedAt" | "cancelledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["leaveRequest"]>
 export type LeaveRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   employeeAssignment?: boolean | Prisma.EmployeeAssignmentDefaultArgs<ExtArgs>
@@ -1363,6 +1445,8 @@ export type $LeaveRequestPayload<ExtArgs extends runtime.Types.Extensions.Intern
     endAt: Date
     requestedMinutes: number
     approvedMinutes: number | null
+    leaveScheduleSnapshot: runtime.JsonValue | null
+    earlyReturn: runtime.JsonValue | null
     status: $Enums.LeaveRequestStatus
     reason: string | null
     submittedAt: Date | null
@@ -1805,6 +1889,8 @@ export interface LeaveRequestFieldRefs {
   readonly endAt: Prisma.FieldRef<"LeaveRequest", 'DateTime'>
   readonly requestedMinutes: Prisma.FieldRef<"LeaveRequest", 'Int'>
   readonly approvedMinutes: Prisma.FieldRef<"LeaveRequest", 'Int'>
+  readonly leaveScheduleSnapshot: Prisma.FieldRef<"LeaveRequest", 'Json'>
+  readonly earlyReturn: Prisma.FieldRef<"LeaveRequest", 'Json'>
   readonly status: Prisma.FieldRef<"LeaveRequest", 'LeaveRequestStatus'>
   readonly reason: Prisma.FieldRef<"LeaveRequest", 'String'>
   readonly submittedAt: Prisma.FieldRef<"LeaveRequest", 'DateTime'>

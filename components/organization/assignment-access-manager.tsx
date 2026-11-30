@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Search, ShieldCheck, ShieldBan, KeyRound, UsersRound, ChevronDown, ChevronUp, CheckCheck, X, RefreshCw, Clock3, LockKeyhole, Trash2, Save, LoaderCircle } from "lucide-react";
 
+import CorrespondenceDestinationSettings from "./correspondence-destination-settings";
 import type { Assignment } from "./types";
 
 import { api, req } from "./api";
@@ -159,6 +160,7 @@ function permissionLabel(permission: Catalog["permissions"][number]) {
     "correspondence.referral.down": "ارجاع به زیرمجموعه",
     "correspondence.referral.cross_unit": "ارجاع به واحد دیگر",
     "correspondence.referral.same_unit": "ارجاع به همکار خارج از زنجیره",
+    "correspondence.referral.direct_send": "ارسال اولیه مستقیم به مقصد مجاز",
   };
 
   if (exactLabels[permission.key]) {
@@ -437,6 +439,7 @@ function AssignmentAccessContent({ assignment, close }: { assignment: Assignment
           </div>
         </div>
 
+        <CorrespondenceDestinationSettings assignmentId={assignmentId} />
         {err && <ErrorBox>{err}</ErrorBox>}
         {loading && <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] p-3 text-sm text-[var(--muted-foreground)]"><LoaderCircle size={17} className="animate-spin"/> در حال دریافت فهرست دسترسی‌ها...</div>}
 

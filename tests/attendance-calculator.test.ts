@@ -110,7 +110,7 @@ test("Two working sessions in one day", () => {
   assert.equal(result.isComplete, true);
 });
 
-test("Break time is excluded from work", () => {
+test("Break time stays separate from net work but is paid", () => {
   const result = calculateAttendance({
     requiredMinutes: 420,
     punches: punches(
@@ -123,6 +123,8 @@ test("Break time is excluded from work", () => {
 
   assert.equal(result.workedMinutes, 420);
   assert.equal(result.breakMinutes, 60);
+  assert.equal(result.presenceMinutes, 480);
+  assert.equal(result.overtimeMinutes, 60);
   assert.equal(result.deficitMinutes, 0);
   assert.equal(result.isComplete, true);
 });
@@ -165,7 +167,9 @@ test("Working on a day with zero required minutes", () => {
   });
 
   assert.equal(result.workedMinutes, 240);
-  assert.equal(result.overtimeMinutes, 240);
+  assert.equal(result.overtimeMinutes, 0);
+  assert.equal(result.pendingMinutes, 240);
+  assert.equal(result.requiresAllocation, true);
   assert.equal(result.deficitMinutes, 0);
 });
 

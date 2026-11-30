@@ -6,13 +6,17 @@ const ts = require('typescript');
 const { createRequire } = require('node:module');
 const file = path.resolve(__dirname,'../modules/production/assignment-planning-service.ts');
 const localRequire = createRequire(file);
+const {productionHolidaySchedule}=require("./production-holiday-schedule-fixture.cjs");
 const compiled = ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const key={sessionId:'session01',machineId:'machine01',routingStepId:'step01'};
 const actor='manager01';
 function harness(options={}) {
   const now=Date.now(), start=new Date(now+3600000),end=new Date(now+8*3600000);
   const liveStart=new Date(now-3600000);
-  const session={id:key.sessionId,workShiftId:'shift01',workDate:new Date('2026-11-25T00:00:00Z'),startsAt:options.live?liveStart:start,endsAt:end,workOrder:{status:'RELEASED',routingVersionId:'version01'}};
+  const session={id:key.sessionId,workShiftId:'shift01',workDate:new Date(new Date(+(options.live?liveStart:start)+210*60000).toISOString().slice(0,10)+"T00:00:00Z"),startsAt:options.live?liveStart:start,endsAt:end,workOrder:{status:'RELEASED',routingVersionId:'version01'}};
+  if(options.holiday){const civil=new Date('2099-01-12T00:00:00Z'); session.workDate=civil;session.startsAt=new Date('2099-01-12T03:30:00Z');session.endsAt=new Date('2099-01-12T11:30:00Z');}
+  const member={id:'member01',organizationUnitId:'unit01',isPrimary:true,assignmentType:'PRIMARY',status:'ACTIVE',startDate:new Date('2023-01-01'),endDate:null};
+  const exception={id:'exception01',employeeAssignmentId:member.id,workDate:session.workDate,startsAt:session.startsAt,endsAt:session.endsAt,mandatory:true,status:'APPROVED',version:2,reviewedAt:new Date('2025-01-01'),reviewedByUserId:'hr01',...options.exception};
   const machine={id:key.machineId,status:'ACTIVE',managedAssignments:true,workCenterCode:'CENTER01'};
   const step={id:key.routingStepId,routingVersionId:'version01',workCenterCode:'CENTER01',routingVersion:{status:'APPROVED'}};
   const calls=[],audit=[],rows=options.bookings??[];
@@ -23,18 +27,20 @@ function harness(options={}) {
     productionMachine:{findUnique:async()=>({...machine,...options.machine}),update:async args=>{calls.push(['machine.update',args]);return machine;}},
     routingStep:{findUnique:async()=>({...step,...options.step})},
     user:{findUnique:async({where})=>({id:where.id,fullName:where.id,isActive:true,accessLevel:'ERP',employeeProfile:{employmentStatus:'ACTIVE'},...options.operator})},
-    employeeAssignment:{findFirst:async()=>options.noMembership?null:{id:'member01'}},
+    employeeAssignment:{findFirst:async()=>options.noMembership?null:{id:'member01'},findMany:async()=>options.noMembership?[]:[member]},
+    holidayCalendarDay:{findMany:async()=>[{isHoliday:!!options.holiday,isWorkingDayOverride:options.holiday?null:true}]},
+    exceptionalShift:{findMany:async()=>options.noException?[]:[exception]},leaveRequest:{findFirst:async()=>options.leave?{id:"leave01"}:null},
     productionOperatorQualification:{findUnique:async()=>options.noQualification?null:{enabled:true},findMany:async()=>[{operatorUserId:'operator02'},{operatorUserId:'operator01'}],upsert:async args=>{calls.push(['qualification.upsert',args]);return{id:'qualification01'};}},
     productionOperatorCapacity:{findUnique:async()=>({maxMachines:options.capacity??2}),upsert:async args=>{calls.push(['capacity.upsert',args]);return args.create;}},
     employeeShiftScheduleSegment:{findMany:async()=>options.noSchedule?[]:[{startsAt:session.startsAt,endsAt:session.endsAt}]},
     productionMachineAssignment:{findMany:async ({where})=>rows.filter(r=>r.id!==where.id?.not && (r.machineId===key.machineId||r.operatorUserId===where.OR[1].operatorUserId)),count:async()=>options.legacyCount??0,
       findUnique:async()=>options.assignment??null,create:async args=>{calls.push(['assignment.create',args]);return{id:'assignment01',operatorUserId:args.data.operatorUserId};},update:async args=>{calls.push(['assignment.update',args]);return{id:args.where.id,operatorUserId:args.data.operatorUserId};}},
-    attendanceRecord:{findMany:async()=>options.records??[]},
+    attendanceRecord:{findMany:async()=> (options.records??[]).map(r=>({...r,workDate:session.workDate}))},
     auditLog:{create:async ({data})=>{audit.push(data);return{};}},
   };
   const prisma={$transaction:async(fn,config)=>{assert.equal(config.isolationLevel,'Serializable');attempts++;if(options.retry&&attempts===1)throw Object.assign(new Error('retry'),{code:'P2034'});return fn(tx);}};
   const mod={exports:{}};
-  const mockRequire=id=>id==='server-only'?{}:id==='@/libs/prisma'?{prisma}:id==='@/modules/permissions/access-control'?{checkPermission:async(_arg,client)=>{assert.equal(client,tx);return{allowed:!options.noPermission};}}:localRequire(id.endsWith('policy')?id+'.ts':id);
+  const mockRequire=id=>id==='./production-holiday-schedule'?{productionHolidaySchedule}:id==='server-only'?{}:id==='@/libs/prisma'?{prisma}:id==='@/modules/permissions/access-control'?{checkPermission:async(_arg,client)=>{assert.equal(client,tx);return{allowed:!options.noPermission};}}:localRequire(id.endsWith('policy')?id+'.ts':id);
   new Function('require','module','exports',compiled)(mockRequire,mod,mod.exports);
   return {service:mod.exports,calls,audit,tx,attempts:()=>attempts};
 }
@@ -97,3 +103,6 @@ test('suggested assignment is stale when baseline commits operator after preview
 test('all managed candidates blocked when device is committed, even with parallel operator capacity',async()=>{const h=harness({baselines:[baseline({machineId:key.machineId})],capacity:8});assert.equal((await h.service.previewAssignments(key)).recommendedOperatorUserId,null);await assert.rejects(h.service.allocateManaged({...key,mode:'AUTO'},actor),{statusCode:409});assert.equal(h.calls.length,0);});
 test('reassignment of referenced assignment blocked even without overlapping dates',async()=>{const h=harness({assignment:old,baselines:[baseline({start:new Date(Date.now()+10*3600000).toISOString(),end:new Date(Date.now()+11*3600000).toISOString()})]});await assert.rejects(h.service.allocateManaged({...key,mode:'MANUAL',operatorUserId:'operator02',replaceAssignmentId:old.id,expectedOperatorUserId:old.operatorUserId,reason:'change operator'},actor),{statusCode:409});assert.equal(h.calls.length,0);});
 test('managed malformed baseline fails before writes',async()=>{const h=harness({baselines:[baseline({assignmentId:null})]});await assert.rejects(h.service.allocateManaged({...key,mode:'MANUAL',operatorUserId:'operator02'},actor),{statusCode:409});assert.equal(h.calls.length,0);});
+
+test('managed holiday allocation requires exact approved mandatory HR exception and audits its ID',async()=>{const h=harness({holiday:true,noSchedule:true});const r=await h.service.allocateManaged({...key,mode:'MANUAL',operatorUserId:'operator01'},actor);assert.equal(r.operatorUserId,'operator01');assert.equal(h.audit[0].details.exceptionalShiftId,'exception01');});
+test('weekly holiday schedule never substitutes missing, optional, cancelled, short or leave-conflicting exceptional approval',async()=>{for(const patch of [{noException:true},{exception:{mandatory:false}},{exception:{status:'CANCELLED'}},{exception:{endsAt:new Date('2099-01-12T10:30:00Z')}},{leave:true}]){const h=harness({holiday:true,...patch});await assert.rejects(h.service.allocateManaged({...key,mode:'MANUAL',operatorUserId:'operator01'},actor));assert.equal(h.calls.length,0);}});

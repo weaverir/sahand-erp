@@ -57,6 +57,7 @@ export type CorrespondenceHistoryCountAggregateOutputType = {
   fromAssignmentId: number
   toAssignmentId: number
   note: number
+  revisionSnapshot: number
   createdAt: number
   _all: number
 }
@@ -95,6 +96,7 @@ export type CorrespondenceHistoryCountAggregateInputType = {
   fromAssignmentId?: true
   toAssignmentId?: true
   note?: true
+  revisionSnapshot?: true
   createdAt?: true
   _all?: true
 }
@@ -180,6 +182,7 @@ export type CorrespondenceHistoryGroupByOutputType = {
   fromAssignmentId: string | null
   toAssignmentId: string | null
   note: string | null
+  revisionSnapshot: runtime.JsonValue | null
   createdAt: Date
   _count: CorrespondenceHistoryCountAggregateOutputType | null
   _min: CorrespondenceHistoryMinAggregateOutputType | null
@@ -213,6 +216,7 @@ export type CorrespondenceHistoryWhereInput = {
   fromAssignmentId?: Prisma.StringNullableFilter<"CorrespondenceHistory"> | string | null
   toAssignmentId?: Prisma.StringNullableFilter<"CorrespondenceHistory"> | string | null
   note?: Prisma.StringNullableFilter<"CorrespondenceHistory"> | string | null
+  revisionSnapshot?: Prisma.JsonNullableFilter<"CorrespondenceHistory">
   createdAt?: Prisma.DateTimeFilter<"CorrespondenceHistory"> | Date | string
   letter?: Prisma.XOR<Prisma.CorrespondenceLetterScalarRelationFilter, Prisma.CorrespondenceLetterWhereInput>
 }
@@ -226,6 +230,7 @@ export type CorrespondenceHistoryOrderByWithRelationInput = {
   fromAssignmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   toAssignmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
+  revisionSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   letter?: Prisma.CorrespondenceLetterOrderByWithRelationInput
 }
@@ -242,6 +247,7 @@ export type CorrespondenceHistoryWhereUniqueInput = Prisma.AtLeast<{
   fromAssignmentId?: Prisma.StringNullableFilter<"CorrespondenceHistory"> | string | null
   toAssignmentId?: Prisma.StringNullableFilter<"CorrespondenceHistory"> | string | null
   note?: Prisma.StringNullableFilter<"CorrespondenceHistory"> | string | null
+  revisionSnapshot?: Prisma.JsonNullableFilter<"CorrespondenceHistory">
   createdAt?: Prisma.DateTimeFilter<"CorrespondenceHistory"> | Date | string
   letter?: Prisma.XOR<Prisma.CorrespondenceLetterScalarRelationFilter, Prisma.CorrespondenceLetterWhereInput>
 }, "id">
@@ -255,6 +261,7 @@ export type CorrespondenceHistoryOrderByWithAggregationInput = {
   fromAssignmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   toAssignmentId?: Prisma.SortOrderInput | Prisma.SortOrder
   note?: Prisma.SortOrderInput | Prisma.SortOrder
+  revisionSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.CorrespondenceHistoryCountOrderByAggregateInput
   _max?: Prisma.CorrespondenceHistoryMaxOrderByAggregateInput
@@ -273,6 +280,7 @@ export type CorrespondenceHistoryScalarWhereWithAggregatesInput = {
   fromAssignmentId?: Prisma.StringNullableWithAggregatesFilter<"CorrespondenceHistory"> | string | null
   toAssignmentId?: Prisma.StringNullableWithAggregatesFilter<"CorrespondenceHistory"> | string | null
   note?: Prisma.StringNullableWithAggregatesFilter<"CorrespondenceHistory"> | string | null
+  revisionSnapshot?: Prisma.JsonNullableWithAggregatesFilter<"CorrespondenceHistory">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CorrespondenceHistory"> | Date | string
 }
 
@@ -284,6 +292,7 @@ export type CorrespondenceHistoryCreateInput = {
   fromAssignmentId?: string | null
   toAssignmentId?: string | null
   note?: string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   letter: Prisma.CorrespondenceLetterCreateNestedOneWithoutActionsInput
 }
@@ -297,6 +306,7 @@ export type CorrespondenceHistoryUncheckedCreateInput = {
   fromAssignmentId?: string | null
   toAssignmentId?: string | null
   note?: string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -308,6 +318,7 @@ export type CorrespondenceHistoryUpdateInput = {
   fromAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   toAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   letter?: Prisma.CorrespondenceLetterUpdateOneRequiredWithoutActionsNestedInput
 }
@@ -321,6 +332,7 @@ export type CorrespondenceHistoryUncheckedUpdateInput = {
   fromAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   toAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -333,6 +345,7 @@ export type CorrespondenceHistoryCreateManyInput = {
   fromAssignmentId?: string | null
   toAssignmentId?: string | null
   note?: string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -344,6 +357,7 @@ export type CorrespondenceHistoryUpdateManyMutationInput = {
   fromAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   toAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -356,6 +370,7 @@ export type CorrespondenceHistoryUncheckedUpdateManyInput = {
   fromAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   toAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -378,6 +393,7 @@ export type CorrespondenceHistoryCountOrderByAggregateInput = {
   fromAssignmentId?: Prisma.SortOrder
   toAssignmentId?: Prisma.SortOrder
   note?: Prisma.SortOrder
+  revisionSnapshot?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -459,6 +475,7 @@ export type CorrespondenceHistoryCreateWithoutLetterInput = {
   fromAssignmentId?: string | null
   toAssignmentId?: string | null
   note?: string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -470,6 +487,7 @@ export type CorrespondenceHistoryUncheckedCreateWithoutLetterInput = {
   fromAssignmentId?: string | null
   toAssignmentId?: string | null
   note?: string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -511,6 +529,7 @@ export type CorrespondenceHistoryScalarWhereInput = {
   fromAssignmentId?: Prisma.StringNullableFilter<"CorrespondenceHistory"> | string | null
   toAssignmentId?: Prisma.StringNullableFilter<"CorrespondenceHistory"> | string | null
   note?: Prisma.StringNullableFilter<"CorrespondenceHistory"> | string | null
+  revisionSnapshot?: Prisma.JsonNullableFilter<"CorrespondenceHistory">
   createdAt?: Prisma.DateTimeFilter<"CorrespondenceHistory"> | Date | string
 }
 
@@ -522,6 +541,7 @@ export type CorrespondenceHistoryCreateManyLetterInput = {
   fromAssignmentId?: string | null
   toAssignmentId?: string | null
   note?: string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -533,6 +553,7 @@ export type CorrespondenceHistoryUpdateWithoutLetterInput = {
   fromAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   toAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -544,6 +565,7 @@ export type CorrespondenceHistoryUncheckedUpdateWithoutLetterInput = {
   fromAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   toAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -555,6 +577,7 @@ export type CorrespondenceHistoryUncheckedUpdateManyWithoutLetterInput = {
   fromAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   toAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   note?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revisionSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -569,6 +592,7 @@ export type CorrespondenceHistorySelect<ExtArgs extends runtime.Types.Extensions
   fromAssignmentId?: boolean
   toAssignmentId?: boolean
   note?: boolean
+  revisionSnapshot?: boolean
   createdAt?: boolean
   letter?: boolean | Prisma.CorrespondenceLetterDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["correspondenceHistory"]>
@@ -582,6 +606,7 @@ export type CorrespondenceHistorySelectCreateManyAndReturn<ExtArgs extends runti
   fromAssignmentId?: boolean
   toAssignmentId?: boolean
   note?: boolean
+  revisionSnapshot?: boolean
   createdAt?: boolean
   letter?: boolean | Prisma.CorrespondenceLetterDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["correspondenceHistory"]>
@@ -595,6 +620,7 @@ export type CorrespondenceHistorySelectUpdateManyAndReturn<ExtArgs extends runti
   fromAssignmentId?: boolean
   toAssignmentId?: boolean
   note?: boolean
+  revisionSnapshot?: boolean
   createdAt?: boolean
   letter?: boolean | Prisma.CorrespondenceLetterDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["correspondenceHistory"]>
@@ -608,10 +634,11 @@ export type CorrespondenceHistorySelectScalar = {
   fromAssignmentId?: boolean
   toAssignmentId?: boolean
   note?: boolean
+  revisionSnapshot?: boolean
   createdAt?: boolean
 }
 
-export type CorrespondenceHistoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "letterId" | "actorUserId" | "actorAssignmentId" | "action" | "fromAssignmentId" | "toAssignmentId" | "note" | "createdAt", ExtArgs["result"]["correspondenceHistory"]>
+export type CorrespondenceHistoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "letterId" | "actorUserId" | "actorAssignmentId" | "action" | "fromAssignmentId" | "toAssignmentId" | "note" | "revisionSnapshot" | "createdAt", ExtArgs["result"]["correspondenceHistory"]>
 export type CorrespondenceHistoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   letter?: boolean | Prisma.CorrespondenceLetterDefaultArgs<ExtArgs>
 }
@@ -636,6 +663,7 @@ export type $CorrespondenceHistoryPayload<ExtArgs extends runtime.Types.Extensio
     fromAssignmentId: string | null
     toAssignmentId: string | null
     note: string | null
+    revisionSnapshot: runtime.JsonValue | null
     createdAt: Date
   }, ExtArgs["result"]["correspondenceHistory"]>
   composites: {}
@@ -1069,6 +1097,7 @@ export interface CorrespondenceHistoryFieldRefs {
   readonly fromAssignmentId: Prisma.FieldRef<"CorrespondenceHistory", 'String'>
   readonly toAssignmentId: Prisma.FieldRef<"CorrespondenceHistory", 'String'>
   readonly note: Prisma.FieldRef<"CorrespondenceHistory", 'String'>
+  readonly revisionSnapshot: Prisma.FieldRef<"CorrespondenceHistory", 'Json'>
   readonly createdAt: Prisma.FieldRef<"CorrespondenceHistory", 'DateTime'>
 }
     

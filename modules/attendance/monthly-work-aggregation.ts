@@ -11,6 +11,7 @@ export interface MonthlyWorkDay {
   /** Actual presence split by Tehran calendar day; used only for holiday-work classification. */
   holidayAttendance?: DailyWorkInput["attendance"];
   /** Scheduled intervals split by Tehran calendar day for holiday classification. */
+  nightAttendance?: DailyWorkInput["attendance"];
   holidayScheduled?: DailyWorkInput["required"];
   approvedLeave: DailyWorkInput["approvedLeave"];
   /** A missing/unapproved schedule, open punch, or pending correction blocks finalization. */
@@ -36,7 +37,7 @@ export interface MonthlyWorkTotals {
  * validated attendance intervals, and FINAL-approved leave for each day.
  * Never turn absent source data into a zero-hour approved schedule.
  */
-export function aggregateMonthlyWork(days: MonthlyWorkDay[]): MonthlyWorkTotals {
+export function aggregateMonthlyWork(days: MonthlyWorkDay[], preciseAttendance = false): MonthlyWorkTotals {
   const seen = new Set<string>();
   const totals: MonthlyWorkTotals = {
     requiredMinutes: 0,
@@ -64,16 +65,16 @@ export function aggregateMonthlyWork(days: MonthlyWorkDay[]): MonthlyWorkTotals 
       required: day.required,
       attendance: day.attendance,
       approvedLeave: day.approvedLeave,
-    });
+    }, preciseAttendance);
     if ((day.dayKind ?? "REGULAR") !== "REGULAR") {
       const special = calculateHolidayOvertime({
         attendance: day.holidayAttendance ?? day.attendance,
         scheduled: day.holidayScheduled ?? day.required,
-      });
+      }, preciseAttendance);
       totals.holidayWorkMinutes += special.holidayWorkMinutes;
       totals.holidayOvertimeMinutes += special.holidayOvertimeMinutes;
     }
-    totals.nightWorkMinutes += calculateNightWorkMinutes(day.holidayAttendance ?? day.attendance);
+    totals.nightWorkMinutes += calculateNightWorkMinutes(day.nightAttendance ?? day.holidayAttendance ?? day.attendance, preciseAttendance);
     totals.requiredMinutes += result.requiredMinutes;
     totals.workedMinutes += result.workedMinutes;
     totals.approvedLeaveMinutes += result.leaveCoveredMinutes;

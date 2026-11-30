@@ -41,7 +41,7 @@ async function readEvidence(tx:Prisma.TransactionClient,actor:string,query:Histo
     const assignments=await tx.employeeAssignment.findMany({where:{userId:actor,status:'ACTIVE',startDate:{lte:now},OR:[{endDate:null},{endDate:{gt:now}}]},select:{id:true}});
     const ids=assignments.map(a=>a.id);
     const access:Prisma.CorrespondenceHistoryWhereInput={OR:[
-      {toAssignmentId:{in:ids},action:{in:['SENT','FORWARDED','REFERRED','PARALLEL_REFERRED','REFERRAL_REPLIED','REFERRAL_INTERIM_REPLIED']}},
+      {toAssignmentId:{in:ids},action:{in:['SENT','FORWARDED','REFERRED','PARALLEL_REFERRED','REFERRAL_REPLIED','REFERRAL_INTERIM_REPLIED','RETURNED','REVISION_REQUESTED','REVISION_SUBMITTED','WORKFLOW_STAGE_COMPLETED','REFERRAL_CANCELLED','WORKFLOW_GROUP_REJECTED']}},
       {letter:{senderUserId:actor},action:{in:['REPLIED','REJECTED','CLOSED']}},
     ]};
     const rows=await tx.correspondenceHistory.findMany({where:{...identity,actorUserId:{not:actor},AND:[access,before(cursor)]},select:{id:true,action:true,createdAt:true,letter:{select:{subject:true}}},orderBy:[{createdAt:'desc'},{id:'desc'}],take});

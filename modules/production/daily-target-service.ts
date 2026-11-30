@@ -2,7 +2,9 @@ import "server-only";
 import { prisma } from "@/libs/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import { checkPermission } from "@/modules/permissions/access-control";
-import { DailyTargetError, TARGET_VIEW, TARGET_MANAGE, parseTargetCommand, plannedTargetBasis, targetQuantity, workDay } from "./daily-target-policy";
+import { DailyTargetError, TARGET_VIEW, TARGET_MANAGE, parseTargetCommand, plannedTargetBasis, exceptionalTargetSegments, targetQuantity, workDay } from "./daily-target-policy";
+
+import { productionHolidaySchedule } from "./production-holiday-schedule";
 
 const LIMIT = 500;
 const fail = (message: string, status = 409): never => { throw new DailyTargetError(message, status); };
@@ -63,12 +65,13 @@ export async function setDailyTarget(actor: string, raw: unknown) {
       if (a.operatorUserId===actor) return fail("تعیین هدف برای خود مجاز نیست.",403);
       if (!eligible(a,actor,now) || !a.routingStep || !a.routingStepId || !a.routingStep.outputUnit) return fail("فقط تخصیص معتبر و شروع‌نشده قابل هدف‌گذاری است.");
       const s=a.session, outputUnit=a.routingStep.outputUnit, quantity=targetQuantity(input.quantity,outputUnit);
+      const holiday = await productionHolidaySchedule(tx,a.operatorUserId,s);
       const [previous, membership, qualification, overlaps, segments] = await Promise.all([
         tx.productionDailyTarget.findFirst({where:{assignmentId:a.id},orderBy:{revision:"desc"},select:targetSelect}),
         tx.employeeAssignment.findFirst({where:{userId:a.operatorUserId,status:"ACTIVE",startDate:{lte:s.startsAt},OR:[{endDate:null},{endDate:{gte:s.endsAt}}]},select:{id:true}}),
         tx.productionOperatorQualification.findUnique({where:{machineId_operatorUserId_routingStepId:{machineId:a.machineId,operatorUserId:a.operatorUserId,routingStepId:a.routingStepId}},select:{enabled:true}}),
         tx.productionMachineAssignment.findFirst({where:{id:{not:a.id},operatorUserId:a.operatorUserId,session:{startsAt:{lt:s.endsAt},endsAt:{gt:s.startsAt}}},select:{id:true}}),
-        tx.employeeShiftScheduleSegment.findMany({where:{schedule:{employeeUserId:a.operatorUserId,status:"APPROVED"},workDate:s.workDate,workShiftId:s.workShiftId,startsAt:{lt:s.endsAt},endsAt:{gt:s.startsAt}},select:{id:true,scheduleId:true,requiredMinutes:true,startsAt:true,endsAt:true},take:101}),
+        holiday ? Promise.resolve(exceptionalTargetSegments(holiday)) : tx.employeeShiftScheduleSegment.findMany({where:{schedule:{employeeUserId:a.operatorUserId,status:"APPROVED"},workDate:s.workDate,workShiftId:s.workShiftId,startsAt:{lt:s.endsAt},endsAt:{gt:s.startsAt}},select:{id:true,scheduleId:true,requiredMinutes:true,startsAt:true,endsAt:true},take:101}),
       ]);
       if ((previous?.revision??0)!==input.expectedRevision || (previous&&+previous.startsAt<=+now)) return fail("نسخه هدف تغییر کرده یا شیفت قبلی شروع شده است؛ فهرست را تازه کنید.");
       if (!membership || !qualification?.enabled) return fail("عضویت یا صلاحیت فعلی اپراتور معتبر نیست.");
@@ -76,7 +79,7 @@ export async function setDailyTarget(actor: string, raw: unknown) {
       const basis=plannedTargetBasis(s,segments);
       if (+new Date()>=+s.startsAt || (previous&&+new Date()>=+previous.startsAt)) return fail("شیفت شروع شده؛ ثبت یا تغییر هدف مجاز نیست.");
       const created=await tx.productionDailyTarget.create({data:{assignmentId:a.id,revision:input.expectedRevision+1,operatorUserId:a.operatorUserId,machineId:a.machineId,routingStepId:a.routingStepId,sessionId:a.sessionId,workShiftId:s.workShiftId,workDate:s.workDate,startsAt:s.startsAt,endsAt:s.endsAt,outputUnit,quantity,plannedMinutes:basis.minutes,segments:basis.segments,note:input.note,createdByUserId:actor,operatorName:a.operator.fullName,machineName:a.machine.name,operationName:a.routingStep.operationName},select:targetSelect});
-      await tx.auditLog.create({data:{actorUserId:actor,action:"PRODUCTION_DAILY_TARGET_RECORDED",entityType:"ProductionDailyTarget",entityId:created.id,details:{assignmentId:a.id,operatorUserId:a.operatorUserId,revision:created.revision,previousId:previous?.id??null,quantity,outputUnit,plannedMinutes:basis.minutes,workDate:s.workDate.toISOString().slice(0,10),note:input.note}}});
+      await tx.auditLog.create({data:{actorUserId:actor,action:"PRODUCTION_DAILY_TARGET_RECORDED",entityType:"ProductionDailyTarget",entityId:created.id,details:{assignmentId:a.id,operatorUserId:a.operatorUserId,revision:created.revision,previousId:previous?.id??null,quantity,outputUnit,plannedMinutes:basis.minutes,exceptionalShiftId:holiday?.exceptionalShiftId??null,workDate:s.workDate.toISOString().slice(0,10),note:input.note}}});
       return serialize(created);
     },{isolationLevel:"Serializable",timeout:20000});
   } catch(e) {

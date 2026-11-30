@@ -1,0 +1,18 @@
+"use client";
+import { useState } from "react";
+import type { FormEvent } from "react";
+type Props = { letter: { id: string; subject: string; body: string; version: number }; assignmentId: string; submitting: boolean; busy: boolean; onSubmit: (command: object) => Promise<boolean> };
+export function RevisionPanel({letter,assignmentId,submitting,busy,onSubmit}:Props) {
+  const [open,setOpen]=useState(submitting), [note,setNote]=useState(""), [subject,setSubject]=useState(letter.subject), [body,setBody]=useState(letter.body);
+  const input="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] p-2 text-sm !text-[var(--text)]";
+  const valid=submitting ? !!subject.trim() && !!body.trim() && (subject.trim()!==letter.subject || body.trim()!==letter.body) : !!note.trim();
+  async function submit(e:FormEvent) { e.preventDefault(); if(busy||!valid)return; const ok=await onSubmit(submitting?{kind:"RESUBMIT",assignmentId,expectedVersion:letter.version,subject,body}:{kind:"REQUEST",assignmentId,expectedVersion:letter.version,note}); if(ok)setOpen(false); }
+  return <section className="space-y-3 rounded-xl border border-[var(--border)] p-3"><button type="button" disabled={busy} className="rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-medium disabled:opacity-40" onClick={()=>setOpen(v=>!v)}>{submitting?"اصلاح و ارسال مجدد":"درخواست اصلاح نامه"}</button>{open&&<form onSubmit={submit} className="space-y-3"><p className="text-xs text-[var(--muted)]">{submitting?"نسخه قبلی محفوظ می‌ماند و نامه از اولین گیرنده ثبت‌شده دوباره بررسی می‌شود؛ تأییدهای قبلی معتبر نخواهند بود.":"نامه برای اصلاح به فرستنده اصلی بازمی‌گردد؛ بررسی تا ارسال مجدد متوقف می‌شود و سپس از ابتدا آغاز خواهد شد."}</p>{submitting?<><label className="block text-sm">عنوان اصلاح‌شده<input required maxLength={200} className={input} value={subject} onChange={e=>setSubject(e.target.value)}/></label><label className="block text-sm">متن اصلاح‌شده<textarea required maxLength={20000} rows={8} className={input} value={body} onChange={e=>setBody(e.target.value)}/></label></>:<label className="block text-sm">دلیل و موارد اصلاح<textarea required maxLength={5000} rows={4} className={input} value={note} onChange={e=>setNote(e.target.value)}/></label>}<button type="submit" disabled={busy||!valid} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-bold !text-white disabled:opacity-40">{submitting?"ارسال نسخه اصلاح‌شده":"بازگشت جهت اصلاح"}</button></form>}</section>;
+}
+export function RevisionSnapshot({value}:{value:unknown}) {
+  if(!value||typeof value!=="object"||Array.isArray(value))return null;
+  const row=value as Record<string,unknown>;
+  if(typeof row.subject!=="string"||typeof row.body!=="string")return null;
+  const workflow=row.workflow&&typeof row.workflow==="object"&&!Array.isArray(row.workflow)?row.workflow as Record<string,unknown>:null;
+  return <details className="mt-2 rounded-lg border border-[var(--border)] p-3 text-sm"><summary className="cursor-pointer font-medium">مشاهده متن ثبت‌شده در این مرحله</summary>{workflow&&<p className="mt-2 text-xs text-[var(--muted)]">دور بازبینی {((typeof workflow.workflowRound==="number"?workflow.workflowRound:0)+1).toLocaleString("fa-IR")}</p>}{typeof row.workflowStep==="number"&&<p className="mt-2 text-xs text-[var(--muted)]">مرحله ثبت‌شده در این نسخه: {(row.workflowStep+1).toLocaleString("fa-IR")}؛ سوابق نسخه قبلی به معنای تأیید متن جدید نیست.</p>}<p className="mt-2 break-words font-semibold">{row.subject}</p><p className="mt-2 whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{row.body}</p></details>;
+}

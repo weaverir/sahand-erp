@@ -2,6 +2,7 @@ import "server-only";
 import { prisma } from "@/libs/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import { checkPermission } from "@/modules/permissions/access-control";
+import { productionHolidaySchedule } from "./production-holiday-schedule";
 import { assessCandidate, scheduleCovers } from "./assignment-planning-policy";
 import { activeRate, approvedWindows, ApsError, APS_VIEW, planKits, type Kit, type Rate, type Slot, type parseApsQuery } from "./aps-policy";
 
@@ -58,12 +59,16 @@ export async function readApsInTransaction(tx:Prisma.TransactionClient,actor:str
       ]);
       for(const r of [qualifications,memberships,segments,rateRows])bound(r.length,EVIDENCE_LIMIT,"شواهد صلاحیت، شیفت یا استاندارد بیش از سقف است.");
       const rates:Rate[]=rateRows.map(r=>({id:r.id,machineId:r.machineId,stepId:r.routingStepId,status:r.status,unit:r.outputUnit,rate:r.goodPerHour.toString(),version:r.version,activated:r.activatedAt,creator:r.createdByUserId,approver:r.approvedByUserId}));
+      const holidayCache=new Map<string,Awaited<ReturnType<typeof productionHolidaySchedule>>>();
       for(const b of candidates){
         const s=b.session,r=b.routingStep;
         if(!r||!b.routingStepId||!Number.isFinite(+s.startsAt)||!Number.isFinite(+s.endsAt)||s.startsAt>=s.endsAt||+s.endsAt-+s.startsAt>16*3600000){reject("INVALID_SESSION");continue;}
         if(b._count.handoffs||b._count.downtimes){reject("USED_ASSIGNMENT");continue;}
         if(bookings.some(other=>other.id!==b.id&&other.operatorUserId===b.operatorUserId&&other.session.startsAt<s.endsAt&&other.session.endsAt>s.startsAt&&(other._count.handoffs>0||other._count.downtimes>0))){reject("OPERATOR_USED_ASSIGNMENT");continue;}
-        const ownSegments=segments.filter(x=>x.schedule.employeeUserId===b.operatorUserId&&+x.workDate===+s.workDate&&x.workShiftId===s.workShiftId&&x.startsAt<s.endsAt&&x.endsAt>s.startsAt);
+        const cacheKey=JSON.stringify([b.operatorUserId,s.workDate,s.startsAt,s.endsAt]);
+        if(!holidayCache.has(cacheKey))holidayCache.set(cacheKey,await productionHolidaySchedule(tx,b.operatorUserId,s));
+        const holiday=holidayCache.get(cacheKey);
+        const ownSegments=holiday ? holiday.segments : segments.filter(x=>x.schedule.employeeUserId===b.operatorUserId&&+x.workDate===+s.workDate&&x.workShiftId===s.workShiftId&&x.startsAt<s.endsAt&&x.endsAt>s.startsAt);
         const windows=approvedWindows(ownSegments.map(x=>({start:x.startsAt,end:x.endsAt})),s.startsAt,s.endsAt);
         const decision=assessCandidate({sessionId:b.sessionId,machineId:b.machineId,operatorUserId:b.operatorUserId,machineActive:b.machine.status==="ACTIVE",machineManaged:b.machine.managedAssignments,orderActive:["RELEASED","IN_PROGRESS"].includes(s.workOrder.status),stepMatches:r.routingVersionId===s.workOrder.routingVersionId&&r.outputUnit==="PIECE"&&!!r.workCenterCode&&r.workCenterCode===b.machine.workCenterCode,
           operatorActive:b.operator.isActive&&b.operator.accessLevel==="ERP"&&(!b.operator.employeeProfile||b.operator.employeeProfile.employmentStatus==="ACTIVE")&&memberships.some(m=>m.userId===b.operatorUserId&&m.startDate<=s.startsAt&&(!m.endDate||m.endDate>=s.endsAt))&&operatorGrants.some(g=>g.id===b.operatorUserId&&g.allowed),qualified:qualifications.some(q=>q.operatorUserId===b.operatorUserId&&q.machineId===b.machineId&&q.routingStepId===b.routingStepId),scheduleCovered:windows.length>0&&scheduleCovers(ownSegments,s.startsAt,s.endsAt,now),sessionEnded:false,live:false,present:false,maxMachines:capacities.find(c=>c.operatorUserId===b.operatorUserId)?.maxMachines??1,bookings:bookings.filter(other=>other.id!==b.id&&other.session.startsAt<s.endsAt&&other.session.endsAt>s.startsAt)});

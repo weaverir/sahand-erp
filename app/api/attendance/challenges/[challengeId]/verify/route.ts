@@ -6,10 +6,12 @@ import {
   AttendanceEventType,
   AttendanceVerificationStatus,
   AttendanceVerificationType,
-  EmployeeShiftScheduleStatus,
   Prisma,
 } from "@/generated/prisma/client";
 
+import { applyVerifiedLeaveReturn } from "@/modules/attendance/leave-early-return-service";
+import { DailyShiftResolutionError, resolveDailyAttendanceShift } from "@/modules/attendance/daily-shift-resolver";
+import { matchesAttendanceShiftSnapshot } from "@/modules/attendance/attendance-shift-snapshot";
 import { decideAttendancePunch } from "@/modules/attendance/attendance-punch-policy";
 import { prisma } from "@/libs/prisma";
 import { decryptReferenceImage } from "@/libs/attendance/biometric-crypto";
@@ -38,7 +40,6 @@ import {
   calculateDistanceMeters,
   getApiError,
   getRequestIp,
-  getSaturdayBasedDayOfWeek,
   getWorkDate,
   isPlainObject,
   safeHexEqual,
@@ -49,6 +50,11 @@ import {
   calculateAttendance,
   type AttendancePunch,
 } from "@/modules/attendance/attendance-calculator";
+
+import { COMPANY_RADIUS_METERS, effectiveGeofenceRadius, freshGps, geofenceAllows, validGpsCoordinates } from "@/modules/attendance/mobile-geofence-policy";
+import { assertAttendanceIntervalWritable } from "@/modules/attendance/monthly-period-write-guard";
+import { ClosedMonthlyPeriodError } from "@/modules/attendance/monthly-period-lock-policy";
+import { getTehranWorkDateBounds } from "@/modules/attendance/tehran-work-date-bounds";
 
 class VerifyError extends Error {
   constructor(
@@ -65,10 +71,9 @@ type VerifyBody = {
   latitude: number;
   longitude: number;
   accuracyMeters: number;
+  gpsTimestamp: number;
   liveSessionToken: string;
 };
-
-type Transaction = Prisma.TransactionClient;
 
 function parseBody(value: unknown): VerifyBody {
   if (!isPlainObject(value)) {
@@ -80,6 +85,7 @@ function parseBody(value: unknown): VerifyBody {
     latitude,
     longitude,
     accuracyMeters,
+    gpsTimestamp,
     liveSessionToken,
   } = value;
 
@@ -108,12 +114,16 @@ function parseBody(value: unknown): VerifyBody {
     typeof accuracyMeters !== "number" ||
     !Number.isFinite(accuracyMeters) ||
     accuracyMeters <= 0 ||
-    accuracyMeters > 30
+    accuracyMeters > COMPANY_RADIUS_METERS
   ) {
     throw new VerifyError(
-      "دقت GPS کافی نیست؛ دقت باید حداکثر ۳۰ متر باشد.",
+      "دقت GPS کافی نیست؛ دقت باید حداکثر ۲۵ متر باشد.",
       422
     );
+  }
+
+  if (typeof gpsTimestamp !== "number" || !freshGps(gpsTimestamp, Date.now())) {
+    throw new VerifyError("زمان موقعیت GPS تازه و معتبر نیست.", 422);
   }
 
   if (
@@ -131,6 +141,7 @@ function parseBody(value: unknown): VerifyBody {
     latitude,
     longitude,
     accuracyMeters,
+    gpsTimestamp,
     liveSessionToken,
   };
 }
@@ -153,177 +164,16 @@ async function failChallenge(
   });
 }
 
-function getWeekStart(workDate: Date): Date {
-  const result = new Date(workDate);
-  result.setUTCDate(
-    result.getUTCDate() -
-      getSaturdayBasedDayOfWeek(result)
-  );
-  return result;
-}
-
 function previousDate(workDate: Date): Date {
   const result = new Date(workDate);
   result.setUTCDate(result.getUTCDate() - 1);
   return result;
 }
 
-async function getScheduleSnapshot(
-  tx: Transaction,
-  userId: string,
-  workDate: Date
-) {
-  const schedule =
-    await tx.employeeShiftSchedule.findFirst({
-      where: {
-        employeeUserId: userId,
-        weekStartDate: getWeekStart(workDate),
-        status: EmployeeShiftScheduleStatus.APPROVED,
-      },
-      orderBy: {
-        version: "desc",
-      },
-      select: {
-        id: true,
-        version: true,
-        segments: {
-          where: { workDate },
-          orderBy: [
-            { startsAt: "asc" },
-            { segmentOrder: "asc" },
-          ],
-          select: {
-            startsAt: true,
-            endsAt: true,
-            requiredMinutes: true,
-          },
-        },
-      },
-    });
-
-  if (!schedule) {
-    return null;
-  }
-
-  const segments = schedule.segments;
-
-  return {
-    scheduleId: schedule.id,
-    scheduleVersion: schedule.version,
-    requiredMinutes: segments.reduce(
-      (sum, segment) =>
-        sum + segment.requiredMinutes,
-      0
-    ),
-    scheduledStartAt:
-      segments.length > 0
-        ? segments[0].startsAt
-        : null,
-    scheduledEndAt:
-      segments.length > 0
-        ? segments.reduce(
-            (latest, segment) =>
-              segment.endsAt > latest
-                ? segment.endsAt
-                : latest,
-            segments[0].endsAt
-          )
-        : null,
-  };
-}
-
-async function getLegacyRequiredMinutes(
-  tx: Transaction,
-  assignmentId: string,
-  organizationUnitId: string,
-  workDate: Date
-) {
-  const dayOfWeek =
-    getSaturdayBasedDayOfWeek(workDate);
-
-  const shiftAssignments =
-    await tx.shiftAssignment.findMany({
-      where: {
-        isActive: true,
-        validFrom: { lte: workDate },
-        AND: [
-          {
-            OR: [
-              { validTo: null },
-              { validTo: { gte: workDate } },
-            ],
-          },
-        ],
-        OR: [
-          {
-            targetType: "EMPLOYEE",
-            employeeAssignmentId: assignmentId,
-          },
-          {
-            targetType: "UNIT",
-            organizationUnitId,
-          },
-          {
-            targetType: "COMPANY",
-          },
-        ],
-      },
-      include: {
-        shift: {
-          include: {
-            days: true,
-          },
-        },
-      },
-    });
-
-  const rank = (target: string) => {
-    switch (target) {
-      case "EMPLOYEE":
-        return 3;
-      case "UNIT":
-        return 2;
-      case "COMPANY":
-        return 1;
-      default:
-        return 0;
-    }
-  };
-
-  shiftAssignments.sort(
-    (a, b) =>
-      rank(b.targetType) - rank(a.targetType)
-  );
-
-  const selectedShift =
-    shiftAssignments[0] ?? null;
-
-  const days =
-    selectedShift?.shift.days.filter(
-      (day) =>
-        day.dayOfWeek === dayOfWeek &&
-        day.dayType === "NORMAL"
-    ) ?? [];
-
-  return {
-    shiftAssignmentId: selectedShift?.id ?? null,
-    requiredMinutes:
-      days.length > 0
-        ? days.reduce(
-            (sum, day) =>
-              sum +
-              (day.isWorkingDay
-                ? day.requiredMinutes
-                : 0),
-            0
-          )
-        : 480,
-  };
-}
-
 function handleError(error: unknown) {
   if (
     error instanceof VerifyError ||
+    error instanceof ClosedMonthlyPeriodError ||
     error instanceof RequestOriginError ||
     error instanceof AuthError ||
     error instanceof PermissionDeniedError ||
@@ -501,7 +351,9 @@ export async function POST(
       location.status !== "ACTIVE" ||
       !location.geofenceEnabled ||
       location.latitude === null ||
-      location.longitude === null
+      location.longitude === null ||
+      !validGpsCoordinates(Number(location.latitude), Number(location.longitude)) ||
+      location.geofenceRadiusMeters <= 0
     ) {
       await failChallenge(
         challenge.id,
@@ -521,10 +373,8 @@ export async function POST(
       Number(location.longitude)
     );
 
-    if (
-      distance + body.accuracyMeters >
-      location.geofenceRadiusMeters
-    ) {
+    const radius = effectiveGeofenceRadius(location.geofenceRadiusMeters);
+    if (!geofenceAllows(distance, body.accuracyMeters, radius)) {
       await failChallenge(
         challenge.id,
         "OUTSIDE_OR_UNCERTAIN_GEOFENCE"
@@ -626,7 +476,7 @@ export async function POST(
               status:
                 AttendanceChallengeStatus.OPEN,
               consumedAt: null,
-              expiresAt: { gt: now },
+              expiresAt: { gt: new Date() },
             },
             data: {
               status:
@@ -673,9 +523,45 @@ export async function POST(
             },
           });
 
+        // Checkout must keep its existing open record, even after midnight.
+        // A check-in selects the real scheduled origin before the punch
+        // state machine chooses an existing record or creates a new one.
+        const resolved = challenge.action === "CHECK_IN"
+          ? await resolveDailyAttendanceShift(tx, auth.user.id, assignment.id, today, now).catch((error: unknown) => {
+              if (error instanceof DailyShiftResolutionError) throw new VerifyError(error.message, 409);
+              throw error;
+            })
+          : null;
+        const targetDate = resolved?.workDate ?? today;
+        if (resolved) {
+          const previousRecords = candidateRecords.filter(item => +item.workDate === +previousDate(today));
+          const priorOrigin = +targetDate !== +today;
+          // A prior record whose frozen overnight schedule still covers
+          // this instant cannot silently be abandoned after a schedule edit.
+          for (const item of previousRecords) {
+            const coversNow = item.scheduledStartAt !== null && item.scheduledEndAt !== null &&
+              item.scheduledStartAt <= now && now < item.scheduledEndAt;
+            if (coversNow && !priorOrigin) {
+              throw new VerifyError("برنامه ثبت‌شده شیفت شب با برنامه فعلی همخوان نیست؛ بررسی لازم است.", 409);
+            }
+            if (priorOrigin && (item.employeeAssignmentId !== assignment.id ||
+                item.requiredMinutes !== resolved.snapshot.requiredMinutes ||
+                item.scheduledStartAt?.getTime() !== resolved.snapshot.scheduledStartAt?.getTime() ||
+                item.scheduledEndAt?.getTime() !== resolved.snapshot.scheduledEndAt?.getTime() ||
+                item.shiftAssignmentId !== resolved.snapshot.shiftAssignmentId ||
+                item.exceptionalShiftId !== resolved.snapshot.exceptionalShiftId ||
+                (item.requiredShiftSnapshot != null && !matchesAttendanceShiftSnapshot(item.requiredShiftSnapshot, resolved.requiredShiftSnapshot)))) {
+              throw new VerifyError("اطلاعات شیفت شب ثبت‌شده تغییر کرده است؛ بررسی لازم است.", 409);
+            }
+          }
+          if (priorOrigin && candidateRecords.some(item => +item.workDate === +today)) {
+            throw new VerifyError("برای روز جاری رکورد تردد وجود دارد؛ انتساب شیفت شب نیازمند بررسی است.", 409);
+          }
+        }
+
         const decision = decideAttendancePunch({
           action: challenge.action,
-          today,
+          today: targetDate,
           records: candidateRecords.map((candidate) => ({
             id: candidate.id,
             workDate: candidate.workDate,
@@ -695,9 +581,15 @@ export async function POST(
             ? candidateRecords.find((item) => item.id === decision.recordId) ?? null
             : null;
 
+        const recordDay = getTehranWorkDateBounds(record?.workDate ?? targetDate);
+        const actualDay = getTehranWorkDateBounds(today);
+        await assertAttendanceIntervalWritable(tx, recordDay.startsAt, actualDay.endsAt);
+
         let scheduleSource:
           | "APPROVED_WEEKLY_SCHEDULE"
           | "LEGACY_SHIFT"
+          | "EXCEPTIONAL_SHIFT"
+          | "NO_SHIFT"
           | "EXISTING_RECORD";
 
         if (record === null) {
@@ -708,36 +600,17 @@ export async function POST(
             );
           }
 
-          const approved = await getScheduleSnapshot(
-            tx,
-            auth.user.id,
-            today
-          );
-
-          const legacy = approved
-            ? null
-            : await getLegacyRequiredMinutes(
-                tx,
-                assignment.id,
-                assignment.organizationUnitId,
-                today
-              );
-
-          scheduleSource = approved
-            ? "APPROVED_WEEKLY_SCHEDULE"
-            : "LEGACY_SHIFT";
+          if (!resolved) throw new VerifyError("برنامه ثبت ورود مشخص نیست.", 409);
+          scheduleSource = resolved.scheduleSource;
 
           record = await tx.attendanceRecord.create({
             data: {
               employeeAssignmentId: assignment.id,
-              shiftAssignmentId: legacy?.shiftAssignmentId ?? null,
               checkpointLocationId: location.id,
-              workDate: today,
+              workDate: targetDate,
               timeZone: "Asia/Tehran",
-              requiredMinutes:
-                approved?.requiredMinutes ?? legacy!.requiredMinutes,
-              scheduledStartAt: approved?.scheduledStartAt ?? null,
-              scheduledEndAt: approved?.scheduledEndAt ?? null,
+              ...resolved.snapshot,
+              requiredShiftSnapshot: resolved.requiredShiftSnapshot,
               status: "OPEN",
             },
           });
@@ -848,7 +721,8 @@ export async function POST(
                 accuracyMeters:
                   body.accuracyMeters,
                 geofenceRadiusMeters:
-                  location.geofenceRadiusMeters,
+                  radius,
+                gpsTimestamp: body.gpsTimestamp,
               },
               verifiedAt: now,
             },
@@ -944,8 +818,10 @@ export async function POST(
             },
           });
 
+        const leaveReturn = await applyVerifiedLeaveReturn(tx, auth.user.id, event);
         return {
           event,
+          leaveReturn,
           record: updatedRecord,
           calculation: {
             requiredMinutes:
@@ -954,6 +830,9 @@ export async function POST(
               calculation.workedMinutes,
             breakMinutes:
               calculation.breakMinutes,
+            presenceMinutes: calculation.presenceMinutes,
+            pendingMinutes: calculation.pendingMinutes,
+            requiresAllocation: calculation.requiresAllocation,
             deficitMinutes:
               calculation.deficitMinutes,
             proposedOvertimeMinutes:
@@ -982,6 +861,7 @@ export async function POST(
 
     const response = successResponse({
       event: saved.event,
+      leaveReturn: saved.leaveReturn,
       record: saved.record,
       calculation: saved.calculation,
       scheduleSource:

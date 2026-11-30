@@ -47,3 +47,10 @@ export function plannedTargetBasis(session: Window, segments: readonly Segment[]
   if (!Number.isSafeInteger(minutes) || minutes <= 0 || minutes > 960) throw new DailyTargetError("دقایق مبنای هدف معتبر نیست.");
   return { minutes, segments: slices };
 }
+
+/** Adapt only validated mandatory exceptional coverage to the immutable target evidence format. */
+export function exceptionalTargetSegments(holiday: { exceptionalShiftId: string | null; segments: readonly Window[] }): Segment[] {
+  if (!holiday.exceptionalShiftId || holiday.segments.length !== 1) return [];
+  const span = holiday.segments[0];
+  return [{ ...span, id: holiday.exceptionalShiftId, scheduleId: `exceptional:${holiday.exceptionalShiftId}`, requiredMinutes: (+span.endsAt - +span.startsAt) / 60000 }];
+}

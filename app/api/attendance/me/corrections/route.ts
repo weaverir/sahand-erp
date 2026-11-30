@@ -1,11 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/libs/prisma";
-import { assertSameOriginRequest, authenticateRequest } from "@/modules/auth/auth.middleware";
+import { assertSameOriginRequest, authenticateRequest, RequestOriginError } from "@/modules/auth/auth.middleware";
 import { validateCorrectionRequest, type CorrectionEventType } from "@/modules/attendance/attendance-correction-policy";
 import { assertAttendanceIntervalWritable } from "@/modules/attendance/monthly-period-write-guard";
 import { ClosedMonthlyPeriodError } from "@/modules/attendance/monthly-period-lock-policy";
-import { getTehranWorkDateBounds } from "@/modules/attendance/tehran-work-date-bounds";
+import { correctionPeriodImpact } from "@/modules/attendance/correction-period-impact";
+import { AuthError } from "@/modules/auth/auth.service";
+
+class SubmissionFailure extends Error {
+  constructor(message: string, readonly statusCode: number, readonly code?: string) { super(message); }
+}
 
 const eventTypes = new Set(["CHECK_IN", "CHECK_OUT", "BREAK_START", "BREAK_END", "AUTO_CHECK_OUT"]);
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -44,41 +49,52 @@ export async function POST(request: NextRequest) {
     }
     const attendanceEventId = (body.attendanceEventId as string | null | undefined) ?? null;
     const proposedEventType = (body.proposedEventType as CorrectionEventType | null | undefined) ?? null;
-    const record = await prisma.attendanceRecord.findFirst({
-      where: { id: recordId, employeeAssignment: { userId: actor.id } },
-      select: {
-        id: true, workDate: true, events: { select: { id: true, eventType: true, occurredAt: true } },
-        adjustments: { select: { status: true, attendanceEventId: true } },
-      },
-    });
-    if (!record) return NextResponse.json({ error: "رکورد پیدا نشد." }, { status: 404 });
-    const decision = validateCorrectionRequest({
-      actor: "EMPLOYEE", requesterUserId: actor.id, recordOwnerUserId: actor.id,
-      recordId: record.id, attendanceEventId, proposedEventType, proposedOccurredAt,
-      reason, events: record.events,
-      existingRequests: record.adjustments.map((item) => ({
-        attendanceEventId: item.attendanceEventId,
-        status: item.status === "PENDING" ? "PENDING" as const : "REJECTED" as const,
-      })),
-    });
-    if (!decision.allowed) return NextResponse.json({ error: decision.message, code: decision.code }, { status: 400 });
-    // Transaction-level duplicate check serializes concurrent requests against the same record.
     const result = await prisma.$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT id FROM "AttendanceRecord" WHERE id = ${record.id} FOR UPDATE`;
-      // Re-read after the record lock: the date could have changed while waiting.
-      const lockedRecord = await tx.attendanceRecord.findUnique({
-        where: { id: record.id },
-        select: { workDate: true },
+      // Same lock order as HR review and verified attendance: employee, record, periods.
+      const users = await tx.$queryRaw<Array<{ id: string }>>`SELECT id FROM "User" WHERE id = ${actor.id} AND "isActive" = true FOR UPDATE`;
+      if (users.length !== 1) throw new SubmissionFailure("حساب کاربری فعال نیست.", 403);
+      const reference = await tx.attendanceRecord.findFirst({
+        where: { id: recordId, employeeAssignment: { userId: actor.id } }, select: { id: true },
       });
-      if (!lockedRecord) return null;
-      const { startsAt, endsAt } = getTehranWorkDateBounds(lockedRecord.workDate);
-      await assertAttendanceIntervalWritable(tx, startsAt, endsAt);
-      const duplicate = await tx.attendanceAdjustment.findFirst({
-        where: { attendanceRecordId: record.id, attendanceEventId, status: "PENDING" },
-        select: { id: true },
+      if (!reference) throw new SubmissionFailure("رکورد پیدا نشد.", 404);
+      await tx.$queryRaw`SELECT id FROM "AttendanceRecord" WHERE id = ${reference.id} FOR UPDATE`;
+      const record = await tx.attendanceRecord.findFirst({
+        where: { id: reference.id, employeeAssignment: { userId: actor.id } },
+        select: {
+          id: true, workDate: true, firstCheckInAt: true, lastCheckOutAt: true,
+          scheduledStartAt: true, scheduledEndAt: true,
+          employeeAssignment: { select: { userId: true } },
+          events: { select: { id: true, eventType: true, occurredAt: true } },
+          adjustments: { select: { status: true, attendanceEventId: true, proposedOccurredAt: true } },
+        },
       });
-      if (duplicate) return null;
-      return tx.attendanceAdjustment.create({
+      if (!record || record.employeeAssignment.userId !== actor.id) throw new SubmissionFailure("رکورد پیدا نشد.", 404);
+      const decision = validateCorrectionRequest({
+        actor: "EMPLOYEE", requesterUserId: actor.id, recordOwnerUserId: record.employeeAssignment.userId,
+        recordId: record.id, attendanceEventId, proposedEventType, proposedOccurredAt,
+        reason, events: record.events,
+        existingRequests: record.adjustments.map(item => ({
+          attendanceEventId: item.attendanceEventId,
+          status: item.status === "PENDING" ? "PENDING" as const : "REJECTED" as const,
+        })),
+      });
+      if (!decision.allowed) throw new SubmissionFailure(decision.message, decision.code === "DUPLICATE_PENDING" ? 409 : 400, decision.code);
+      // Proposal must be writable too, but is not effective attendance until approval.
+      const basis = {
+        workDate: record.workDate, rawEventTimes: record.events.map(e => e.occurredAt),
+        approvedCorrectionTimes: record.adjustments.filter(a => a.status === "APPROVED").map(a => a.proposedOccurredAt),
+        proposedTime: proposedOccurredAt,
+        firstCheckInAt: record.firstCheckInAt, lastCheckOutAt: record.lastCheckOutAt,
+        scheduledStartAt: record.scheduledStartAt, scheduledEndAt: record.scheduledEndAt,
+      };
+      let proposed: ReturnType<typeof correctionPeriodImpact>;
+      let current: ReturnType<typeof correctionPeriodImpact>;
+      try {
+        proposed = correctionPeriodImpact({ ...basis, decision: "APPROVED" });
+        current = correctionPeriodImpact({ ...basis, decision: "REJECTED" });
+      } catch { throw new SubmissionFailure("بازه زمانی اصلاح معتبر نیست.", 409); }
+      await assertAttendanceIntervalWritable(tx, proposed.lock.startsAt, proposed.lock.endsAt);
+      const created = await tx.attendanceAdjustment.create({
         data: {
           attendanceRecordId: record.id, attendanceEventId,
           requestedByUserId: actor.id, proposedEventType,
@@ -86,10 +102,19 @@ export async function POST(request: NextRequest) {
         },
         select: { id: true, status: true, createdAt: true },
       });
-    }, { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted });
-    if (!result) return NextResponse.json({ error: "برای این رویداد درخواست باز وجود دارد." }, { status: 409 });
+      // Pending status changes current review evidence, not the proposed future punch.
+      const interval = { startsAt: { lt: current.affected.endsAt }, endsAt: { gt: current.affected.startsAt } };
+      await tx.attendanceMonthlyPeriod.updateMany({ where: { ...interval, status: { in: ["OPEN", "REOPENED"] } }, data: { calculatedAt: null, revision: { increment: 1 } } });
+      await tx.attendanceMonthlyPeriod.updateMany({ where: { ...interval, status: { in: ["CALCULATING", "PENDING_REVIEW"] } }, data: { status: "REOPENED", calculatedAt: null, revision: { increment: 1 } } });
+      return created;
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, timeout: 15000 });
     return NextResponse.json({ request: result, message: "درخواست برای بررسی منابع انسانی ثبت شد." }, { status: 201 });
   } catch (error) {
+    if (error instanceof SubmissionFailure) return NextResponse.json({ error: error.message, code: error.code }, { status: error.statusCode });
+    if (error instanceof AuthError || error instanceof RequestOriginError) return NextResponse.json({ error: error.message }, { status: error.statusCode });
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") {
+      return NextResponse.json({ error: "اطلاعات هم‌زمان تغییر کرده است؛ دوباره بررسی کنید." }, { status: 409 });
+    }
     if (error instanceof ClosedMonthlyPeriodError) {
       return NextResponse.json({ error: error.message }, { status: 409 });
     }

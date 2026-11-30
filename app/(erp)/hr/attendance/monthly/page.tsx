@@ -1,6 +1,10 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { MonthlyFinalRelease } from "@/components/attendance/monthly-final-release";
+import { MonthlyReviewBatch } from "@/components/attendance/monthly-review-batch";
+import type { PreviewEmployee } from "@/modules/attendance/deficit-preview-view";
+import { MonthlyDeficitPreview } from "@/components/attendance/monthly-deficit-preview";
 import {
   Activity,
   AlertCircle,
@@ -19,11 +23,14 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
+import { allocationKinds, assertClassifiedAllocation } from "@/modules/attendance/monthly-allocation-policy";
+import { ALLOCATION_LABELS } from "@/modules/attendance/work-allocation-policy";
 type Row = {
   employeeUserId: string;
   fullName: string;
   personnelCode: string | null;
   employmentStatus: string | null;
+  classifiedAllocation?: unknown;
   requiredMinutes: number;
   workedMinutes: number; holidayWorkMinutes: number; holidayOvertimeMinutes: number; nightWorkMinutes: number;
   approvedLeaveMinutes: number;
@@ -35,6 +42,7 @@ type Row = {
 };
 type ResponseData = {
   period: {
+    id: string;
     status: string;
     revision: number;
     calculatedAt: string | null;
@@ -175,6 +183,13 @@ function SummaryCard({
     </div>
   );
 }
+function ClassifiedHours({ value }: { value: unknown }) {
+  try { assertClassifiedAllocation(value); } catch { return <span className="text-xs">محاسبه نشده</span>; }
+  return <div className="min-w-64 space-y-1 text-xs">
+    {allocationKinds.map(kind => <div key={kind} className="flex justify-between gap-3"><span>{ALLOCATION_LABELS[kind].regular}</span><span dir="ltr">{minuteLabel(value.byKind[kind].regularMinutes)}</span><span>{ALLOCATION_LABELS[kind].overtime}</span><span dir="ltr">{minuteLabel(value.byKind[kind].overtimeMinutes)}</span></div>)}
+    <p>در انتظار تصمیم: {minuteLabel(value.pendingMinutes)} | تأیید نشده: {minuteLabel(value.rejectedMinutes)}</p>
+  </div>;
+}
 function CalculationBadge({ row }: { row: Row }) {
   if (row.unresolvedCount > 0) {
     return (
@@ -236,8 +251,11 @@ export default function MonthlyAttendancePage() {
     void load(controller.signal);
     return () => controller.abort();
   }, [load, reload]);
+  const [calendarSelection, setCalendarSelection] = useState<{ periodId: string; employee: PreviewEmployee } | null>(null);
+  const calendarEmployee = calendarSelection?.periodId === data?.period?.id ? calendarSelection?.employee : undefined;
   const [acting, setActing] = useState(false);
   const [actionMessage, setActionMessage] = useState("");
+  const [overtimeNotice, setOvertimeNotice] = useState<{ periodId: string; message: string } | null>(null);
   const changePeriodStatus = useCallback(async (action: "review" | "close" | "reopen") => {
     if (!data?.period || acting) return;
     if (!window.confirm(action === "close" ? "دوره بسته شود؟ پس از بستن امکان ویرایش اطلاعات این ماه نباید وجود داشته باشد." : action === "reopen" ? "دوره برای اصلاح مجدد بازگشایی شود؟" : "دوره برای بررسی ارسال شود؟")) return;
@@ -456,6 +474,10 @@ export default function MonthlyAttendancePage() {
               </div>
             )}
           </section>
+          {data.period && ["OPEN","REOPENED"].includes(data.period.status) && <MonthlyReviewBatch key={`${data.period.id}:${data.period.revision}:${requestKey}`} periodId={data.period.id} revision={data.period.revision}/>}
+          {data.period && ["OPEN","REOPENED"].includes(data.period.status) && <MonthlyFinalRelease key={`final:${data.period.id}:${data.period.revision}:${requestKey}`} periodId={data.period.id} revision={data.period.revision}/>}
+          {overtimeNotice && overtimeNotice.periodId === data.period?.id && <p role="status" className="text-sm">{overtimeNotice.message}</p>}
+          {data.period ? <div id="employee-worktime-calendar" className="scroll-mt-4"><MonthlyDeficitPreview key={`${data.period.id}:${data.period.revision}:${requestKey}:${calendarEmployee?.userId ?? "directory"}`} initialEmployee={calendarEmployee} periodId={data.period.id} onDecisionSaved={() => { setOvertimeNotice({ periodId: data.period?.id ?? "", message: "تصمیم اضافه‌کاری ثبت شد؛ گزارش دوره را پس از تازه‌سازی بررسی کنید." }); setReload(value => value + 1); }} /></div> : <p className="text-sm">برای پیش‌نمایش کسری ابتدا باید دوره ماهانه ثبت شده باشد.</p>}
           {/* Summary */}
           <section>
             <div className="mb-3">
@@ -519,7 +541,7 @@ export default function MonthlyAttendancePage() {
                       "کارمند",
                       "کد پرسنلی",
                       "موظفی",
-                      "کارکرد", "تعطیل‌کاری (شامل جمعه)", "اضافه‌کاری تعطیل", "شب‌کاری (۲۲ تا ۰۶)",
+                      "کارکرد برنامه‌دار", "تعیین تکلیف بدون شیفت (جداگانه)", "تعطیل‌کاری (شامل جمعه)", "اضافه‌کاری تعطیل", "شب‌کاری (۲۲ تا ۰۶)",
                       "مرخصی تأییدشده",
                       "اضافه‌کاری",
                       "کسری پوشش‌داده‌نشده",
@@ -547,9 +569,14 @@ export default function MonthlyAttendancePage() {
                           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-sky-400/15 bg-sky-100/80 group-data-[theme=dark]/theme:bg-sky-400/10 text-sky-700 group-data-[theme=dark]/theme:text-sky-300">
                             <Users className="h-4 w-4" />
                           </div>
-                          <span className="whitespace-nowrap font-semibold text-slate-900 group-data-[theme=dark]/theme:text-slate-100">
-                            {row.fullName}
-                          </span>
+                          <button type="button" disabled={!data.period} className="whitespace-nowrap text-right font-semibold text-sky-700 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 disabled:opacity-50 group-data-[theme=dark]/theme:text-sky-300"
+                            onClick={() => {
+                              if (!data.period) return;
+                              setCalendarSelection({ periodId: data.period.id, employee: { userId: row.employeeUserId, fullName: row.fullName, personnelCode: row.personnelCode, employmentStatus: row.employmentStatus ?? "" } });
+                              document.getElementById("employee-worktime-calendar")?.scrollIntoView({ block: "start" });
+                            }}>
+                            {row.fullName}<span className="mt-1 block text-xs font-normal">مشاهده تقویم کارکرد</span>
+                          </button>
                         </div>
                       </td>
                       <td className="px-4 py-4 text-slate-600 group-data-[theme=dark]/theme:text-slate-300">
@@ -565,6 +592,7 @@ export default function MonthlyAttendancePage() {
                           {minuteLabel(row.workedMinutes)}
                         </span>
                       </td>
+                      <td className="px-4 py-4"><ClassifiedHours value={row.classifiedAllocation}/></td>
                       <td className="px-4 py-4 font-medium text-amber-700 group-data-[theme=dark]/theme:text-amber-300">
                         <span dir="ltr" className="inline-block tabular-nums">
                           {minuteLabel(row.holidayWorkMinutes)}

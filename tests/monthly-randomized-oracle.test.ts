@@ -31,8 +31,7 @@ function expected(days:MonthlyWorkDay[]){
   if(day.dayKind==='FRIDAY'||day.dayKind==='OFFICIAL_HOLIDAY') {
    const scheduled=minutes(day.holidayScheduled??day.required);
    const present=minutes(day.holidayAttendance??day.attendance);
-   holidayWorkMinutes+=Math.min(present.size,scheduled.size);
-   holidayOvertimeMinutes+=Math.max(0,present.size-scheduled.size);
+   for(const t of present){if(scheduled.has(t))holidayWorkMinutes++;else holidayOvertimeMinutes++;}
   }
   unresolvedCount+=(day.unresolvedReasons??[]).length;
  }
@@ -50,7 +49,7 @@ test('independent minute-by-minute oracle: 10 employees × 31 days, reproducible
    const date=new Date(start+d*86400000).toISOString().slice(0,10);
    const kind=classifyDayKind({workDate:date,isHoliday:random()<0.18,isWorkingDayOverride:random()<0.05});
    const shiftStart=int(6,12)*60,shiftLength=[360,480,600][int(0,2)];
-   const required=kind==='REGULAR'&&random()<0.9?[interval(d,shiftStart,shiftStart+shiftLength)]:[];
+   const required=random()<(kind==='REGULAR'?0.9:0.35)?[interval(d,shiftStart,shiftStart+shiftLength)]:[];
    const attendance:Interval[]=[];
    if(random()<0.85){const arrival=shiftStart+int(-90,120),departure=shiftStart+shiftLength+int(-120,150);
     if(departure>arrival)attendance.push(interval(d,arrival,departure));

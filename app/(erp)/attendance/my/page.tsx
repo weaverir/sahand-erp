@@ -1,17 +1,17 @@
 
 "use client";
+import Link from "next/link";
+import { PersonalWorktimeCalendar } from "@/components/attendance/personal-worktime-calendar";
 
 import {
   useCallback,
   useEffect,
   useRef,
-  useMemo,
   useState,
   type FormEvent,
 } from "react";
 
 import {
-  Activity,
   AlertCircle,
   ArrowDownLeft,
   ArrowUpRight,
@@ -20,7 +20,6 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Clock3,
   FileClock,
   FilePenLine,
   History,
@@ -28,8 +27,6 @@ import {
   RefreshCw,
   Send,
   ShieldCheck,
-  Sparkles,
-  Timer,
   X,
   XCircle,
 } from "lucide-react";
@@ -66,6 +63,9 @@ type RecordItem = {
   workDate: string;
   status: string;
   workedMinutes: number;
+  requiredMinutes: number;
+  breakMinutes: number;
+  workAllocation?: { days: Array<{date: string; regularMinutes: number; overtimeMinutes: number; rejectedMinutes: number; dayKind: string}> } | null;
   overtimeMinutes: number;
   lateMinutes: number;
   earlyLeaveMinutes: number;
@@ -164,24 +164,7 @@ function formatClock(value: string) {
   }).format(date);
 }
 
-function formatMinutes(value: number) {
-  const total = Math.max(0, Math.floor(value || 0));
-  const hours = Math.floor(total / 60);
-  const minutes = total % 60;
 
-  if (!hours) {
-    return `${minutes.toLocaleString("fa-IR")} دقیقه`;
-  }
-
-  if (!minutes) {
-    return `${hours.toLocaleString("fa-IR")} ساعت`;
-  }
-
-  return (
-    `${hours.toLocaleString("fa-IR")} ساعت و ` +
-    `${minutes.toLocaleString("fa-IR")} دقیقه`
-  );
-}
 
 const eventLabels: Record<string, string> = {
   CHECK_IN: "ورود",
@@ -261,55 +244,13 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-function Metric({
-  title,
-  value,
-  icon: Icon,
-  tone,
-}: {
-  title: string;
-  value: string;
-  icon: typeof Clock3;
-  tone: "blue" | "green" | "amber" | "rose";
-}) {
-  const colors = {
-    blue: "bg-sky-400/10 text-sky-300 border-sky-400/15",
-    green:
-      "bg-emerald-400/10 text-emerald-300 border-emerald-400/15",
-    amber:
-      "bg-amber-400/10 text-amber-300 border-amber-400/15",
-    rose: "bg-rose-400/10 text-rose-300 border-rose-400/15",
-  };
-
-  return (
-    <div className={`${glassInner} p-3 sm:p-4`}>
-      <div className="flex items-center gap-2.5">
-        <div
-          className={
-            "flex h-9 w-9 shrink-0 items-center justify-center " +
-            "rounded-xl border " +
-            colors[tone]
-          }
-        >
-          <Icon className="h-4 w-4" />
-        </div>
-
-        <span className="text-xs text-slate-400">{title}</span>
-      </div>
-
-      <p className="mt-3 text-sm font-semibold text-slate-100 sm:text-base">
-        {value}
-      </p>
-    </div>
-  );
-}
-
 /* ---------------------------------------------
    Main page
 --------------------------------------------- */
 
 export default function MyAttendancePage() {
   const [page, setPage] = useState(1);
+  const [calendarRefresh, setCalendarRefresh] = useState(0);
   const [data, setData] = useState<ResponseData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -374,24 +315,6 @@ export default function MyAttendancePage() {
   const records = data?.records ?? [];
 
   const current = records.find((record) => record.id === selected);
-
-  const summary = useMemo(() => {
-    return records.reduce(
-      (result, record) => {
-        result.worked += record.workedMinutes;
-        result.overtime += record.overtimeMinutes;
-        result.late += record.lateMinutes;
-        result.early += record.earlyLeaveMinutes;
-        return result;
-      },
-      {
-        worked: 0,
-        overtime: 0,
-        late: 0,
-        early: 0,
-      }
-    );
-  }, [records]);
 
   function openCorrection(recordId: string) {
     setSelected(recordId);
@@ -489,6 +412,7 @@ export default function MyAttendancePage() {
       setProposedDate("");
       setProposedTime("08:00");
 
+      setCalendarRefresh(value => value + 1);
       await load();
     } catch (err) {
       setNotice(
@@ -524,6 +448,7 @@ export default function MyAttendancePage() {
             <span>پرتال کارکنان</span>
             <ChevronLeft className="h-3.5 w-3.5" />
             <span className="text-sky-300">حضور و غیاب من</span>
+            <Link href="/attendance/mobile" className="mr-3 text-sky-200 underline">ثبت ورود و خروج با گوشی</Link>
           </div>
 
           <div className="flex items-center gap-3">
@@ -545,7 +470,7 @@ export default function MyAttendancePage() {
 
         <button
           type="button"
-          onClick={() => void load()}
+          onClick={() => { setCalendarRefresh(value => value + 1); void load(); }}
           disabled={loading}
           className={secondaryButton}
         >
@@ -555,61 +480,8 @@ export default function MyAttendancePage() {
           به‌روزرسانی
         </button>
       </header>
+      <PersonalWorktimeCalendar refreshKey={calendarRefresh} />
 
-      {/* Overview */}
-      <section className={`${glass} p-4 sm:p-5`}>
-        <GlassShine />
-
-        <div className="relative mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-sky-300" />
-
-              <h2 className="font-semibold">
-                خلاصه عملکرد حضور و غیاب
-              </h2>
-            </div>
-
-            <p className="mt-1 text-xs text-slate-400">
-              مجموع اطلاعات سوابق نمایش‌داده‌شده در این صفحه
-            </p>
-          </div>
-
-          <div className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300">
-            {records.length.toLocaleString("fa-IR")} روز ثبت‌شده
-          </div>
-        </div>
-
-        <div className="relative grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Metric
-            title="مجموع کارکرد"
-            value={formatMinutes(summary.worked)}
-            icon={Clock3}
-            tone="blue"
-          />
-
-          <Metric
-            title="اضافه‌کاری"
-            value={formatMinutes(summary.overtime)}
-            icon={Activity}
-            tone="green"
-          />
-
-          <Metric
-            title="مجموع تأخیر"
-            value={formatMinutes(summary.late)}
-            icon={Timer}
-            tone="amber"
-          />
-
-          <Metric
-            title="تعجیل در خروج"
-            value={formatMinutes(summary.early)}
-            icon={ArrowUpRight}
-            tone="rose"
-          />
-        </div>
-      </section>
 
       {/* Error */}
       {error && (
@@ -622,8 +494,10 @@ export default function MyAttendancePage() {
         </div>
       )}
 
-      {/* Records */}
-      <section className="space-y-4">
+      {/* Correction history stays available, but is not the primary attendance view. */}
+      <details className={`${glass} p-4`}>
+        <summary className="cursor-pointer font-medium">سوابق و درخواست اصلاح تردد</summary>
+      <section className="mt-4 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-2 text-base font-semibold">
@@ -701,37 +575,6 @@ export default function MyAttendancePage() {
                       </div>
 
                       <StatusBadge status={record.status} />
-                    </div>
-
-                    {/* Metrics */}
-                    <div className="mt-5 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-                      <Metric
-                        title="کارکرد"
-                        value={formatMinutes(record.workedMinutes)}
-                        icon={Clock3}
-                        tone="blue"
-                      />
-
-                      <Metric
-                        title="اضافه‌کاری"
-                        value={formatMinutes(record.overtimeMinutes)}
-                        icon={Activity}
-                        tone="green"
-                      />
-
-                      <Metric
-                        title="تأخیر"
-                        value={formatMinutes(record.lateMinutes)}
-                        icon={Timer}
-                        tone="amber"
-                      />
-
-                      <Metric
-                        title="تعجیل"
-                        value={formatMinutes(record.earlyLeaveMinutes)}
-                        icon={ArrowDownLeft}
-                        tone="rose"
-                      />
                     </div>
 
                     {/* Details */}
@@ -942,6 +785,8 @@ export default function MyAttendancePage() {
           </button>
         </nav>
       )}
+
+      </details>
 
       {/* Correction modal */}
       {current && (

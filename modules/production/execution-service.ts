@@ -6,6 +6,7 @@ import { checkPermission } from "@/modules/permissions/access-control";
 import { activeCapacity, activeCapacityQuery, assignmentCapacityConflict } from "./aps-capacity-policy";
 import { ApsError } from "./aps-policy";
 import { checkApsCustody, type CustodyRequest } from "./aps-custody-policy";
+import { productionHolidaySchedule } from "./production-holiday-schedule";
 import { AssignmentPlanningError, requireManagedCustody } from "./assignment-planning-service";
 import { requireQualityRelease } from "./quality-inspection-service";
 import { ProductionQcError } from "./quality-inspection-policy";
@@ -126,15 +127,16 @@ export async function addShiftSession(raw: unknown, actor: string) {
     if (!order || !["RELEASED", "IN_PROGRESS"].includes(order.status)) fail("دستور تولید هنوز آزاد نشده است.");
     if (!shift?.isActive) fail("قالب شیفت فعال نیست.");
     if (!supervisor?.isActive || supervisor.accessLevel !== "ERP" || !supervisor.employeeAssignments.length) fail("مسئول شیفت پرونده سازمانی فعال ندارد.");
-    const supervisorSchedule = await tx.employeeShiftSchedule.findFirst({ where: {
+    const holiday=await productionHolidaySchedule(tx,input.supervisorUserId,input);
+    const supervisorSchedule = holiday===null ? await tx.employeeShiftSchedule.findFirst({ where: {
       employeeUserId: input.supervisorUserId, status: "APPROVED", segments: { some: {
         workDate: input.workDate, workShiftId: input.workShiftId,
         startsAt: { lt: input.endsAt }, endsAt: { gt: input.startsAt },
       } },
-    }, select: { id: true } });
-    if (!supervisorSchedule) fail("مسئول شیفت در برنامه هفتگی تأییدشده همان شیفت نیست.");
+    }, select: { id: true } }) : holiday.exceptionalShiftId;
+    if (!supervisorSchedule) fail("مسئول شیفت برنامه هفتگی معتبر یا شیفت استثنایی الزامی مصوب پوشش‌دهنده جلسه ندارد.");
     const session = await tx.productionShiftSession.create({ data: { ...input, createdByUserId: actor }, select: { id: true } });
-    await tx.auditLog.create({ data: { actorUserId: actor, action: "PRODUCTION_SHIFT_SESSION_CREATED", entityType: "ProductionShiftSession", entityId: session.id, details: { workOrderId: input.workOrderId, supervisorUserId: input.supervisorUserId, workShiftId: input.workShiftId, workDate: input.workDate.toISOString() } } });
+    await tx.auditLog.create({ data: { actorUserId: actor, action: "PRODUCTION_SHIFT_SESSION_CREATED", entityType: "ProductionShiftSession", entityId: session.id, details: { workOrderId: input.workOrderId, supervisorUserId: input.supervisorUserId, workShiftId: input.workShiftId, workDate: input.workDate.toISOString(), exceptionalShiftId:holiday?.exceptionalShiftId??null } } });
     return session;
   });
 }
@@ -150,10 +152,11 @@ export async function addOperatorAssignment(raw: unknown, actor: string) {
     if (!machine || machine.status !== "ACTIVE") fail("دستگاه فعال نیست.");
     if (machine.managedAssignments) fail("برای این دستگاه از صفحه تخصیص هوشمند استفاده کنید.");
     if (!operator?.isActive || operator.accessLevel !== "ERP" || !operator.employeeAssignments.length) fail("اپراتور عضو فعال سازمان نیست.");
-    const approved = await tx.employeeShiftSchedule.findFirst({ where: { employeeUserId: input.operatorUserId, status: "APPROVED", segments: { some: {
+    const holiday=await productionHolidaySchedule(tx,input.operatorUserId,session);
+    const approved = holiday===null ? await tx.employeeShiftSchedule.findFirst({ where: { employeeUserId: input.operatorUserId, status: "APPROVED", segments: { some: {
       workDate: session.workDate, workShiftId: session.workShiftId, startsAt: { lt: session.endsAt }, endsAt: { gt: session.startsAt },
-    } } }, select: { id: true } });
-    if (!approved) fail("این کارمند در برنامه هفتگی تأییدشده همان شیفت ثبت نشده است.");
+    } } }, select: { id: true } }) : holiday.exceptionalShiftId;
+    if (!approved) fail("اپراتور برنامه هفتگی معتبر یا شیفت استثنایی الزامی مصوب پوشش‌دهنده جلسه ندارد.");
     // A machine and an operator cannot be booked into two overlapping production sessions.
     const overlap = await tx.productionMachineAssignment.count({ where: {
       OR: [{ machineId: input.machineId }, { operatorUserId: input.operatorUserId }],
@@ -165,7 +168,7 @@ export async function addOperatorAssignment(raw: unknown, actor: string) {
       if(assignmentCapacityConflict(capacity,{machineId:input.machineId,operatorId:input.operatorUserId,start:session.startsAt,end:session.endsAt}))fail("ظرفیت در نسخه مصوب APS ثبت شده است؛ ابتدا برنامه مصوب را تعیین تکلیف کنید.");
     } catch(e) { if(e instanceof ApsError)fail(e.message);throw e; }
     const assignment = await tx.productionMachineAssignment.create({ data: { ...input, assignedByUserId: actor }, select: { id: true } });
-    await tx.auditLog.create({ data: { actorUserId: actor, action: "PRODUCTION_MACHINE_ASSIGNED", entityType: "ProductionMachineAssignment", entityId: assignment.id, details: input } });
+    await tx.auditLog.create({ data: { actorUserId: actor, action: "PRODUCTION_MACHINE_ASSIGNED", entityType: "ProductionMachineAssignment", entityId: assignment.id, details: {...input,exceptionalShiftId:holiday?.exceptionalShiftId??null} } });
     return assignment;
   });
 }

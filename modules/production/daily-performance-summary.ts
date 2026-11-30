@@ -17,12 +17,12 @@ function ratio(n:bigint,d:bigint){if(d<=zero)return null;const x=(n*BigInt(10000
 const mins=(v:number)=>(v/minute).toFixed(2);
 export function summarizeDailyPerformance(rows:readonly SummaryRow[]){
   const count=rows.length;
-  const blocked=(reason:string,assignmentId:string|null=null)=>({status:"REVIEW_REQUIRED" as const,reason,assignmentId,count,plannedMinutes:null,presentMinutes:null,excludedMinutes:null,effectiveMinutes:null,attainment:null,qualityGroups:[]});
+  const blocked=(reason:string,assignmentId:string|null=null)=>({status:"REVIEW_REQUIRED" as const,reason,assignmentId,count,plannedMinutes:null,paidPresenceMinutes:null,restMinutes:null,presentMinutes:null,excludedMinutes:null,effectiveMinutes:null,attainment:null,qualityGroups:[]});
   try{
     if(!count||count>MAX)return blocked("SUMMARY_LIMIT");
     const ordered=rows.slice().sort((a,b)=>+a.startsAt-+b.startsAt);
     if(new Set(ordered.map(r=>r.assignmentId)).size!==count||ordered.some((r,i)=>!ID.test(r.assignmentId)||!(r.startsAt instanceof Date)||!(r.endsAt instanceof Date)||!Number.isFinite(+r.startsAt)||!Number.isFinite(+r.endsAt)||+r.startsAt>=+r.endsAt||(i>0&&+r.startsAt<+ordered[i-1].endsAt)))return blocked("SUMMARY_OVERLAP");
-    let planned=0,present=0,excluded=0,effective=0,earnedN=zero,earnedD=one;
+    let planned=0,present=0,paid=0,rest=0,excluded=0,effective=0,earnedN=zero,earnedD=one;
     const groups=new Map<string,{routingStepId:string;operationName:string;outputUnit:string;good:bigint;own:bigint;external:bigint;upstream:bigint}>();
     for(const row of ordered){
       const r=row.result;
@@ -35,6 +35,9 @@ export function summarizeDailyPerformance(rows:readonly SummaryRow[]){
       const upstream=parseQuantity(r.upstreamCredit??"0",u,false);
       const ms=r.exactMilliseconds;
       if(!Number.isSafeInteger(r.plannedMinutes)||r.plannedMinutes<=0||!ms||![ms.present,ms.excluded,ms.effective].every(Number.isSafeInteger)||ms.effective<=0||ms.excluded<0||ms.present-ms.excluded!==ms.effective||ms.present>r.plannedMinutes*minute||r.plannedMinutes*minute>+row.endsAt-+row.startsAt)return blocked("SUMMARY_INVALID",row.assignmentId);
+      const attendance=r.attendanceMilliseconds;
+      if(!attendance||![attendance.paid,attendance.rest].every(Number.isSafeInteger)||attendance.rest<0||attendance.paid!==ms.present+attendance.rest||attendance.paid>r.plannedMinutes*minute)return blocked("SUMMARY_INVALID",row.assignmentId);
+      paid+=attendance.paid;rest+=attendance.rest;
       planned+=r.plannedMinutes;present+=ms.present;excluded+=ms.excluded;effective+=ms.effective;
       // Earned target-time = (good + neutral credit) * original planned time / original target.
       [earnedN,earnedD]=addFraction(earnedN,earnedD,(g+external+upstream)*BigInt(r.plannedMinutes*minute),target);
@@ -42,6 +45,6 @@ export function summarizeDailyPerformance(rows:readonly SummaryRow[]){
       const old=groups.get(key)??{routingStepId:row.routingStepId,operationName:row.operationName,outputUnit:u,good:zero,own:zero,external:zero,upstream:zero};
       old.good+=g;old.own+=own;old.external+=external;old.upstream+=upstream;groups.set(key,old);
     }
-    return {status:"CALCULATED" as const,reason:null,assignmentId:null,count,plannedMinutes:planned,presentMinutes:mins(present),excludedMinutes:mins(excluded),effectiveMinutes:mins(effective),attainment:ratio(earnedN,earnedD*BigInt(effective)),qualityGroups:[...groups.values()].map(g=>({routingStepId:g.routingStepId,operationName:g.operationName,outputUnit:g.outputUnit,good:printQuantity(g.good),operatorScrap:printQuantity(g.own),externalScrap:printQuantity(g.external),...(g.upstream>zero?{upstreamCredit:printQuantity(g.upstream)}:{}),operatorScrapShare:ratio(g.own,g.good+g.own)}))};
+    return {status:"CALCULATED" as const,reason:null,assignmentId:null,count,plannedMinutes:planned,paidPresenceMinutes:mins(paid),restMinutes:mins(rest),presentMinutes:mins(present),excludedMinutes:mins(excluded),effectiveMinutes:mins(effective),attainment:ratio(earnedN,earnedD*BigInt(effective)),qualityGroups:[...groups.values()].map(g=>({routingStepId:g.routingStepId,operationName:g.operationName,outputUnit:g.outputUnit,good:printQuantity(g.good),operatorScrap:printQuantity(g.own),externalScrap:printQuantity(g.external),...(g.upstream>zero?{upstreamCredit:printQuantity(g.upstream)}:{}),operatorScrapShare:ratio(g.own,g.good+g.own)}))};
   }catch{return blocked("SUMMARY_INVALID");}
 }

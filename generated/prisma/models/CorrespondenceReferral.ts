@@ -20,13 +20,25 @@ export type CorrespondenceReferralModel = runtime.Types.Result.DefaultSelection<
 
 export type AggregateCorrespondenceReferral = {
   _count: CorrespondenceReferralCountAggregateOutputType | null
+  _avg: CorrespondenceReferralAvgAggregateOutputType | null
+  _sum: CorrespondenceReferralSumAggregateOutputType | null
   _min: CorrespondenceReferralMinAggregateOutputType | null
   _max: CorrespondenceReferralMaxAggregateOutputType | null
+}
+
+export type CorrespondenceReferralAvgAggregateOutputType = {
+  workflowRound: number | null
+}
+
+export type CorrespondenceReferralSumAggregateOutputType = {
+  workflowRound: number | null
 }
 
 export type CorrespondenceReferralMinAggregateOutputType = {
   id: string | null
   letterId: string | null
+  workflowRound: number | null
+  parentReferralId: string | null
   fromAssignmentId: string | null
   fromUserId: string | null
   targetAssignmentId: string | null
@@ -48,6 +60,8 @@ export type CorrespondenceReferralMinAggregateOutputType = {
 export type CorrespondenceReferralMaxAggregateOutputType = {
   id: string | null
   letterId: string | null
+  workflowRound: number | null
+  parentReferralId: string | null
   fromAssignmentId: string | null
   fromUserId: string | null
   targetAssignmentId: string | null
@@ -69,6 +83,8 @@ export type CorrespondenceReferralMaxAggregateOutputType = {
 export type CorrespondenceReferralCountAggregateOutputType = {
   id: number
   letterId: number
+  workflowRound: number
+  parentReferralId: number
   fromAssignmentId: number
   fromUserId: number
   targetAssignmentId: number
@@ -89,9 +105,19 @@ export type CorrespondenceReferralCountAggregateOutputType = {
 }
 
 
+export type CorrespondenceReferralAvgAggregateInputType = {
+  workflowRound?: true
+}
+
+export type CorrespondenceReferralSumAggregateInputType = {
+  workflowRound?: true
+}
+
 export type CorrespondenceReferralMinAggregateInputType = {
   id?: true
   letterId?: true
+  workflowRound?: true
+  parentReferralId?: true
   fromAssignmentId?: true
   fromUserId?: true
   targetAssignmentId?: true
@@ -113,6 +139,8 @@ export type CorrespondenceReferralMinAggregateInputType = {
 export type CorrespondenceReferralMaxAggregateInputType = {
   id?: true
   letterId?: true
+  workflowRound?: true
+  parentReferralId?: true
   fromAssignmentId?: true
   fromUserId?: true
   targetAssignmentId?: true
@@ -134,6 +162,8 @@ export type CorrespondenceReferralMaxAggregateInputType = {
 export type CorrespondenceReferralCountAggregateInputType = {
   id?: true
   letterId?: true
+  workflowRound?: true
+  parentReferralId?: true
   fromAssignmentId?: true
   fromUserId?: true
   targetAssignmentId?: true
@@ -191,6 +221,18 @@ export type CorrespondenceReferralAggregateArgs<ExtArgs extends runtime.Types.Ex
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: CorrespondenceReferralAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: CorrespondenceReferralSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: CorrespondenceReferralMinAggregateInputType
@@ -221,6 +263,8 @@ export type CorrespondenceReferralGroupByArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   _count?: CorrespondenceReferralCountAggregateInputType | true
+  _avg?: CorrespondenceReferralAvgAggregateInputType
+  _sum?: CorrespondenceReferralSumAggregateInputType
   _min?: CorrespondenceReferralMinAggregateInputType
   _max?: CorrespondenceReferralMaxAggregateInputType
 }
@@ -228,6 +272,8 @@ export type CorrespondenceReferralGroupByArgs<ExtArgs extends runtime.Types.Exte
 export type CorrespondenceReferralGroupByOutputType = {
   id: string
   letterId: string
+  workflowRound: number
+  parentReferralId: string | null
   fromAssignmentId: string
   fromUserId: string
   targetAssignmentId: string
@@ -245,6 +291,8 @@ export type CorrespondenceReferralGroupByOutputType = {
   repliedAt: Date | null
   createdAt: Date
   _count: CorrespondenceReferralCountAggregateOutputType | null
+  _avg: CorrespondenceReferralAvgAggregateOutputType | null
+  _sum: CorrespondenceReferralSumAggregateOutputType | null
   _min: CorrespondenceReferralMinAggregateOutputType | null
   _max: CorrespondenceReferralMaxAggregateOutputType | null
 }
@@ -270,6 +318,8 @@ export type CorrespondenceReferralWhereInput = {
   NOT?: Prisma.CorrespondenceReferralWhereInput | Prisma.CorrespondenceReferralWhereInput[]
   id?: Prisma.StringFilter<"CorrespondenceReferral"> | string
   letterId?: Prisma.StringFilter<"CorrespondenceReferral"> | string
+  workflowRound?: Prisma.IntFilter<"CorrespondenceReferral"> | number
+  parentReferralId?: Prisma.StringNullableFilter<"CorrespondenceReferral"> | string | null
   fromAssignmentId?: Prisma.StringFilter<"CorrespondenceReferral"> | string
   fromUserId?: Prisma.StringFilter<"CorrespondenceReferral"> | string
   targetAssignmentId?: Prisma.StringFilter<"CorrespondenceReferral"> | string
@@ -287,11 +337,15 @@ export type CorrespondenceReferralWhereInput = {
   repliedAt?: Prisma.DateTimeNullableFilter<"CorrespondenceReferral"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CorrespondenceReferral"> | Date | string
   letter?: Prisma.XOR<Prisma.CorrespondenceLetterScalarRelationFilter, Prisma.CorrespondenceLetterWhereInput>
+  parentReferral?: Prisma.XOR<Prisma.CorrespondenceReferralNullableScalarRelationFilter, Prisma.CorrespondenceReferralWhereInput> | null
+  childReferrals?: Prisma.CorrespondenceReferralListRelationFilter
 }
 
 export type CorrespondenceReferralOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   letterId?: Prisma.SortOrder
+  workflowRound?: Prisma.SortOrder
+  parentReferralId?: Prisma.SortOrderInput | Prisma.SortOrder
   fromAssignmentId?: Prisma.SortOrder
   fromUserId?: Prisma.SortOrder
   targetAssignmentId?: Prisma.SortOrder
@@ -309,6 +363,8 @@ export type CorrespondenceReferralOrderByWithRelationInput = {
   repliedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   letter?: Prisma.CorrespondenceLetterOrderByWithRelationInput
+  parentReferral?: Prisma.CorrespondenceReferralOrderByWithRelationInput
+  childReferrals?: Prisma.CorrespondenceReferralOrderByRelationAggregateInput
 }
 
 export type CorrespondenceReferralWhereUniqueInput = Prisma.AtLeast<{
@@ -317,6 +373,8 @@ export type CorrespondenceReferralWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CorrespondenceReferralWhereInput[]
   NOT?: Prisma.CorrespondenceReferralWhereInput | Prisma.CorrespondenceReferralWhereInput[]
   letterId?: Prisma.StringFilter<"CorrespondenceReferral"> | string
+  workflowRound?: Prisma.IntFilter<"CorrespondenceReferral"> | number
+  parentReferralId?: Prisma.StringNullableFilter<"CorrespondenceReferral"> | string | null
   fromAssignmentId?: Prisma.StringFilter<"CorrespondenceReferral"> | string
   fromUserId?: Prisma.StringFilter<"CorrespondenceReferral"> | string
   targetAssignmentId?: Prisma.StringFilter<"CorrespondenceReferral"> | string
@@ -334,11 +392,15 @@ export type CorrespondenceReferralWhereUniqueInput = Prisma.AtLeast<{
   repliedAt?: Prisma.DateTimeNullableFilter<"CorrespondenceReferral"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"CorrespondenceReferral"> | Date | string
   letter?: Prisma.XOR<Prisma.CorrespondenceLetterScalarRelationFilter, Prisma.CorrespondenceLetterWhereInput>
+  parentReferral?: Prisma.XOR<Prisma.CorrespondenceReferralNullableScalarRelationFilter, Prisma.CorrespondenceReferralWhereInput> | null
+  childReferrals?: Prisma.CorrespondenceReferralListRelationFilter
 }, "id">
 
 export type CorrespondenceReferralOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   letterId?: Prisma.SortOrder
+  workflowRound?: Prisma.SortOrder
+  parentReferralId?: Prisma.SortOrderInput | Prisma.SortOrder
   fromAssignmentId?: Prisma.SortOrder
   fromUserId?: Prisma.SortOrder
   targetAssignmentId?: Prisma.SortOrder
@@ -356,8 +418,10 @@ export type CorrespondenceReferralOrderByWithAggregationInput = {
   repliedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.CorrespondenceReferralCountOrderByAggregateInput
+  _avg?: Prisma.CorrespondenceReferralAvgOrderByAggregateInput
   _max?: Prisma.CorrespondenceReferralMaxOrderByAggregateInput
   _min?: Prisma.CorrespondenceReferralMinOrderByAggregateInput
+  _sum?: Prisma.CorrespondenceReferralSumOrderByAggregateInput
 }
 
 export type CorrespondenceReferralScalarWhereWithAggregatesInput = {
@@ -366,6 +430,8 @@ export type CorrespondenceReferralScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CorrespondenceReferralScalarWhereWithAggregatesInput | Prisma.CorrespondenceReferralScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"CorrespondenceReferral"> | string
   letterId?: Prisma.StringWithAggregatesFilter<"CorrespondenceReferral"> | string
+  workflowRound?: Prisma.IntWithAggregatesFilter<"CorrespondenceReferral"> | number
+  parentReferralId?: Prisma.StringNullableWithAggregatesFilter<"CorrespondenceReferral"> | string | null
   fromAssignmentId?: Prisma.StringWithAggregatesFilter<"CorrespondenceReferral"> | string
   fromUserId?: Prisma.StringWithAggregatesFilter<"CorrespondenceReferral"> | string
   targetAssignmentId?: Prisma.StringWithAggregatesFilter<"CorrespondenceReferral"> | string
@@ -386,6 +452,7 @@ export type CorrespondenceReferralScalarWhereWithAggregatesInput = {
 
 export type CorrespondenceReferralCreateInput = {
   id?: string
+  workflowRound?: number
   fromAssignmentId: string
   fromUserId: string
   targetAssignmentId: string
@@ -403,11 +470,15 @@ export type CorrespondenceReferralCreateInput = {
   repliedAt?: Date | string | null
   createdAt?: Date | string
   letter: Prisma.CorrespondenceLetterCreateNestedOneWithoutReferralsInput
+  parentReferral?: Prisma.CorrespondenceReferralCreateNestedOneWithoutChildReferralsInput
+  childReferrals?: Prisma.CorrespondenceReferralCreateNestedManyWithoutParentReferralInput
 }
 
 export type CorrespondenceReferralUncheckedCreateInput = {
   id?: string
   letterId: string
+  workflowRound?: number
+  parentReferralId?: string | null
   fromAssignmentId: string
   fromUserId: string
   targetAssignmentId: string
@@ -424,10 +495,12 @@ export type CorrespondenceReferralUncheckedCreateInput = {
   response?: string | null
   repliedAt?: Date | string | null
   createdAt?: Date | string
+  childReferrals?: Prisma.CorrespondenceReferralUncheckedCreateNestedManyWithoutParentReferralInput
 }
 
 export type CorrespondenceReferralUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  workflowRound?: Prisma.IntFieldUpdateOperationsInput | number
   fromAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
   targetAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -445,11 +518,15 @@ export type CorrespondenceReferralUpdateInput = {
   repliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   letter?: Prisma.CorrespondenceLetterUpdateOneRequiredWithoutReferralsNestedInput
+  parentReferral?: Prisma.CorrespondenceReferralUpdateOneWithoutChildReferralsNestedInput
+  childReferrals?: Prisma.CorrespondenceReferralUpdateManyWithoutParentReferralNestedInput
 }
 
 export type CorrespondenceReferralUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   letterId?: Prisma.StringFieldUpdateOperationsInput | string
+  workflowRound?: Prisma.IntFieldUpdateOperationsInput | number
+  parentReferralId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fromAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
   targetAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -466,11 +543,14 @@ export type CorrespondenceReferralUncheckedUpdateInput = {
   response?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  childReferrals?: Prisma.CorrespondenceReferralUncheckedUpdateManyWithoutParentReferralNestedInput
 }
 
 export type CorrespondenceReferralCreateManyInput = {
   id?: string
   letterId: string
+  workflowRound?: number
+  parentReferralId?: string | null
   fromAssignmentId: string
   fromUserId: string
   targetAssignmentId: string
@@ -491,6 +571,7 @@ export type CorrespondenceReferralCreateManyInput = {
 
 export type CorrespondenceReferralUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  workflowRound?: Prisma.IntFieldUpdateOperationsInput | number
   fromAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
   targetAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -512,6 +593,8 @@ export type CorrespondenceReferralUpdateManyMutationInput = {
 export type CorrespondenceReferralUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   letterId?: Prisma.StringFieldUpdateOperationsInput | string
+  workflowRound?: Prisma.IntFieldUpdateOperationsInput | number
+  parentReferralId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fromAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
   targetAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -540,9 +623,16 @@ export type CorrespondenceReferralOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type CorrespondenceReferralNullableScalarRelationFilter = {
+  is?: Prisma.CorrespondenceReferralWhereInput | null
+  isNot?: Prisma.CorrespondenceReferralWhereInput | null
+}
+
 export type CorrespondenceReferralCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   letterId?: Prisma.SortOrder
+  workflowRound?: Prisma.SortOrder
+  parentReferralId?: Prisma.SortOrder
   fromAssignmentId?: Prisma.SortOrder
   fromUserId?: Prisma.SortOrder
   targetAssignmentId?: Prisma.SortOrder
@@ -561,9 +651,15 @@ export type CorrespondenceReferralCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
 }
 
+export type CorrespondenceReferralAvgOrderByAggregateInput = {
+  workflowRound?: Prisma.SortOrder
+}
+
 export type CorrespondenceReferralMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   letterId?: Prisma.SortOrder
+  workflowRound?: Prisma.SortOrder
+  parentReferralId?: Prisma.SortOrder
   fromAssignmentId?: Prisma.SortOrder
   fromUserId?: Prisma.SortOrder
   targetAssignmentId?: Prisma.SortOrder
@@ -585,6 +681,8 @@ export type CorrespondenceReferralMaxOrderByAggregateInput = {
 export type CorrespondenceReferralMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   letterId?: Prisma.SortOrder
+  workflowRound?: Prisma.SortOrder
+  parentReferralId?: Prisma.SortOrder
   fromAssignmentId?: Prisma.SortOrder
   fromUserId?: Prisma.SortOrder
   targetAssignmentId?: Prisma.SortOrder
@@ -601,6 +699,10 @@ export type CorrespondenceReferralMinOrderByAggregateInput = {
   response?: Prisma.SortOrder
   repliedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type CorrespondenceReferralSumOrderByAggregateInput = {
+  workflowRound?: Prisma.SortOrder
 }
 
 export type CorrespondenceReferralCreateNestedManyWithoutLetterInput = {
@@ -645,6 +747,26 @@ export type CorrespondenceReferralUncheckedUpdateManyWithoutLetterNestedInput = 
   deleteMany?: Prisma.CorrespondenceReferralScalarWhereInput | Prisma.CorrespondenceReferralScalarWhereInput[]
 }
 
+export type CorrespondenceReferralCreateNestedOneWithoutChildReferralsInput = {
+  create?: Prisma.XOR<Prisma.CorrespondenceReferralCreateWithoutChildReferralsInput, Prisma.CorrespondenceReferralUncheckedCreateWithoutChildReferralsInput>
+  connectOrCreate?: Prisma.CorrespondenceReferralCreateOrConnectWithoutChildReferralsInput
+  connect?: Prisma.CorrespondenceReferralWhereUniqueInput
+}
+
+export type CorrespondenceReferralCreateNestedManyWithoutParentReferralInput = {
+  create?: Prisma.XOR<Prisma.CorrespondenceReferralCreateWithoutParentReferralInput, Prisma.CorrespondenceReferralUncheckedCreateWithoutParentReferralInput> | Prisma.CorrespondenceReferralCreateWithoutParentReferralInput[] | Prisma.CorrespondenceReferralUncheckedCreateWithoutParentReferralInput[]
+  connectOrCreate?: Prisma.CorrespondenceReferralCreateOrConnectWithoutParentReferralInput | Prisma.CorrespondenceReferralCreateOrConnectWithoutParentReferralInput[]
+  createMany?: Prisma.CorrespondenceReferralCreateManyParentReferralInputEnvelope
+  connect?: Prisma.CorrespondenceReferralWhereUniqueInput | Prisma.CorrespondenceReferralWhereUniqueInput[]
+}
+
+export type CorrespondenceReferralUncheckedCreateNestedManyWithoutParentReferralInput = {
+  create?: Prisma.XOR<Prisma.CorrespondenceReferralCreateWithoutParentReferralInput, Prisma.CorrespondenceReferralUncheckedCreateWithoutParentReferralInput> | Prisma.CorrespondenceReferralCreateWithoutParentReferralInput[] | Prisma.CorrespondenceReferralUncheckedCreateWithoutParentReferralInput[]
+  connectOrCreate?: Prisma.CorrespondenceReferralCreateOrConnectWithoutParentReferralInput | Prisma.CorrespondenceReferralCreateOrConnectWithoutParentReferralInput[]
+  createMany?: Prisma.CorrespondenceReferralCreateManyParentReferralInputEnvelope
+  connect?: Prisma.CorrespondenceReferralWhereUniqueInput | Prisma.CorrespondenceReferralWhereUniqueInput[]
+}
+
 export type EnumCorrespondenceReferralKindFieldUpdateOperationsInput = {
   set?: $Enums.CorrespondenceReferralKind
 }
@@ -653,8 +775,47 @@ export type EnumCorrespondenceReferralStatusFieldUpdateOperationsInput = {
   set?: $Enums.CorrespondenceReferralStatus
 }
 
+export type CorrespondenceReferralUpdateOneWithoutChildReferralsNestedInput = {
+  create?: Prisma.XOR<Prisma.CorrespondenceReferralCreateWithoutChildReferralsInput, Prisma.CorrespondenceReferralUncheckedCreateWithoutChildReferralsInput>
+  connectOrCreate?: Prisma.CorrespondenceReferralCreateOrConnectWithoutChildReferralsInput
+  upsert?: Prisma.CorrespondenceReferralUpsertWithoutChildReferralsInput
+  disconnect?: Prisma.CorrespondenceReferralWhereInput | boolean
+  delete?: Prisma.CorrespondenceReferralWhereInput | boolean
+  connect?: Prisma.CorrespondenceReferralWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CorrespondenceReferralUpdateToOneWithWhereWithoutChildReferralsInput, Prisma.CorrespondenceReferralUpdateWithoutChildReferralsInput>, Prisma.CorrespondenceReferralUncheckedUpdateWithoutChildReferralsInput>
+}
+
+export type CorrespondenceReferralUpdateManyWithoutParentReferralNestedInput = {
+  create?: Prisma.XOR<Prisma.CorrespondenceReferralCreateWithoutParentReferralInput, Prisma.CorrespondenceReferralUncheckedCreateWithoutParentReferralInput> | Prisma.CorrespondenceReferralCreateWithoutParentReferralInput[] | Prisma.CorrespondenceReferralUncheckedCreateWithoutParentReferralInput[]
+  connectOrCreate?: Prisma.CorrespondenceReferralCreateOrConnectWithoutParentReferralInput | Prisma.CorrespondenceReferralCreateOrConnectWithoutParentReferralInput[]
+  upsert?: Prisma.CorrespondenceReferralUpsertWithWhereUniqueWithoutParentReferralInput | Prisma.CorrespondenceReferralUpsertWithWhereUniqueWithoutParentReferralInput[]
+  createMany?: Prisma.CorrespondenceReferralCreateManyParentReferralInputEnvelope
+  set?: Prisma.CorrespondenceReferralWhereUniqueInput | Prisma.CorrespondenceReferralWhereUniqueInput[]
+  disconnect?: Prisma.CorrespondenceReferralWhereUniqueInput | Prisma.CorrespondenceReferralWhereUniqueInput[]
+  delete?: Prisma.CorrespondenceReferralWhereUniqueInput | Prisma.CorrespondenceReferralWhereUniqueInput[]
+  connect?: Prisma.CorrespondenceReferralWhereUniqueInput | Prisma.CorrespondenceReferralWhereUniqueInput[]
+  update?: Prisma.CorrespondenceReferralUpdateWithWhereUniqueWithoutParentReferralInput | Prisma.CorrespondenceReferralUpdateWithWhereUniqueWithoutParentReferralInput[]
+  updateMany?: Prisma.CorrespondenceReferralUpdateManyWithWhereWithoutParentReferralInput | Prisma.CorrespondenceReferralUpdateManyWithWhereWithoutParentReferralInput[]
+  deleteMany?: Prisma.CorrespondenceReferralScalarWhereInput | Prisma.CorrespondenceReferralScalarWhereInput[]
+}
+
+export type CorrespondenceReferralUncheckedUpdateManyWithoutParentReferralNestedInput = {
+  create?: Prisma.XOR<Prisma.CorrespondenceReferralCreateWithoutParentReferralInput, Prisma.CorrespondenceReferralUncheckedCreateWithoutParentReferralInput> | Prisma.CorrespondenceReferralCreateWithoutParentReferralInput[] | Prisma.CorrespondenceReferralUncheckedCreateWithoutParentReferralInput[]
+  connectOrCreate?: Prisma.CorrespondenceReferralCreateOrConnectWithoutParentReferralInput | Prisma.CorrespondenceReferralCreateOrConnectWithoutParentReferralInput[]
+  upsert?: Prisma.CorrespondenceReferralUpsertWithWhereUniqueWithoutParentReferralInput | Prisma.CorrespondenceReferralUpsertWithWhereUniqueWithoutParentReferralInput[]
+  createMany?: Prisma.CorrespondenceReferralCreateManyParentReferralInputEnvelope
+  set?: Prisma.CorrespondenceReferralWhereUniqueInput | Prisma.CorrespondenceReferralWhereUniqueInput[]
+  disconnect?: Prisma.CorrespondenceReferralWhereUniqueInput | Prisma.CorrespondenceReferralWhereUniqueInput[]
+  delete?: Prisma.CorrespondenceReferralWhereUniqueInput | Prisma.CorrespondenceReferralWhereUniqueInput[]
+  connect?: Prisma.CorrespondenceReferralWhereUniqueInput | Prisma.CorrespondenceReferralWhereUniqueInput[]
+  update?: Prisma.CorrespondenceReferralUpdateWithWhereUniqueWithoutParentReferralInput | Prisma.CorrespondenceReferralUpdateWithWhereUniqueWithoutParentReferralInput[]
+  updateMany?: Prisma.CorrespondenceReferralUpdateManyWithWhereWithoutParentReferralInput | Prisma.CorrespondenceReferralUpdateManyWithWhereWithoutParentReferralInput[]
+  deleteMany?: Prisma.CorrespondenceReferralScalarWhereInput | Prisma.CorrespondenceReferralScalarWhereInput[]
+}
+
 export type CorrespondenceReferralCreateWithoutLetterInput = {
   id?: string
+  workflowRound?: number
   fromAssignmentId: string
   fromUserId: string
   targetAssignmentId: string
@@ -671,10 +832,14 @@ export type CorrespondenceReferralCreateWithoutLetterInput = {
   response?: string | null
   repliedAt?: Date | string | null
   createdAt?: Date | string
+  parentReferral?: Prisma.CorrespondenceReferralCreateNestedOneWithoutChildReferralsInput
+  childReferrals?: Prisma.CorrespondenceReferralCreateNestedManyWithoutParentReferralInput
 }
 
 export type CorrespondenceReferralUncheckedCreateWithoutLetterInput = {
   id?: string
+  workflowRound?: number
+  parentReferralId?: string | null
   fromAssignmentId: string
   fromUserId: string
   targetAssignmentId: string
@@ -691,6 +856,7 @@ export type CorrespondenceReferralUncheckedCreateWithoutLetterInput = {
   response?: string | null
   repliedAt?: Date | string | null
   createdAt?: Date | string
+  childReferrals?: Prisma.CorrespondenceReferralUncheckedCreateNestedManyWithoutParentReferralInput
 }
 
 export type CorrespondenceReferralCreateOrConnectWithoutLetterInput = {
@@ -725,6 +891,8 @@ export type CorrespondenceReferralScalarWhereInput = {
   NOT?: Prisma.CorrespondenceReferralScalarWhereInput | Prisma.CorrespondenceReferralScalarWhereInput[]
   id?: Prisma.StringFilter<"CorrespondenceReferral"> | string
   letterId?: Prisma.StringFilter<"CorrespondenceReferral"> | string
+  workflowRound?: Prisma.IntFilter<"CorrespondenceReferral"> | number
+  parentReferralId?: Prisma.StringNullableFilter<"CorrespondenceReferral"> | string | null
   fromAssignmentId?: Prisma.StringFilter<"CorrespondenceReferral"> | string
   fromUserId?: Prisma.StringFilter<"CorrespondenceReferral"> | string
   targetAssignmentId?: Prisma.StringFilter<"CorrespondenceReferral"> | string
@@ -743,8 +911,190 @@ export type CorrespondenceReferralScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"CorrespondenceReferral"> | Date | string
 }
 
+export type CorrespondenceReferralCreateWithoutChildReferralsInput = {
+  id?: string
+  workflowRound?: number
+  fromAssignmentId: string
+  fromUserId: string
+  targetAssignmentId: string
+  targetUserId: string
+  targetName: string
+  targetUnit: string
+  note: string
+  dueAt?: Date | string | null
+  kind?: $Enums.CorrespondenceReferralKind
+  priority?: $Enums.CorrespondencePriority
+  interimResponse?: string | null
+  interimRepliedAt?: Date | string | null
+  status?: $Enums.CorrespondenceReferralStatus
+  response?: string | null
+  repliedAt?: Date | string | null
+  createdAt?: Date | string
+  letter: Prisma.CorrespondenceLetterCreateNestedOneWithoutReferralsInput
+  parentReferral?: Prisma.CorrespondenceReferralCreateNestedOneWithoutChildReferralsInput
+}
+
+export type CorrespondenceReferralUncheckedCreateWithoutChildReferralsInput = {
+  id?: string
+  letterId: string
+  workflowRound?: number
+  parentReferralId?: string | null
+  fromAssignmentId: string
+  fromUserId: string
+  targetAssignmentId: string
+  targetUserId: string
+  targetName: string
+  targetUnit: string
+  note: string
+  dueAt?: Date | string | null
+  kind?: $Enums.CorrespondenceReferralKind
+  priority?: $Enums.CorrespondencePriority
+  interimResponse?: string | null
+  interimRepliedAt?: Date | string | null
+  status?: $Enums.CorrespondenceReferralStatus
+  response?: string | null
+  repliedAt?: Date | string | null
+  createdAt?: Date | string
+}
+
+export type CorrespondenceReferralCreateOrConnectWithoutChildReferralsInput = {
+  where: Prisma.CorrespondenceReferralWhereUniqueInput
+  create: Prisma.XOR<Prisma.CorrespondenceReferralCreateWithoutChildReferralsInput, Prisma.CorrespondenceReferralUncheckedCreateWithoutChildReferralsInput>
+}
+
+export type CorrespondenceReferralCreateWithoutParentReferralInput = {
+  id?: string
+  workflowRound?: number
+  fromAssignmentId: string
+  fromUserId: string
+  targetAssignmentId: string
+  targetUserId: string
+  targetName: string
+  targetUnit: string
+  note: string
+  dueAt?: Date | string | null
+  kind?: $Enums.CorrespondenceReferralKind
+  priority?: $Enums.CorrespondencePriority
+  interimResponse?: string | null
+  interimRepliedAt?: Date | string | null
+  status?: $Enums.CorrespondenceReferralStatus
+  response?: string | null
+  repliedAt?: Date | string | null
+  createdAt?: Date | string
+  letter: Prisma.CorrespondenceLetterCreateNestedOneWithoutReferralsInput
+  childReferrals?: Prisma.CorrespondenceReferralCreateNestedManyWithoutParentReferralInput
+}
+
+export type CorrespondenceReferralUncheckedCreateWithoutParentReferralInput = {
+  id?: string
+  letterId: string
+  workflowRound?: number
+  fromAssignmentId: string
+  fromUserId: string
+  targetAssignmentId: string
+  targetUserId: string
+  targetName: string
+  targetUnit: string
+  note: string
+  dueAt?: Date | string | null
+  kind?: $Enums.CorrespondenceReferralKind
+  priority?: $Enums.CorrespondencePriority
+  interimResponse?: string | null
+  interimRepliedAt?: Date | string | null
+  status?: $Enums.CorrespondenceReferralStatus
+  response?: string | null
+  repliedAt?: Date | string | null
+  createdAt?: Date | string
+  childReferrals?: Prisma.CorrespondenceReferralUncheckedCreateNestedManyWithoutParentReferralInput
+}
+
+export type CorrespondenceReferralCreateOrConnectWithoutParentReferralInput = {
+  where: Prisma.CorrespondenceReferralWhereUniqueInput
+  create: Prisma.XOR<Prisma.CorrespondenceReferralCreateWithoutParentReferralInput, Prisma.CorrespondenceReferralUncheckedCreateWithoutParentReferralInput>
+}
+
+export type CorrespondenceReferralCreateManyParentReferralInputEnvelope = {
+  data: Prisma.CorrespondenceReferralCreateManyParentReferralInput | Prisma.CorrespondenceReferralCreateManyParentReferralInput[]
+  skipDuplicates?: boolean
+}
+
+export type CorrespondenceReferralUpsertWithoutChildReferralsInput = {
+  update: Prisma.XOR<Prisma.CorrespondenceReferralUpdateWithoutChildReferralsInput, Prisma.CorrespondenceReferralUncheckedUpdateWithoutChildReferralsInput>
+  create: Prisma.XOR<Prisma.CorrespondenceReferralCreateWithoutChildReferralsInput, Prisma.CorrespondenceReferralUncheckedCreateWithoutChildReferralsInput>
+  where?: Prisma.CorrespondenceReferralWhereInput
+}
+
+export type CorrespondenceReferralUpdateToOneWithWhereWithoutChildReferralsInput = {
+  where?: Prisma.CorrespondenceReferralWhereInput
+  data: Prisma.XOR<Prisma.CorrespondenceReferralUpdateWithoutChildReferralsInput, Prisma.CorrespondenceReferralUncheckedUpdateWithoutChildReferralsInput>
+}
+
+export type CorrespondenceReferralUpdateWithoutChildReferralsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workflowRound?: Prisma.IntFieldUpdateOperationsInput | number
+  fromAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetName?: Prisma.StringFieldUpdateOperationsInput | string
+  targetUnit?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.StringFieldUpdateOperationsInput | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kind?: Prisma.EnumCorrespondenceReferralKindFieldUpdateOperationsInput | $Enums.CorrespondenceReferralKind
+  priority?: Prisma.EnumCorrespondencePriorityFieldUpdateOperationsInput | $Enums.CorrespondencePriority
+  interimResponse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interimRepliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCorrespondenceReferralStatusFieldUpdateOperationsInput | $Enums.CorrespondenceReferralStatus
+  response?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letter?: Prisma.CorrespondenceLetterUpdateOneRequiredWithoutReferralsNestedInput
+  parentReferral?: Prisma.CorrespondenceReferralUpdateOneWithoutChildReferralsNestedInput
+}
+
+export type CorrespondenceReferralUncheckedUpdateWithoutChildReferralsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  letterId?: Prisma.StringFieldUpdateOperationsInput | string
+  workflowRound?: Prisma.IntFieldUpdateOperationsInput | number
+  parentReferralId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fromAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetName?: Prisma.StringFieldUpdateOperationsInput | string
+  targetUnit?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.StringFieldUpdateOperationsInput | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kind?: Prisma.EnumCorrespondenceReferralKindFieldUpdateOperationsInput | $Enums.CorrespondenceReferralKind
+  priority?: Prisma.EnumCorrespondencePriorityFieldUpdateOperationsInput | $Enums.CorrespondencePriority
+  interimResponse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interimRepliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCorrespondenceReferralStatusFieldUpdateOperationsInput | $Enums.CorrespondenceReferralStatus
+  response?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CorrespondenceReferralUpsertWithWhereUniqueWithoutParentReferralInput = {
+  where: Prisma.CorrespondenceReferralWhereUniqueInput
+  update: Prisma.XOR<Prisma.CorrespondenceReferralUpdateWithoutParentReferralInput, Prisma.CorrespondenceReferralUncheckedUpdateWithoutParentReferralInput>
+  create: Prisma.XOR<Prisma.CorrespondenceReferralCreateWithoutParentReferralInput, Prisma.CorrespondenceReferralUncheckedCreateWithoutParentReferralInput>
+}
+
+export type CorrespondenceReferralUpdateWithWhereUniqueWithoutParentReferralInput = {
+  where: Prisma.CorrespondenceReferralWhereUniqueInput
+  data: Prisma.XOR<Prisma.CorrespondenceReferralUpdateWithoutParentReferralInput, Prisma.CorrespondenceReferralUncheckedUpdateWithoutParentReferralInput>
+}
+
+export type CorrespondenceReferralUpdateManyWithWhereWithoutParentReferralInput = {
+  where: Prisma.CorrespondenceReferralScalarWhereInput
+  data: Prisma.XOR<Prisma.CorrespondenceReferralUpdateManyMutationInput, Prisma.CorrespondenceReferralUncheckedUpdateManyWithoutParentReferralInput>
+}
+
 export type CorrespondenceReferralCreateManyLetterInput = {
   id?: string
+  workflowRound?: number
+  parentReferralId?: string | null
   fromAssignmentId: string
   fromUserId: string
   targetAssignmentId: string
@@ -765,6 +1115,7 @@ export type CorrespondenceReferralCreateManyLetterInput = {
 
 export type CorrespondenceReferralUpdateWithoutLetterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  workflowRound?: Prisma.IntFieldUpdateOperationsInput | number
   fromAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
   targetAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -781,10 +1132,14 @@ export type CorrespondenceReferralUpdateWithoutLetterInput = {
   response?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  parentReferral?: Prisma.CorrespondenceReferralUpdateOneWithoutChildReferralsNestedInput
+  childReferrals?: Prisma.CorrespondenceReferralUpdateManyWithoutParentReferralNestedInput
 }
 
 export type CorrespondenceReferralUncheckedUpdateWithoutLetterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  workflowRound?: Prisma.IntFieldUpdateOperationsInput | number
+  parentReferralId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fromAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
   targetAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -801,10 +1156,13 @@ export type CorrespondenceReferralUncheckedUpdateWithoutLetterInput = {
   response?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   repliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  childReferrals?: Prisma.CorrespondenceReferralUncheckedUpdateManyWithoutParentReferralNestedInput
 }
 
 export type CorrespondenceReferralUncheckedUpdateManyWithoutLetterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  workflowRound?: Prisma.IntFieldUpdateOperationsInput | number
+  parentReferralId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fromAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
   targetAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -823,11 +1181,132 @@ export type CorrespondenceReferralUncheckedUpdateManyWithoutLetterInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type CorrespondenceReferralCreateManyParentReferralInput = {
+  id?: string
+  letterId: string
+  workflowRound?: number
+  fromAssignmentId: string
+  fromUserId: string
+  targetAssignmentId: string
+  targetUserId: string
+  targetName: string
+  targetUnit: string
+  note: string
+  dueAt?: Date | string | null
+  kind?: $Enums.CorrespondenceReferralKind
+  priority?: $Enums.CorrespondencePriority
+  interimResponse?: string | null
+  interimRepliedAt?: Date | string | null
+  status?: $Enums.CorrespondenceReferralStatus
+  response?: string | null
+  repliedAt?: Date | string | null
+  createdAt?: Date | string
+}
+
+export type CorrespondenceReferralUpdateWithoutParentReferralInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workflowRound?: Prisma.IntFieldUpdateOperationsInput | number
+  fromAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetName?: Prisma.StringFieldUpdateOperationsInput | string
+  targetUnit?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.StringFieldUpdateOperationsInput | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kind?: Prisma.EnumCorrespondenceReferralKindFieldUpdateOperationsInput | $Enums.CorrespondenceReferralKind
+  priority?: Prisma.EnumCorrespondencePriorityFieldUpdateOperationsInput | $Enums.CorrespondencePriority
+  interimResponse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interimRepliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCorrespondenceReferralStatusFieldUpdateOperationsInput | $Enums.CorrespondenceReferralStatus
+  response?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  letter?: Prisma.CorrespondenceLetterUpdateOneRequiredWithoutReferralsNestedInput
+  childReferrals?: Prisma.CorrespondenceReferralUpdateManyWithoutParentReferralNestedInput
+}
+
+export type CorrespondenceReferralUncheckedUpdateWithoutParentReferralInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  letterId?: Prisma.StringFieldUpdateOperationsInput | string
+  workflowRound?: Prisma.IntFieldUpdateOperationsInput | number
+  fromAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetName?: Prisma.StringFieldUpdateOperationsInput | string
+  targetUnit?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.StringFieldUpdateOperationsInput | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kind?: Prisma.EnumCorrespondenceReferralKindFieldUpdateOperationsInput | $Enums.CorrespondenceReferralKind
+  priority?: Prisma.EnumCorrespondencePriorityFieldUpdateOperationsInput | $Enums.CorrespondencePriority
+  interimResponse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interimRepliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCorrespondenceReferralStatusFieldUpdateOperationsInput | $Enums.CorrespondenceReferralStatus
+  response?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  childReferrals?: Prisma.CorrespondenceReferralUncheckedUpdateManyWithoutParentReferralNestedInput
+}
+
+export type CorrespondenceReferralUncheckedUpdateManyWithoutParentReferralInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  letterId?: Prisma.StringFieldUpdateOperationsInput | string
+  workflowRound?: Prisma.IntFieldUpdateOperationsInput | number
+  fromAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  fromUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  targetName?: Prisma.StringFieldUpdateOperationsInput | string
+  targetUnit?: Prisma.StringFieldUpdateOperationsInput | string
+  note?: Prisma.StringFieldUpdateOperationsInput | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  kind?: Prisma.EnumCorrespondenceReferralKindFieldUpdateOperationsInput | $Enums.CorrespondenceReferralKind
+  priority?: Prisma.EnumCorrespondencePriorityFieldUpdateOperationsInput | $Enums.CorrespondencePriority
+  interimResponse?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interimRepliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCorrespondenceReferralStatusFieldUpdateOperationsInput | $Enums.CorrespondenceReferralStatus
+  response?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repliedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type CorrespondenceReferralCountOutputType
+ */
+
+export type CorrespondenceReferralCountOutputType = {
+  childReferrals: number
+}
+
+export type CorrespondenceReferralCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  childReferrals?: boolean | CorrespondenceReferralCountOutputTypeCountChildReferralsArgs
+}
+
+/**
+ * CorrespondenceReferralCountOutputType without action
+ */
+export type CorrespondenceReferralCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CorrespondenceReferralCountOutputType
+   */
+  select?: Prisma.CorrespondenceReferralCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CorrespondenceReferralCountOutputType without action
+ */
+export type CorrespondenceReferralCountOutputTypeCountChildReferralsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CorrespondenceReferralWhereInput
+}
 
 
 export type CorrespondenceReferralSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   letterId?: boolean
+  workflowRound?: boolean
+  parentReferralId?: boolean
   fromAssignmentId?: boolean
   fromUserId?: boolean
   targetAssignmentId?: boolean
@@ -845,11 +1324,16 @@ export type CorrespondenceReferralSelect<ExtArgs extends runtime.Types.Extension
   repliedAt?: boolean
   createdAt?: boolean
   letter?: boolean | Prisma.CorrespondenceLetterDefaultArgs<ExtArgs>
+  parentReferral?: boolean | Prisma.CorrespondenceReferral$parentReferralArgs<ExtArgs>
+  childReferrals?: boolean | Prisma.CorrespondenceReferral$childReferralsArgs<ExtArgs>
+  _count?: boolean | Prisma.CorrespondenceReferralCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["correspondenceReferral"]>
 
 export type CorrespondenceReferralSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   letterId?: boolean
+  workflowRound?: boolean
+  parentReferralId?: boolean
   fromAssignmentId?: boolean
   fromUserId?: boolean
   targetAssignmentId?: boolean
@@ -867,11 +1351,14 @@ export type CorrespondenceReferralSelectCreateManyAndReturn<ExtArgs extends runt
   repliedAt?: boolean
   createdAt?: boolean
   letter?: boolean | Prisma.CorrespondenceLetterDefaultArgs<ExtArgs>
+  parentReferral?: boolean | Prisma.CorrespondenceReferral$parentReferralArgs<ExtArgs>
 }, ExtArgs["result"]["correspondenceReferral"]>
 
 export type CorrespondenceReferralSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   letterId?: boolean
+  workflowRound?: boolean
+  parentReferralId?: boolean
   fromAssignmentId?: boolean
   fromUserId?: boolean
   targetAssignmentId?: boolean
@@ -889,11 +1376,14 @@ export type CorrespondenceReferralSelectUpdateManyAndReturn<ExtArgs extends runt
   repliedAt?: boolean
   createdAt?: boolean
   letter?: boolean | Prisma.CorrespondenceLetterDefaultArgs<ExtArgs>
+  parentReferral?: boolean | Prisma.CorrespondenceReferral$parentReferralArgs<ExtArgs>
 }, ExtArgs["result"]["correspondenceReferral"]>
 
 export type CorrespondenceReferralSelectScalar = {
   id?: boolean
   letterId?: boolean
+  workflowRound?: boolean
+  parentReferralId?: boolean
   fromAssignmentId?: boolean
   fromUserId?: boolean
   targetAssignmentId?: boolean
@@ -912,25 +1402,34 @@ export type CorrespondenceReferralSelectScalar = {
   createdAt?: boolean
 }
 
-export type CorrespondenceReferralOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "letterId" | "fromAssignmentId" | "fromUserId" | "targetAssignmentId" | "targetUserId" | "targetName" | "targetUnit" | "note" | "dueAt" | "kind" | "priority" | "interimResponse" | "interimRepliedAt" | "status" | "response" | "repliedAt" | "createdAt", ExtArgs["result"]["correspondenceReferral"]>
+export type CorrespondenceReferralOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "letterId" | "workflowRound" | "parentReferralId" | "fromAssignmentId" | "fromUserId" | "targetAssignmentId" | "targetUserId" | "targetName" | "targetUnit" | "note" | "dueAt" | "kind" | "priority" | "interimResponse" | "interimRepliedAt" | "status" | "response" | "repliedAt" | "createdAt", ExtArgs["result"]["correspondenceReferral"]>
 export type CorrespondenceReferralInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   letter?: boolean | Prisma.CorrespondenceLetterDefaultArgs<ExtArgs>
+  parentReferral?: boolean | Prisma.CorrespondenceReferral$parentReferralArgs<ExtArgs>
+  childReferrals?: boolean | Prisma.CorrespondenceReferral$childReferralsArgs<ExtArgs>
+  _count?: boolean | Prisma.CorrespondenceReferralCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CorrespondenceReferralIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   letter?: boolean | Prisma.CorrespondenceLetterDefaultArgs<ExtArgs>
+  parentReferral?: boolean | Prisma.CorrespondenceReferral$parentReferralArgs<ExtArgs>
 }
 export type CorrespondenceReferralIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   letter?: boolean | Prisma.CorrespondenceLetterDefaultArgs<ExtArgs>
+  parentReferral?: boolean | Prisma.CorrespondenceReferral$parentReferralArgs<ExtArgs>
 }
 
 export type $CorrespondenceReferralPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CorrespondenceReferral"
   objects: {
     letter: Prisma.$CorrespondenceLetterPayload<ExtArgs>
+    parentReferral: Prisma.$CorrespondenceReferralPayload<ExtArgs> | null
+    childReferrals: Prisma.$CorrespondenceReferralPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     letterId: string
+    workflowRound: number
+    parentReferralId: string | null
     fromAssignmentId: string
     fromUserId: string
     targetAssignmentId: string
@@ -1342,6 +1841,8 @@ readonly fields: CorrespondenceReferralFieldRefs;
 export interface Prisma__CorrespondenceReferralClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   letter<T extends Prisma.CorrespondenceLetterDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CorrespondenceLetterDefaultArgs<ExtArgs>>): Prisma.Prisma__CorrespondenceLetterClient<runtime.Types.Result.GetResult<Prisma.$CorrespondenceLetterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  parentReferral<T extends Prisma.CorrespondenceReferral$parentReferralArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CorrespondenceReferral$parentReferralArgs<ExtArgs>>): Prisma.Prisma__CorrespondenceReferralClient<runtime.Types.Result.GetResult<Prisma.$CorrespondenceReferralPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  childReferrals<T extends Prisma.CorrespondenceReferral$childReferralsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CorrespondenceReferral$childReferralsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CorrespondenceReferralPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1373,6 +1874,8 @@ export interface Prisma__CorrespondenceReferralClient<T, Null = never, ExtArgs e
 export interface CorrespondenceReferralFieldRefs {
   readonly id: Prisma.FieldRef<"CorrespondenceReferral", 'String'>
   readonly letterId: Prisma.FieldRef<"CorrespondenceReferral", 'String'>
+  readonly workflowRound: Prisma.FieldRef<"CorrespondenceReferral", 'Int'>
+  readonly parentReferralId: Prisma.FieldRef<"CorrespondenceReferral", 'String'>
   readonly fromAssignmentId: Prisma.FieldRef<"CorrespondenceReferral", 'String'>
   readonly fromUserId: Prisma.FieldRef<"CorrespondenceReferral", 'String'>
   readonly targetAssignmentId: Prisma.FieldRef<"CorrespondenceReferral", 'String'>
@@ -1782,6 +2285,49 @@ export type CorrespondenceReferralDeleteManyArgs<ExtArgs extends runtime.Types.E
    * Limit how many CorrespondenceReferrals to delete.
    */
   limit?: number
+}
+
+/**
+ * CorrespondenceReferral.parentReferral
+ */
+export type CorrespondenceReferral$parentReferralArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CorrespondenceReferral
+   */
+  select?: Prisma.CorrespondenceReferralSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CorrespondenceReferral
+   */
+  omit?: Prisma.CorrespondenceReferralOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CorrespondenceReferralInclude<ExtArgs> | null
+  where?: Prisma.CorrespondenceReferralWhereInput
+}
+
+/**
+ * CorrespondenceReferral.childReferrals
+ */
+export type CorrespondenceReferral$childReferralsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CorrespondenceReferral
+   */
+  select?: Prisma.CorrespondenceReferralSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CorrespondenceReferral
+   */
+  omit?: Prisma.CorrespondenceReferralOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CorrespondenceReferralInclude<ExtArgs> | null
+  where?: Prisma.CorrespondenceReferralWhereInput
+  orderBy?: Prisma.CorrespondenceReferralOrderByWithRelationInput | Prisma.CorrespondenceReferralOrderByWithRelationInput[]
+  cursor?: Prisma.CorrespondenceReferralWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CorrespondenceReferralScalarFieldEnum | Prisma.CorrespondenceReferralScalarFieldEnum[]
 }
 
 /**

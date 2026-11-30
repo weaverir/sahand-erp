@@ -5,7 +5,13 @@ import { authenticateRequest, assertSameOriginRequest } from '@/modules/auth/aut
 import { nextUndecidedStep } from '@/modules/attendance/leave-request-policy';
 import { getLeaveReviewerContext, canReviewCurrentLeave } from '@/modules/attendance/leave-reviewer-context';
 import { assertAttendanceIntervalWritable } from '@/modules/attendance/monthly-period-write-guard';
+import { resolveLeaveSchedule } from '@/modules/attendance/leave-schedule-resolver';
 import { ClosedMonthlyPeriodError } from '@/modules/attendance/monthly-period-lock-policy';
+function sameLeaveSnapshot(value: unknown, expected: Awaited<ReturnType<typeof resolveLeaveSchedule>>): boolean {
+  if(!value || typeof value!=='object' || Array.isArray(value))return false;
+  const old=value as Record<string,unknown>;
+  return old.version===1 && old.minutes===expected.minutes && Array.isArray(old.intervals) && old.intervals.length===expected.intervals.length && old.intervals.every((row,i)=>row && typeof row==='object' && row.startAt===expected.intervals[i].startAt && row.endAt===expected.intervals[i].endAt);
+}
 const send=(body:object,status=200)=>NextResponse.json(body,{status,headers:{'Cache-Control':'no-store'}});
 export async function POST(request:NextRequest,context:{params:Promise<{id:string}>}) {
   let actorId:string;
@@ -28,10 +34,17 @@ export async function POST(request:NextRequest,context:{params:Promise<{id:strin
       // Lock every monthly period overlapping this leave before changing approval or ledger.
       const guardedEnd = leave.endAt > leave.startAt ? leave.endAt : new Date(leave.startAt.getTime() + 1);
       await assertAttendanceIntervalWritable(tx, leave.startAt, guardedEnd);
-      await tx.leaveApprovalStep.update({where:{id:step.id},data:{decision,reviewerUserId:actorId,decidedAt:new Date(),note:note||null}});
       const final=decision==='REJECTED' || leave.approvalSteps.every(s=>s.id===step.id||s.decision==='APPROVED');
       const status=decision==='REJECTED'?'REJECTED':final?'APPROVED':'PARTIALLY_APPROVED';
-      await tx.leaveRequest.update({where:{id},data:{status,decidedAt:final?new Date():null,approvedMinutes:status==='APPROVED'?leave.requestedMinutes:null}});
+      let schedule: Awaited<ReturnType<typeof resolveLeaveSchedule>> | undefined;
+      if(status==='APPROVED'){
+        try { schedule=await resolveLeaveSchedule(leave.employeeUserId,leave.startAt,leave.endAt,tx); }
+        catch(e){throw Error('LEAVE_SCHEDULE:'+ (e instanceof Error?e.message:'برنامه معتبر یافت نشد.'));}
+        const previous=leave.leaveScheduleSnapshot;
+        if(schedule.minutes<=0 || schedule.minutes!==leave.requestedMinutes || (previous!==null && previous!==undefined && !sameLeaveSnapshot(previous,schedule))) throw Error('LEAVE_CHANGED');
+      }
+      await tx.leaveApprovalStep.update({where:{id:step.id},data:{decision,reviewerUserId:actorId,decidedAt:new Date(),note:note||null}});
+      await tx.leaveRequest.update({where:{id},data:{status,decidedAt:final?new Date():null,approvedMinutes:status==='APPROVED'?leave.requestedMinutes:null,...(schedule?{leaveScheduleSnapshot:schedule}:{})}});
       if(status==='APPROVED'){
         const date=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{timeZone:'Asia/Tehran',year:'numeric',month:'numeric'}).formatToParts(leave.startAt);
         const get=(key:string)=>Number(date.find(p=>p.type===key)?.value);
@@ -42,7 +55,7 @@ export async function POST(request:NextRequest,context:{params:Promise<{id:strin
     return send({request:result});
   }catch(e){
     if(e instanceof ClosedMonthlyPeriodError)return send({error:e.message},409);
-    if(e instanceof Error){if(e.message==='NOT_FOUND')return send({error:'درخواست یافت نشد.'},404);if(e.message==='NO_PERMISSION'||e.message==='SELF_APPROVAL')return send({error:'مجوز تأیید این مرحله را ندارید.'},403);if(e.message==='ALREADY_DECIDED')return send({error:'درخواست قبلاً تعیین تکلیف شده است.'},409);}
+    if(e instanceof Error){if(e.message.startsWith('LEAVE_SCHEDULE:'))return send({error:e.message.slice('LEAVE_SCHEDULE:'.length)},409);if(e.message==='LEAVE_CHANGED')return send({error:'برنامه کاری یا مدت مرخصی تغییر کرده است؛ درخواست باید لغو یا رد و مجدداً ثبت شود.'},409);if(e.message==='NOT_FOUND')return send({error:'درخواست یافت نشد.'},404);if(e.message==='NO_PERMISSION'||e.message==='SELF_APPROVAL')return send({error:'مجوز تأیید این مرحله را ندارید.'},403);if(e.message==='ALREADY_DECIDED')return send({error:'درخواست قبلاً تعیین تکلیف شده است.'},409);}
     if(e instanceof Prisma.PrismaClientKnownRequestError&&(e.code==='P2002'||e.code==='P2034'))return send({error:'درخواست همزمان یا تکراری است.'},409);
     console.error('leave decision',e);return send({error:'ثبت تصمیم ناموفق بود.'},500);
   }

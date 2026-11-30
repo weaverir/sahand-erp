@@ -4,12 +4,22 @@ import {prisma} from '@/libs/prisma';
 import type {Prisma} from '@/generated/prisma/client';
 import {checkPermission} from '@/modules/permissions/access-control';
 import {getLeaveReviewerContext,canReviewCurrentLeave} from '@/modules/attendance/leave-reviewer-context';
+import {readPersonalExceptionalShifts} from '@/modules/attendance/personal-exceptional-shifts';
 import {nextUndecidedStep} from '@/modules/attendance/leave-request-policy';
+import {readWorkflowRun,validateRunPosition,WORKFLOW_STEP} from '@/modules/correspondence/workflow-run-policy';
+import {returnPermission} from '@/modules/correspondence/policy';
 import {TASK_PERMISSIONS} from '@/modules/tasks/policy';
 import {PURCHASE_BASE,PURCHASE_APPROVE} from '@/modules/warehouse/purchase-request-policy';
 import {NOTIFICATION_PERMISSIONS,NOTIFICATION_PATHS,FEED_LIMIT,deadline,orderNotifications,parseRead,NotificationError,type NotificationCategory,type NotificationItem,type NotificationSnapshot} from './policy';
 
 type UnreadItem=Omit<NotificationItem,'read'>;
+// Select only the frozen route metadata; never project the plan, letter body, or review notes.
+const workflowSelect={senderAssignmentId:true,senderUserId:true,returnMode:true,routeStack:true,returnStarted:true,responseDeliveredAt:true,workflowPlan:true,workflowStep:true,workflowDueAt:true,currentReviewerAssignmentId:true,priority:true} as const;
+type WorkflowRow=Prisma.CorrespondenceLetterGetPayload<{select:typeof workflowSelect}>;
+function workflowPosition(row:WorkflowRow){
+  const run=readWorkflowRun(row.workflowPlan);
+  return {run,stage:validateRunPosition(run,row)};
+}
 const caption=(label:string,detail:string)=>`${label} — ${detail.slice(0,120)}`;
 function item(category:NotificationCategory, identity:readonly (string|number)[], title:string, at:Date, urgent=false, overdue=false):UnreadItem{
   return {key:createHash('sha256').update(JSON.stringify(['current-work-v1',category,...identity])).digest('hex'),category,title,at:at.toISOString(),urgent,overdue,href:NOTIFICATION_PATHS[category]};
@@ -23,16 +33,74 @@ async function gather(tx:Prisma.TransactionClient,actor:string,now:Date){
   const items:UnreadItem[]=[];
   let limited=false;
   async function grant(permission:string,global=false,assignmentId?:string){const p=await checkPermission({userId:actor,permission,assignmentId},tx);return p.allowed&&!p.isSystemAdmin&&(global?p.scopes.includes('ALL'):p.scopes.some(s=>s==='ALL'||s==='OWN'));}
-  for(const category of Object.keys(NOTIFICATION_PERMISSIONS) as NotificationCategory[]){const key=NOTIFICATION_PERMISSIONS[category];if(keys.has(key)&&await grant(key,['sales','production','warehouse'].includes(category)))enabled.push(category);}
+  const workflowGrants=new Map<string,boolean>();
+  async function exactWorkflowGrant(permission:string,assignmentId:string){
+    const key=JSON.stringify([permission,assignmentId]);
+    const previous=workflowGrants.get(key);if(previous!==undefined)return previous;
+    const registered=await tx.permission.findFirst({where:{key:permission,module:{isActive:true}},select:{id:true}});
+    const p=registered?await checkPermission({userId:actor,permission,assignmentId},tx):null;
+    const allowed=!!p&&p.allowed&&!p.isSystemAdmin&&p.activeAssignmentId===assignmentId&&p.scopes.includes('ALL');
+    workflowGrants.set(key,allowed);return allowed;
+  }
+  for(const category of Object.keys(NOTIFICATION_PERMISSIONS) as NotificationCategory[]){const key=NOTIFICATION_PERMISSIONS[category];if(category==='oversight')continue;if(keys.has(key)&&await grant(key,['sales','production','warehouse'].includes(category)))enabled.push(category);}
+  // Oversight is opt-in, independent of personal correspondence and recovery.
+  // Both grants must belong to the same active primary assignment.
+  if(keys.has(NOTIFICATION_PERMISSIONS.oversight)){
+    const oversight=await checkPermission({userId:actor,permission:'correspondence.oversight.view'},tx);
+    const assignment=oversight.activeAssignmentId;
+    if(assignment&&oversight.allowed&&!oversight.isSystemAdmin&&oversight.scopes.includes('ALL')&&await exactWorkflowGrant('correspondence.oversight.view',assignment)&&await exactWorkflowGrant(NOTIFICATION_PERMISSIONS.oversight,assignment)){
+      enabled.push('oversight');
+      const {scanWorkflowAlerts}=await import('@/modules/correspondence/service');
+      const scan=await scanWorkflowAlerts(tx,now);
+      limited=limited||scan.limited;
+      for(const r of scan.alerts){
+        const blocked=r.blockers.length>0;
+        const scopes=[...new Set(r.blockers.map(b=>b.scope))].sort();
+        // Hash internal details for receipt invalidation only; never project them.
+        const signature=createHash('sha256').update(JSON.stringify(r.blockers.map(b=>JSON.stringify([b.scope,b.assignmentId??'',b.message])).sort())).digest('hex');
+        const label=blocked?(scopes.includes('DATA')?'ناسازگاری اطلاعات گردش':scopes.includes('CURRENT')?'مانع اقدام فعلی گردش':scopes.includes('NEXT')?'مانع انتقال به مرحله بعد':'مانع بازگشت پاسخ'): 'مهلت گردش سازمانی گذشته است';
+        items.push(item('oversight',[r.id,r.version,r.phase,signature,r.overdue?'overdue':'not-overdue'],caption(blocked&&r.overdue?`${label} (معوق)`:label,r.subject),r.updatedAt,true,r.overdue));
+      }
+    }
+  }
   function cap<T>(rows:T[],limit=FEED_LIMIT){if(rows.length>limit)limited=true;return rows.slice(0,limit);}
   const needsAssignments=enabled.includes('letters')||enabled.includes('tasks');
   const assignments=needsAssignments?await tx.employeeAssignment.findMany({where:{userId:actor,status:'ACTIVE',startDate:{lte:now},OR:[{endDate:null},{endDate:{gt:now}}]},select:{id:true}}):[];
   const ids=assignments.map(a=>a.id);
   if(enabled.includes('letters')&&ids.length){
-    const letters=await tx.correspondenceLetter.findMany({where:{status:'PENDING',currentReviewerAssignmentId:{in:ids},referrals:{none:{status:'PENDING'}}},select:{id:true,subject:true,version:true,priority:true,updatedAt:true,currentReviewerAssignmentId:true},orderBy:[{updatedAt:'desc'},{id:'desc'}],take:FEED_LIMIT+1});
-    for(const r of cap(letters))items.push(item('letters',['review',r.id,r.version,r.currentReviewerAssignmentId??''],caption('نامه آماده بررسی است',r.subject),r.updatedAt,r.priority==='URGENT'));
-    const branches=await tx.correspondenceReferral.findMany({where:{targetUserId:actor,targetAssignmentId:{in:ids},status:{in:['PENDING','INFORMATIONAL']},letter:{status:'PENDING'}},select:{id:true,status:true,targetAssignmentId:true,priority:true,dueAt:true,createdAt:true,letter:{select:{subject:true}}},orderBy:[{createdAt:'desc'},{id:'desc'}],take:FEED_LIMIT+1});
-    for(const r of cap(branches)){const info=r.status==='INFORMATIONAL';const d=info?'NONE':deadline(r.dueAt,now);items.push(item('letters',['referral',r.id,r.targetAssignmentId,r.status,d],caption(info?'نامه جهت اطلاع':d==='OVERDUE'?'مهلت پاسخ پاراف گذشته است':d==='SOON'?'مهلت پاسخ پاراف نزدیک است':'پاراف در انتظار پاسخ است',r.letter.subject),r.createdAt,r.priority==='URGENT'||d!=='NONE',d==='OVERDUE'));}
+    const letters=await tx.correspondenceLetter.findMany({where:{status:'PENDING',revisionPending:false,currentReviewerAssignmentId:{in:ids},referrals:{none:{status:'PENDING'}}},select:{...workflowSelect,id:true,subject:true,version:true,updatedAt:true},orderBy:[{updatedAt:'desc'},{id:'desc'}],take:FEED_LIMIT+1});
+    for(const r of cap(letters)){
+      if(r.workflowPlan==null){items.push(item('letters',['review',r.id,r.version,r.currentReviewerAssignmentId??''],caption('نامه آماده بررسی است',r.subject),r.updatedAt,r.priority==='URGENT'));continue;}
+      let position:ReturnType<typeof workflowPosition>;
+      try{position=workflowPosition(r);}catch{limited=true;continue;}
+      const {run,stage}=position;
+      const assignment=r.currentReviewerAssignmentId;
+      // A coordinator never receives a singleton action for a parallel stage.
+      if(!assignment||stage?.parallelRecipients||r.senderUserId===actor||!run.stages.some(s=>s.assignmentId===assignment&&s.userId===actor)){limited=true;continue;}
+      const phase=stage?'stage':r.responseDeliveredAt?'close':'return';
+      const permission=stage?WORKFLOW_STEP:phase==='close'?'correspondence.close':returnPermission(run.returnMode);
+      const allowed=await exactWorkflowGrant(permission,assignment);
+      const d=stage?deadline(r.workflowDueAt,now):'NONE';
+      const label=!allowed?'مجوز اقدام در گردش نامه فعال نیست':phase==='close'?'نامه در انتظار اختتام است':phase==='return'?'نامه در انتظار بازگشت پاسخ است':d==='OVERDUE'?'مهلت مرحله گردش گذشته است':d==='SOON'?'مهلت مرحله گردش نزدیک است':'مرحله گردش در انتظار بررسی است';
+      items.push(item('letters',['workflow',r.id,run.workflowRound??0,r.workflowStep,phase,r.version,assignment,d,allowed?'allowed':'blocked'],caption(label,r.subject),r.updatedAt,r.priority==='URGENT'||d!=='NONE'||!allowed,d==='OVERDUE'));
+    }
+    const revisions=await tx.correspondenceLetter.findMany({where:{status:'PENDING',revisionPending:true,senderUserId:actor,senderAssignmentId:{in:ids}},select:{id:true,subject:true,version:true,priority:true,updatedAt:true},orderBy:[{updatedAt:'desc'},{id:'desc'}],take:FEED_LIMIT+1});
+    for(const r of cap(revisions))items.push(item('letters',['revision',r.id,r.version],caption('نامه شما نیاز به اصلاح دارد',r.subject),r.updatedAt,r.priority==='URGENT'));
+    const branches=await tx.correspondenceReferral.findMany({where:{targetUserId:actor,targetAssignmentId:{in:ids},status:{in:['PENDING','INFORMATIONAL']},letter:{status:'PENDING',revisionPending:false}},select:{id:true,status:true,targetAssignmentId:true,fromAssignmentId:true,fromUserId:true,workflowRound:true,parentReferralId:true,priority:true,dueAt:true,createdAt:true,letter:{select:{...workflowSelect,subject:true}}},orderBy:[{createdAt:'desc'},{id:'desc'}],take:FEED_LIMIT+1});
+    for(const r of cap(branches)){
+      const info=r.status==='INFORMATIONAL';const d=info?'NONE':deadline(r.dueAt,now);
+      if(r.letter.workflowPlan!=null){
+        let position:ReturnType<typeof workflowPosition>;
+        try{position=workflowPosition(r.letter);}catch{limited=true;continue;}
+        const {run,stage}=position;
+        if(info||r.workflowRound!==(run.workflowRound??0)||!stage?.parallelRecipients||r.parentReferralId!==null||stage.assignmentId!==r.fromAssignmentId||stage.userId!==r.fromUserId||!stage.parallelRecipients.some(p=>p.assignmentId===r.targetAssignmentId&&p.userId===actor)){limited=true;continue;}
+        const allowed=await exactWorkflowGrant(WORKFLOW_STEP,r.targetAssignmentId);
+        const label=!allowed?'مجوز اقدام در گروه موازی فعال نیست':d==='OVERDUE'?'مهلت بررسی موازی گذشته است':d==='SOON'?'مهلت بررسی موازی نزدیک است':'مرحله موازی در انتظار بررسی است';
+        items.push(item('letters',['workflow-referral',r.id,r.workflowRound,r.targetAssignmentId,d,allowed?'allowed':'blocked'],caption(label,r.letter.subject),r.createdAt,r.priority==='URGENT'||d!=='NONE'||!allowed,d==='OVERDUE'));
+        continue;
+      }
+      items.push(item('letters',['referral',r.id,r.targetAssignmentId,r.status,d],caption(info?'نامه جهت اطلاع':d==='OVERDUE'?'مهلت پاسخ پاراف گذشته است':d==='SOON'?'مهلت پاسخ پاراف نزدیک است':'پاراف در انتظار پاسخ است',r.letter.subject),r.createdAt,r.priority==='URGENT'||d!=='NONE',d==='OVERDUE'));
+    }
   }
   if(enabled.includes('tasks')&&ids.length&&await grant(TASK_PERMISSIONS.view)){
     const execution:string[]=[],review:string[]=[];
@@ -54,6 +122,14 @@ async function gather(tx:Prisma.TransactionClient,actor:string,now:Date){
         const eligible=cap(candidates,200).filter(r=>canReviewCurrentLeave(actor,ctx,r));
         for(const r of cap(eligible)){const step=nextUndecidedStep(r.approvalSteps);if(step)items.push(item('leave',[r.id,step.stepOrder],'درخواست مرخصی در انتظار بررسی است',r.updatedAt));}
       }
+    }
+  }
+  if(enabled.includes('shifts')){
+    const personal=await readPersonalExceptionalShifts(tx,actor,now);
+    limited=limited||personal.limited;
+    for(const row of personal.shifts){
+      const label=row.cancelledAt?'شیفت استثنایی شما لغو شد':row.mandatory?'شیفت استثنایی الزامی شما تصویب شد':'شیفت استثنایی اختیاری شما تصویب شد';
+      items.push(item('shifts',[row.id,row.version],caption(label,row.title),new Date(row.cancelledAt??row.reviewedAt),!!row.cancelledAt||row.mandatory));
     }
   }
   if(enabled.includes('sales')&&await grant('sales.sales_order.view',true)&&await grant('sales.sales_order.approve',true)){

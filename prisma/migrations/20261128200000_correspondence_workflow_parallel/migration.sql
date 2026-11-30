@@ -1,0 +1,2 @@
+ALTER TYPE "CorrespondenceReferralStatus" ADD VALUE IF NOT EXISTS 'REJECTED';
+ALTER TYPE "CorrespondenceReferralStatus" ADD VALUE IF NOT EXISTS 'CANCELLED';

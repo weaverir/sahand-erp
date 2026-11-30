@@ -25,6 +25,7 @@ function fixture(opts = {}) {
     assert.equal(settings.isolationLevel,'Serializable');
     const draft = structuredClone(state);
     const tx = {
+      correspondenceDestinationRule:{findMany:async({where})=> (opts.destinationRules??[]).filter(r=>r.assignmentId===where.assignmentId)},
       correspondenceLetter:{findUnique:async({where})=>where.id===draft.letter.id?structuredClone(draft.letter):null,updateMany:async({where,data})=>{
         if(opts.casFail || Object.entries(where).some(([k,v])=>draft.letter[k]!==v))return {count:0};
         const {version,...rest}=data;Object.assign(draft.letter,rest);draft.letter.version+=version.increment;return {count:1};
@@ -73,4 +74,22 @@ test('sequential referral uses same destination permission and same existing CAS
 for(const options of [{scopes:['OWN']},{scopes:['DEPARTMENT']},{wrongAssignment:true},{admin:true}])test('unsupported or implicit referral grant denied '+JSON.stringify(options),async()=>{const h=fixture({graph:chainGraph,...options});await assert.rejects(h.act('m',create([target('warehouse')])),{statusCode:403});assert.deepEqual((await h.targets()).map(a=>a.id),['prod-head']);assert.equal(h.state().referrals.length,0);});
 test('each extra permission is independent and direct supervisor always reachable',async()=>{
   for(const [action,id] of [['skip_up','ceo'],['down','assistant'],['same_unit','peer']]){const h=fixture({graph:chainGraph,grants:[`correspondence.referral.${action}`]});assert.deepEqual(new Set((await h.targets()).map(a=>a.id)),new Set(['prod-head',id]));await h.act('m',create([target(id)]));assert.equal(h.state().referrals[0].targetAssignmentId,id);}
+});
+
+test('selected exact assignment restricts directory, sequential and parallel writes equally',async()=>{
+ const options={destinationRules:[{assignmentId:'manager',action:'cross_unit',mode:'SELECTED',unitIds:[],targetAssignmentIds:['warehouse'],version:1}]};
+ const h=fixture(options);assert.deepEqual((await h.targets()).map(x=>x.id),['warehouse']);
+ const before=h.state();await assert.rejects(h.legacy('m','REFER',0,'same-user'),{statusCode:403});await assert.rejects(h.act('m',create([target('warehouse'),target('finance')])),{statusCode:403});assert.deepEqual(h.state(),before);
+ await h.act('m',create([target('warehouse')]));assert.equal(h.state().referrals[0].targetAssignmentId,'warehouse');
+ const single=fixture(options);await single.legacy('m','REFER',0,'warehouse');assert.equal(single.state().letter.currentReviewerAssignmentId,'warehouse');
+});
+test('unit allowlist uses current exact unit; restriction never grants missing permission',async()=>{
+ const rule={assignmentId:'manager',action:'cross_unit',mode:'SELECTED',unitIds:['finance'],targetAssignmentIds:[],version:1};
+ const h=fixture({destinationRules:[rule]});assert.deepEqual((await h.targets()).map(x=>x.id),['finance']);
+ const denied=fixture({destinationRules:[rule],grants:[]});assert.deepEqual(await denied.targets(),[]);await assert.rejects(denied.act('m',create([target('finance')])),{statusCode:403});
+ const other=fixture({destinationRules:[{...rule,assignmentId:'another'}]});assert.equal((await other.targets()).length,3);
+});
+test('new destination restrictions never invalidate previously recorded branch responses',async()=>{
+ const destinationRules=[];const h=fixture({destinationRules});await h.act('m',create([target('warehouse')]));destinationRules.push({assignmentId:'manager',action:'cross_unit',mode:'NONE',unitIds:[],targetAssignmentIds:[],version:1});
+ await h.act('w',reply('r1',1));assert.equal(h.state().referrals[0].status,'REPLIED');assert.deepEqual(await h.targets(),[]);
 });

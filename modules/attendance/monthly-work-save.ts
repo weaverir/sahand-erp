@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/libs/prisma";
+import { assertClassifiedAllocation } from "./monthly-allocation-policy";
 import { previewMonthlyWorkFromDatabase } from "./monthly-work-db";
 import {
   assertMonthlyCalculationAllowed,
@@ -48,12 +49,14 @@ export async function saveEmployeeMonthlyCalculation(input: {
 
     const preview = await previewMonthlyWorkFromDatabase(periodId, employeeUserId, tx);
     assertMonthlyTotalsValid(preview.totals);
+    assertClassifiedAllocation(preview.classifiedAllocation);
 
     const saved = await tx.monthlyWorkSummary.upsert({
       where: { periodId_employeeUserId: { periodId, employeeUserId } },
       create: {
         periodId,
         employeeUserId,
+        classifiedAllocation: preview.classifiedAllocation,
         requiredMinutes: preview.totals.requiredMinutes,
         workedMinutes: preview.totals.workedMinutes,
         holidayWorkMinutes: preview.totals.holidayWorkMinutes,
@@ -66,6 +69,7 @@ export async function saveEmployeeMonthlyCalculation(input: {
         calculatedAt: new Date(),
       },
       update: {
+        classifiedAllocation: preview.classifiedAllocation,
         requiredMinutes: preview.totals.requiredMinutes,
         workedMinutes: preview.totals.workedMinutes,
         holidayWorkMinutes: preview.totals.holidayWorkMinutes,
@@ -79,7 +83,7 @@ export async function saveEmployeeMonthlyCalculation(input: {
         calculatedAt: new Date(),
       },
       select: {
-        id: true, periodId: true, employeeUserId: true,
+        id: true, periodId: true, employeeUserId: true, classifiedAllocation: true,
         requiredMinutes: true, workedMinutes: true, holidayWorkMinutes: true, holidayOvertimeMinutes: true, nightWorkMinutes: true,
         approvedLeaveMinutes: true, overtimeMinutes: true,
         uncoveredMinutes: true, unresolvedCount: true,
@@ -90,5 +94,5 @@ export async function saveEmployeeMonthlyCalculation(input: {
     // Deliberately remain OPEN / REOPENED. A separate, fully authorized HR
     // review workflow must verify completeness and transition the whole period.
     return { summary: saved, issues: preview.totals.issues, periodStatus: period.status };
-  }, { timeout: 30000 });
+  }, { timeout: 30000, isolationLevel: "Serializable" });
 }

@@ -465,6 +465,9 @@ export const ModelName = {
   CorrespondenceReferral: 'CorrespondenceReferral',
   CorrespondenceMonthlyQuota: 'CorrespondenceMonthlyQuota',
   AttendanceMonthlyPeriod: 'AttendanceMonthlyPeriod',
+  ScheduledOvertimeDecision: 'ScheduledOvertimeDecision',
+  SpecialOvertimeDecision: 'SpecialOvertimeDecision',
+  MonthlyWorkReviewSnapshot: 'MonthlyWorkReviewSnapshot',
   MonthlyWorkSummary: 'MonthlyWorkSummary',
   LeaveRequest: 'LeaveRequest',
   LeaveApprovalStep: 'LeaveApprovalStep',
@@ -513,7 +516,13 @@ export const ModelName = {
   OfficeRecordLink: 'OfficeRecordLink',
   NotificationReceipt: 'NotificationReceipt',
   NotificationOutboxState: 'NotificationOutboxState',
-  NotificationOutbox: 'NotificationOutbox'
+  NotificationOutbox: 'NotificationOutbox',
+  CorrespondenceDestinationRule: 'CorrespondenceDestinationRule',
+  CustomerCrmAssignment: 'CustomerCrmAssignment',
+  CustomerCrmShare: 'CustomerCrmShare',
+  CorrespondenceWorkflowTemplate: 'CorrespondenceWorkflowTemplate',
+  CorrespondenceWorkflowVersion: 'CorrespondenceWorkflowVersion',
+  ExceptionalShift: 'ExceptionalShift'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -529,7 +538,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "item" | "supplier" | "warehouse" | "stockLocation" | "batch" | "stockBalance" | "stockMovement" | "stockReservation" | "goodsReceipt" | "goodsReceiptLine" | "productProfile" | "bomVersion" | "bomLine" | "routingVersion" | "routingStep" | "workOrder" | "productionRun" | "productionOperation" | "materialConsumption" | "productionOutput" | "qCInspection" | "customer" | "quotation" | "quotationLine" | "salesOrder" | "salesOrderLine" | "delivery" | "deliveryLine" | "user" | "role" | "module" | "permission" | "userRole" | "rolePermission" | "userSession" | "auditLog" | "candidateApplication" | "candidateEducation" | "candidateWorkExperience" | "candidateSkill" | "candidateReference" | "candidateEmergencyContact" | "candidateSensitiveInfo" | "candidateFamilyMember" | "candidateDocument" | "applicationApproval" | "organizationLocation" | "organizationUnit" | "organizationPosition" | "employeeAssignment" | "employeeAssignmentRole" | "employeeAssignmentPermission" | "organizationRelationship" | "organizationAssignmentHistory" | "organizationAuditLog" | "workShift" | "workShiftDay" | "shiftAssignment" | "holidayCalendar" | "holidayCalendarDay" | "employeeProfile" | "attendanceRecord" | "attendanceEvent" | "attendanceVerification" | "attendanceAdjustment" | "attendanceChallenge" | "faceIdentityProfile" | "employeeShiftSchedule" | "employeeShiftScheduleSegment" | "employeeShiftScheduleRevision" | "correspondenceLetter" | "correspondenceHistory" | "correspondenceReferral" | "correspondenceMonthlyQuota" | "attendanceMonthlyPeriod" | "monthlyWorkSummary" | "leaveRequest" | "leaveApprovalStep" | "leaveLedgerEntry" | "leaveOpeningBalance" | "stockMeasurement" | "materialIssueKit" | "materialIssueKitLine" | "productionMachine" | "productionOperationStandard" | "productionShiftSession" | "productionMachineAssignment" | "productionMachineDowntime" | "productionStationHandoff" | "productionMaterialReport" | "productionMaterialReportLine" | "productionMaterialReturn" | "productionMaterialReturnLine" | "productionScrapCase" | "productionOperatorCapacity" | "productionOperatorQualification" | "productionQualityPlan" | "productionQualityInspection" | "productionFinishedReceipt" | "productionMaintenanceTicket" | "productionMaintenanceEvent" | "productionDeviceTelemetry" | "warehousePurchaseRequest" | "warehousePurchaseOrder" | "warehouseStockCount" | "salesProductionReview" | "salesProductionRelease" | "productionSupplyRequest" | "productionApsBaseline" | "apsTimelineRead" | "crmOrderIntake" | "productionDailyTarget" | "productionUpstreamImpact" | "warehousePackingManifest" | "warehousePackingPackage" | "warehousePackingConfirmation" | "warehousePackingMaterialPosting" | "warehouseOrderDispatch" | "officeTask" | "officeTaskEvent" | "officeRecordLink" | "notificationReceipt" | "notificationOutboxState" | "notificationOutbox"
+    modelProps: "item" | "supplier" | "warehouse" | "stockLocation" | "batch" | "stockBalance" | "stockMovement" | "stockReservation" | "goodsReceipt" | "goodsReceiptLine" | "productProfile" | "bomVersion" | "bomLine" | "routingVersion" | "routingStep" | "workOrder" | "productionRun" | "productionOperation" | "materialConsumption" | "productionOutput" | "qCInspection" | "customer" | "quotation" | "quotationLine" | "salesOrder" | "salesOrderLine" | "delivery" | "deliveryLine" | "user" | "role" | "module" | "permission" | "userRole" | "rolePermission" | "userSession" | "auditLog" | "candidateApplication" | "candidateEducation" | "candidateWorkExperience" | "candidateSkill" | "candidateReference" | "candidateEmergencyContact" | "candidateSensitiveInfo" | "candidateFamilyMember" | "candidateDocument" | "applicationApproval" | "organizationLocation" | "organizationUnit" | "organizationPosition" | "employeeAssignment" | "employeeAssignmentRole" | "employeeAssignmentPermission" | "organizationRelationship" | "organizationAssignmentHistory" | "organizationAuditLog" | "workShift" | "workShiftDay" | "shiftAssignment" | "holidayCalendar" | "holidayCalendarDay" | "employeeProfile" | "attendanceRecord" | "attendanceEvent" | "attendanceVerification" | "attendanceAdjustment" | "attendanceChallenge" | "faceIdentityProfile" | "employeeShiftSchedule" | "employeeShiftScheduleSegment" | "employeeShiftScheduleRevision" | "correspondenceLetter" | "correspondenceHistory" | "correspondenceReferral" | "correspondenceMonthlyQuota" | "attendanceMonthlyPeriod" | "scheduledOvertimeDecision" | "specialOvertimeDecision" | "monthlyWorkReviewSnapshot" | "monthlyWorkSummary" | "leaveRequest" | "leaveApprovalStep" | "leaveLedgerEntry" | "leaveOpeningBalance" | "stockMeasurement" | "materialIssueKit" | "materialIssueKitLine" | "productionMachine" | "productionOperationStandard" | "productionShiftSession" | "productionMachineAssignment" | "productionMachineDowntime" | "productionStationHandoff" | "productionMaterialReport" | "productionMaterialReportLine" | "productionMaterialReturn" | "productionMaterialReturnLine" | "productionScrapCase" | "productionOperatorCapacity" | "productionOperatorQualification" | "productionQualityPlan" | "productionQualityInspection" | "productionFinishedReceipt" | "productionMaintenanceTicket" | "productionMaintenanceEvent" | "productionDeviceTelemetry" | "warehousePurchaseRequest" | "warehousePurchaseOrder" | "warehouseStockCount" | "salesProductionReview" | "salesProductionRelease" | "productionSupplyRequest" | "productionApsBaseline" | "apsTimelineRead" | "crmOrderIntake" | "productionDailyTarget" | "productionUpstreamImpact" | "warehousePackingManifest" | "warehousePackingPackage" | "warehousePackingConfirmation" | "warehousePackingMaterialPosting" | "warehouseOrderDispatch" | "officeTask" | "officeTaskEvent" | "officeRecordLink" | "notificationReceipt" | "notificationOutboxState" | "notificationOutbox" | "correspondenceDestinationRule" | "customerCrmAssignment" | "customerCrmShare" | "correspondenceWorkflowTemplate" | "correspondenceWorkflowVersion" | "exceptionalShift"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -6083,6 +6092,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ScheduledOvertimeDecision: {
+      payload: Prisma.$ScheduledOvertimeDecisionPayload<ExtArgs>
+      fields: Prisma.ScheduledOvertimeDecisionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ScheduledOvertimeDecisionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduledOvertimeDecisionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ScheduledOvertimeDecisionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduledOvertimeDecisionPayload>
+        }
+        findFirst: {
+          args: Prisma.ScheduledOvertimeDecisionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduledOvertimeDecisionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ScheduledOvertimeDecisionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduledOvertimeDecisionPayload>
+        }
+        findMany: {
+          args: Prisma.ScheduledOvertimeDecisionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduledOvertimeDecisionPayload>[]
+        }
+        create: {
+          args: Prisma.ScheduledOvertimeDecisionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduledOvertimeDecisionPayload>
+        }
+        createMany: {
+          args: Prisma.ScheduledOvertimeDecisionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ScheduledOvertimeDecisionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduledOvertimeDecisionPayload>[]
+        }
+        delete: {
+          args: Prisma.ScheduledOvertimeDecisionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduledOvertimeDecisionPayload>
+        }
+        update: {
+          args: Prisma.ScheduledOvertimeDecisionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduledOvertimeDecisionPayload>
+        }
+        deleteMany: {
+          args: Prisma.ScheduledOvertimeDecisionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ScheduledOvertimeDecisionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ScheduledOvertimeDecisionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduledOvertimeDecisionPayload>[]
+        }
+        upsert: {
+          args: Prisma.ScheduledOvertimeDecisionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ScheduledOvertimeDecisionPayload>
+        }
+        aggregate: {
+          args: Prisma.ScheduledOvertimeDecisionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateScheduledOvertimeDecision>
+        }
+        groupBy: {
+          args: Prisma.ScheduledOvertimeDecisionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ScheduledOvertimeDecisionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ScheduledOvertimeDecisionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ScheduledOvertimeDecisionCountAggregateOutputType> | number
+        }
+      }
+    }
+    SpecialOvertimeDecision: {
+      payload: Prisma.$SpecialOvertimeDecisionPayload<ExtArgs>
+      fields: Prisma.SpecialOvertimeDecisionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SpecialOvertimeDecisionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpecialOvertimeDecisionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SpecialOvertimeDecisionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpecialOvertimeDecisionPayload>
+        }
+        findFirst: {
+          args: Prisma.SpecialOvertimeDecisionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpecialOvertimeDecisionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SpecialOvertimeDecisionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpecialOvertimeDecisionPayload>
+        }
+        findMany: {
+          args: Prisma.SpecialOvertimeDecisionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpecialOvertimeDecisionPayload>[]
+        }
+        create: {
+          args: Prisma.SpecialOvertimeDecisionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpecialOvertimeDecisionPayload>
+        }
+        createMany: {
+          args: Prisma.SpecialOvertimeDecisionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SpecialOvertimeDecisionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpecialOvertimeDecisionPayload>[]
+        }
+        delete: {
+          args: Prisma.SpecialOvertimeDecisionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpecialOvertimeDecisionPayload>
+        }
+        update: {
+          args: Prisma.SpecialOvertimeDecisionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpecialOvertimeDecisionPayload>
+        }
+        deleteMany: {
+          args: Prisma.SpecialOvertimeDecisionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SpecialOvertimeDecisionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SpecialOvertimeDecisionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpecialOvertimeDecisionPayload>[]
+        }
+        upsert: {
+          args: Prisma.SpecialOvertimeDecisionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SpecialOvertimeDecisionPayload>
+        }
+        aggregate: {
+          args: Prisma.SpecialOvertimeDecisionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSpecialOvertimeDecision>
+        }
+        groupBy: {
+          args: Prisma.SpecialOvertimeDecisionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpecialOvertimeDecisionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SpecialOvertimeDecisionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SpecialOvertimeDecisionCountAggregateOutputType> | number
+        }
+      }
+    }
+    MonthlyWorkReviewSnapshot: {
+      payload: Prisma.$MonthlyWorkReviewSnapshotPayload<ExtArgs>
+      fields: Prisma.MonthlyWorkReviewSnapshotFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MonthlyWorkReviewSnapshotFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyWorkReviewSnapshotPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MonthlyWorkReviewSnapshotFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyWorkReviewSnapshotPayload>
+        }
+        findFirst: {
+          args: Prisma.MonthlyWorkReviewSnapshotFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyWorkReviewSnapshotPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MonthlyWorkReviewSnapshotFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyWorkReviewSnapshotPayload>
+        }
+        findMany: {
+          args: Prisma.MonthlyWorkReviewSnapshotFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyWorkReviewSnapshotPayload>[]
+        }
+        create: {
+          args: Prisma.MonthlyWorkReviewSnapshotCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyWorkReviewSnapshotPayload>
+        }
+        createMany: {
+          args: Prisma.MonthlyWorkReviewSnapshotCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MonthlyWorkReviewSnapshotCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyWorkReviewSnapshotPayload>[]
+        }
+        delete: {
+          args: Prisma.MonthlyWorkReviewSnapshotDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyWorkReviewSnapshotPayload>
+        }
+        update: {
+          args: Prisma.MonthlyWorkReviewSnapshotUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyWorkReviewSnapshotPayload>
+        }
+        deleteMany: {
+          args: Prisma.MonthlyWorkReviewSnapshotDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MonthlyWorkReviewSnapshotUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MonthlyWorkReviewSnapshotUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyWorkReviewSnapshotPayload>[]
+        }
+        upsert: {
+          args: Prisma.MonthlyWorkReviewSnapshotUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MonthlyWorkReviewSnapshotPayload>
+        }
+        aggregate: {
+          args: Prisma.MonthlyWorkReviewSnapshotAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMonthlyWorkReviewSnapshot>
+        }
+        groupBy: {
+          args: Prisma.MonthlyWorkReviewSnapshotGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MonthlyWorkReviewSnapshotGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MonthlyWorkReviewSnapshotCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MonthlyWorkReviewSnapshotCountAggregateOutputType> | number
+        }
+      }
+    }
     MonthlyWorkSummary: {
       payload: Prisma.$MonthlyWorkSummaryPayload<ExtArgs>
       fields: Prisma.MonthlyWorkSummaryFieldRefs
@@ -9709,6 +9940,450 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CorrespondenceDestinationRule: {
+      payload: Prisma.$CorrespondenceDestinationRulePayload<ExtArgs>
+      fields: Prisma.CorrespondenceDestinationRuleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CorrespondenceDestinationRuleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceDestinationRulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CorrespondenceDestinationRuleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceDestinationRulePayload>
+        }
+        findFirst: {
+          args: Prisma.CorrespondenceDestinationRuleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceDestinationRulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CorrespondenceDestinationRuleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceDestinationRulePayload>
+        }
+        findMany: {
+          args: Prisma.CorrespondenceDestinationRuleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceDestinationRulePayload>[]
+        }
+        create: {
+          args: Prisma.CorrespondenceDestinationRuleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceDestinationRulePayload>
+        }
+        createMany: {
+          args: Prisma.CorrespondenceDestinationRuleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CorrespondenceDestinationRuleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceDestinationRulePayload>[]
+        }
+        delete: {
+          args: Prisma.CorrespondenceDestinationRuleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceDestinationRulePayload>
+        }
+        update: {
+          args: Prisma.CorrespondenceDestinationRuleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceDestinationRulePayload>
+        }
+        deleteMany: {
+          args: Prisma.CorrespondenceDestinationRuleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CorrespondenceDestinationRuleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CorrespondenceDestinationRuleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceDestinationRulePayload>[]
+        }
+        upsert: {
+          args: Prisma.CorrespondenceDestinationRuleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceDestinationRulePayload>
+        }
+        aggregate: {
+          args: Prisma.CorrespondenceDestinationRuleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCorrespondenceDestinationRule>
+        }
+        groupBy: {
+          args: Prisma.CorrespondenceDestinationRuleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CorrespondenceDestinationRuleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CorrespondenceDestinationRuleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CorrespondenceDestinationRuleCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerCrmAssignment: {
+      payload: Prisma.$CustomerCrmAssignmentPayload<ExtArgs>
+      fields: Prisma.CustomerCrmAssignmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerCrmAssignmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmAssignmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerCrmAssignmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmAssignmentPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerCrmAssignmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmAssignmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerCrmAssignmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmAssignmentPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerCrmAssignmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmAssignmentPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerCrmAssignmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmAssignmentPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerCrmAssignmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerCrmAssignmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmAssignmentPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerCrmAssignmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmAssignmentPayload>
+        }
+        update: {
+          args: Prisma.CustomerCrmAssignmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmAssignmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerCrmAssignmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerCrmAssignmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerCrmAssignmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmAssignmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerCrmAssignmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmAssignmentPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerCrmAssignmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerCrmAssignment>
+        }
+        groupBy: {
+          args: Prisma.CustomerCrmAssignmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmAssignmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerCrmAssignmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmAssignmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerCrmShare: {
+      payload: Prisma.$CustomerCrmSharePayload<ExtArgs>
+      fields: Prisma.CustomerCrmShareFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerCrmShareFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmSharePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerCrmShareFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmSharePayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerCrmShareFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmSharePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerCrmShareFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmSharePayload>
+        }
+        findMany: {
+          args: Prisma.CustomerCrmShareFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmSharePayload>[]
+        }
+        create: {
+          args: Prisma.CustomerCrmShareCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmSharePayload>
+        }
+        createMany: {
+          args: Prisma.CustomerCrmShareCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerCrmShareCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmSharePayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerCrmShareDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmSharePayload>
+        }
+        update: {
+          args: Prisma.CustomerCrmShareUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmSharePayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerCrmShareDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerCrmShareUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerCrmShareUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmSharePayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerCrmShareUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmSharePayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerCrmShareAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerCrmShare>
+        }
+        groupBy: {
+          args: Prisma.CustomerCrmShareGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmShareGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerCrmShareCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmShareCountAggregateOutputType> | number
+        }
+      }
+    }
+    CorrespondenceWorkflowTemplate: {
+      payload: Prisma.$CorrespondenceWorkflowTemplatePayload<ExtArgs>
+      fields: Prisma.CorrespondenceWorkflowTemplateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CorrespondenceWorkflowTemplateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowTemplatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CorrespondenceWorkflowTemplateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowTemplatePayload>
+        }
+        findFirst: {
+          args: Prisma.CorrespondenceWorkflowTemplateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowTemplatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CorrespondenceWorkflowTemplateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowTemplatePayload>
+        }
+        findMany: {
+          args: Prisma.CorrespondenceWorkflowTemplateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowTemplatePayload>[]
+        }
+        create: {
+          args: Prisma.CorrespondenceWorkflowTemplateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowTemplatePayload>
+        }
+        createMany: {
+          args: Prisma.CorrespondenceWorkflowTemplateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CorrespondenceWorkflowTemplateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowTemplatePayload>[]
+        }
+        delete: {
+          args: Prisma.CorrespondenceWorkflowTemplateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowTemplatePayload>
+        }
+        update: {
+          args: Prisma.CorrespondenceWorkflowTemplateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowTemplatePayload>
+        }
+        deleteMany: {
+          args: Prisma.CorrespondenceWorkflowTemplateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CorrespondenceWorkflowTemplateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CorrespondenceWorkflowTemplateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowTemplatePayload>[]
+        }
+        upsert: {
+          args: Prisma.CorrespondenceWorkflowTemplateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowTemplatePayload>
+        }
+        aggregate: {
+          args: Prisma.CorrespondenceWorkflowTemplateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCorrespondenceWorkflowTemplate>
+        }
+        groupBy: {
+          args: Prisma.CorrespondenceWorkflowTemplateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CorrespondenceWorkflowTemplateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CorrespondenceWorkflowTemplateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CorrespondenceWorkflowTemplateCountAggregateOutputType> | number
+        }
+      }
+    }
+    CorrespondenceWorkflowVersion: {
+      payload: Prisma.$CorrespondenceWorkflowVersionPayload<ExtArgs>
+      fields: Prisma.CorrespondenceWorkflowVersionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CorrespondenceWorkflowVersionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowVersionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CorrespondenceWorkflowVersionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowVersionPayload>
+        }
+        findFirst: {
+          args: Prisma.CorrespondenceWorkflowVersionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowVersionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CorrespondenceWorkflowVersionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowVersionPayload>
+        }
+        findMany: {
+          args: Prisma.CorrespondenceWorkflowVersionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowVersionPayload>[]
+        }
+        create: {
+          args: Prisma.CorrespondenceWorkflowVersionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowVersionPayload>
+        }
+        createMany: {
+          args: Prisma.CorrespondenceWorkflowVersionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CorrespondenceWorkflowVersionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowVersionPayload>[]
+        }
+        delete: {
+          args: Prisma.CorrespondenceWorkflowVersionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowVersionPayload>
+        }
+        update: {
+          args: Prisma.CorrespondenceWorkflowVersionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowVersionPayload>
+        }
+        deleteMany: {
+          args: Prisma.CorrespondenceWorkflowVersionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CorrespondenceWorkflowVersionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CorrespondenceWorkflowVersionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowVersionPayload>[]
+        }
+        upsert: {
+          args: Prisma.CorrespondenceWorkflowVersionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CorrespondenceWorkflowVersionPayload>
+        }
+        aggregate: {
+          args: Prisma.CorrespondenceWorkflowVersionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCorrespondenceWorkflowVersion>
+        }
+        groupBy: {
+          args: Prisma.CorrespondenceWorkflowVersionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CorrespondenceWorkflowVersionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CorrespondenceWorkflowVersionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CorrespondenceWorkflowVersionCountAggregateOutputType> | number
+        }
+      }
+    }
+    ExceptionalShift: {
+      payload: Prisma.$ExceptionalShiftPayload<ExtArgs>
+      fields: Prisma.ExceptionalShiftFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ExceptionalShiftFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExceptionalShiftPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ExceptionalShiftFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExceptionalShiftPayload>
+        }
+        findFirst: {
+          args: Prisma.ExceptionalShiftFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExceptionalShiftPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ExceptionalShiftFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExceptionalShiftPayload>
+        }
+        findMany: {
+          args: Prisma.ExceptionalShiftFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExceptionalShiftPayload>[]
+        }
+        create: {
+          args: Prisma.ExceptionalShiftCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExceptionalShiftPayload>
+        }
+        createMany: {
+          args: Prisma.ExceptionalShiftCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ExceptionalShiftCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExceptionalShiftPayload>[]
+        }
+        delete: {
+          args: Prisma.ExceptionalShiftDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExceptionalShiftPayload>
+        }
+        update: {
+          args: Prisma.ExceptionalShiftUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExceptionalShiftPayload>
+        }
+        deleteMany: {
+          args: Prisma.ExceptionalShiftDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ExceptionalShiftUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ExceptionalShiftUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExceptionalShiftPayload>[]
+        }
+        upsert: {
+          args: Prisma.ExceptionalShiftUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ExceptionalShiftPayload>
+        }
+        aggregate: {
+          args: Prisma.ExceptionalShiftAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateExceptionalShift>
+        }
+        groupBy: {
+          args: Prisma.ExceptionalShiftGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExceptionalShiftGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ExceptionalShiftCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ExceptionalShiftCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -10771,6 +11446,7 @@ export type EmployeeProfileScalarFieldEnum = (typeof EmployeeProfileScalarFieldE
 
 
 export const AttendanceRecordScalarFieldEnum = {
+  exceptionalShiftId: 'exceptionalShiftId',
   id: 'id',
   employeeAssignmentId: 'employeeAssignmentId',
   shiftAssignmentId: 'shiftAssignmentId',
@@ -10780,8 +11456,10 @@ export const AttendanceRecordScalarFieldEnum = {
   scheduledStartAt: 'scheduledStartAt',
   scheduledEndAt: 'scheduledEndAt',
   requiredMinutes: 'requiredMinutes',
+  requiredShiftSnapshot: 'requiredShiftSnapshot',
   firstCheckInAt: 'firstCheckInAt',
   lastCheckOutAt: 'lastCheckOutAt',
+  workAllocation: 'workAllocation',
   workedMinutes: 'workedMinutes',
   breakMinutes: 'breakMinutes',
   overtimeMinutes: 'overtimeMinutes',
@@ -10959,7 +11637,15 @@ export const CorrespondenceLetterScalarFieldEnum = {
   persianMonth: 'persianMonth',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  version: 'version'
+  version: 'version',
+  returnMode: 'returnMode',
+  routeStack: 'routeStack',
+  returnStarted: 'returnStarted',
+  responseDeliveredAt: 'responseDeliveredAt',
+  revisionPending: 'revisionPending',
+  workflowPlan: 'workflowPlan',
+  workflowStep: 'workflowStep',
+  workflowDueAt: 'workflowDueAt'
 } as const
 
 export type CorrespondenceLetterScalarFieldEnum = (typeof CorrespondenceLetterScalarFieldEnum)[keyof typeof CorrespondenceLetterScalarFieldEnum]
@@ -10974,6 +11660,7 @@ export const CorrespondenceHistoryScalarFieldEnum = {
   fromAssignmentId: 'fromAssignmentId',
   toAssignmentId: 'toAssignmentId',
   note: 'note',
+  revisionSnapshot: 'revisionSnapshot',
   createdAt: 'createdAt'
 } as const
 
@@ -10983,6 +11670,8 @@ export type CorrespondenceHistoryScalarFieldEnum = (typeof CorrespondenceHistory
 export const CorrespondenceReferralScalarFieldEnum = {
   id: 'id',
   letterId: 'letterId',
+  workflowRound: 'workflowRound',
+  parentReferralId: 'parentReferralId',
   fromAssignmentId: 'fromAssignmentId',
   fromUserId: 'fromUserId',
   targetAssignmentId: 'targetAssignmentId',
@@ -11033,10 +11722,71 @@ export const AttendanceMonthlyPeriodScalarFieldEnum = {
 export type AttendanceMonthlyPeriodScalarFieldEnum = (typeof AttendanceMonthlyPeriodScalarFieldEnum)[keyof typeof AttendanceMonthlyPeriodScalarFieldEnum]
 
 
+export const ScheduledOvertimeDecisionScalarFieldEnum = {
+  id: 'id',
+  periodId: 'periodId',
+  employeeUserId: 'employeeUserId',
+  workDate: 'workDate',
+  reviewerUserId: 'reviewerUserId',
+  evidenceKey: 'evidenceKey',
+  schemaVersion: 'schemaVersion',
+  periodRevision: 'periodRevision',
+  status: 'status',
+  compensatedMilliseconds: 'compensatedMilliseconds',
+  candidateMilliseconds: 'candidateMilliseconds',
+  excludedMilliseconds: 'excludedMilliseconds',
+  approvedMinutes: 'approvedMinutes',
+  rejectedMilliseconds: 'rejectedMilliseconds',
+  reason: 'reason',
+  decidedAt: 'decidedAt',
+  previousDecisionId: 'previousDecisionId'
+} as const
+
+export type ScheduledOvertimeDecisionScalarFieldEnum = (typeof ScheduledOvertimeDecisionScalarFieldEnum)[keyof typeof ScheduledOvertimeDecisionScalarFieldEnum]
+
+
+export const SpecialOvertimeDecisionScalarFieldEnum = {
+  id: 'id',
+  periodId: 'periodId',
+  employeeUserId: 'employeeUserId',
+  recordId: 'recordId',
+  workDate: 'workDate',
+  civilDate: 'civilDate',
+  reviewerUserId: 'reviewerUserId',
+  periodRevision: 'periodRevision',
+  evidenceKey: 'evidenceKey',
+  dayKind: 'dayKind',
+  selectedIntervals: 'selectedIntervals',
+  candidateMilliseconds: 'candidateMilliseconds',
+  selectedMilliseconds: 'selectedMilliseconds',
+  selectedNetMilliseconds: 'selectedNetMilliseconds',
+  selectedNightNetMilliseconds: 'selectedNightNetMilliseconds',
+  reason: 'reason',
+  decidedAt: 'decidedAt'
+} as const
+
+export type SpecialOvertimeDecisionScalarFieldEnum = (typeof SpecialOvertimeDecisionScalarFieldEnum)[keyof typeof SpecialOvertimeDecisionScalarFieldEnum]
+
+
+export const MonthlyWorkReviewSnapshotScalarFieldEnum = {
+  id: 'id',
+  periodId: 'periodId',
+  employeeUserId: 'employeeUserId',
+  reviewerUserId: 'reviewerUserId',
+  periodRevision: 'periodRevision',
+  evidenceKey: 'evidenceKey',
+  payload: 'payload',
+  calculatedAt: 'calculatedAt'
+} as const
+
+export type MonthlyWorkReviewSnapshotScalarFieldEnum = (typeof MonthlyWorkReviewSnapshotScalarFieldEnum)[keyof typeof MonthlyWorkReviewSnapshotScalarFieldEnum]
+
+
 export const MonthlyWorkSummaryScalarFieldEnum = {
   id: 'id',
   periodId: 'periodId',
   employeeUserId: 'employeeUserId',
+  classifiedAllocation: 'classifiedAllocation',
   requiredMinutes: 'requiredMinutes',
   workedMinutes: 'workedMinutes',
   holidayWorkMinutes: 'holidayWorkMinutes',
@@ -11064,6 +11814,8 @@ export const LeaveRequestScalarFieldEnum = {
   endAt: 'endAt',
   requestedMinutes: 'requestedMinutes',
   approvedMinutes: 'approvedMinutes',
+  leaveScheduleSnapshot: 'leaveScheduleSnapshot',
+  earlyReturn: 'earlyReturn',
   status: 'status',
   reason: 'reason',
   submittedAt: 'submittedAt',
@@ -11857,6 +12609,92 @@ export const NotificationOutboxScalarFieldEnum = {
 } as const
 
 export type NotificationOutboxScalarFieldEnum = (typeof NotificationOutboxScalarFieldEnum)[keyof typeof NotificationOutboxScalarFieldEnum]
+
+
+export const CorrespondenceDestinationRuleScalarFieldEnum = {
+  assignmentId: 'assignmentId',
+  action: 'action',
+  mode: 'mode',
+  unitIds: 'unitIds',
+  targetAssignmentIds: 'targetAssignmentIds',
+  version: 'version',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CorrespondenceDestinationRuleScalarFieldEnum = (typeof CorrespondenceDestinationRuleScalarFieldEnum)[keyof typeof CorrespondenceDestinationRuleScalarFieldEnum]
+
+
+export const CustomerCrmAssignmentScalarFieldEnum = {
+  customerId: 'customerId',
+  ownerUserId: 'ownerUserId',
+  revision: 'revision',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerCrmAssignmentScalarFieldEnum = (typeof CustomerCrmAssignmentScalarFieldEnum)[keyof typeof CustomerCrmAssignmentScalarFieldEnum]
+
+
+export const CustomerCrmShareScalarFieldEnum = {
+  customerId: 'customerId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerCrmShareScalarFieldEnum = (typeof CustomerCrmShareScalarFieldEnum)[keyof typeof CustomerCrmShareScalarFieldEnum]
+
+
+export const CorrespondenceWorkflowTemplateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  definition: 'definition',
+  revision: 'revision',
+  publishedVersion: 'publishedVersion',
+  createdByUserId: 'createdByUserId',
+  updatedByUserId: 'updatedByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CorrespondenceWorkflowTemplateScalarFieldEnum = (typeof CorrespondenceWorkflowTemplateScalarFieldEnum)[keyof typeof CorrespondenceWorkflowTemplateScalarFieldEnum]
+
+
+export const CorrespondenceWorkflowVersionScalarFieldEnum = {
+  templateId: 'templateId',
+  version: 'version',
+  name: 'name',
+  definition: 'definition',
+  publishedByUserId: 'publishedByUserId',
+  publishedAt: 'publishedAt'
+} as const
+
+export type CorrespondenceWorkflowVersionScalarFieldEnum = (typeof CorrespondenceWorkflowVersionScalarFieldEnum)[keyof typeof CorrespondenceWorkflowVersionScalarFieldEnum]
+
+
+export const ExceptionalShiftScalarFieldEnum = {
+  id: 'id',
+  employeeAssignmentId: 'employeeAssignmentId',
+  workDate: 'workDate',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  mandatory: 'mandatory',
+  title: 'title',
+  reason: 'reason',
+  status: 'status',
+  version: 'version',
+  requestedByUserId: 'requestedByUserId',
+  reviewedByUserId: 'reviewedByUserId',
+  reviewedAt: 'reviewedAt',
+  reviewReason: 'reviewReason',
+  cancelledAt: 'cancelledAt',
+  cancelledByUserId: 'cancelledByUserId',
+  cancellationReason: 'cancellationReason',
+  replacesShiftId: 'replacesShiftId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExceptionalShiftScalarFieldEnum = (typeof ExceptionalShiftScalarFieldEnum)[keyof typeof ExceptionalShiftScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -12677,6 +13515,20 @@ export type ListEnumCorrespondenceStatusFieldRefInput<$PrismaModel> = FieldRefIn
 
 
 /**
+ * Reference to a field of type 'CorrespondenceReturnMode'
+ */
+export type EnumCorrespondenceReturnModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CorrespondenceReturnMode'>
+    
+
+
+/**
+ * Reference to a field of type 'CorrespondenceReturnMode[]'
+ */
+export type ListEnumCorrespondenceReturnModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CorrespondenceReturnMode[]'>
+    
+
+
+/**
  * Reference to a field of type 'CorrespondenceAction'
  */
 export type EnumCorrespondenceActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CorrespondenceAction'>
@@ -13327,6 +14179,9 @@ export type GlobalOmitConfig = {
   correspondenceReferral?: Prisma.CorrespondenceReferralOmit
   correspondenceMonthlyQuota?: Prisma.CorrespondenceMonthlyQuotaOmit
   attendanceMonthlyPeriod?: Prisma.AttendanceMonthlyPeriodOmit
+  scheduledOvertimeDecision?: Prisma.ScheduledOvertimeDecisionOmit
+  specialOvertimeDecision?: Prisma.SpecialOvertimeDecisionOmit
+  monthlyWorkReviewSnapshot?: Prisma.MonthlyWorkReviewSnapshotOmit
   monthlyWorkSummary?: Prisma.MonthlyWorkSummaryOmit
   leaveRequest?: Prisma.LeaveRequestOmit
   leaveApprovalStep?: Prisma.LeaveApprovalStepOmit
@@ -13376,6 +14231,12 @@ export type GlobalOmitConfig = {
   notificationReceipt?: Prisma.NotificationReceiptOmit
   notificationOutboxState?: Prisma.NotificationOutboxStateOmit
   notificationOutbox?: Prisma.NotificationOutboxOmit
+  correspondenceDestinationRule?: Prisma.CorrespondenceDestinationRuleOmit
+  customerCrmAssignment?: Prisma.CustomerCrmAssignmentOmit
+  customerCrmShare?: Prisma.CustomerCrmShareOmit
+  correspondenceWorkflowTemplate?: Prisma.CorrespondenceWorkflowTemplateOmit
+  correspondenceWorkflowVersion?: Prisma.CorrespondenceWorkflowVersionOmit
+  exceptionalShift?: Prisma.ExceptionalShiftOmit
 }
 
 /* Types for Logging */

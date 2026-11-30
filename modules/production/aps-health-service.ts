@@ -2,6 +2,7 @@ import 'server-only';
 import { prisma } from '@/libs/prisma';
 import { checkPermission } from '@/modules/permissions/access-control';
 import { ApsError,APS_VIEW,type Rate } from './aps-policy';
+import { productionHolidaySchedule } from './production-holiday-schedule';
 import { assessBaselineHealth,healthOperations,type HealthEvidence } from './aps-health-policy';
 const LIMIT=6000, OPERATOR_LIMIT=80;
 export async function readApsHealth(actor:string,baselineId:string){
@@ -33,7 +34,15 @@ export async function readApsHealth(actor:string,baselineId:string){
       tx.productionMachineDowntime.findMany({where:{assignment:{machineId:{in:machines}},status:{in:['REPORTED','CONFIRMED']},startsAt:{lt:end},endsAt:{gt:start}},select:{assignment:{select:{machineId:true}},startsAt:true,endsAt:true},take:LIMIT+1}),
     ]);
     if([assignments,qualifications,rates,kits,memberships,segments,downtimes].some(r=>r.length>LIMIT))throw new ApsError('شواهد بیش از سقف بررسی است؛ نتیجه ناقص منتشر نمی‌شود.');
+    const holidayWindowsByAssignment=new Map<string,readonly {startsAt:Date;endsAt:Date}[]>();
+    const holidayCache=new Map<string,Awaited<ReturnType<typeof productionHolidaySchedule>>>();
+    for(const a of assignments){
+      const key=JSON.stringify([a.operatorUserId,a.session.workDate,a.session.startsAt,a.session.endsAt]);
+      if(!holidayCache.has(key))holidayCache.set(key,await productionHolidaySchedule(tx,a.operatorUserId,a.session));
+      const holiday=holidayCache.get(key);
+      if(holiday)holidayWindowsByAssignment.set(a.id,holiday.segments);
+    }
     const rateRows:Rate[]=rates.map(r=>({id:r.id,machineId:r.machineId,stepId:r.routingStepId,status:r.status,unit:r.outputUnit,rate:r.goodPerHour.toString(),version:r.version,activated:r.activatedAt,creator:r.createdByUserId,approver:r.approvedByUserId}));
-    return assessBaselineHealth(baseline.workOrderId,operations,{assignments,qualifications,memberships,segments,downtimes,kits,rates:rateRows,operatorGrants:new Set(operatorGrants.filter(g=>g.allowed).map(g=>g.id))},now);
+    return assessBaselineHealth(baseline.workOrderId,operations,{assignments,qualifications,memberships,segments,holidayWindowsByAssignment,downtimes,kits,rates:rateRows,operatorGrants:new Set(operatorGrants.filter(g=>g.allowed).map(g=>g.id))},now);
   },{isolationLevel:'RepeatableRead',timeout:30000});
 }

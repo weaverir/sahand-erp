@@ -1,2 +1,2 @@
-import MobileAttendance from "@/components/attendance/mobile-attendance";
-export default function AttendanceMobilePage() { return <MobileAttendance />; }
+import LocalMobileAttendance from "@/components/attendance/local-mobile-attendance";
+export default function AttendanceMobilePage() { return <LocalMobileAttendance />; }

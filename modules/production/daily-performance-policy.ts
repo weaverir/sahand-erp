@@ -41,7 +41,7 @@ function sameSegments(a:unknown,b:ReturnType<typeof plannedTargetBasis>["segment
   if(!Array.isArray(a)||a.length!==b.length)return false;
   return b.every((s,i)=>{const v:unknown=a[i];if(!v||typeof v!=="object")return false;const row=v as Record<string,unknown>;return Object.keys(row).length===Object.keys(s).length&&Object.entries(s).every(([k,x])=>row[k]===x);});
 }
-function actualSpans(a:Attendance,now:number):Span[]|null{
+function actualSpans(a:Attendance,now:number):{net:Span[];paid:Span[]}|null{
   if(a.status!=="APPROVED"||!a.approvedByUserId||a.approvedByUserId===a.operatorUserId||!Number.isFinite(ms(a.approvedAt))||ms(a.approvedAt)>now||ms(a.approvedAt)<ms(a.lastCheckOutAt)||a.adjustments.some(x=>!["APPROVED","REJECTED","CANCELLED"].includes(x.status))||a.events.length>200||!a.events.length)return null;
   const sorted=a.events.map(e=>({type:e.type,t:new Date(e.occurredAt).getTime()})).sort((x,y)=>x.t-y.t);
   if(sorted.some((e,i)=>!Number.isFinite(e.t)||e.t>now||(i>0&&e.t<=sorted[i-1].t)))return null;
@@ -49,13 +49,13 @@ function actualSpans(a:Attendance,now:number):Span[]|null{
   if(!calc.isComplete||calc.requiresReview||calc.workedMinutes!==a.workedMinutes||calc.breakMinutes!==a.breakMinutes||ms(calc.firstCheckInAt)!==ms(a.firstCheckInAt)||ms(calc.lastCheckOutAt)!==ms(a.lastCheckOutAt))return null;
   const spans:Span[]=[];let start:number|null=null;
   for(const e of sorted){if(e.type==="CHECK_IN"||e.type==="BREAK_END")start=e.t;else if(e.type==="CHECK_OUT"||e.type==="BREAK_START"){if(start===null)return null;spans.push([start,e.t]);start=null;}else return null;}
-  return start===null?spans:null;
+  return start===null?{net:spans,paid:calc.presenceIntervals.map(x=>[Date.parse(x.startAt),Date.parse(x.endAt)])}:null;
 }
 /** Caller must supply a complete, same-transaction evidence snapshot, not request-body claims. */
 export function evaluateDailyTarget(e:DailyPerformanceEvidence,now=new Date()){
   const t=e.target,a=e.assignment,at=ms(now),start=ms(t.startsAt),end=ms(t.endsAt);
   const base={targetId:t.id,assignmentId:t.assignmentId,revision:t.revision,outputUnit:t.outputUnit};
-  const blocked=(reason:string)=>({...base,status:"REVIEW_REQUIRED" as const,reason,plannedMinutes:null,presentMinutes:null,excludedMinutes:null,effectiveMinutes:null,adjustedTarget:null,good:null,operatorScrap:null,externalScrap:null,attainment:null,operatorScrapShare:null});
+  const blocked=(reason:string)=>({...base,status:"REVIEW_REQUIRED" as const,reason,plannedMinutes:null,paidPresenceMinutes:null,restMinutes:null,presentMinutes:null,excludedMinutes:null,effectiveMinutes:null,adjustedTarget:null,good:null,operatorScrap:null,externalScrap:null,attainment:null,operatorScrapShare:null});
   try{
     if(!valid(start,end)||!Number.isFinite(at)||end>at)return blocked("SHIFT_NOT_FINISHED");
     if(!identityKeys.every(k=>typeof t[k]==="string"&&t[k]===a[k])||identityKeys.slice(0,6).some(k=>!ID.test(t[k]))||ms(a.startsAt)!==start||ms(a.endsAt)!==end||!['MANUAL','SUGGESTED','AUTO'].includes(a.allocationMode)||!Number.isSafeInteger(t.revision)||t.revision<1||!t.createdByUserId||t.createdByUserId===t.operatorUserId||!Number.isFinite(ms(t.createdAt))||ms(t.createdAt)>=start)return blocked("TARGET_MISMATCH");
@@ -69,7 +69,9 @@ export function evaluateDailyTarget(e:DailyPerformanceEvidence,now=new Date()){
     if(!unique(e.otherAssignments.map(x=>x.assignmentId))||e.otherAssignments.some(x=>x.operatorUserId!==t.operatorUserId||!valid(ms(x.startsAt),ms(x.endsAt))||(x.assignmentId!==t.assignmentId&&overlap([start,end],[ms(x.startsAt),ms(x.endsAt)]))))return blocked("ASSIGNMENT_OVERLAP");
     if(e.attendance.length!==1||e.attendance[0].operatorUserId!==t.operatorUserId||e.attendance[0].workDate!==t.workDate)return blocked("ATTENDANCE_UNRESOLVED");
     const actual=actualSpans(e.attendance[0],at);if(!actual)return blocked("ATTENDANCE_UNRESOLVED");
-    const present=intersect(actual,planned),presentMs=duration(present);
+    const present=intersect(actual.net,planned),presentMs=duration(present);
+    const paidMs=duration(intersect(actual.paid,planned)),restMs=paidMs-presentMs;
+    if(restMs<0||paidMs>basis.minutes*minute)return blocked("ATTENDANCE_UNRESOLVED");
     if(presentMs<=0)return blocked("NO_PRESENCE");
     const down:Span[]=[];
     for(const d of e.downtimes){const lo=new Date(d.startsAt).getTime(),hi=new Date(d.endsAt).getTime();if(!valid(lo,hi))return blocked("DOWNTIME_UNRESOLVED");if(!present.some(s=>overlap(s,[lo,hi])))continue;if(d.status==="REPORTED"||!["CONFIRMED","REJECTED"].includes(d.status)||!d.decidedByUserId||d.decidedByUserId===d.reportedByUserId||!Number.isFinite(ms(d.decidedAt))||ms(d.decidedAt)<hi||ms(d.decidedAt)>at)return blocked("DOWNTIME_UNRESOLVED");if(d.status==="CONFIRMED"&&externalReasons.has(d.reason))down.push([lo,hi]);}
@@ -124,6 +126,6 @@ export function evaluateDailyTarget(e:DailyPerformanceEvidence,now=new Date()){
     const cap=remaining>zero?(remaining/(denominator*scale))*scale:zero;
     const upstreamCredit=upstreamRequested<cap?upstreamRequested:cap;
     // No fabricated good quantity: independently confirmed external rejects are shown as a separate neutral credit.
-    return {...base,status:"CALCULATED" as const,reason:null,plannedMinutes:t.plannedMinutes,presentMinutes:mins(presentMs),excludedMinutes:mins(excluded),effectiveMinutes:mins(effective),exactMilliseconds:{present:presentMs,excluded,effective},adjustedTarget:printQuantity(rounded),good:printQuantity(good),operatorScrap:printQuantity(ownScrap),externalScrap:printQuantity(neutral),upstreamCredit:printQuantity(upstreamCredit),attainment:pct((good+neutral+upstreamCredit)*denominator,adjustedNumerator),operatorScrapShare:pct(ownScrap,good+ownScrap)};
+    return {...base,status:"CALCULATED" as const,reason:null,plannedMinutes:t.plannedMinutes,paidPresenceMinutes:mins(paidMs),restMinutes:mins(restMs),attendanceMilliseconds:{paid:paidMs,rest:restMs},presentMinutes:mins(presentMs),excludedMinutes:mins(excluded),effectiveMinutes:mins(effective),exactMilliseconds:{present:presentMs,excluded,effective},adjustedTarget:printQuantity(rounded),good:printQuantity(good),operatorScrap:printQuantity(ownScrap),externalScrap:printQuantity(neutral),upstreamCredit:printQuantity(upstreamCredit),attainment:pct((good+neutral+upstreamCredit)*denominator,adjustedNumerator),operatorScrapShare:pct(ownScrap,good+ownScrap)};
   }catch{return blocked("INVALID_EVIDENCE");}
 }

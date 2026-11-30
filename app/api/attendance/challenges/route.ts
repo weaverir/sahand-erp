@@ -6,6 +6,8 @@ import { AuthError } from "@/modules/auth/auth.service";
 import { PermissionDeniedError } from "@/modules/permissions/access-control";
 import { createChallengeNonce, getApiError, getRequestIp, isPlainObject, sha256 } from "@/modules/attendance/attendance-utils";
 
+import { effectiveGeofenceRadius, validGpsCoordinates } from "@/modules/attendance/mobile-geofence-policy";
+
 class ChallengeError extends Error {
   constructor(message: string, public statusCode = 400) { super(message); }
 }
@@ -42,7 +44,8 @@ export async function POST(request: NextRequest) {
 
     const location = assignment.location ?? assignment.organizationUnit.location;
     if (!location || location.status !== "ACTIVE" || !location.geofenceEnabled ||
-        location.latitude === null || location.longitude === null) {
+        location.latitude === null || location.longitude === null ||
+        !validGpsCoordinates(Number(location.latitude), Number(location.longitude)) || location.geofenceRadiusMeters <= 0) {
       throw new ChallengeError("مختصات یا محدوده حضور محل کار تنظیم نشده است.", 409);
     }
 
@@ -78,7 +81,7 @@ export async function POST(request: NextRequest) {
       action: challenge.action,
       serverTime: now.toISOString(),
       expiresAt: challenge.expiresAt.toISOString(),
-      geofenceRadiusMeters: location.geofenceRadiusMeters,
+      geofenceRadiusMeters: effectiveGeofenceRadius(location.geofenceRadiusMeters),
       message: "چالش ایجاد شد؛ احراز زنده چهره و GPS باید پیش از انقضا تکمیل شوند.",
     }, 201);
     response.headers.set("Cache-Control", "no-store, private");

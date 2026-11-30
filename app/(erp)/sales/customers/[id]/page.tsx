@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { Suspense } from "react";
+import { UserRound, Pencil, ClipboardList, FileText } from "lucide-react";
+import { requirePagePermission } from "@/modules/permissions/page-access";
+import { CUSTOMER_VIEW, CustomerDirectoryError } from "@/modules/sales/customer-directory-policy";
+import { customerAssignmentAllowed } from "@/modules/sales/customer-assignment-service";
+import { readCustomerProfile } from "@/modules/sales/customer-profile-service";
+import { orderTheme, orderPanel, orderMuted, orderButton, orderPrimary } from "@/components/orders/order-ui";
+const date = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { dateStyle: "medium", timeZone: "Asia/Tehran" });
+const number = new Intl.NumberFormat("fa-IR");
+const labels: Record<string, string> = { DRAFT: "پیش‌نویس", CONFIRMED: "تأیید شده", IN_PRODUCTION: "در تولید", PARTIALLY_DELIVERED: "تحویل جزئی (وضعیت ثبت‌شده)", DELIVERED: "تحویل (وضعیت ثبت‌شده)", DISPATCHED: "ارسال از انبار", CANCELLED: "لغو شده", SENT: "ارسال شده", ACCEPTED: "پذیرفته شده", REJECTED: "رد شده", EXPIRED: "منقضی", CONVERTED: "تبدیل به سفارش" };
+type Props = { params: Promise<{ id: string }> };
+function History({ title, rows, count }: { title: string; rows: { id: string; code: string; status: string; date: Date }[]; count: number }) {
+  return <section className={`${orderPanel} grid gap-3`}><h2 className="font-bold">{title}</h2><p className={orderMuted}>نمایش {number.format(rows.length)} مورد اخیر از {number.format(count)} مورد</p>{rows.length === 0 ? <p className={orderMuted}>سابقه‌ای ثبت نشده است.</p> : <div className="overflow-x-auto"><table className="w-full min-w-[320px] text-right text-sm"><thead className="text-[var(--ord-muted)]"><tr><th scope="col" className="p-2">شماره</th><th scope="col" className="p-2">وضعیت</th><th scope="col" className="p-2">تاریخ</th></tr></thead><tbody>{rows.map(row => <tr key={row.id} className="border-t border-[var(--ord-border)]"><td className="p-2"><bdi>{row.code}</bdi></td><td className="p-2">{labels[row.status] ?? row.status}</td><td className="p-2">{date.format(row.date)}</td></tr>)}</tbody></table></div>}</section>;
+}
+async function Content({ params }: Props) {
+  const user = await requirePagePermission(CUSTOMER_VIEW);
+  const { id } = await params;
+  let data;
+  try { data = await readCustomerProfile(user.id, id); } catch (e) { if (e instanceof CustomerDirectoryError) { if (e.statusCode === 403) redirect("/forbidden"); if (e.statusCode === 404 || e.statusCode === 400) notFound(); } throw e; }
+  const canAssign = await customerAssignmentAllowed(user.id);
+  const c = data.customer;
+  const info = [["شناسه ملی / کد ملی", c.nationalId], ["موبایل", c.mobile], ["تلفن", c.phone], ["ایمیل", c.email], ["کد پستی", c.postalCode], ["مهلت پرداخت", `${number.format(c.paymentTermsDays)} روز`], ["تاریخ ثبت", date.format(c.createdAt)], ["آخرین ویرایش", date.format(c.updatedAt)]];
+  return <main dir="rtl" className={orderTheme}>
+    <header className={`${orderPanel} flex flex-wrap items-center justify-between gap-4`}><div className="flex min-w-0 items-center gap-3"><span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-[var(--ord-subtle)] text-[var(--ord-accent)]"><UserRound size={28}/></span><div className="min-w-0"><p className={orderMuted}>Customer 360 / Sahand CRM</p><h1 className="text-2xl font-black [overflow-wrap:anywhere]">{c.name}</h1><p className={orderMuted}>کد: <bdi>{c.code}</bdi> · {c.isActive ? "فعال" : "غیرفعال"}</p></div></div><div className="flex flex-wrap gap-2"><Link className={orderButton} href="/sales/customers">بانک مشتریان</Link>{canAssign && <Link className={orderButton} href={`/sales/customers/${encodeURIComponent(c.id)}/assignment`}>مسئول و اشتراک‌گذاری</Link>}{data.canEdit && <Link className={orderPrimary} href={`/sales/customers/${encodeURIComponent(c.id)}/edit`}><Pencil size={16}/> ویرایش</Link>}</div></header>
+    {(data.orderCount !== null || data.quoteCount !== null) && <section className="grid gap-3 sm:grid-cols-2">{data.orderCount !== null && <article className={orderPanel}><ClipboardList className="text-[var(--ord-accent)]"/><p className={orderMuted}>کل سفارش‌های ثبت‌شده</p><strong className="text-3xl tabular-nums">{number.format(data.orderCount)}</strong></article>}{data.quoteCount !== null && <article className={orderPanel}><FileText className="text-[var(--ord-accent)]"/><p className={orderMuted}>کل پیش‌فاکتورها</p><strong className="text-3xl tabular-nums">{number.format(data.quoteCount)}</strong></article>}</section>}
+    <section className={`${orderPanel} grid gap-4`}><h2 className="font-bold">مشخصات و اطلاعات تماس</h2><dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{info.map(([label, value]) => <div key={label} className="min-w-0 rounded-xl bg-[var(--ord-subtle)] p-3"><dt className={orderMuted}>{label}</dt><dd className="mt-1 text-sm font-semibold [overflow-wrap:anywhere]"><bdi>{value || "—"}</bdi></dd></div>)}</dl><div><h3 className={orderMuted}>آدرس</h3><p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{c.address || "—"}</p></div><div><h3 className={orderMuted}>توضیحات</h3><p className="whitespace-pre-wrap [overflow-wrap:anywhere]">{c.description || "—"}</p></div></section>
+    <div className="grid min-w-0 gap-3 xl:grid-cols-2">{data.orders !== null && data.orderCount !== null && <History title="سابقه سفارش‌ها" count={data.orderCount} rows={data.orders.map(r => ({ id: r.id, code: r.orderNumber, status: r.status, date: r.orderDate }))}/>}{data.quotations !== null && data.quoteCount !== null && <History title="سابقه پیش‌فاکتورها" count={data.quoteCount} rows={data.quotations.map(r => ({ id: r.id, code: r.quoteNumber, status: r.status, date: r.issueDate }))}/>}</div>
+    <section className={`${orderPanel} grid gap-3`}><h2 className="font-bold">رویدادهای پرونده</h2><p className={orderMuted}>حداکثر ۲۰ رویداد اخیر ثبت و ویرایش از این ماژول؛ اطلاعات تماس قدیمی در این نما نمایش داده نمی‌شود.</p>{data.changes.length === 0 ? <p className={orderMuted}>هنوز رویدادی در این ماژول ثبت نشده است.</p> : <ol className="grid gap-2">{data.changes.map(r => <li key={r.id} className="flex flex-wrap justify-between gap-2 border-b border-[var(--ord-border)] py-2 text-sm"><span>{r.action === "CUSTOMER_CREATED" ? "ثبت مشتری" : "ویرایش اطلاعات"}</span><time dateTime={r.createdAt.toISOString()} className={orderMuted}>{date.format(r.createdAt)}</time></li>)}</ol>}</section>
+  </main>;
+}
+export default function Page(props: Props) { return <Suspense fallback={<p>در حال دریافت پرونده…</p>}><Content {...props}/></Suspense>; }

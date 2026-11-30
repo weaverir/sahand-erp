@@ -14,7 +14,7 @@ export function assessCandidate(f: CandidateFacts) {
   if (!f.stepMatches) reasons.push("دستگاه با مرحله مسیر این سفارش سازگار نیست.");
   if (!f.operatorActive) reasons.push("عضویت سازمانی فعال معتبر نیست.");
   if (!f.qualified) reasons.push("صلاحیت این دستگاه و نسخه عملیات تأیید نشده است.");
-  if (!f.scheduleCovered) reasons.push("برنامه هفتگی تأییدشده با بازه جلسه سازگار نیست.");
+  if (!f.scheduleCovered) reasons.push("برنامه هفتگی یا شیفت استثنایی الزامی مصوب با بازه جلسه سازگار نیست.");
   if (f.live && !f.present) reasons.push("حضور معتبر و باز اپراتور در شیفت جاری احراز نشده است.");
   if (f.bookings.some(b => b.machineId === f.machineId)) reasons.push("دستگاه در جلسه هم‌پوشان تخصیص دارد.");
   const own = f.bookings.filter(b => b.operatorUserId === f.operatorUserId);

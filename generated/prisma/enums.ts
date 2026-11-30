@@ -642,7 +642,13 @@ export const CorrespondenceAction = {
   REPLIED: 'REPLIED',
   PARALLEL_REFERRED: 'PARALLEL_REFERRED',
   REFERRAL_REPLIED: 'REFERRAL_REPLIED',
-  REFERRAL_INTERIM_REPLIED: 'REFERRAL_INTERIM_REPLIED'
+  REFERRAL_INTERIM_REPLIED: 'REFERRAL_INTERIM_REPLIED',
+  RETURNED: 'RETURNED',
+  REVISION_REQUESTED: 'REVISION_REQUESTED',
+  REVISION_SUBMITTED: 'REVISION_SUBMITTED',
+  WORKFLOW_STAGE_COMPLETED: 'WORKFLOW_STAGE_COMPLETED',
+  REFERRAL_CANCELLED: 'REFERRAL_CANCELLED',
+  WORKFLOW_GROUP_REJECTED: 'WORKFLOW_GROUP_REJECTED'
 } as const
 
 export type CorrespondenceAction = (typeof CorrespondenceAction)[keyof typeof CorrespondenceAction]
@@ -651,7 +657,9 @@ export type CorrespondenceAction = (typeof CorrespondenceAction)[keyof typeof Co
 export const CorrespondenceReferralStatus = {
   PENDING: 'PENDING',
   REPLIED: 'REPLIED',
-  INFORMATIONAL: 'INFORMATIONAL'
+  INFORMATIONAL: 'INFORMATIONAL',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
 } as const
 
 export type CorrespondenceReferralStatus = (typeof CorrespondenceReferralStatus)[keyof typeof CorrespondenceReferralStatus]
@@ -666,6 +674,15 @@ export const CorrespondenceReferralKind = {
 } as const
 
 export type CorrespondenceReferralKind = (typeof CorrespondenceReferralKind)[keyof typeof CorrespondenceReferralKind]
+
+
+export const CorrespondenceReturnMode = {
+  DIRECT: 'DIRECT',
+  CHAIN: 'CHAIN',
+  SELECTIVE: 'SELECTIVE'
+} as const
+
+export type CorrespondenceReturnMode = (typeof CorrespondenceReturnMode)[keyof typeof CorrespondenceReturnMode]
 
 
 export const AttendanceMonthlyPeriodStatus = {

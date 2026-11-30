@@ -94,6 +94,7 @@ export type MonthlyWorkSummaryCountAggregateOutputType = {
   id: number
   periodId: number
   employeeUserId: number
+  classifiedAllocation: number
   requiredMinutes: number
   workedMinutes: number
   holidayWorkMinutes: number
@@ -179,6 +180,7 @@ export type MonthlyWorkSummaryCountAggregateInputType = {
   id?: true
   periodId?: true
   employeeUserId?: true
+  classifiedAllocation?: true
   requiredMinutes?: true
   workedMinutes?: true
   holidayWorkMinutes?: true
@@ -285,6 +287,7 @@ export type MonthlyWorkSummaryGroupByOutputType = {
   id: string
   periodId: string
   employeeUserId: string
+  classifiedAllocation: runtime.JsonValue | null
   requiredMinutes: number
   workedMinutes: number
   holidayWorkMinutes: number
@@ -327,6 +330,7 @@ export type MonthlyWorkSummaryWhereInput = {
   id?: Prisma.StringFilter<"MonthlyWorkSummary"> | string
   periodId?: Prisma.StringFilter<"MonthlyWorkSummary"> | string
   employeeUserId?: Prisma.StringFilter<"MonthlyWorkSummary"> | string
+  classifiedAllocation?: Prisma.JsonNullableFilter<"MonthlyWorkSummary">
   requiredMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   workedMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   holidayWorkMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
@@ -348,6 +352,7 @@ export type MonthlyWorkSummaryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   periodId?: Prisma.SortOrder
   employeeUserId?: Prisma.SortOrder
+  classifiedAllocation?: Prisma.SortOrderInput | Prisma.SortOrder
   requiredMinutes?: Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   holidayWorkMinutes?: Prisma.SortOrder
@@ -373,6 +378,7 @@ export type MonthlyWorkSummaryWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.MonthlyWorkSummaryWhereInput | Prisma.MonthlyWorkSummaryWhereInput[]
   periodId?: Prisma.StringFilter<"MonthlyWorkSummary"> | string
   employeeUserId?: Prisma.StringFilter<"MonthlyWorkSummary"> | string
+  classifiedAllocation?: Prisma.JsonNullableFilter<"MonthlyWorkSummary">
   requiredMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   workedMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   holidayWorkMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
@@ -394,6 +400,7 @@ export type MonthlyWorkSummaryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   periodId?: Prisma.SortOrder
   employeeUserId?: Prisma.SortOrder
+  classifiedAllocation?: Prisma.SortOrderInput | Prisma.SortOrder
   requiredMinutes?: Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   holidayWorkMinutes?: Prisma.SortOrder
@@ -421,6 +428,7 @@ export type MonthlyWorkSummaryScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"MonthlyWorkSummary"> | string
   periodId?: Prisma.StringWithAggregatesFilter<"MonthlyWorkSummary"> | string
   employeeUserId?: Prisma.StringWithAggregatesFilter<"MonthlyWorkSummary"> | string
+  classifiedAllocation?: Prisma.JsonNullableWithAggregatesFilter<"MonthlyWorkSummary">
   requiredMinutes?: Prisma.IntWithAggregatesFilter<"MonthlyWorkSummary"> | number
   workedMinutes?: Prisma.IntWithAggregatesFilter<"MonthlyWorkSummary"> | number
   holidayWorkMinutes?: Prisma.IntWithAggregatesFilter<"MonthlyWorkSummary"> | number
@@ -438,6 +446,7 @@ export type MonthlyWorkSummaryScalarWhereWithAggregatesInput = {
 
 export type MonthlyWorkSummaryCreateInput = {
   id?: string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
@@ -459,6 +468,7 @@ export type MonthlyWorkSummaryUncheckedCreateInput = {
   id?: string
   periodId: string
   employeeUserId: string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
@@ -476,6 +486,7 @@ export type MonthlyWorkSummaryUncheckedCreateInput = {
 
 export type MonthlyWorkSummaryUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -497,6 +508,7 @@ export type MonthlyWorkSummaryUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   periodId?: Prisma.StringFieldUpdateOperationsInput | string
   employeeUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -516,6 +528,7 @@ export type MonthlyWorkSummaryCreateManyInput = {
   id?: string
   periodId: string
   employeeUserId: string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
@@ -533,6 +546,7 @@ export type MonthlyWorkSummaryCreateManyInput = {
 
 export type MonthlyWorkSummaryUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -552,6 +566,7 @@ export type MonthlyWorkSummaryUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   periodId?: Prisma.StringFieldUpdateOperationsInput | string
   employeeUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -586,6 +601,7 @@ export type MonthlyWorkSummaryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   periodId?: Prisma.SortOrder
   employeeUserId?: Prisma.SortOrder
+  classifiedAllocation?: Prisma.SortOrder
   requiredMinutes?: Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   holidayWorkMinutes?: Prisma.SortOrder
@@ -751,6 +767,7 @@ export type MonthlyWorkSummaryUncheckedUpdateManyWithoutPeriodNestedInput = {
 
 export type MonthlyWorkSummaryCreateWithoutEmployeeInput = {
   id?: string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
@@ -770,6 +787,7 @@ export type MonthlyWorkSummaryCreateWithoutEmployeeInput = {
 export type MonthlyWorkSummaryUncheckedCreateWithoutEmployeeInput = {
   id?: string
   periodId: string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
@@ -818,6 +836,7 @@ export type MonthlyWorkSummaryScalarWhereInput = {
   id?: Prisma.StringFilter<"MonthlyWorkSummary"> | string
   periodId?: Prisma.StringFilter<"MonthlyWorkSummary"> | string
   employeeUserId?: Prisma.StringFilter<"MonthlyWorkSummary"> | string
+  classifiedAllocation?: Prisma.JsonNullableFilter<"MonthlyWorkSummary">
   requiredMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   workedMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
   holidayWorkMinutes?: Prisma.IntFilter<"MonthlyWorkSummary"> | number
@@ -835,6 +854,7 @@ export type MonthlyWorkSummaryScalarWhereInput = {
 
 export type MonthlyWorkSummaryCreateWithoutPeriodInput = {
   id?: string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
@@ -854,6 +874,7 @@ export type MonthlyWorkSummaryCreateWithoutPeriodInput = {
 export type MonthlyWorkSummaryUncheckedCreateWithoutPeriodInput = {
   id?: string
   employeeUserId: string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
@@ -898,6 +919,7 @@ export type MonthlyWorkSummaryUpdateManyWithWhereWithoutPeriodInput = {
 export type MonthlyWorkSummaryCreateManyEmployeeInput = {
   id?: string
   periodId: string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
@@ -915,6 +937,7 @@ export type MonthlyWorkSummaryCreateManyEmployeeInput = {
 
 export type MonthlyWorkSummaryUpdateWithoutEmployeeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -934,6 +957,7 @@ export type MonthlyWorkSummaryUpdateWithoutEmployeeInput = {
 export type MonthlyWorkSummaryUncheckedUpdateWithoutEmployeeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   periodId?: Prisma.StringFieldUpdateOperationsInput | string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -952,6 +976,7 @@ export type MonthlyWorkSummaryUncheckedUpdateWithoutEmployeeInput = {
 export type MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   periodId?: Prisma.StringFieldUpdateOperationsInput | string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -970,6 +995,7 @@ export type MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeInput = {
 export type MonthlyWorkSummaryCreateManyPeriodInput = {
   id?: string
   employeeUserId: string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: number
   workedMinutes?: number
   holidayWorkMinutes?: number
@@ -987,6 +1013,7 @@ export type MonthlyWorkSummaryCreateManyPeriodInput = {
 
 export type MonthlyWorkSummaryUpdateWithoutPeriodInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1006,6 +1033,7 @@ export type MonthlyWorkSummaryUpdateWithoutPeriodInput = {
 export type MonthlyWorkSummaryUncheckedUpdateWithoutPeriodInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employeeUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1024,6 +1052,7 @@ export type MonthlyWorkSummaryUncheckedUpdateWithoutPeriodInput = {
 export type MonthlyWorkSummaryUncheckedUpdateManyWithoutPeriodInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employeeUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  classifiedAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   holidayWorkMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1045,6 +1074,7 @@ export type MonthlyWorkSummarySelect<ExtArgs extends runtime.Types.Extensions.In
   id?: boolean
   periodId?: boolean
   employeeUserId?: boolean
+  classifiedAllocation?: boolean
   requiredMinutes?: boolean
   workedMinutes?: boolean
   holidayWorkMinutes?: boolean
@@ -1066,6 +1096,7 @@ export type MonthlyWorkSummarySelectCreateManyAndReturn<ExtArgs extends runtime.
   id?: boolean
   periodId?: boolean
   employeeUserId?: boolean
+  classifiedAllocation?: boolean
   requiredMinutes?: boolean
   workedMinutes?: boolean
   holidayWorkMinutes?: boolean
@@ -1087,6 +1118,7 @@ export type MonthlyWorkSummarySelectUpdateManyAndReturn<ExtArgs extends runtime.
   id?: boolean
   periodId?: boolean
   employeeUserId?: boolean
+  classifiedAllocation?: boolean
   requiredMinutes?: boolean
   workedMinutes?: boolean
   holidayWorkMinutes?: boolean
@@ -1108,6 +1140,7 @@ export type MonthlyWorkSummarySelectScalar = {
   id?: boolean
   periodId?: boolean
   employeeUserId?: boolean
+  classifiedAllocation?: boolean
   requiredMinutes?: boolean
   workedMinutes?: boolean
   holidayWorkMinutes?: boolean
@@ -1123,7 +1156,7 @@ export type MonthlyWorkSummarySelectScalar = {
   updatedAt?: boolean
 }
 
-export type MonthlyWorkSummaryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "periodId" | "employeeUserId" | "requiredMinutes" | "workedMinutes" | "holidayWorkMinutes" | "holidayOvertimeMinutes" | "nightWorkMinutes" | "approvedLeaveMinutes" | "overtimeMinutes" | "uncoveredMinutes" | "unresolvedCount" | "calculationVersion" | "calculatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["monthlyWorkSummary"]>
+export type MonthlyWorkSummaryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "periodId" | "employeeUserId" | "classifiedAllocation" | "requiredMinutes" | "workedMinutes" | "holidayWorkMinutes" | "holidayOvertimeMinutes" | "nightWorkMinutes" | "approvedLeaveMinutes" | "overtimeMinutes" | "uncoveredMinutes" | "unresolvedCount" | "calculationVersion" | "calculatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["monthlyWorkSummary"]>
 export type MonthlyWorkSummaryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   period?: boolean | Prisma.AttendanceMonthlyPeriodDefaultArgs<ExtArgs>
   employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1147,6 +1180,7 @@ export type $MonthlyWorkSummaryPayload<ExtArgs extends runtime.Types.Extensions.
     id: string
     periodId: string
     employeeUserId: string
+    classifiedAllocation: runtime.JsonValue | null
     requiredMinutes: number
     workedMinutes: number
     holidayWorkMinutes: number
@@ -1588,6 +1622,7 @@ export interface MonthlyWorkSummaryFieldRefs {
   readonly id: Prisma.FieldRef<"MonthlyWorkSummary", 'String'>
   readonly periodId: Prisma.FieldRef<"MonthlyWorkSummary", 'String'>
   readonly employeeUserId: Prisma.FieldRef<"MonthlyWorkSummary", 'String'>
+  readonly classifiedAllocation: Prisma.FieldRef<"MonthlyWorkSummary", 'Json'>
   readonly requiredMinutes: Prisma.FieldRef<"MonthlyWorkSummary", 'Int'>
   readonly workedMinutes: Prisma.FieldRef<"MonthlyWorkSummary", 'Int'>
   readonly holidayWorkMinutes: Prisma.FieldRef<"MonthlyWorkSummary", 'Int'>

@@ -35,3 +35,12 @@ test("regular days do not produce holiday totals", () => {
   assert.equal(r.holidayWorkMinutes,0);
   assert.equal(r.holidayOvertimeMinutes,0);
 });
+
+test("equal duration outside holiday shift is not regular holiday work",()=>{
+  const r=holiday([i(480,960)],[i(0,480)]);
+  assert.equal(r.holidayWorkMinutes,0);assert.equal(r.holidayOvertimeMinutes,480);assert.equal(r.uncoveredMinutes,480);
+});
+test("partially overlapping holiday attendance splits without double counting",()=>{
+  const r=holiday([i(60,540)],[i(0,480)]);
+  assert.equal(r.holidayWorkMinutes,420);assert.equal(r.holidayOvertimeMinutes,60);assert.equal(r.uncoveredMinutes,60);
+});

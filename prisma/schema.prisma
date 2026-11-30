@@ -1063,6 +1063,7 @@ model QCInspection {
 // CUSTOMERS
 // ==========================================
 model Customer {
+  crmAssignment CustomerCrmAssignment?
   id String @id @default(cuid())
 
   code String @unique
@@ -1327,6 +1328,17 @@ enum EmployeeEmploymentStatus {
 }
 
 model User {
+  monthlyWorkReviewEmployees MonthlyWorkReviewSnapshot[] @relation("MonthlyReviewEmployee")
+  monthlyWorkReviewActors MonthlyWorkReviewSnapshot[] @relation("MonthlyReviewActor")
+  specialOvertimeEmployees SpecialOvertimeDecision[] @relation("SpecialOvertimeEmployee")
+  specialOvertimeReviews SpecialOvertimeDecision[] @relation("SpecialOvertimeReviewer")
+  scheduledOvertimeEmployees ScheduledOvertimeDecision[] @relation("ScheduledOvertimeEmployee")
+  scheduledOvertimeReviews ScheduledOvertimeDecision[] @relation("ScheduledOvertimeReviewer")
+  exceptionalShiftsRequested ExceptionalShift[] @relation("ExceptionalShiftRequester")
+  exceptionalShiftsReviewed ExceptionalShift[] @relation("ExceptionalShiftReviewer")
+  exceptionalShiftsCancelled ExceptionalShift[] @relation("ExceptionalShiftCanceller")
+  crmCustomersOwned CustomerCrmAssignment[] @relation("CrmCustomerOwner")
+  crmCustomersShared CustomerCrmShare[] @relation("CrmCustomerSharedUser")
   notificationReceipts NotificationReceipt[]
   officeTasksCreated OfficeTask[] @relation("OfficeTaskCreator")
   officeTasksAssigned OfficeTask[] @relation("OfficeTaskTarget")
@@ -2284,6 +2296,8 @@ model OrganizationPosition {
 }
 
 model EmployeeAssignment {
+  exceptionalShifts ExceptionalShift[]
+  correspondenceDestinationRules CorrespondenceDestinationRule[]
   officeTasksCreated OfficeTask[] @relation("OfficeTaskCreatorAssignment")
   officeTasksAssigned OfficeTask[] @relation("OfficeTaskTargetAssignment")
   id String @id @default(cuid())
@@ -2720,6 +2734,8 @@ enum AttendanceChallengeStatus {
 // ==========================================
 
 model AttendanceRecord {
+  exceptionalShiftId String?
+  exceptionalShift ExceptionalShift? @relation(fields: [exceptionalShiftId], references: [id], onDelete: Restrict)
   id String @id @default(cuid())
 
   employeeAssignmentId String
@@ -2740,9 +2756,14 @@ model AttendanceRecord {
   scheduledEndAt   DateTime?
   requiredMinutes  Int       @default(480)
 
+  // Captured once on verified record creation; null for historical records.
+  requiredShiftSnapshot Json?
+
   firstCheckInAt DateTime?
   lastCheckOutAt DateTime?
 
+  // Null for legacy or undecided records; HR classification is separate from raw totals.
+  workAllocation Json?
   workedMinutes     Int @default(0)
   breakMinutes      Int @default(0)
   overtimeMinutes   Int @default(0)
@@ -2762,6 +2783,9 @@ model AttendanceRecord {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  specialOvertimeDecisions SpecialOvertimeDecision[]
+
+  @@index([exceptionalShiftId])
   @@unique([employeeAssignmentId, workDate])
   @@index([employeeAssignmentId, workDate])
   @@index([workDate, status])
@@ -3002,12 +3026,20 @@ enum CorrespondenceAction {
   PARALLEL_REFERRED
   REFERRAL_REPLIED
   REFERRAL_INTERIM_REPLIED
+  RETURNED
+  REVISION_REQUESTED
+  REVISION_SUBMITTED
+  WORKFLOW_STAGE_COMPLETED
+  REFERRAL_CANCELLED
+  WORKFLOW_GROUP_REJECTED
 }
 
 enum CorrespondenceReferralStatus {
   PENDING
   REPLIED
   INFORMATIONAL
+  REJECTED
+  CANCELLED
 }
 
 enum CorrespondenceReferralKind {
@@ -3016,6 +3048,12 @@ enum CorrespondenceReferralKind {
   REVIEW
   APPROVAL
   FOLLOW_UP
+}
+
+enum CorrespondenceReturnMode {
+  DIRECT
+  CHAIN
+  SELECTIVE
 }
 
 model CorrespondenceLetter {
@@ -3033,6 +3071,14 @@ model CorrespondenceLetter {
   createdAt                   DateTime                @default(now())
   updatedAt                   DateTime                @updatedAt
   version                     Int                     @default(0)
+  returnMode                  CorrespondenceReturnMode?
+  routeStack                  String[]                @default([])
+  returnStarted               Boolean                 @default(false)
+  responseDeliveredAt         DateTime?
+  revisionPending             Boolean                 @default(false)
+  workflowPlan                Json?
+  workflowStep                Int                     @default(0)
+  workflowDueAt               DateTime?
   actions                     CorrespondenceHistory[]
   referrals                   CorrespondenceReferral[]
 
@@ -3051,6 +3097,7 @@ model CorrespondenceHistory {
   fromAssignmentId  String?
   toAssignmentId    String?
   note              String?              @db.Text
+  revisionSnapshot  Json?
   createdAt         DateTime             @default(now())
 
   @@index([letterId, createdAt])
@@ -3061,7 +3108,11 @@ model CorrespondenceHistory {
 model CorrespondenceReferral {
   id                   String                       @id @default(cuid())
   letterId             String
+  workflowRound        Int                          @default(0)
   letter               CorrespondenceLetter         @relation(fields: [letterId], references: [id], onDelete: Restrict)
+  parentReferralId     String?
+  parentReferral       CorrespondenceReferral? @relation("ReferralTree", fields: [parentReferralId], references: [id], onDelete: Restrict)
+  childReferrals       CorrespondenceReferral[] @relation("ReferralTree")
   fromAssignmentId     String
   fromUserId           String
   targetAssignmentId   String
@@ -3080,6 +3131,8 @@ model CorrespondenceReferral {
   createdAt            DateTime                     @default(now())
 
   @@index([letterId, status])
+  @@index([letterId, workflowRound])
+  @@index([parentReferralId, status])
   @@index([targetUserId, status])
   @@index([targetAssignmentId, status])
   @@index([status, dueAt])
@@ -3149,11 +3202,91 @@ model AttendanceMonthlyPeriod {
   closeNote      String?
   revision       Int                           @default(1)
   summaries      MonthlyWorkSummary[]
+  reviewSnapshots MonthlyWorkReviewSnapshot[]
+  scheduledOvertimeDecisions ScheduledOvertimeDecision[]
+  specialOvertimeDecisions SpecialOvertimeDecision[]
   createdAt      DateTime                      @default(now())
   updatedAt      DateTime                      @updatedAt
 
   @@unique([jalaliYear, jalaliMonth])
   @@index([status, startsAt])
+}
+
+// Independent immutable ordinary scheduled overtime decision; not payroll.
+model ScheduledOvertimeDecision {
+  id String @id @default(cuid())
+  periodId String
+  period AttendanceMonthlyPeriod @relation(fields: [periodId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  employeeUserId String
+  employee User @relation("ScheduledOvertimeEmployee", fields: [employeeUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  workDate DateTime @db.Date
+  reviewerUserId String
+  reviewer User @relation("ScheduledOvertimeReviewer", fields: [reviewerUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  evidenceKey String
+  schemaVersion Int @default(1)
+  periodRevision Int
+  status String
+  compensatedMilliseconds Int
+  candidateMilliseconds Int
+  excludedMilliseconds Int
+  approvedMinutes Int
+  rejectedMilliseconds Int
+  reason String
+  decidedAt DateTime
+
+  previousDecisionId String? @unique
+  previousDecision ScheduledOvertimeDecision? @relation("ScheduledOvertimeHistory", fields: [previousDecisionId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  successor ScheduledOvertimeDecision? @relation("ScheduledOvertimeHistory")
+
+  @@unique([employeeUserId, workDate, periodRevision], map: "ScheduledOvertimeDecision_version_key")
+  @@index([periodId, employeeUserId, workDate], map: "ScheduledOvertimeDecision_scope_idx")
+  @@index([reviewerUserId])
+}
+
+// Append-only exact special overtime decisions. Not integrated with payroll.
+model SpecialOvertimeDecision {
+  id String @id @default(cuid())
+  periodId String
+  period AttendanceMonthlyPeriod @relation(fields: [periodId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  employeeUserId String
+  employee User @relation("SpecialOvertimeEmployee", fields: [employeeUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  recordId String
+  record AttendanceRecord @relation(fields: [recordId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  workDate DateTime @db.Date
+  civilDate DateTime @db.Date
+  reviewerUserId String
+  reviewer User @relation("SpecialOvertimeReviewer", fields: [reviewerUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  periodRevision Int
+  evidenceKey String
+  dayKind String
+  selectedIntervals Json
+  candidateMilliseconds Int
+  selectedMilliseconds Int
+  selectedNetMilliseconds Int
+  selectedNightNetMilliseconds Int
+  reason String
+  decidedAt DateTime
+
+  @@unique([recordId, civilDate, periodRevision], map: "SpecialOvertimeDecision_revision_key")
+  @@index([periodId, employeeUserId, recordId, civilDate], map: "SpecialOvertimeDecision_scope_idx")
+  @@index([reviewerUserId])
+}
+
+// Immutable, exact review artifact. Never a payroll or closed-month authority.
+model MonthlyWorkReviewSnapshot {
+  id String @id @default(cuid())
+  periodId String
+  period AttendanceMonthlyPeriod @relation(fields: [periodId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  employeeUserId String
+  employee User @relation("MonthlyReviewEmployee", fields: [employeeUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  reviewerUserId String
+  reviewer User @relation("MonthlyReviewActor", fields: [reviewerUserId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  periodRevision Int
+  evidenceKey String
+  payload Json
+  calculatedAt DateTime
+  @@unique([periodId, employeeUserId, periodRevision, evidenceKey], map: "MonthlyWorkReviewSnapshot_scope_key")
+  @@index([reviewerUserId])
 }
 
 model MonthlyWorkSummary {
@@ -3162,6 +3295,8 @@ model MonthlyWorkSummary {
   period               AttendanceMonthlyPeriod @relation(fields: [periodId], references: [id], onDelete: Restrict)
   employeeUserId       String
   employee             User                    @relation("MonthlyWorkEmployee", fields: [employeeUserId], references: [id], onDelete: Restrict)
+  // Separate classified zero-shift minutes; null means legacy calculation.
+  classifiedAllocation Json?
   requiredMinutes      Int                     @default(0)
   workedMinutes        Int                     @default(0)
   holidayWorkMinutes Int @default(0)
@@ -3192,6 +3327,9 @@ model LeaveRequest {
   endAt                DateTime
   requestedMinutes     Int
   approvedMinutes      Int?
+  // Immutable schedule charged at submission; original return evidence is retained separately.
+  leaveScheduleSnapshot Json?
+  earlyReturn           Json?
   status               LeaveRequestStatus  @default(DRAFT)
   reason               String?
   submittedAt          DateTime?
@@ -4235,4 +4373,101 @@ model NotificationOutbox {
   occurredAt DateTime
   createdAt DateTime @default(now())
   @@unique([source, sourceId])
+}
+
+// Destination filters narrow existing correspondence permissions; they never grant access.
+model CorrespondenceDestinationRule {
+  assignmentId String
+  action String
+  mode String
+  unitIds String[] @default([])
+  targetAssignmentIds String[] @default([])
+  version Int @default(1)
+  assignment EmployeeAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  updatedAt DateTime @updatedAt
+  @@id([assignmentId, action])
+}
+
+// CRM responsibility is separate from the commercial customer record.
+model CustomerCrmAssignment {
+  customerId String @id
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  ownerUserId String?
+  owner User? @relation("CrmCustomerOwner", fields: [ownerUserId], references: [id], onDelete: Restrict)
+  revision Int @default(1)
+  shares CustomerCrmShare[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([ownerUserId])
+}
+
+model CustomerCrmShare {
+  customerId String
+  userId String
+  assignment CustomerCrmAssignment @relation(fields: [customerId], references: [customerId], onDelete: Cascade)
+  user User @relation("CrmCustomerSharedUser", fields: [userId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+  @@id([customerId, userId])
+  @@index([userId])
+}
+
+// Design-time correspondence templates; never mutate a running letter.
+model CorrespondenceWorkflowTemplate {
+  id               String   @id @default(cuid())
+  name             String
+  definition       Json
+  revision         Int      @default(1)
+  publishedVersion Int      @default(0)
+  createdByUserId  String
+  updatedByUserId  String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  versions         CorrespondenceWorkflowVersion[]
+
+  @@index([updatedAt, id])
+}
+
+model CorrespondenceWorkflowVersion {
+  templateId        String
+  version           Int
+  name              String
+  definition        Json
+  publishedByUserId String
+  publishedAt       DateTime @default(now())
+  template          CorrespondenceWorkflowTemplate @relation(fields: [templateId], references: [id], onDelete: Restrict)
+
+  @@id([templateId, version])
+}
+
+// One-time holiday assignment. No recurring template is modified.
+model ExceptionalShift {
+  id String @id @default(cuid())
+  employeeAssignmentId String
+  employeeAssignment EmployeeAssignment @relation(fields: [employeeAssignmentId], references: [id], onDelete: Restrict)
+  workDate DateTime @db.Date
+  startsAt DateTime
+  endsAt DateTime
+  mandatory Boolean
+  title String
+  reason String
+  status String @default("PENDING")
+  version Int @default(1)
+  requestedByUserId String
+  requestedBy User @relation("ExceptionalShiftRequester", fields: [requestedByUserId], references: [id], onDelete: Restrict)
+  reviewedByUserId String?
+  reviewedBy User? @relation("ExceptionalShiftReviewer", fields: [reviewedByUserId], references: [id], onDelete: Restrict)
+  reviewedAt DateTime?
+  reviewReason String?
+  cancelledAt DateTime?
+  cancelledByUserId String?
+  cancelledBy User? @relation("ExceptionalShiftCanceller", fields: [cancelledByUserId], references: [id], onDelete: Restrict)
+  cancellationReason String?
+  replacesShiftId String? @unique
+  replacesShift ExceptionalShift? @relation("ExceptionalShiftReplacement", fields: [replacesShiftId], references: [id], onDelete: Restrict)
+  replacementShift ExceptionalShift? @relation("ExceptionalShiftReplacement")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  attendanceRecords AttendanceRecord[]
+  @@index([employeeAssignmentId, workDate, status])
+  @@index([workDate, status])
 }

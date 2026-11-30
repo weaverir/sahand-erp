@@ -21,7 +21,13 @@ export interface AttendanceCalculationInput {
 export interface AttendanceCalculationResult {
   firstCheckInAt: Date | null;
   lastCheckOutAt: Date | null;
+  /** Net work, retained for production performance and historical compatibility. */
   workedMinutes: number;
+  presenceMinutes: number;
+  /** Completed sessions, including paid rest; gaps between sessions are excluded. */
+  presenceIntervals: Array<{ startAt: string; endAt: string }>;
+  requiresAllocation: boolean;
+  pendingMinutes: number;
   breakMinutes: number;
   requiredMinutes: number;
   deficitMinutes: number;
@@ -96,9 +102,16 @@ export function calculateAttendance(
   let firstCheckInAt: Date | null = null;
   let lastCheckOutAt: Date | null = null;
 
+  let sessionStart: Date | null = null;
   let workStart: Date | null = null;
   let breakStart: Date | null = null;
 
+  const presenceIntervals: Array<{ startAt: string; endAt: string }> = [];
+  const closeSession = (end: Date) => {
+    if (sessionStart !== null && end > sessionStart) {
+      presenceIntervals.push({ startAt: sessionStart.toISOString(), endAt: end.toISOString() });
+    }
+  };
   let workedMilliseconds = 0;
   let breakMilliseconds = 0;
 
@@ -109,13 +122,14 @@ export function calculateAttendance(
 
     switch (punch.type) {
       case "CHECK_IN": {
-        if (workStart !== null) {
+        if (workStart !== null || breakStart !== null) {
           warnings.push("ورود تکراری بدون خروج قبلی.");
           requiresReview = true;
           break;
         }
 
         firstCheckInAt ??= time;
+        sessionStart = time;
         workStart = time;
         breakStart = null;
         break;
@@ -162,6 +176,8 @@ export function calculateAttendance(
             time.getTime() - breakStart.getTime();
 
           breakStart = null;
+          closeSession(time);
+          sessionStart = null;
           lastCheckOutAt = time;
           requiresReview = true;
           break;
@@ -173,9 +189,16 @@ export function calculateAttendance(
           break;
         }
 
+        if (sessionStart !== null && time.getTime() === sessionStart.getTime()) {
+          warnings.push("مدت جلسه حضور صفر است.");
+          requiresReview = true;
+        }
+
         workedMilliseconds +=
           time.getTime() - workStart.getTime();
 
+        closeSession(time);
+        sessionStart = null;
         workStart = null;
         lastCheckOutAt = time;
 
@@ -218,15 +241,17 @@ export function calculateAttendance(
     breakMilliseconds / 60000
   );
 
+  const presenceMinutes = Math.floor((workedMilliseconds + breakMilliseconds) / 60000);
   const requiredMinutes = input.requiredMinutes;
+  const requiresAllocation = requiredMinutes === 0 && firstCheckInAt !== null;
 
   const deficitMinutes = Math.max(
-    requiredMinutes - workedMinutes,
+    requiredMinutes - presenceMinutes,
     0
   );
 
-  const overtimeMinutes = isComplete
-    ? Math.max(workedMinutes - requiredMinutes, 0)
+  const overtimeMinutes = isComplete && !requiresAllocation
+    ? Math.max(presenceMinutes - requiredMinutes, 0)
     : 0;
 
   const lateMinutes =
@@ -243,6 +268,10 @@ export function calculateAttendance(
     firstCheckInAt,
     lastCheckOutAt,
     workedMinutes,
+    presenceMinutes,
+    presenceIntervals,
+    requiresAllocation,
+    pendingMinutes: requiresAllocation ? presenceMinutes : 0,
     breakMinutes,
     requiredMinutes,
     deficitMinutes,

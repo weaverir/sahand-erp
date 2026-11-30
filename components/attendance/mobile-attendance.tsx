@@ -107,7 +107,7 @@ export default function MobileAttendance() {
         setPosition(value);
         setGpsError("");
       },
-      (e) => setGpsError(e.message),
+      (e) => { currentPosition.current = null; setPosition(null); setGpsError(e.message); },
       {
         enableHighAccuracy: true,
         maximumAge: 0,
@@ -164,7 +164,7 @@ export default function MobileAttendance() {
       if (
         !p ||
         Date.now() - p.timestamp > 10000 ||
-        p.accuracyMeters > 30
+        p.accuracyMeters > 25
       ) {
         throw new Error(
           "GPS تازه و دقیق در دسترس نیست؛ دوباره تلاش کنید."
@@ -177,7 +177,7 @@ export default function MobileAttendance() {
         throw new Error("مهلت چالش تمام شده است.");
       }
 
-      await post(
+      const result = await post(
         `/api/attendance/challenges/${encodeURIComponent(
           challenge.challengeId
         )}/verify`,
@@ -186,11 +186,13 @@ export default function MobileAttendance() {
           latitude: p.latitude,
           longitude: p.longitude,
           accuracyMeters: p.accuracyMeters,
+          gpsTimestamp: p.timestamp,
           liveSessionToken: session.liveSessionToken,
         }
       );
 
-      setMessage("ثبت حضور با موفقیت توسط سرور تأیید شد.");
+      const early = unwrap<{ leaveReturn?: { status: string; refundedMinutes?: number } }>(result).leaveReturn;
+      setMessage(early?.status === "APPLIED" ? `حضور ثبت شد؛ ${early.refundedMinutes ?? 0} دقیقه به مانده مرخصی برگشت.` : early?.status === "REVIEW_REQUIRED" ? "حضور ثبت شد؛ بازگشت زودهنگام از مرخصی نیازمند بررسی منابع انسانی است." : "ثبت حضور با موفقیت توسط سرور تأیید شد.");
     } catch (e) {
       setMessage(
         e instanceof Error

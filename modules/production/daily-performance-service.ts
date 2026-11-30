@@ -2,7 +2,8 @@ import "server-only";
 import { prisma } from "@/libs/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import { checkPermission } from "@/modules/permissions/access-control";
-import { DailyTargetError } from "./daily-target-policy";
+import { productionHolidaySchedule } from "./production-holiday-schedule";
+import { DailyTargetError, exceptionalTargetSegments } from "./daily-target-policy";
 import { DAILY_PERFORMANCE_PERMISSIONS, type parseDailyPerformanceQuery } from "./daily-performance-query";
 import { evaluateDailyTarget, type DailyPerformanceEvidence } from "./daily-performance-policy";
 
@@ -28,19 +29,21 @@ type Target=Prisma.ProductionDailyTargetGetPayload<{select:typeof targetSelect}>
 async function evaluate(tx:Prisma.TransactionClient,a:Assignment,t:Target,now:Date){
   const s=a.session;
   const base={targetId:t.id,assignmentId:t.assignmentId,revision:t.revision,outputUnit:t.outputUnit};
-  const blocked=(reason:string)=>({...base,status:"REVIEW_REQUIRED" as const,reason,plannedMinutes:null,presentMinutes:null,excludedMinutes:null,effectiveMinutes:null,adjustedTarget:null,good:null,operatorScrap:null,externalScrap:null,attainment:null,operatorScrapShare:null});
+  const blocked=(reason:string)=>({...base,status:"REVIEW_REQUIRED" as const,reason,plannedMinutes:null,paidPresenceMinutes:null,restMinutes:null,presentMinutes:null,excludedMinutes:null,effectiveMinutes:null,adjustedTarget:null,good:null,operatorScrap:null,externalScrap:null,attainment:null,operatorScrapShare:null});
   if (+s.endsAt>+now) return blocked("SHIFT_NOT_FINISHED");
   if (!a.routingStep||!a.routingStep.outputUnit||!a.routingStepId||a.id!==t.assignmentId||a.operatorUserId!==t.operatorUserId||a.machineId!==t.machineId||a.routingStepId!==t.routingStepId||a.sessionId!==t.sessionId||s.workShiftId!==t.workShiftId||+s.workDate!==+t.workDate||+s.startsAt!==+t.startsAt||+s.endsAt!==+t.endsAt||a.routingStep.outputUnit!==t.outputUnit) return blocked("TARGET_MISMATCH");
+  const holiday=await productionHolidaySchedule(tx,a.operatorUserId,s);
+  if(holiday && !holiday.exceptionalShiftId)return blocked("HR_SCHEDULE_CHANGED");
   const [segments,attendance,outputs,otherAssignments,intervals,downtimes]=await Promise.all([
-    tx.employeeShiftScheduleSegment.findMany({where:{schedule:{employeeUserId:a.operatorUserId,status:"APPROVED"},workDate:s.workDate,workShiftId:s.workShiftId,startsAt:{lt:s.endsAt},endsAt:{gt:s.startsAt}},select:{id:true,scheduleId:true,requiredMinutes:true,startsAt:true,endsAt:true},take:101}),
-    tx.attendanceRecord.findMany({where:{employeeAssignment:{userId:a.operatorUserId},workDate:s.workDate},select:{workDate:true,timeZone:true,status:true,approvedByUserId:true,approvedAt:true,requiredMinutes:true,workedMinutes:true,breakMinutes:true,firstCheckInAt:true,lastCheckOutAt:true,events:{take:201,select:{eventType:true,occurredAt:true}},adjustments:{take:201,select:{status:true}}},take:11}),
+    holiday ? Promise.resolve(exceptionalTargetSegments(holiday)) : tx.employeeShiftScheduleSegment.findMany({where:{schedule:{employeeUserId:a.operatorUserId,status:"APPROVED"},workDate:s.workDate,workShiftId:s.workShiftId,startsAt:{lt:s.endsAt},endsAt:{gt:s.startsAt}},select:{id:true,scheduleId:true,requiredMinutes:true,startsAt:true,endsAt:true},take:101}),
+    tx.attendanceRecord.findMany({where:{employeeAssignment:{userId:a.operatorUserId},workDate:s.workDate},select:{workDate:true,timeZone:true,exceptionalShiftId:true,status:true,approvedByUserId:true,approvedAt:true,requiredMinutes:true,workedMinutes:true,breakMinutes:true,firstCheckInAt:true,lastCheckOutAt:true,events:{take:201,select:{eventType:true,occurredAt:true}},adjustments:{take:201,select:{status:true}}},take:11}),
     tx.productionStationHandoff.findMany({where:{assignmentId:a.id},select,take:301}),
     tx.productionMachineAssignment.findMany({where:{operatorUserId:a.operatorUserId,id:{not:a.id},session:{startsAt:{lt:s.endsAt},endsAt:{gt:s.startsAt}}},select:{id:true,operatorUserId:true,session:{select:{startsAt:true,endsAt:true}}},take:501}),
     tx.productionStationHandoff.findMany({where:{assignment:{OR:[{operatorUserId:a.operatorUserId},{machineId:a.machineId}]},acceptedAt:{lt:s.endsAt},OR:[{submittedAt:null},{submittedAt:{gt:s.startsAt}}]},select:{id:true,acceptedAt:true,submittedAt:true,assignment:{select:{machineId:true,operatorUserId:true}}},take:3001}),
     tx.productionMachineDowntime.findMany({where:{assignmentId:a.id},select:{id:true,startsAt:true,endsAt:true,status:true,reason:true,reportedByUserId:true,decidedByUserId:true,decidedAt:true},take:101}),
   ]);
   if(segments.length>100||attendance.length>10||outputs.length>300||otherAssignments.length>500||intervals.length>3000||downtimes.length>100||attendance.some(r=>r.events.length>200||r.adjustments.length>200)||outputs.some(r=>r.scrapCases.length>100||r.assignment.downtimes.length>100))return blocked("EVIDENCE_LIMIT");
-  if(attendance.some(r=>r.timeZone!=="Asia/Tehran"))return blocked("ATTENDANCE_UNRESOLVED");
+  if(attendance.some(r=>r.timeZone!=="Asia/Tehran"||(r.exceptionalShiftId??null)!==(holiday?.exceptionalShiftId??null)))return blocked("ATTENDANCE_UNRESOLVED");
   // All earlier stages for the selected packs, not merely stages belonging to the selected operator.
   const kits=[...new Set(outputs.map(h=>h.kitId))];
   const upstream=kits.length?await tx.productionStationHandoff.findMany({where:{kitId:{in:kits}},select:{id:true,kitId:true,sequence:true,status:true,rejectedQuantity:true,outputUnit:true},take:3001}):[];

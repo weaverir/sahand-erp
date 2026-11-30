@@ -35,19 +35,21 @@ export function parseOversightQuery(params: URLSearchParams, now: Date) {
   const end = new Date(new Date(`${to}T00:00:00+03:30`).getTime() + DAY);
   return { filter, start, end };
 }
-export type AnalyticsLetter = { id: string; subject: string; status: string; priority: string; createdAt: Date; currentReviewerAssignmentId: string | null };
+export type AnalyticsLetter = { id: string; subject: string; status: string; priority: string; createdAt: Date; currentReviewerAssignmentId: string | null; revisionPending?: boolean };
 export type AnalyticsReferral = { id: string; letterId: string; targetUserId: string; targetName: string; targetUnit: string; status: string; createdAt: Date; dueAt: Date | null; repliedAt: Date | null };
 export type Reviewer = { id: string; user: { fullName: string }; organizationUnit: { name: string } };
-type Metrics = { required: number; pending: number; answered: number; informational: number; overdue: number; dueSoon: number; timedReplies: number; averageHours: number | null; onTime: number; late: number; deadlineReplies: number };
+type Metrics = { required: number; pending: number; answered: number; informational: number; rejected: number; cancelled: number; overdue: number; dueSoon: number; timedReplies: number; averageHours: number | null; onTime: number; late: number; deadlineReplies: number };
 function stats(rows: readonly AnalyticsReferral[], now: Date): Metrics {
-  let pending = 0, answered = 0, informational = 0, overdue = 0, dueSoon = 0, timedReplies = 0, elapsed = 0, onTime = 0, late = 0;
+  let pending = 0, answered = 0, informational = 0, rejected = 0, cancelled = 0, overdue = 0, dueSoon = 0, timedReplies = 0, elapsed = 0, onTime = 0, late = 0;
   for (const r of rows) {
     if (r.status === "INFORMATIONAL") { informational++; continue; }
     if (r.status === "PENDING") {
       pending++;
       if (r.dueAt) { const remaining = r.dueAt.getTime() - now.getTime(); if (remaining <= 0) overdue++; else if (remaining <= 24 * HOUR) dueSoon++; }
     }
-    if (r.status === "REPLIED") {
+    if (r.status === "CANCELLED") { cancelled++; continue; }
+    if (r.status === "REPLIED" || r.status === "REJECTED") {
+      if(r.status === "REJECTED") rejected++;
       answered++;
       if (r.repliedAt && r.repliedAt >= r.createdAt && r.repliedAt <= now) {
         timedReplies++; elapsed += r.repliedAt.getTime() - r.createdAt.getTime();
@@ -55,7 +57,7 @@ function stats(rows: readonly AnalyticsReferral[], now: Date): Metrics {
       }
     }
   }
-  return { required: pending + answered, pending, answered, informational, overdue, dueSoon, timedReplies, averageHours: timedReplies ? elapsed / HOUR / timedReplies : null, onTime, late, deadlineReplies: onTime + late };
+  return { required: pending + answered, pending, answered, informational, rejected, cancelled, overdue, dueSoon, timedReplies, averageHours: timedReplies ? elapsed / HOUR / timedReplies : null, onTime, late, deadlineReplies: onTime + late };
 }
 function grouped<T extends object>(rows: readonly AnalyticsReferral[], key: (r: AnalyticsReferral) => string, describe: (r: AnalyticsReferral) => T, now: Date) {
   const groups = new Map<string, { label: T; rows: AnalyticsReferral[] }>();
@@ -65,7 +67,7 @@ function grouped<T extends object>(rows: readonly AnalyticsReferral[], key: (r: 
 export function buildOversightReport(letters: readonly AnalyticsLetter[], referrals: readonly AnalyticsReferral[], reviewers: readonly Reviewer[], filter: OversightFilter, now: Date) {
   if (letters.length > LETTER_LIMIT || referrals.length > REFERRAL_LIMIT) throw new OversightCapacityError("حجم گزارش بیش از حد مجاز است؛ بازه تاریخ را کوتاه‌تر کنید.");
   const letterIds = new Set(letters.map(l => l.id));
-  if (letterIds.size !== letters.length || new Set(referrals.map(r => r.id)).size !== referrals.length || referrals.some(r => !letterIds.has(r.letterId) || !["PENDING", "REPLIED", "INFORMATIONAL"].includes(r.status)) || letters.some(l => !["PENDING", "CLOSED", "REJECTED"].includes(l.status))) throw new Error("Invalid correspondence snapshot");
+  if (letterIds.size !== letters.length || new Set(referrals.map(r => r.id)).size !== referrals.length || referrals.some(r => !letterIds.has(r.letterId) || !["PENDING", "REPLIED", "INFORMATIONAL", "REJECTED", "CANCELLED"].includes(r.status)) || letters.some(l => !["PENDING", "CLOSED", "REJECTED"].includes(l.status))) throw new Error("Invalid correspondence snapshot");
   const units = [...new Set(referrals.map(r => r.targetUnit))].sort((a,b) => a.localeCompare(b,"fa"));
   const employees = [...new Map(referrals.map(r => [r.targetUserId, r.targetName])).entries()].map(([id,name]) => ({id,name})).sort((a,b) => a.name.localeCompare(b.name,"fa"));
   const matching = referrals.filter(r => (!filter.unit || r.targetUnit === filter.unit) && (!filter.employee || r.targetUserId === filter.employee));
@@ -78,7 +80,7 @@ export function buildOversightReport(letters: readonly AnalyticsLetter[], referr
   const counts = { pending: visible.filter(l => l.status === "PENDING").length, closed: visible.filter(l => l.status === "CLOSED").length, rejected: visible.filter(l => l.status === "REJECTED").length };
   const reviewerMap = new Map(reviewers.map(r => [r.id,r]));
   const stops = new Map<string, { id: string; name: string; unit: string; count: number }>();
-  for (const l of visible) if (l.status === "PENDING") {
+  for (const l of visible) if (l.status === "PENDING" && !l.revisionPending) {
     const id = l.currentReviewerAssignmentId ?? ""; const person = reviewerMap.get(id);
     const key = id || "unassigned";
     const prior = stops.get(key);

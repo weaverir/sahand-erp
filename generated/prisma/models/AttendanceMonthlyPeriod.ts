@@ -290,6 +290,9 @@ export type AttendanceMonthlyPeriodWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"AttendanceMonthlyPeriod"> | Date | string
   closedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   summaries?: Prisma.MonthlyWorkSummaryListRelationFilter
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotListRelationFilter
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionListRelationFilter
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionListRelationFilter
 }
 
 export type AttendanceMonthlyPeriodOrderByWithRelationInput = {
@@ -308,6 +311,9 @@ export type AttendanceMonthlyPeriodOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   closedBy?: Prisma.UserOrderByWithRelationInput
   summaries?: Prisma.MonthlyWorkSummaryOrderByRelationAggregateInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotOrderByRelationAggregateInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionOrderByRelationAggregateInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionOrderByRelationAggregateInput
 }
 
 export type AttendanceMonthlyPeriodWhereUniqueInput = Prisma.AtLeast<{
@@ -330,6 +336,9 @@ export type AttendanceMonthlyPeriodWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"AttendanceMonthlyPeriod"> | Date | string
   closedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   summaries?: Prisma.MonthlyWorkSummaryListRelationFilter
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotListRelationFilter
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionListRelationFilter
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionListRelationFilter
 }, "id" | "jalaliYear_jalaliMonth">
 
 export type AttendanceMonthlyPeriodOrderByWithAggregationInput = {
@@ -387,6 +396,9 @@ export type AttendanceMonthlyPeriodCreateInput = {
   updatedAt?: Date | string
   closedBy?: Prisma.UserCreateNestedOneWithoutClosedMonthlyPeriodsInput
   summaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutPeriodInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutPeriodInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutPeriodInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutPeriodInput
 }
 
 export type AttendanceMonthlyPeriodUncheckedCreateInput = {
@@ -404,6 +416,9 @@ export type AttendanceMonthlyPeriodUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   summaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutPeriodInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutPeriodInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutPeriodInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutPeriodInput
 }
 
 export type AttendanceMonthlyPeriodUpdateInput = {
@@ -421,6 +436,9 @@ export type AttendanceMonthlyPeriodUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closedBy?: Prisma.UserUpdateOneWithoutClosedMonthlyPeriodsNestedInput
   summaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutPeriodNestedInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutPeriodNestedInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutPeriodNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutPeriodNestedInput
 }
 
 export type AttendanceMonthlyPeriodUncheckedUpdateInput = {
@@ -438,6 +456,9 @@ export type AttendanceMonthlyPeriodUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   summaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutPeriodNestedInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutPeriodNestedInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutPeriodNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutPeriodNestedInput
 }
 
 export type AttendanceMonthlyPeriodCreateManyInput = {
@@ -613,6 +634,48 @@ export type EnumAttendanceMonthlyPeriodStatusFieldUpdateOperationsInput = {
   set?: $Enums.AttendanceMonthlyPeriodStatus
 }
 
+export type AttendanceMonthlyPeriodCreateNestedOneWithoutScheduledOvertimeDecisionsInput = {
+  create?: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutScheduledOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutScheduledOvertimeDecisionsInput>
+  connectOrCreate?: Prisma.AttendanceMonthlyPeriodCreateOrConnectWithoutScheduledOvertimeDecisionsInput
+  connect?: Prisma.AttendanceMonthlyPeriodWhereUniqueInput
+}
+
+export type AttendanceMonthlyPeriodUpdateOneRequiredWithoutScheduledOvertimeDecisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutScheduledOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutScheduledOvertimeDecisionsInput>
+  connectOrCreate?: Prisma.AttendanceMonthlyPeriodCreateOrConnectWithoutScheduledOvertimeDecisionsInput
+  upsert?: Prisma.AttendanceMonthlyPeriodUpsertWithoutScheduledOvertimeDecisionsInput
+  connect?: Prisma.AttendanceMonthlyPeriodWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttendanceMonthlyPeriodUpdateToOneWithWhereWithoutScheduledOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUpdateWithoutScheduledOvertimeDecisionsInput>, Prisma.AttendanceMonthlyPeriodUncheckedUpdateWithoutScheduledOvertimeDecisionsInput>
+}
+
+export type AttendanceMonthlyPeriodCreateNestedOneWithoutSpecialOvertimeDecisionsInput = {
+  create?: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutSpecialOvertimeDecisionsInput>
+  connectOrCreate?: Prisma.AttendanceMonthlyPeriodCreateOrConnectWithoutSpecialOvertimeDecisionsInput
+  connect?: Prisma.AttendanceMonthlyPeriodWhereUniqueInput
+}
+
+export type AttendanceMonthlyPeriodUpdateOneRequiredWithoutSpecialOvertimeDecisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutSpecialOvertimeDecisionsInput>
+  connectOrCreate?: Prisma.AttendanceMonthlyPeriodCreateOrConnectWithoutSpecialOvertimeDecisionsInput
+  upsert?: Prisma.AttendanceMonthlyPeriodUpsertWithoutSpecialOvertimeDecisionsInput
+  connect?: Prisma.AttendanceMonthlyPeriodWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttendanceMonthlyPeriodUpdateToOneWithWhereWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUpdateWithoutSpecialOvertimeDecisionsInput>, Prisma.AttendanceMonthlyPeriodUncheckedUpdateWithoutSpecialOvertimeDecisionsInput>
+}
+
+export type AttendanceMonthlyPeriodCreateNestedOneWithoutReviewSnapshotsInput = {
+  create?: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutReviewSnapshotsInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutReviewSnapshotsInput>
+  connectOrCreate?: Prisma.AttendanceMonthlyPeriodCreateOrConnectWithoutReviewSnapshotsInput
+  connect?: Prisma.AttendanceMonthlyPeriodWhereUniqueInput
+}
+
+export type AttendanceMonthlyPeriodUpdateOneRequiredWithoutReviewSnapshotsNestedInput = {
+  create?: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutReviewSnapshotsInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutReviewSnapshotsInput>
+  connectOrCreate?: Prisma.AttendanceMonthlyPeriodCreateOrConnectWithoutReviewSnapshotsInput
+  upsert?: Prisma.AttendanceMonthlyPeriodUpsertWithoutReviewSnapshotsInput
+  connect?: Prisma.AttendanceMonthlyPeriodWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttendanceMonthlyPeriodUpdateToOneWithWhereWithoutReviewSnapshotsInput, Prisma.AttendanceMonthlyPeriodUpdateWithoutReviewSnapshotsInput>, Prisma.AttendanceMonthlyPeriodUncheckedUpdateWithoutReviewSnapshotsInput>
+}
+
 export type AttendanceMonthlyPeriodCreateNestedOneWithoutSummariesInput = {
   create?: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutSummariesInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutSummariesInput>
   connectOrCreate?: Prisma.AttendanceMonthlyPeriodCreateOrConnectWithoutSummariesInput
@@ -641,6 +704,9 @@ export type AttendanceMonthlyPeriodCreateWithoutClosedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   summaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutPeriodInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutPeriodInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutPeriodInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutPeriodInput
 }
 
 export type AttendanceMonthlyPeriodUncheckedCreateWithoutClosedByInput = {
@@ -657,6 +723,9 @@ export type AttendanceMonthlyPeriodUncheckedCreateWithoutClosedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   summaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutPeriodInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutPeriodInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutPeriodInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutPeriodInput
 }
 
 export type AttendanceMonthlyPeriodCreateOrConnectWithoutClosedByInput = {
@@ -704,6 +773,282 @@ export type AttendanceMonthlyPeriodScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"AttendanceMonthlyPeriod"> | Date | string
 }
 
+export type AttendanceMonthlyPeriodCreateWithoutScheduledOvertimeDecisionsInput = {
+  id?: string
+  jalaliYear: number
+  jalaliMonth: number
+  startsAt: Date | string
+  endsAt: Date | string
+  status?: $Enums.AttendanceMonthlyPeriodStatus
+  calculatedAt?: Date | string | null
+  closedAt?: Date | string | null
+  closeNote?: string | null
+  revision?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  closedBy?: Prisma.UserCreateNestedOneWithoutClosedMonthlyPeriodsInput
+  summaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutPeriodInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutPeriodInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutPeriodInput
+}
+
+export type AttendanceMonthlyPeriodUncheckedCreateWithoutScheduledOvertimeDecisionsInput = {
+  id?: string
+  jalaliYear: number
+  jalaliMonth: number
+  startsAt: Date | string
+  endsAt: Date | string
+  status?: $Enums.AttendanceMonthlyPeriodStatus
+  calculatedAt?: Date | string | null
+  closedAt?: Date | string | null
+  closedByUserId?: string | null
+  closeNote?: string | null
+  revision?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  summaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutPeriodInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutPeriodInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutPeriodInput
+}
+
+export type AttendanceMonthlyPeriodCreateOrConnectWithoutScheduledOvertimeDecisionsInput = {
+  where: Prisma.AttendanceMonthlyPeriodWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutScheduledOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutScheduledOvertimeDecisionsInput>
+}
+
+export type AttendanceMonthlyPeriodUpsertWithoutScheduledOvertimeDecisionsInput = {
+  update: Prisma.XOR<Prisma.AttendanceMonthlyPeriodUpdateWithoutScheduledOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUncheckedUpdateWithoutScheduledOvertimeDecisionsInput>
+  create: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutScheduledOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutScheduledOvertimeDecisionsInput>
+  where?: Prisma.AttendanceMonthlyPeriodWhereInput
+}
+
+export type AttendanceMonthlyPeriodUpdateToOneWithWhereWithoutScheduledOvertimeDecisionsInput = {
+  where?: Prisma.AttendanceMonthlyPeriodWhereInput
+  data: Prisma.XOR<Prisma.AttendanceMonthlyPeriodUpdateWithoutScheduledOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUncheckedUpdateWithoutScheduledOvertimeDecisionsInput>
+}
+
+export type AttendanceMonthlyPeriodUpdateWithoutScheduledOvertimeDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jalaliYear?: Prisma.IntFieldUpdateOperationsInput | number
+  jalaliMonth?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAttendanceMonthlyPeriodStatusFieldUpdateOperationsInput | $Enums.AttendanceMonthlyPeriodStatus
+  calculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedBy?: Prisma.UserUpdateOneWithoutClosedMonthlyPeriodsNestedInput
+  summaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutPeriodNestedInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutPeriodNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutPeriodNestedInput
+}
+
+export type AttendanceMonthlyPeriodUncheckedUpdateWithoutScheduledOvertimeDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jalaliYear?: Prisma.IntFieldUpdateOperationsInput | number
+  jalaliMonth?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAttendanceMonthlyPeriodStatusFieldUpdateOperationsInput | $Enums.AttendanceMonthlyPeriodStatus
+  calculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  summaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutPeriodNestedInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutPeriodNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutPeriodNestedInput
+}
+
+export type AttendanceMonthlyPeriodCreateWithoutSpecialOvertimeDecisionsInput = {
+  id?: string
+  jalaliYear: number
+  jalaliMonth: number
+  startsAt: Date | string
+  endsAt: Date | string
+  status?: $Enums.AttendanceMonthlyPeriodStatus
+  calculatedAt?: Date | string | null
+  closedAt?: Date | string | null
+  closeNote?: string | null
+  revision?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  closedBy?: Prisma.UserCreateNestedOneWithoutClosedMonthlyPeriodsInput
+  summaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutPeriodInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutPeriodInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutPeriodInput
+}
+
+export type AttendanceMonthlyPeriodUncheckedCreateWithoutSpecialOvertimeDecisionsInput = {
+  id?: string
+  jalaliYear: number
+  jalaliMonth: number
+  startsAt: Date | string
+  endsAt: Date | string
+  status?: $Enums.AttendanceMonthlyPeriodStatus
+  calculatedAt?: Date | string | null
+  closedAt?: Date | string | null
+  closedByUserId?: string | null
+  closeNote?: string | null
+  revision?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  summaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutPeriodInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutPeriodInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutPeriodInput
+}
+
+export type AttendanceMonthlyPeriodCreateOrConnectWithoutSpecialOvertimeDecisionsInput = {
+  where: Prisma.AttendanceMonthlyPeriodWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutSpecialOvertimeDecisionsInput>
+}
+
+export type AttendanceMonthlyPeriodUpsertWithoutSpecialOvertimeDecisionsInput = {
+  update: Prisma.XOR<Prisma.AttendanceMonthlyPeriodUpdateWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUncheckedUpdateWithoutSpecialOvertimeDecisionsInput>
+  create: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutSpecialOvertimeDecisionsInput>
+  where?: Prisma.AttendanceMonthlyPeriodWhereInput
+}
+
+export type AttendanceMonthlyPeriodUpdateToOneWithWhereWithoutSpecialOvertimeDecisionsInput = {
+  where?: Prisma.AttendanceMonthlyPeriodWhereInput
+  data: Prisma.XOR<Prisma.AttendanceMonthlyPeriodUpdateWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceMonthlyPeriodUncheckedUpdateWithoutSpecialOvertimeDecisionsInput>
+}
+
+export type AttendanceMonthlyPeriodUpdateWithoutSpecialOvertimeDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jalaliYear?: Prisma.IntFieldUpdateOperationsInput | number
+  jalaliMonth?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAttendanceMonthlyPeriodStatusFieldUpdateOperationsInput | $Enums.AttendanceMonthlyPeriodStatus
+  calculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedBy?: Prisma.UserUpdateOneWithoutClosedMonthlyPeriodsNestedInput
+  summaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutPeriodNestedInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutPeriodNestedInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutPeriodNestedInput
+}
+
+export type AttendanceMonthlyPeriodUncheckedUpdateWithoutSpecialOvertimeDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jalaliYear?: Prisma.IntFieldUpdateOperationsInput | number
+  jalaliMonth?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAttendanceMonthlyPeriodStatusFieldUpdateOperationsInput | $Enums.AttendanceMonthlyPeriodStatus
+  calculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  summaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutPeriodNestedInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutPeriodNestedInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutPeriodNestedInput
+}
+
+export type AttendanceMonthlyPeriodCreateWithoutReviewSnapshotsInput = {
+  id?: string
+  jalaliYear: number
+  jalaliMonth: number
+  startsAt: Date | string
+  endsAt: Date | string
+  status?: $Enums.AttendanceMonthlyPeriodStatus
+  calculatedAt?: Date | string | null
+  closedAt?: Date | string | null
+  closeNote?: string | null
+  revision?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  closedBy?: Prisma.UserCreateNestedOneWithoutClosedMonthlyPeriodsInput
+  summaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutPeriodInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutPeriodInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutPeriodInput
+}
+
+export type AttendanceMonthlyPeriodUncheckedCreateWithoutReviewSnapshotsInput = {
+  id?: string
+  jalaliYear: number
+  jalaliMonth: number
+  startsAt: Date | string
+  endsAt: Date | string
+  status?: $Enums.AttendanceMonthlyPeriodStatus
+  calculatedAt?: Date | string | null
+  closedAt?: Date | string | null
+  closedByUserId?: string | null
+  closeNote?: string | null
+  revision?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  summaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutPeriodInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutPeriodInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutPeriodInput
+}
+
+export type AttendanceMonthlyPeriodCreateOrConnectWithoutReviewSnapshotsInput = {
+  where: Prisma.AttendanceMonthlyPeriodWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutReviewSnapshotsInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutReviewSnapshotsInput>
+}
+
+export type AttendanceMonthlyPeriodUpsertWithoutReviewSnapshotsInput = {
+  update: Prisma.XOR<Prisma.AttendanceMonthlyPeriodUpdateWithoutReviewSnapshotsInput, Prisma.AttendanceMonthlyPeriodUncheckedUpdateWithoutReviewSnapshotsInput>
+  create: Prisma.XOR<Prisma.AttendanceMonthlyPeriodCreateWithoutReviewSnapshotsInput, Prisma.AttendanceMonthlyPeriodUncheckedCreateWithoutReviewSnapshotsInput>
+  where?: Prisma.AttendanceMonthlyPeriodWhereInput
+}
+
+export type AttendanceMonthlyPeriodUpdateToOneWithWhereWithoutReviewSnapshotsInput = {
+  where?: Prisma.AttendanceMonthlyPeriodWhereInput
+  data: Prisma.XOR<Prisma.AttendanceMonthlyPeriodUpdateWithoutReviewSnapshotsInput, Prisma.AttendanceMonthlyPeriodUncheckedUpdateWithoutReviewSnapshotsInput>
+}
+
+export type AttendanceMonthlyPeriodUpdateWithoutReviewSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jalaliYear?: Prisma.IntFieldUpdateOperationsInput | number
+  jalaliMonth?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAttendanceMonthlyPeriodStatusFieldUpdateOperationsInput | $Enums.AttendanceMonthlyPeriodStatus
+  calculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedBy?: Prisma.UserUpdateOneWithoutClosedMonthlyPeriodsNestedInput
+  summaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutPeriodNestedInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutPeriodNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutPeriodNestedInput
+}
+
+export type AttendanceMonthlyPeriodUncheckedUpdateWithoutReviewSnapshotsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  jalaliYear?: Prisma.IntFieldUpdateOperationsInput | number
+  jalaliMonth?: Prisma.IntFieldUpdateOperationsInput | number
+  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAttendanceMonthlyPeriodStatusFieldUpdateOperationsInput | $Enums.AttendanceMonthlyPeriodStatus
+  calculatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  closedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  closeNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  revision?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  summaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutPeriodNestedInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutPeriodNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutPeriodNestedInput
+}
+
 export type AttendanceMonthlyPeriodCreateWithoutSummariesInput = {
   id?: string
   jalaliYear: number
@@ -718,6 +1063,9 @@ export type AttendanceMonthlyPeriodCreateWithoutSummariesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   closedBy?: Prisma.UserCreateNestedOneWithoutClosedMonthlyPeriodsInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutPeriodInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutPeriodInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutPeriodInput
 }
 
 export type AttendanceMonthlyPeriodUncheckedCreateWithoutSummariesInput = {
@@ -734,6 +1082,9 @@ export type AttendanceMonthlyPeriodUncheckedCreateWithoutSummariesInput = {
   revision?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutPeriodInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutPeriodInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutPeriodInput
 }
 
 export type AttendanceMonthlyPeriodCreateOrConnectWithoutSummariesInput = {
@@ -766,6 +1117,9 @@ export type AttendanceMonthlyPeriodUpdateWithoutSummariesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closedBy?: Prisma.UserUpdateOneWithoutClosedMonthlyPeriodsNestedInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutPeriodNestedInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutPeriodNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutPeriodNestedInput
 }
 
 export type AttendanceMonthlyPeriodUncheckedUpdateWithoutSummariesInput = {
@@ -782,6 +1136,9 @@ export type AttendanceMonthlyPeriodUncheckedUpdateWithoutSummariesInput = {
   revision?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutPeriodNestedInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutPeriodNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutPeriodNestedInput
 }
 
 export type AttendanceMonthlyPeriodCreateManyClosedByInput = {
@@ -813,6 +1170,9 @@ export type AttendanceMonthlyPeriodUpdateWithoutClosedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   summaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutPeriodNestedInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutPeriodNestedInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutPeriodNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutPeriodNestedInput
 }
 
 export type AttendanceMonthlyPeriodUncheckedUpdateWithoutClosedByInput = {
@@ -829,6 +1189,9 @@ export type AttendanceMonthlyPeriodUncheckedUpdateWithoutClosedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   summaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutPeriodNestedInput
+  reviewSnapshots?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutPeriodNestedInput
+  scheduledOvertimeDecisions?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutPeriodNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutPeriodNestedInput
 }
 
 export type AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByInput = {
@@ -853,10 +1216,16 @@ export type AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByInput = {
 
 export type AttendanceMonthlyPeriodCountOutputType = {
   summaries: number
+  reviewSnapshots: number
+  scheduledOvertimeDecisions: number
+  specialOvertimeDecisions: number
 }
 
 export type AttendanceMonthlyPeriodCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   summaries?: boolean | AttendanceMonthlyPeriodCountOutputTypeCountSummariesArgs
+  reviewSnapshots?: boolean | AttendanceMonthlyPeriodCountOutputTypeCountReviewSnapshotsArgs
+  scheduledOvertimeDecisions?: boolean | AttendanceMonthlyPeriodCountOutputTypeCountScheduledOvertimeDecisionsArgs
+  specialOvertimeDecisions?: boolean | AttendanceMonthlyPeriodCountOutputTypeCountSpecialOvertimeDecisionsArgs
 }
 
 /**
@@ -876,6 +1245,27 @@ export type AttendanceMonthlyPeriodCountOutputTypeCountSummariesArgs<ExtArgs ext
   where?: Prisma.MonthlyWorkSummaryWhereInput
 }
 
+/**
+ * AttendanceMonthlyPeriodCountOutputType without action
+ */
+export type AttendanceMonthlyPeriodCountOutputTypeCountReviewSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MonthlyWorkReviewSnapshotWhereInput
+}
+
+/**
+ * AttendanceMonthlyPeriodCountOutputType without action
+ */
+export type AttendanceMonthlyPeriodCountOutputTypeCountScheduledOvertimeDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ScheduledOvertimeDecisionWhereInput
+}
+
+/**
+ * AttendanceMonthlyPeriodCountOutputType without action
+ */
+export type AttendanceMonthlyPeriodCountOutputTypeCountSpecialOvertimeDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SpecialOvertimeDecisionWhereInput
+}
+
 
 export type AttendanceMonthlyPeriodSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -893,6 +1283,9 @@ export type AttendanceMonthlyPeriodSelect<ExtArgs extends runtime.Types.Extensio
   updatedAt?: boolean
   closedBy?: boolean | Prisma.AttendanceMonthlyPeriod$closedByArgs<ExtArgs>
   summaries?: boolean | Prisma.AttendanceMonthlyPeriod$summariesArgs<ExtArgs>
+  reviewSnapshots?: boolean | Prisma.AttendanceMonthlyPeriod$reviewSnapshotsArgs<ExtArgs>
+  scheduledOvertimeDecisions?: boolean | Prisma.AttendanceMonthlyPeriod$scheduledOvertimeDecisionsArgs<ExtArgs>
+  specialOvertimeDecisions?: boolean | Prisma.AttendanceMonthlyPeriod$specialOvertimeDecisionsArgs<ExtArgs>
   _count?: boolean | Prisma.AttendanceMonthlyPeriodCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["attendanceMonthlyPeriod"]>
 
@@ -950,6 +1343,9 @@ export type AttendanceMonthlyPeriodOmit<ExtArgs extends runtime.Types.Extensions
 export type AttendanceMonthlyPeriodInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   closedBy?: boolean | Prisma.AttendanceMonthlyPeriod$closedByArgs<ExtArgs>
   summaries?: boolean | Prisma.AttendanceMonthlyPeriod$summariesArgs<ExtArgs>
+  reviewSnapshots?: boolean | Prisma.AttendanceMonthlyPeriod$reviewSnapshotsArgs<ExtArgs>
+  scheduledOvertimeDecisions?: boolean | Prisma.AttendanceMonthlyPeriod$scheduledOvertimeDecisionsArgs<ExtArgs>
+  specialOvertimeDecisions?: boolean | Prisma.AttendanceMonthlyPeriod$specialOvertimeDecisionsArgs<ExtArgs>
   _count?: boolean | Prisma.AttendanceMonthlyPeriodCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AttendanceMonthlyPeriodIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -964,6 +1360,9 @@ export type $AttendanceMonthlyPeriodPayload<ExtArgs extends runtime.Types.Extens
   objects: {
     closedBy: Prisma.$UserPayload<ExtArgs> | null
     summaries: Prisma.$MonthlyWorkSummaryPayload<ExtArgs>[]
+    reviewSnapshots: Prisma.$MonthlyWorkReviewSnapshotPayload<ExtArgs>[]
+    scheduledOvertimeDecisions: Prisma.$ScheduledOvertimeDecisionPayload<ExtArgs>[]
+    specialOvertimeDecisions: Prisma.$SpecialOvertimeDecisionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1375,6 +1774,9 @@ export interface Prisma__AttendanceMonthlyPeriodClient<T, Null = never, ExtArgs 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   closedBy<T extends Prisma.AttendanceMonthlyPeriod$closedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceMonthlyPeriod$closedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   summaries<T extends Prisma.AttendanceMonthlyPeriod$summariesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceMonthlyPeriod$summariesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MonthlyWorkSummaryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewSnapshots<T extends Prisma.AttendanceMonthlyPeriod$reviewSnapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceMonthlyPeriod$reviewSnapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MonthlyWorkReviewSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  scheduledOvertimeDecisions<T extends Prisma.AttendanceMonthlyPeriod$scheduledOvertimeDecisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceMonthlyPeriod$scheduledOvertimeDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ScheduledOvertimeDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  specialOvertimeDecisions<T extends Prisma.AttendanceMonthlyPeriod$specialOvertimeDecisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceMonthlyPeriod$specialOvertimeDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SpecialOvertimeDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1853,6 +2255,78 @@ export type AttendanceMonthlyPeriod$summariesArgs<ExtArgs extends runtime.Types.
   take?: number
   skip?: number
   distinct?: Prisma.MonthlyWorkSummaryScalarFieldEnum | Prisma.MonthlyWorkSummaryScalarFieldEnum[]
+}
+
+/**
+ * AttendanceMonthlyPeriod.reviewSnapshots
+ */
+export type AttendanceMonthlyPeriod$reviewSnapshotsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MonthlyWorkReviewSnapshot
+   */
+  select?: Prisma.MonthlyWorkReviewSnapshotSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MonthlyWorkReviewSnapshot
+   */
+  omit?: Prisma.MonthlyWorkReviewSnapshotOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MonthlyWorkReviewSnapshotInclude<ExtArgs> | null
+  where?: Prisma.MonthlyWorkReviewSnapshotWhereInput
+  orderBy?: Prisma.MonthlyWorkReviewSnapshotOrderByWithRelationInput | Prisma.MonthlyWorkReviewSnapshotOrderByWithRelationInput[]
+  cursor?: Prisma.MonthlyWorkReviewSnapshotWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MonthlyWorkReviewSnapshotScalarFieldEnum | Prisma.MonthlyWorkReviewSnapshotScalarFieldEnum[]
+}
+
+/**
+ * AttendanceMonthlyPeriod.scheduledOvertimeDecisions
+ */
+export type AttendanceMonthlyPeriod$scheduledOvertimeDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ScheduledOvertimeDecision
+   */
+  select?: Prisma.ScheduledOvertimeDecisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ScheduledOvertimeDecision
+   */
+  omit?: Prisma.ScheduledOvertimeDecisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ScheduledOvertimeDecisionInclude<ExtArgs> | null
+  where?: Prisma.ScheduledOvertimeDecisionWhereInput
+  orderBy?: Prisma.ScheduledOvertimeDecisionOrderByWithRelationInput | Prisma.ScheduledOvertimeDecisionOrderByWithRelationInput[]
+  cursor?: Prisma.ScheduledOvertimeDecisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ScheduledOvertimeDecisionScalarFieldEnum | Prisma.ScheduledOvertimeDecisionScalarFieldEnum[]
+}
+
+/**
+ * AttendanceMonthlyPeriod.specialOvertimeDecisions
+ */
+export type AttendanceMonthlyPeriod$specialOvertimeDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SpecialOvertimeDecision
+   */
+  select?: Prisma.SpecialOvertimeDecisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SpecialOvertimeDecision
+   */
+  omit?: Prisma.SpecialOvertimeDecisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SpecialOvertimeDecisionInclude<ExtArgs> | null
+  where?: Prisma.SpecialOvertimeDecisionWhereInput
+  orderBy?: Prisma.SpecialOvertimeDecisionOrderByWithRelationInput | Prisma.SpecialOvertimeDecisionOrderByWithRelationInput[]
+  cursor?: Prisma.SpecialOvertimeDecisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SpecialOvertimeDecisionScalarFieldEnum | Prisma.SpecialOvertimeDecisionScalarFieldEnum[]
 }
 
 /**

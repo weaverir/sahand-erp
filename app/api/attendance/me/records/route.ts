@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
         take: 20,
         select: {
           id: true, workDate: true, timeZone: true, status: true,
-          scheduledStartAt: true, scheduledEndAt: true, requiredMinutes: true,
+          scheduledStartAt: true, scheduledEndAt: true, requiredMinutes: true, workAllocation: true,
           firstCheckInAt: true, lastCheckOutAt: true, workedMinutes: true,
           breakMinutes: true, overtimeMinutes: true, lateMinutes: true,
           earlyLeaveMinutes: true, approvedAt: true,

@@ -25,6 +25,7 @@ export type HealthAssignment={id:string;sessionId:string;machineId:string;operat
 export type HealthEvidence={assignments:readonly HealthAssignment[];qualifications:readonly {operatorUserId:string;machineId:string;routingStepId:string}[];
   memberships:readonly {userId:string;startDate:Date;endDate:Date|null}[];
   segments:readonly {schedule:{employeeUserId:string};workDate:Date;workShiftId:string|null;startsAt:Date;endsAt:Date}[];
+  holidayWindowsByAssignment?:ReadonlyMap<string,readonly {startsAt:Date;endsAt:Date}[]>;
   operatorGrants:ReadonlySet<string>;rates:readonly Rate[];
   kits:readonly {id:string;workOrderId:string;sequence:number;targetFinishedPieces:number;status:string;acceptedAt:Date|null}[];
   downtimes:readonly {assignment:{machineId:string};startsAt:Date;endsAt:Date}[]};
@@ -46,7 +47,7 @@ export function assessBaselineHealth(orderId:string,operations:readonly Operatio
       if(!r||r.routingVersionId!==s.workOrder.routingVersionId||r.outputUnit!=='PIECE'||!r.workCenterCode||r.workCenterCode!==b.machine.workCenterCode)reasons.push('ROUTING_CHANGED');
       if(!b.operator.isActive||b.operator.accessLevel!=='ERP'||(b.operator.employeeProfile!==null&&b.operator.employeeProfile.employmentStatus!=='ACTIVE')||!current.operatorGrants.has(op.operatorId)||!current.memberships.some(m=>m.userId===op.operatorId&&m.startDate<=start&&(!m.endDate||m.endDate>=end)))reasons.push('OPERATOR_UNAVAILABLE');
       if(!current.qualifications.some(q=>q.operatorUserId===op.operatorId&&q.machineId===op.machineId&&q.routingStepId===op.stepId))reasons.push('QUALIFICATION_MISSING');
-      const segments=current.segments.filter(x=>x.schedule.employeeUserId===op.operatorId&&+x.workDate===+s.workDate&&x.workShiftId===s.workShiftId&&x.startsAt<s.endsAt&&x.endsAt>s.startsAt);
+      const segments=current.holidayWindowsByAssignment?.get(b.id)??current.segments.filter(x=>x.schedule.employeeUserId===op.operatorId&&+x.workDate===+s.workDate&&x.workShiftId===s.workShiftId&&x.startsAt<s.endsAt&&x.endsAt>s.startsAt);
       const windows=approvedWindows(segments.map(x=>({start:x.startsAt,end:x.endsAt})),s.startsAt,s.endsAt);
       if(!windows.some(w=>w.start<=start&&w.end>=end))reasons.push('HR_WINDOW_MISSING');
     }

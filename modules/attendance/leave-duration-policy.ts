@@ -7,6 +7,7 @@ export interface LeaveWorkDay {
   scheduleFound: boolean;
   isHoliday: boolean;
   isWorkingDayOverride: boolean | null;
+  exceptionalRequired?: boolean;
   segments: ReadonlyArray<{ startsAt: Date; endsAt: Date }>;
 }
 
@@ -17,11 +18,11 @@ export class LeaveScheduleMissingError extends Error {
   }
 }
 
-export function calculateScheduledLeaveMinutes(
+export function calculateScheduledLeaveSnapshot(
   startAt: Date,
   endAt: Date,
   days: ReadonlyArray<LeaveWorkDay>,
-): number {
+): { version: 1; intervals: { startAt: string; endAt: string }[]; minutes: number } {
   const start = startAt.getTime();
   const end = endAt.getTime();
   if (!Number.isFinite(start) || !Number.isFinite(end) || start >= end) {
@@ -36,8 +37,8 @@ export function calculateScheduledLeaveMinutes(
       throw new Error('روزهای برنامه کاری تکراری یا نامعتبرند.');
     }
     seen.add(day.date);
+    if (!day.exceptionalRequired && (day.isWorkingDayOverride === false || day.isHoliday)) continue;
     if (!day.scheduleFound) throw new LeaveScheduleMissingError(day.date);
-    if (day.isWorkingDayOverride === false || (day.isHoliday && day.isWorkingDayOverride !== true)) continue;
     for (const segment of day.segments) {
       const a = segment.startsAt.getTime();
       const b = segment.endsAt.getTime();
@@ -56,5 +57,9 @@ export function calculateScheduledLeaveMinutes(
     previousEnd = b;
   }
   if (!Number.isSafeInteger(total)) throw new Error('دقت بازه شیفت باید بر حسب دقیقه باشد.');
-  return total;
+  return { version: 1, intervals: intervals.map(([a,b]) => ({ startAt: new Date(a).toISOString(), endAt: new Date(b).toISOString() })), minutes: total };
+}
+
+export function calculateScheduledLeaveMinutes(startAt: Date, endAt: Date, days: ReadonlyArray<LeaveWorkDay>): number {
+  return calculateScheduledLeaveSnapshot(startAt, endAt, days).minutes;
 }

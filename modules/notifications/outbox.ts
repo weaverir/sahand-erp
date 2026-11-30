@@ -35,6 +35,7 @@ export async function collectNotificationOutbox(): Promise<bigint> {
           (SELECT 'AUDIT', h.id, h."createdAt" FROM "AuditLog" h CROSS JOIN cutover c
            WHERE h."createdAt">=c.at AND (
              (h."entityType"='SalesOrder' AND h.action IN ('SALES_INTAKE_CREATE','SALES_APPROVE','SALES_REJECT','PROPOSE','RETURN','SALES_PRODUCTION_RELEASED','WAREHOUSE_ORDER_DISPATCHED')) OR
+             (h."entityType"='ExceptionalShift' AND h.action IN ('APPROVE','CANCEL')) OR
              (h."entityType"='WarehousePurchaseRequest' AND h.action IN ('PURCHASE_REQUEST_CREATE','PURCHASE_REQUEST_APPROVE','PURCHASE_REQUEST_REJECT','PURCHASE_REQUEST_CANCEL'))
            ) AND NOT EXISTS (SELECT 1 FROM "NotificationOutbox" o WHERE o.source='AUDIT' AND o."sourceId"=h.id)
            ORDER BY h."createdAt",h.id LIMIT 100)

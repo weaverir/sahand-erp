@@ -393,6 +393,21 @@ export type CorrespondenceMonthlyQuota = Prisma.CorrespondenceMonthlyQuotaModel
  */
 export type AttendanceMonthlyPeriod = Prisma.AttendanceMonthlyPeriodModel
 /**
+ * Model ScheduledOvertimeDecision
+ * 
+ */
+export type ScheduledOvertimeDecision = Prisma.ScheduledOvertimeDecisionModel
+/**
+ * Model SpecialOvertimeDecision
+ * 
+ */
+export type SpecialOvertimeDecision = Prisma.SpecialOvertimeDecisionModel
+/**
+ * Model MonthlyWorkReviewSnapshot
+ * 
+ */
+export type MonthlyWorkReviewSnapshot = Prisma.MonthlyWorkReviewSnapshotModel
+/**
  * Model MonthlyWorkSummary
  * 
  */
@@ -637,3 +652,33 @@ export type NotificationOutboxState = Prisma.NotificationOutboxStateModel
  * 
  */
 export type NotificationOutbox = Prisma.NotificationOutboxModel
+/**
+ * Model CorrespondenceDestinationRule
+ * 
+ */
+export type CorrespondenceDestinationRule = Prisma.CorrespondenceDestinationRuleModel
+/**
+ * Model CustomerCrmAssignment
+ * 
+ */
+export type CustomerCrmAssignment = Prisma.CustomerCrmAssignmentModel
+/**
+ * Model CustomerCrmShare
+ * 
+ */
+export type CustomerCrmShare = Prisma.CustomerCrmShareModel
+/**
+ * Model CorrespondenceWorkflowTemplate
+ * 
+ */
+export type CorrespondenceWorkflowTemplate = Prisma.CorrespondenceWorkflowTemplateModel
+/**
+ * Model CorrespondenceWorkflowVersion
+ * 
+ */
+export type CorrespondenceWorkflowVersion = Prisma.CorrespondenceWorkflowVersionModel
+/**
+ * Model ExceptionalShift
+ * 
+ */
+export type ExceptionalShift = Prisma.ExceptionalShiftModel

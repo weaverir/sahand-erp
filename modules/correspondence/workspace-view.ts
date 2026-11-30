@@ -3,7 +3,7 @@ export type MailTab = "inbox" | "sent" | "referrals" | "archive" | "all";
 export type WorkspaceAssignment = { id: string; organizationUnit: { name: string } };
 export type WorkspaceLetter = {
   id: string; subject: string; priority: string; status: string; senderAssignmentId: string;
-  currentReviewerAssignmentId: string | null;
+  currentReviewerAssignmentId: string | null; revisionPending?: boolean;
   referrals: readonly { targetAssignmentId: string; status: string; deadlineState: string }[];
 };
 export type MailFilters = { query: string; priority: string; status: string; deadline: string; unit: string };
@@ -17,10 +17,11 @@ export function letterFlags(letter: WorkspaceLetter, ids: ReadonlySet<string>) {
   const reviewer = !!letter.currentReviewerAssignmentId && ids.has(letter.currentReviewerAssignmentId);
   const waiting = letter.referrals.some(r => r.status === "PENDING");
   const myReferral = pending && own.some(r => r.status === "PENDING");
-  return { inbox: reviewer && pending || myReferral || own.some(r => r.status === "INFORMATIONAL"),
+  const myRevision = pending && !!letter.revisionPending && ids.has(letter.senderAssignmentId);
+  return { inbox: reviewer && pending && !letter.revisionPending || myRevision || myReferral || own.some(r => r.status === "INFORMATIONAL"),
     sent: ids.has(letter.senderAssignmentId), referrals: own.length > 0 || reviewer && letter.referrals.length > 0,
     archive: letter.status === "CLOSED" || letter.status === "REJECTED", reviewer, waiting, myReferral,
-    canDecide: pending && reviewer && !waiting,
+    canDecide: pending && reviewer && !waiting && !letter.revisionPending, myRevision,
     overdue: pending && own.some(r => r.status === "PENDING" && r.deadlineState === "OVERDUE"),
     dueSoon: pending && own.some(r => r.status === "PENDING" && r.deadlineState === "DUE_SOON") };
 }

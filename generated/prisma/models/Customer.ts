@@ -288,6 +288,7 @@ export type CustomerWhereInput = {
   isActive?: Prisma.BoolFilter<"Customer"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
+  crmAssignment?: Prisma.XOR<Prisma.CustomerCrmAssignmentNullableScalarRelationFilter, Prisma.CustomerCrmAssignmentWhereInput> | null
   quotations?: Prisma.QuotationListRelationFilter
   salesOrders?: Prisma.SalesOrderListRelationFilter
 }
@@ -307,6 +308,7 @@ export type CustomerOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  crmAssignment?: Prisma.CustomerCrmAssignmentOrderByWithRelationInput
   quotations?: Prisma.QuotationOrderByRelationAggregateInput
   salesOrders?: Prisma.SalesOrderOrderByRelationAggregateInput
 }
@@ -329,6 +331,7 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"Customer"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
+  crmAssignment?: Prisma.XOR<Prisma.CustomerCrmAssignmentNullableScalarRelationFilter, Prisma.CustomerCrmAssignmentWhereInput> | null
   quotations?: Prisma.QuotationListRelationFilter
   salesOrders?: Prisma.SalesOrderListRelationFilter
 }, "id" | "code">
@@ -390,6 +393,7 @@ export type CustomerCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmAssignment?: Prisma.CustomerCrmAssignmentCreateNestedOneWithoutCustomerInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
 }
@@ -409,6 +413,7 @@ export type CustomerUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedOneWithoutCustomerInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
 }
@@ -428,6 +433,7 @@ export type CustomerUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmAssignment?: Prisma.CustomerCrmAssignmentUpdateOneWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
 }
@@ -447,6 +453,7 @@ export type CustomerUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedUpdateOneWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
 }
@@ -594,6 +601,20 @@ export type CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutSalesOrdersInput, Prisma.CustomerUpdateWithoutSalesOrdersInput>, Prisma.CustomerUncheckedUpdateWithoutSalesOrdersInput>
 }
 
+export type CustomerCreateNestedOneWithoutCrmAssignmentInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCrmAssignmentInput, Prisma.CustomerUncheckedCreateWithoutCrmAssignmentInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCrmAssignmentInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutCrmAssignmentNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCrmAssignmentInput, Prisma.CustomerUncheckedCreateWithoutCrmAssignmentInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCrmAssignmentInput
+  upsert?: Prisma.CustomerUpsertWithoutCrmAssignmentInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutCrmAssignmentInput, Prisma.CustomerUpdateWithoutCrmAssignmentInput>, Prisma.CustomerUncheckedUpdateWithoutCrmAssignmentInput>
+}
+
 export type CustomerCreateWithoutQuotationsInput = {
   id?: string
   code: string
@@ -609,6 +630,7 @@ export type CustomerCreateWithoutQuotationsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmAssignment?: Prisma.CustomerCrmAssignmentCreateNestedOneWithoutCustomerInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
 }
 
@@ -627,6 +649,7 @@ export type CustomerUncheckedCreateWithoutQuotationsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedOneWithoutCustomerInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
 }
 
@@ -661,6 +684,7 @@ export type CustomerUpdateWithoutQuotationsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmAssignment?: Prisma.CustomerCrmAssignmentUpdateOneWithoutCustomerNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
 }
 
@@ -679,6 +703,7 @@ export type CustomerUncheckedUpdateWithoutQuotationsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedUpdateOneWithoutCustomerNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
@@ -697,6 +722,7 @@ export type CustomerCreateWithoutSalesOrdersInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmAssignment?: Prisma.CustomerCrmAssignmentCreateNestedOneWithoutCustomerInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
 }
 
@@ -715,6 +741,7 @@ export type CustomerUncheckedCreateWithoutSalesOrdersInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedOneWithoutCustomerInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
 }
 
@@ -749,6 +776,7 @@ export type CustomerUpdateWithoutSalesOrdersInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmAssignment?: Prisma.CustomerCrmAssignmentUpdateOneWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
 }
 
@@ -767,7 +795,100 @@ export type CustomerUncheckedUpdateWithoutSalesOrdersInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedUpdateOneWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutCrmAssignmentInput = {
+  id?: string
+  code: string
+  name: string
+  nationalId?: string | null
+  phone?: string | null
+  mobile?: string | null
+  email?: string | null
+  address?: string | null
+  postalCode?: string | null
+  description?: string | null
+  paymentTermsDays?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutCrmAssignmentInput = {
+  id?: string
+  code: string
+  name: string
+  nationalId?: string | null
+  phone?: string | null
+  mobile?: string | null
+  email?: string | null
+  address?: string | null
+  postalCode?: string | null
+  description?: string | null
+  paymentTermsDays?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutCrmAssignmentInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCrmAssignmentInput, Prisma.CustomerUncheckedCreateWithoutCrmAssignmentInput>
+}
+
+export type CustomerUpsertWithoutCrmAssignmentInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutCrmAssignmentInput, Prisma.CustomerUncheckedUpdateWithoutCrmAssignmentInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCrmAssignmentInput, Prisma.CustomerUncheckedCreateWithoutCrmAssignmentInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutCrmAssignmentInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutCrmAssignmentInput, Prisma.CustomerUncheckedUpdateWithoutCrmAssignmentInput>
+}
+
+export type CustomerUpdateWithoutCrmAssignmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutCrmAssignmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 
@@ -825,6 +946,7 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  crmAssignment?: boolean | Prisma.Customer$crmAssignmentArgs<ExtArgs>
   quotations?: boolean | Prisma.Customer$quotationsArgs<ExtArgs>
   salesOrders?: boolean | Prisma.Customer$salesOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
@@ -883,6 +1005,7 @@ export type CustomerSelectScalar = {
 
 export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "nationalId" | "phone" | "mobile" | "email" | "address" | "postalCode" | "description" | "paymentTermsDays" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
 export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  crmAssignment?: boolean | Prisma.Customer$crmAssignmentArgs<ExtArgs>
   quotations?: boolean | Prisma.Customer$quotationsArgs<ExtArgs>
   salesOrders?: boolean | Prisma.Customer$salesOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
@@ -893,6 +1016,7 @@ export type CustomerIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Customer"
   objects: {
+    crmAssignment: Prisma.$CustomerCrmAssignmentPayload<ExtArgs> | null
     quotations: Prisma.$QuotationPayload<ExtArgs>[]
     salesOrders: Prisma.$SalesOrderPayload<ExtArgs>[]
   }
@@ -1305,6 +1429,7 @@ readonly fields: CustomerFieldRefs;
  */
 export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  crmAssignment<T extends Prisma.Customer$crmAssignmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$crmAssignmentArgs<ExtArgs>>): Prisma.Prisma__CustomerCrmAssignmentClient<runtime.Types.Result.GetResult<Prisma.$CustomerCrmAssignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   quotations<T extends Prisma.Customer$quotationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$quotationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuotationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salesOrders<T extends Prisma.Customer$salesOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$salesOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1735,6 +1860,25 @@ export type CustomerDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Customers to delete.
    */
   limit?: number
+}
+
+/**
+ * Customer.crmAssignment
+ */
+export type Customer$crmAssignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerCrmAssignment
+   */
+  select?: Prisma.CustomerCrmAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerCrmAssignment
+   */
+  omit?: Prisma.CustomerCrmAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerCrmAssignmentInclude<ExtArgs> | null
+  where?: Prisma.CustomerCrmAssignmentWhereInput
 }
 
 /**

@@ -79,6 +79,7 @@ const mainNavigation: NavItem[] = [
   { title: "نامه‌نگاری سازمانی و کارتابل", href: "/correspondence", icon: ClipboardList },
   { title: "وظایف و دستورات مدیریتی", href: "/tasks", icon: ClipboardCheck, permission: "correspondence.task.view" },
   { title: "ترددهای من", href: "/attendance/my", icon: Clock3 },
+  { title: "شیفت‌های استثنایی من", href: "/attendance/exceptional-shifts", icon: CalendarDays },
   { title: "درخواست و مانده مرخصی من", href: "/attendance/leave", icon: CalendarDays },
   { title: "کارتابل تأیید مرخصی", href: "/attendance/leave/reviews", icon: ClipboardCheck },
 ];

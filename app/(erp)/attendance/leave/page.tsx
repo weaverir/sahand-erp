@@ -43,6 +43,8 @@ type Leave = {
   startAt: string;
   endAt: string;
   requestedMinutes: number;
+  approvedMinutes?: number | null;
+  earlyReturn?: { status: string; returnedAt: string; originalEndAt: string; refundedMinutes?: number; usedMinutes?: number } | null;
   status: string;
   approvalSteps: {
     stepOrder: number;
@@ -314,6 +316,7 @@ export default function MyLeavePage() {
   const [type, setType] = useState("annual");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  const [wholeDates, setWholeDates] = useState(false);
   const [startTime, setStartTime] = useState("07:00");
   const [endTime, setEndTime] = useState("15:00");
   const [reason, setReason] = useState("");
@@ -375,12 +378,14 @@ export default function MyLeavePage() {
     }
 
     const startAt = new Date(
-      `${start}T${startTime}:00+03:30`
+      `${start}T${wholeDates ? "00:00" : startTime}:00+03:30`
     );
 
     const endAt = new Date(
-      `${end}T${endTime}:00+03:30`
+      `${end}T${wholeDates ? "00:00" : endTime}:00+03:30`
     );
+
+    if (wholeDates) endAt.setTime(endAt.getTime() + 86400000);
 
     if (
       Number.isNaN(startAt.getTime()) ||
@@ -730,6 +735,10 @@ export default function MyLeavePage() {
             </select>
           </div>
 
+          <label className="flex items-center gap-2 text-sm text-[var(--text)]">
+            <input type="checkbox" checked={wholeDates} disabled={busy} onChange={(event) => { setWholeDates(event.target.checked); setPreview(null); }} />
+            تمام بازه تاریخ‌های انتخاب‌شده (از ابتدای روز اول تا پایان روز آخر)
+          </label>
           {/* Dates */}
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block space-y-2">
@@ -772,6 +781,7 @@ export default function MyLeavePage() {
               />
             </label>
 
+            {!wholeDates && <>
             <label className="block space-y-2">
               <span className="flex items-center gap-2 text-sm font-medium text-[var(--text)]">
                 <Clock3 className="h-4 w-4 text-[var(--accent)]" />
@@ -811,6 +821,7 @@ export default function MyLeavePage() {
                 dir="ltr"
               />
             </label>
+            </>}
           </div>
 
           {/* Reason */}
@@ -842,10 +853,10 @@ export default function MyLeavePage() {
             <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent)]" />
 
             <p className="text-xs leading-7 text-[var(--muted)]">
-              مدت مرخصی در سرور و بر اساس شیفت هفتگی
-              تأییدشده و تعطیلات ثبت‌شده محاسبه می‌شود.
-              در صورت نبود برنامه کاری تأییدشده،
-              امکان ثبت درخواست وجود ندارد.
+              مدت مرخصی فقط بر اساس دقیقه‌های موظفی واقعی داخل بازه انتخاب‌شده محاسبه می‌شود؛
+              برنامه هفتگی مصوب، شیفت اختصاصی، واحد و شرکت به ترتیب بررسی می‌شوند.
+              تعطیلات و روزهای استراحت بدون موظفی، اعتبار مرخصی مصرف نمی‌کنند.
+              در صورت نبود برنامه معتبر برای روز کاری، محاسبه متوقف می‌شود.
             </p>
           </div>
 
@@ -1039,6 +1050,11 @@ export default function MyLeavePage() {
                     </div>
                   </div>
 
+                  {request.earlyReturn && <div className="mt-4 rounded-xl border border-[var(--border)] p-3 text-sm">
+                    <p>بازگشت زودهنگام: {formatDateTime(request.earlyReturn.returnedAt)}</p>
+                    <p>پایان اولیه: {formatDateTime(request.earlyReturn.originalEndAt)}</p>
+                    {request.earlyReturn.status === "APPLIED" ? <p>مرخصی مصرف‌شده: {formatMinutes(request.earlyReturn.usedMinutes ?? 0)} · برگشت به مانده: {formatMinutes(request.earlyReturn.refundedMinutes ?? 0)}</p> : <p className="text-[var(--orange)]">در انتظار بررسی منابع انسانی؛ مانده هنوز تغییر نکرده است.</p>}
+                  </div>}
                   <div className="mt-4">
                     <LeaveApprovalTimeline status={request.status} steps={request.approvalSteps} />
                   </div>

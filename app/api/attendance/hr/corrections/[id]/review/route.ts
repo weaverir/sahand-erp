@@ -7,7 +7,7 @@ import { evaluateHrAttendanceEditWindow } from "@/modules/attendance/attendance-
 import { calculateAttendance } from "@/modules/attendance/attendance-calculator";
 import { assertAttendanceIntervalWritable } from "@/modules/attendance/monthly-period-write-guard";
 import { ClosedMonthlyPeriodError } from "@/modules/attendance/monthly-period-lock-policy";
-import { getTehranWorkDateBounds } from "@/modules/attendance/tehran-work-date-bounds";
+import { correctionPeriodImpact } from "@/modules/attendance/correction-period-impact";
 
 type Context = { params: Promise<{ id: string }> };
 class ReviewFailure extends Error {
@@ -54,22 +54,45 @@ export async function POST(request: NextRequest, context: Context) {
     const comment = input.comment.trim();
 
     const result = await prisma.$transaction(async (tx) => {
-      // Lock the request first, then its parent record; serialize competing decisions.
+      // Discover owner, then serialize with verified punches and overtime decisions.
+      const reference = await tx.attendanceAdjustment.findUnique({ where: { id }, select: {
+        attendanceRecordId: true, attendanceRecord: { select: { employeeAssignment: { select: { userId: true } } } },
+      } });
+      if (!reference) return fail("درخواست پیدا نشد.", 404);
+      const employeeUserId = reference.attendanceRecord.employeeAssignment.userId;
+      const users = await tx.$queryRaw<Array<{ id: string }>>`SELECT id FROM "User" WHERE id = ${employeeUserId} FOR UPDATE`;
+      if (users.length !== 1) return fail("کارمند یافت نشد.", 404);
+      await tx.$queryRaw`SELECT id FROM "AttendanceRecord" WHERE id = ${reference.attendanceRecordId} FOR UPDATE`;
       await tx.$queryRaw`SELECT id FROM "AttendanceAdjustment" WHERE id = ${id} FOR UPDATE`;
       const adjustment = await tx.attendanceAdjustment.findUnique({ where: { id } });
-      if (!adjustment) return fail("درخواست پیدا نشد.", 404);
-      await tx.$queryRaw`SELECT id FROM "AttendanceRecord" WHERE id = ${adjustment.attendanceRecordId} FOR UPDATE`;
+      if (!adjustment || adjustment.attendanceRecordId !== reference.attendanceRecordId) return fail("درخواست هم‌زمان تغییر کرده است.");
       const record = await tx.attendanceRecord.findUnique({
         where: { id: adjustment.attendanceRecordId },
         include: { employeeAssignment: { select: { userId: true } }, events: true,
           adjustments: { orderBy: [{ reviewedAt: "asc" }, { id: "asc" }] } },
       });
       if (!record) return fail("رکورد حضور یافت نشد.", 404);
-      // Protect the Tehran work-date day. Lock period rows in this transaction
-      // before approving/rejecting the adjustment or changing calculated totals.
-      const { startsAt: dayStart, endsAt: dayEnd } =
-        getTehranWorkDateBounds(record.workDate);
-      await assertAttendanceIntervalWritable(tx, dayStart, dayEnd);
+      if (record.employeeAssignment.userId !== employeeUserId) return fail("مالک رکورد هم‌زمان تغییر کرده است.");
+      // Protect both the original and proposed effective evidence, including
+      // earlier approved corrections. Lock all affected periods in one order.
+      let impact: ReturnType<typeof correctionPeriodImpact>;
+      try {
+        impact = correctionPeriodImpact({ workDate: record.workDate,
+          rawEventTimes: record.events.map(e => e.occurredAt),
+          approvedCorrectionTimes: record.adjustments.filter(a => a.status === "APPROVED").map(a => a.proposedOccurredAt),
+          proposedTime: adjustment.proposedOccurredAt, decision,
+          firstCheckInAt: record.firstCheckInAt, lastCheckOutAt: record.lastCheckOutAt,
+          scheduledStartAt: record.scheduledStartAt, scheduledEndAt: record.scheduledEndAt,
+        });
+      } catch { return fail("بازه زمانی اصلاح معتبر نیست."); }
+      await assertAttendanceIntervalWritable(tx, impact.lock.startsAt, impact.lock.endsAt);
+      // Rejecting a pending correction also changes the review evidence. Do not
+      // remove historical summaries/decisions; invalidate the period instead.
+      const invalidate = async () => {
+        const interval = { startsAt: { lt: impact.affected.endsAt }, endsAt: { gt: impact.affected.startsAt } };
+        await tx.attendanceMonthlyPeriod.updateMany({ where: { ...interval, status: { in: ["OPEN", "REOPENED"] } }, data: { calculatedAt: null, revision: { increment: 1 } } });
+        await tx.attendanceMonthlyPeriod.updateMany({ where: { ...interval, status: { in: ["CALCULATING", "PENDING_REVIEW"] } }, data: { status: "REOPENED", calculatedAt: null, revision: { increment: 1 } } });
+      };
       const window = evaluateHrAttendanceEditWindow({ workDate: record.workDate, payrollClosed: false });
       const requestData: CorrectionRequest = {
         id: adjustment.id, attendanceRecordId: adjustment.attendanceRecordId,
@@ -86,10 +109,18 @@ export async function POST(request: NextRequest, context: Context) {
         request: requestData, decision, comment, editWindowAllowed: window.allowed, payrollClosed: false });
       if (!verdict.allowed) return fail(verdict.message);
       if (decision === "REJECTED") {
-        return tx.attendanceAdjustment.update({ where: { id }, data: {
+        const rejected = await tx.attendanceAdjustment.update({ where: { id }, data: {
           status: "REJECTED", reviewedByUserId: reviewerId, reviewedAt: new Date(), reviewerComment: comment,
         }, select: { id: true, status: true, reviewedAt: true, reviewerComment: true } });
+        await invalidate();
+        return rejected;
       }
+      // Do not invalidate the verified event that already funded a leave refund.
+      // A coordinated attendance/ledger reconciliation is required for that special case.
+      if (adjustment.attendanceEventId && await tx.leaveRequest.findFirst({ where: {
+        employeeUserId: record.employeeAssignment.userId,
+        AND: [{ earlyReturn: { path: ["eventId"], equals: adjustment.attendanceEventId } }, { earlyReturn: { path: ["status"], equals: "APPLIED" } }],
+      }, select: { id: true } })) return fail("این ورود مبنای برگشت مرخصی است؛ ابتدا باید تطبیق مرخصی و تردد انجام شود.");
       const approved: CorrectionRequest[] = [...record.adjustments.filter((a) => a.status === "APPROVED"), adjustment].map((a) => ({
         id: a.id, attendanceRecordId: a.attendanceRecordId, attendanceEventId: a.attendanceEventId,
         proposedEventType: a.proposedEventType, proposedOccurredAt: a.proposedOccurredAt,
@@ -118,8 +149,9 @@ export async function POST(request: NextRequest, context: Context) {
         workedMinutes: calculated.workedMinutes, breakMinutes: calculated.breakMinutes,
         overtimeMinutes: calculated.overtimeMinutes, lateMinutes: calculated.lateMinutes,
         earlyLeaveMinutes: calculated.earlyLeaveMinutes,
-        status: "PENDING_REVIEW", approvedAt: null, approvedByUserId: null,
+        status: "PENDING_REVIEW", approvedAt: null, approvedByUserId: null, workAllocation: Prisma.DbNull,
       } });
+      await invalidate();
       return updated;
     }, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable, timeout: 15000 });
     return NextResponse.json({ request: result, message: "تصمیم منابع انسانی ثبت شد." }, { headers: { "Cache-Control": "no-store" } });
@@ -127,6 +159,9 @@ export async function POST(request: NextRequest, context: Context) {
     if (error instanceof ReviewFailure) return NextResponse.json({ error: error.message }, { status: error.statusCode });
     if (error instanceof ClosedMonthlyPeriodError) {
       return NextResponse.json({ error: error.message }, { status: 409 });
+    }
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2034") {
+      return NextResponse.json({ error: "اطلاعات هم‌زمان تغییر کرده است؛ دوباره بررسی کنید." }, { status: 409 });
     }
     console.error("attendance HR correction review", error);
     return NextResponse.json({ error: "ثبت تصمیم امکان‌پذیر نشد." }, { status: 500 });

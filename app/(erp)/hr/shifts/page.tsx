@@ -33,6 +33,7 @@ import {
   XCircle,
 } from "lucide-react";
 
+import Link from "next/link";
 import { JalaliDateField } from "@/modules/shifts/jalali-date-field";
 
 import { buildTehranShiftInterval } from "@/modules/attendance/weekly-shift-time";
@@ -798,6 +799,7 @@ export default function Shifts() {
               <h1 className="text-xl font-bold sm:text-2xl">
                 مدیریت شیفت و تخصیص کارکنان
               </h1>
+              <Link href="/hr/shifts/exceptional" className="mt-2 inline-block rounded-lg border border-sky-500/40 px-3 py-1.5 text-sm font-medium text-sky-700 dark:text-sky-300">شیفت‌های استثنایی تعطیلات</Link>
 
               <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 sm:text-sm">
                 تعریف الگوی شیفت، تخصیص کارکنان و مدیریت برنامه‌های هفتگی

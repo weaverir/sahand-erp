@@ -10,7 +10,7 @@ const date=(v:string)=>new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',d
 function validSnapshot(raw:unknown):raw is NotificationSnapshot{
   if(!raw||typeof raw!=='object')return false;
   const d=raw as NotificationSnapshot;
-  return Array.isArray(d.items)&&d.items.length<=350&&Array.isArray(d.enabled)&&d.enabled.every(c=>Object.hasOwn(NOTIFICATION_LABELS,c))&&typeof d.limited==='boolean'&&typeof d.checkedAt==='string'&&Number.isFinite(Date.parse(d.checkedAt))&&d.items.every(i=>i&&typeof i.key==='string'&&/^[0-9a-f]{64}$/.test(i.key)&&Object.hasOwn(NOTIFICATION_LABELS,i.category)&&i.href===NOTIFICATION_PATHS[i.category]&&typeof i.title==='string'&&typeof i.at==='string'&&Number.isFinite(Date.parse(i.at))&&typeof i.read==='boolean'&&typeof i.urgent==='boolean'&&typeof i.overdue==='boolean')&&new Set(d.items.map(i=>i.key)).size===d.items.length&&d.unreadCount===d.items.filter(i=>!i.read).length;
+  return Array.isArray(d.items)&&d.items.length<=460&&Array.isArray(d.enabled)&&d.enabled.every(c=>Object.hasOwn(NOTIFICATION_LABELS,c))&&typeof d.limited==='boolean'&&typeof d.checkedAt==='string'&&Number.isFinite(Date.parse(d.checkedAt))&&d.items.every(i=>i&&typeof i.key==='string'&&/^[0-9a-f]{64}$/.test(i.key)&&Object.hasOwn(NOTIFICATION_LABELS,i.category)&&i.href===NOTIFICATION_PATHS[i.category]&&typeof i.title==='string'&&typeof i.at==='string'&&Number.isFinite(Date.parse(i.at))&&typeof i.read==='boolean'&&typeof i.urgent==='boolean'&&typeof i.overdue==='boolean')&&new Set(d.items.map(i=>i.key)).size===d.items.length&&d.unreadCount===d.items.filter(i=>!i.read).length;
 }
 export default function NotificationBell({className}:{className:string}){
   const [snapshot,setSnapshot]=useState<NotificationSnapshot|null>(null);

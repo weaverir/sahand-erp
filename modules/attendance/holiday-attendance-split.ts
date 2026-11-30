@@ -9,13 +9,13 @@ function dateKey(ms: number): string {
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
 /** This module supports minute-aligned attendance, matching the monthly work engine. */
-export function splitPresenceByTehranDate(intervals: PresenceInterval[]): Map<string, PresenceInterval[]> {
+export function splitPresenceByTehranDate(intervals: PresenceInterval[], precise = false): Map<string, PresenceInterval[]> {
   const result = new Map<string, PresenceInterval[]>();
   for (const interval of intervals) {
     const start = Date.parse(interval.startAt);
     const end = Date.parse(interval.endAt);
     if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start ||
-        start % 60000 !== 0 || end % 60000 !== 0 ||
+        (!precise && (start % 60000 !== 0 || end % 60000 !== 0)) ||
         !/(Z|[+-]\d\d:\d\d)$/.test(interval.startAt) ||
         !/(Z|[+-]\d\d:\d\d)$/.test(interval.endAt)) {
       throw new Error("Invalid minute-aligned attendance interval");
@@ -24,7 +24,7 @@ export function splitPresenceByTehranDate(intervals: PresenceInterval[]): Map<st
     let cursor = start;
     while (cursor < end) {
       const key = dateKey(cursor);
-      let lo = cursor + 60000;
+      let lo = cursor + (precise ? 1 : 60000);
       let hi = Math.min(end, cursor + 27 * 3600000);
       // A single Tehran calendar day is at most 25 hours; 27 is a safe bound.
       if (dateKey(hi - 1) === key) {
@@ -35,9 +35,9 @@ export function splitPresenceByTehranDate(intervals: PresenceInterval[]): Map<st
         continue;
       }
       while (lo < hi) {
-        const mid = Math.floor((lo + hi) / 120000) * 60000;
-        if (mid <= cursor) { lo = cursor + 60000; continue; }
-        if (dateKey(mid) === key) lo = mid + 60000;
+        const mid = precise ? Math.floor((lo + hi) / 2) : Math.floor((lo + hi) / 120000) * 60000;
+        if (mid <= cursor) { lo = cursor + (precise ? 1 : 60000); continue; }
+        if (dateKey(mid) === key) lo = mid + (precise ? 1 : 60000);
         else hi = mid;
       }
       const boundary = lo;

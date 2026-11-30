@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import WorkAllocationPanel from "@/components/attendance/work-allocation-panel";
+import { ALLOCATION_LABELS, type AllocatedDay } from "@/modules/attendance/work-allocation-policy";
 import { ArrowRight, ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
 import { currentJalaliMonthRange, gregorianToJalali } from "@/modules/attendance/jalali-date";
 
@@ -13,7 +15,7 @@ type RecordItem = {
   scheduledStartAt: string | null; scheduledEndAt: string | null; requiredMinutes: number;
   firstCheckInAt: string | null; lastCheckOutAt: string | null; workedMinutes: number;
   breakMinutes: number; overtimeMinutes: number; lateMinutes: number; earlyLeaveMinutes: number;
-  approvedAt: string | null; events: EventItem[]; adjustments: Adjustment[];
+  approvedAt: string | null; workAllocation?: { days: AllocatedDay[]; reason: string } | null; events: EventItem[]; adjustments: Adjustment[];
 };
 type Result = {
   employee: { userId: string; fullName: string; personnelCode: string | null; employmentStatus: string };
@@ -101,8 +103,10 @@ export default function HrEmployeeAttendanceDetails() {
         <span className={`rounded-full px-3 py-1 text-xs font-bold ${record.status === "OPEN" || !record.lastCheckOutAt ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}`}>{record.status === "OPEN" || !record.lastCheckOutAt ? "نیازمند بررسی" : "ثبت خروج دارد"}</span>
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {[["اولین ورود", dateTime(record.firstCheckInAt, record.timeZone)], ["آخرین خروج", dateTime(record.lastCheckOutAt, record.timeZone)], ["کارکرد ثبت‌شده", duration(record.workedMinutes)], ["کارکرد موردنیاز", duration(record.requiredMinutes)], ["تأخیر", duration(record.lateMinutes)], ["تعجیل", duration(record.earlyLeaveMinutes)], ["اضافه‌کاری ثبت‌شده", duration(record.overtimeMinutes)], ["استراحت", duration(record.breakMinutes)]].map(([label, value]) => <div key={label} className="rounded-xl bg-slate-50 p-3 [[data-theme=dark]_&]:bg-white/5"><p className="text-xs text-slate-500">{label}</p><p className="mt-1 text-sm font-semibold">{value}</p></div>)}
+        {[["اولین ورود", dateTime(record.firstCheckInAt, record.timeZone)], ["آخرین خروج", dateTime(record.lastCheckOutAt, record.timeZone)], ["کارکرد خالص", duration(record.workedMinutes)], ["جمع دقایق ثبت‌شده کار و استراحت", duration(record.workedMinutes + record.breakMinutes)], ["کارکرد موردنیاز", duration(record.requiredMinutes)], ["تأخیر", duration(record.lateMinutes)], ["تعجیل", duration(record.earlyLeaveMinutes)], ["اضافه‌کاری ثبت‌شده", duration(record.overtimeMinutes)], ["استراحت", duration(record.breakMinutes)]].map(([label, value]) => <div key={label} className="rounded-xl bg-slate-50 p-3 [[data-theme=dark]_&]:bg-white/5"><p className="text-xs text-slate-500">{label}</p><p className="mt-1 text-sm font-semibold">{value}</p></div>)}
       </div>
+      {record.requiredMinutes === 0 && !record.approvedAt && ["COMPLETED", "PENDING_REVIEW"].includes(record.status) && <WorkAllocationPanel recordId={record.id} onSaved={() => setRevision(v => v + 1)}/>}
+      {record.workAllocation && Array.isArray(record.workAllocation.days) && <section className="mt-4 space-y-2 rounded-xl border border-emerald-400/50 p-3 text-sm"><strong>تصمیم ثبت‌شده منابع انسانی</strong>{record.workAllocation.days.map(day => <p key={day.date}>{jalali(day.date)} — {ALLOCATION_LABELS[day.dayKind]?.regular}: {duration(day.regularMinutes)} | {ALLOCATION_LABELS[day.dayKind]?.overtime}: {duration(day.overtimeMinutes)} | تأییدنشده: {duration(day.rejectedMinutes)}</p>)}<p>{record.workAllocation.reason}</p></section>}
       <button type="button" className={`${button} mt-4`} aria-expanded={expanded === record.id} onClick={() => setExpanded(expanded === record.id ? null : record.id)}>{expanded === record.id ? "بستن جزئیات" : `نمایش رویدادها و اصلاحات (${nf.format(record.events.length)} / ${nf.format(record.adjustments.length)})`}</button>
       {expanded === record.id && <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <section><h3 className="mb-2 font-bold">رویدادهای ثبت‌شده</h3>{record.events.length === 0 ? <p className="text-sm text-slate-500">رویدادی ثبت نشده است.</p> : <ul className="space-y-2">{record.events.map((event) => <li key={event.id} className="rounded-xl border border-slate-200 p-3 text-sm [[data-theme=dark]_&]:border-white/10"><strong>{event.eventType}</strong><p>{dateTime(event.occurredAt, record.timeZone)}</p><p className="text-xs text-slate-500">منبع: {event.source}</p></li>)}</ul>}</section>

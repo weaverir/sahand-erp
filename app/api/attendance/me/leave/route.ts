@@ -5,7 +5,7 @@ import { authenticateRequest, assertSameOriginRequest } from '@/modules/auth/aut
 import { validateLeaveSubmission } from '@/modules/attendance/leave-request-policy';
 import { assertAttendanceIntervalWritable } from '@/modules/attendance/monthly-period-write-guard';
 import { ClosedMonthlyPeriodError } from '@/modules/attendance/monthly-period-lock-policy';
-import { resolveLeaveMinutes } from '@/modules/attendance/leave-schedule-resolver';
+import { resolveLeaveSchedule } from '@/modules/attendance/leave-schedule-resolver';
 
 const reply = (body: object, status = 200) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 export async function GET(request: NextRequest) {
@@ -31,13 +31,6 @@ export async function POST(request: NextRequest) {
     const maximum = (b.getTime() - a.getTime()) / 60000;
     input=validateLeaveSubmission({...body, requestedMinutes: Number.isFinite(maximum) && maximum >= 1 ? 1 : 0}); }
   catch(e) { return reply({error:e instanceof Error?e.message:'اطلاعات نامعتبر است.'},400); }
-  let calculatedMinutes: number;
-  try {
-    calculatedMinutes = await resolveLeaveMinutes(userId, input.startAt, input.endAt);
-    if (calculatedMinutes < 1) return reply({error:'در این بازه ساعت کاری قابل کسر وجود ندارد.'},400);
-  } catch (e) {
-    return reply({error:e instanceof Error?e.message:'برنامه کاری معتبر یافت نشد.'},409);
-  }
   try {
     const result=await prisma.$transaction(async tx=>{
       const now = new Date();
@@ -51,11 +44,17 @@ export async function POST(request: NextRequest) {
       const isProduction=['production','prod'].includes(unit?.code?.trim().toLowerCase()??'') || unit?.name?.trim()==='تولید';
       const roles=isProduction?(['SECTION_SUPERVISOR','PRODUCTION_MANAGER'] as const):(['HR_MANAGER','CEO_OR_DEPUTY'] as const);
       await assertAttendanceIntervalWritable(tx,input.startAt,input.endAt);
-      return tx.leaveRequest.create({data:{employeeUserId:userId,employeeAssignmentId:assignment.id,leaveTypeKey:input.leaveTypeKey,startAt:input.startAt,endAt:input.endAt,requestedMinutes:calculatedMinutes,reason:input.reason,status:'PENDING',submittedAt:new Date(),approvalSteps:{create:roles.map((requiredRole,i)=>({stepOrder:i+1,requiredRole}))}},select:{id:true,status:true}});
+      let schedule: Awaited<ReturnType<typeof resolveLeaveSchedule>>;
+      try { schedule = await resolveLeaveSchedule(userId, input.startAt, input.endAt, tx); }
+      catch (e) { throw new Error('LEAVE_SCHEDULE:' + (e instanceof Error ? e.message : 'برنامه کاری معتبر یافت نشد.')); }
+      if (schedule.minutes < 1) throw new Error('LEAVE_EMPTY');
+      return tx.leaveRequest.create({data:{employeeUserId:userId,employeeAssignmentId:assignment.id,leaveTypeKey:input.leaveTypeKey,startAt:input.startAt,endAt:input.endAt,requestedMinutes:schedule.minutes,leaveScheduleSnapshot:schedule,reason:input.reason,status:'PENDING',submittedAt:new Date(),approvalSteps:{create:roles.map((requiredRole,i)=>({stepOrder:i+1,requiredRole}))}},select:{id:true,status:true,requestedMinutes:true}});
     },{isolationLevel:Prisma.TransactionIsolationLevel.Serializable});
-    return reply({request:{...result,requestedMinutes:calculatedMinutes}},201);
+    return reply({request:result},201);
   } catch(e) {
     if(e instanceof ClosedMonthlyPeriodError) return reply({error:e.message},409);
+    if(e instanceof Error && e.message.startsWith('LEAVE_SCHEDULE:')) return reply({error:e.message.slice('LEAVE_SCHEDULE:'.length)},409);
+    if(e instanceof Error && e.message==='LEAVE_EMPTY') return reply({error:'در این بازه ساعت کاری قابل کسر وجود ندارد.'},400);
     if(e instanceof Error && e.message==='NO_ASSIGNMENT') return reply({error:'مسئولیت سازمانی فعال ندارید.'},409);
     if(e instanceof Error && e.message==='OVERLAP') return reply({error:'در این بازه درخواست باز یا تأییدشده دارید.'},409);
     if(e instanceof Prisma.PrismaClientKnownRequestError && e.code==='P2034') return reply({error:'تداخل همزمان؛ دوباره تلاش کنید.'},409);

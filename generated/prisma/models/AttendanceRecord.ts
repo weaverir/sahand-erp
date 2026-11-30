@@ -45,6 +45,7 @@ export type AttendanceRecordSumAggregateOutputType = {
 }
 
 export type AttendanceRecordMinAggregateOutputType = {
+  exceptionalShiftId: string | null
   id: string | null
   employeeAssignmentId: string | null
   shiftAssignmentId: string | null
@@ -70,6 +71,7 @@ export type AttendanceRecordMinAggregateOutputType = {
 }
 
 export type AttendanceRecordMaxAggregateOutputType = {
+  exceptionalShiftId: string | null
   id: string | null
   employeeAssignmentId: string | null
   shiftAssignmentId: string | null
@@ -95,6 +97,7 @@ export type AttendanceRecordMaxAggregateOutputType = {
 }
 
 export type AttendanceRecordCountAggregateOutputType = {
+  exceptionalShiftId: number
   id: number
   employeeAssignmentId: number
   shiftAssignmentId: number
@@ -104,8 +107,10 @@ export type AttendanceRecordCountAggregateOutputType = {
   scheduledStartAt: number
   scheduledEndAt: number
   requiredMinutes: number
+  requiredShiftSnapshot: number
   firstCheckInAt: number
   lastCheckOutAt: number
+  workAllocation: number
   workedMinutes: number
   breakMinutes: number
   overtimeMinutes: number
@@ -140,6 +145,7 @@ export type AttendanceRecordSumAggregateInputType = {
 }
 
 export type AttendanceRecordMinAggregateInputType = {
+  exceptionalShiftId?: true
   id?: true
   employeeAssignmentId?: true
   shiftAssignmentId?: true
@@ -165,6 +171,7 @@ export type AttendanceRecordMinAggregateInputType = {
 }
 
 export type AttendanceRecordMaxAggregateInputType = {
+  exceptionalShiftId?: true
   id?: true
   employeeAssignmentId?: true
   shiftAssignmentId?: true
@@ -190,6 +197,7 @@ export type AttendanceRecordMaxAggregateInputType = {
 }
 
 export type AttendanceRecordCountAggregateInputType = {
+  exceptionalShiftId?: true
   id?: true
   employeeAssignmentId?: true
   shiftAssignmentId?: true
@@ -199,8 +207,10 @@ export type AttendanceRecordCountAggregateInputType = {
   scheduledStartAt?: true
   scheduledEndAt?: true
   requiredMinutes?: true
+  requiredShiftSnapshot?: true
   firstCheckInAt?: true
   lastCheckOutAt?: true
+  workAllocation?: true
   workedMinutes?: true
   breakMinutes?: true
   overtimeMinutes?: true
@@ -302,6 +312,7 @@ export type AttendanceRecordGroupByArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 export type AttendanceRecordGroupByOutputType = {
+  exceptionalShiftId: string | null
   id: string
   employeeAssignmentId: string
   shiftAssignmentId: string | null
@@ -311,8 +322,10 @@ export type AttendanceRecordGroupByOutputType = {
   scheduledStartAt: Date | null
   scheduledEndAt: Date | null
   requiredMinutes: number
+  requiredShiftSnapshot: runtime.JsonValue | null
   firstCheckInAt: Date | null
   lastCheckOutAt: Date | null
+  workAllocation: runtime.JsonValue | null
   workedMinutes: number
   breakMinutes: number
   overtimeMinutes: number
@@ -350,6 +363,7 @@ export type AttendanceRecordWhereInput = {
   AND?: Prisma.AttendanceRecordWhereInput | Prisma.AttendanceRecordWhereInput[]
   OR?: Prisma.AttendanceRecordWhereInput[]
   NOT?: Prisma.AttendanceRecordWhereInput | Prisma.AttendanceRecordWhereInput[]
+  exceptionalShiftId?: Prisma.StringNullableFilter<"AttendanceRecord"> | string | null
   id?: Prisma.StringFilter<"AttendanceRecord"> | string
   employeeAssignmentId?: Prisma.StringFilter<"AttendanceRecord"> | string
   shiftAssignmentId?: Prisma.StringNullableFilter<"AttendanceRecord"> | string | null
@@ -359,8 +373,10 @@ export type AttendanceRecordWhereInput = {
   scheduledStartAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
   scheduledEndAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
   requiredMinutes?: Prisma.IntFilter<"AttendanceRecord"> | number
+  requiredShiftSnapshot?: Prisma.JsonNullableFilter<"AttendanceRecord">
   firstCheckInAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
   lastCheckOutAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
+  workAllocation?: Prisma.JsonNullableFilter<"AttendanceRecord">
   workedMinutes?: Prisma.IntFilter<"AttendanceRecord"> | number
   breakMinutes?: Prisma.IntFilter<"AttendanceRecord"> | number
   overtimeMinutes?: Prisma.IntFilter<"AttendanceRecord"> | number
@@ -372,15 +388,18 @@ export type AttendanceRecordWhereInput = {
   approvedAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"AttendanceRecord"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AttendanceRecord"> | Date | string
+  exceptionalShift?: Prisma.XOR<Prisma.ExceptionalShiftNullableScalarRelationFilter, Prisma.ExceptionalShiftWhereInput> | null
   employeeAssignment?: Prisma.XOR<Prisma.EmployeeAssignmentScalarRelationFilter, Prisma.EmployeeAssignmentWhereInput>
   shiftAssignment?: Prisma.XOR<Prisma.ShiftAssignmentNullableScalarRelationFilter, Prisma.ShiftAssignmentWhereInput> | null
   checkpointLocation?: Prisma.XOR<Prisma.OrganizationLocationNullableScalarRelationFilter, Prisma.OrganizationLocationWhereInput> | null
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   events?: Prisma.AttendanceEventListRelationFilter
   adjustments?: Prisma.AttendanceAdjustmentListRelationFilter
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionListRelationFilter
 }
 
 export type AttendanceRecordOrderByWithRelationInput = {
+  exceptionalShiftId?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   employeeAssignmentId?: Prisma.SortOrder
   shiftAssignmentId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -390,8 +409,10 @@ export type AttendanceRecordOrderByWithRelationInput = {
   scheduledStartAt?: Prisma.SortOrderInput | Prisma.SortOrder
   scheduledEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
   requiredMinutes?: Prisma.SortOrder
+  requiredShiftSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   firstCheckInAt?: Prisma.SortOrderInput | Prisma.SortOrder
   lastCheckOutAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  workAllocation?: Prisma.SortOrderInput | Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   breakMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
@@ -403,12 +424,14 @@ export type AttendanceRecordOrderByWithRelationInput = {
   approvedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  exceptionalShift?: Prisma.ExceptionalShiftOrderByWithRelationInput
   employeeAssignment?: Prisma.EmployeeAssignmentOrderByWithRelationInput
   shiftAssignment?: Prisma.ShiftAssignmentOrderByWithRelationInput
   checkpointLocation?: Prisma.OrganizationLocationOrderByWithRelationInput
   approvedBy?: Prisma.UserOrderByWithRelationInput
   events?: Prisma.AttendanceEventOrderByRelationAggregateInput
   adjustments?: Prisma.AttendanceAdjustmentOrderByRelationAggregateInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionOrderByRelationAggregateInput
 }
 
 export type AttendanceRecordWhereUniqueInput = Prisma.AtLeast<{
@@ -417,6 +440,7 @@ export type AttendanceRecordWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AttendanceRecordWhereInput | Prisma.AttendanceRecordWhereInput[]
   OR?: Prisma.AttendanceRecordWhereInput[]
   NOT?: Prisma.AttendanceRecordWhereInput | Prisma.AttendanceRecordWhereInput[]
+  exceptionalShiftId?: Prisma.StringNullableFilter<"AttendanceRecord"> | string | null
   employeeAssignmentId?: Prisma.StringFilter<"AttendanceRecord"> | string
   shiftAssignmentId?: Prisma.StringNullableFilter<"AttendanceRecord"> | string | null
   checkpointLocationId?: Prisma.StringNullableFilter<"AttendanceRecord"> | string | null
@@ -425,8 +449,10 @@ export type AttendanceRecordWhereUniqueInput = Prisma.AtLeast<{
   scheduledStartAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
   scheduledEndAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
   requiredMinutes?: Prisma.IntFilter<"AttendanceRecord"> | number
+  requiredShiftSnapshot?: Prisma.JsonNullableFilter<"AttendanceRecord">
   firstCheckInAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
   lastCheckOutAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
+  workAllocation?: Prisma.JsonNullableFilter<"AttendanceRecord">
   workedMinutes?: Prisma.IntFilter<"AttendanceRecord"> | number
   breakMinutes?: Prisma.IntFilter<"AttendanceRecord"> | number
   overtimeMinutes?: Prisma.IntFilter<"AttendanceRecord"> | number
@@ -438,15 +464,18 @@ export type AttendanceRecordWhereUniqueInput = Prisma.AtLeast<{
   approvedAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"AttendanceRecord"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AttendanceRecord"> | Date | string
+  exceptionalShift?: Prisma.XOR<Prisma.ExceptionalShiftNullableScalarRelationFilter, Prisma.ExceptionalShiftWhereInput> | null
   employeeAssignment?: Prisma.XOR<Prisma.EmployeeAssignmentScalarRelationFilter, Prisma.EmployeeAssignmentWhereInput>
   shiftAssignment?: Prisma.XOR<Prisma.ShiftAssignmentNullableScalarRelationFilter, Prisma.ShiftAssignmentWhereInput> | null
   checkpointLocation?: Prisma.XOR<Prisma.OrganizationLocationNullableScalarRelationFilter, Prisma.OrganizationLocationWhereInput> | null
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   events?: Prisma.AttendanceEventListRelationFilter
   adjustments?: Prisma.AttendanceAdjustmentListRelationFilter
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionListRelationFilter
 }, "id" | "employeeAssignmentId_workDate">
 
 export type AttendanceRecordOrderByWithAggregationInput = {
+  exceptionalShiftId?: Prisma.SortOrderInput | Prisma.SortOrder
   id?: Prisma.SortOrder
   employeeAssignmentId?: Prisma.SortOrder
   shiftAssignmentId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -456,8 +485,10 @@ export type AttendanceRecordOrderByWithAggregationInput = {
   scheduledStartAt?: Prisma.SortOrderInput | Prisma.SortOrder
   scheduledEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
   requiredMinutes?: Prisma.SortOrder
+  requiredShiftSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   firstCheckInAt?: Prisma.SortOrderInput | Prisma.SortOrder
   lastCheckOutAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  workAllocation?: Prisma.SortOrderInput | Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   breakMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
@@ -480,6 +511,7 @@ export type AttendanceRecordScalarWhereWithAggregatesInput = {
   AND?: Prisma.AttendanceRecordScalarWhereWithAggregatesInput | Prisma.AttendanceRecordScalarWhereWithAggregatesInput[]
   OR?: Prisma.AttendanceRecordScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AttendanceRecordScalarWhereWithAggregatesInput | Prisma.AttendanceRecordScalarWhereWithAggregatesInput[]
+  exceptionalShiftId?: Prisma.StringNullableWithAggregatesFilter<"AttendanceRecord"> | string | null
   id?: Prisma.StringWithAggregatesFilter<"AttendanceRecord"> | string
   employeeAssignmentId?: Prisma.StringWithAggregatesFilter<"AttendanceRecord"> | string
   shiftAssignmentId?: Prisma.StringNullableWithAggregatesFilter<"AttendanceRecord"> | string | null
@@ -489,8 +521,10 @@ export type AttendanceRecordScalarWhereWithAggregatesInput = {
   scheduledStartAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AttendanceRecord"> | Date | string | null
   scheduledEndAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AttendanceRecord"> | Date | string | null
   requiredMinutes?: Prisma.IntWithAggregatesFilter<"AttendanceRecord"> | number
+  requiredShiftSnapshot?: Prisma.JsonNullableWithAggregatesFilter<"AttendanceRecord">
   firstCheckInAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AttendanceRecord"> | Date | string | null
   lastCheckOutAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AttendanceRecord"> | Date | string | null
+  workAllocation?: Prisma.JsonNullableWithAggregatesFilter<"AttendanceRecord">
   workedMinutes?: Prisma.IntWithAggregatesFilter<"AttendanceRecord"> | number
   breakMinutes?: Prisma.IntWithAggregatesFilter<"AttendanceRecord"> | number
   overtimeMinutes?: Prisma.IntWithAggregatesFilter<"AttendanceRecord"> | number
@@ -511,8 +545,10 @@ export type AttendanceRecordCreateInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -523,15 +559,18 @@ export type AttendanceRecordCreateInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftCreateNestedOneWithoutAttendanceRecordsInput
   employeeAssignment: Prisma.EmployeeAssignmentCreateNestedOneWithoutAttendanceRecordsInput
   shiftAssignment?: Prisma.ShiftAssignmentCreateNestedOneWithoutAttendanceRecordsInput
   checkpointLocation?: Prisma.OrganizationLocationCreateNestedOneWithoutAttendanceRecordsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutAttendanceApprovalsInput
   events?: Prisma.AttendanceEventCreateNestedManyWithoutAttendanceRecordInput
   adjustments?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordUncheckedCreateInput = {
+  exceptionalShiftId?: string | null
   id?: string
   employeeAssignmentId: string
   shiftAssignmentId?: string | null
@@ -541,8 +580,10 @@ export type AttendanceRecordUncheckedCreateInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -556,6 +597,7 @@ export type AttendanceRecordUncheckedCreateInput = {
   updatedAt?: Date | string
   events?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutAttendanceRecordInput
   adjustments?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordUpdateInput = {
@@ -565,8 +607,10 @@ export type AttendanceRecordUpdateInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -577,15 +621,18 @@ export type AttendanceRecordUpdateInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftUpdateOneWithoutAttendanceRecordsNestedInput
   employeeAssignment?: Prisma.EmployeeAssignmentUpdateOneRequiredWithoutAttendanceRecordsNestedInput
   shiftAssignment?: Prisma.ShiftAssignmentUpdateOneWithoutAttendanceRecordsNestedInput
   checkpointLocation?: Prisma.OrganizationLocationUpdateOneWithoutAttendanceRecordsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutAttendanceApprovalsNestedInput
   events?: Prisma.AttendanceEventUpdateManyWithoutAttendanceRecordNestedInput
   adjustments?: Prisma.AttendanceAdjustmentUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordUncheckedUpdateInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -595,8 +642,10 @@ export type AttendanceRecordUncheckedUpdateInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -610,9 +659,11 @@ export type AttendanceRecordUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.AttendanceEventUncheckedUpdateManyWithoutAttendanceRecordNestedInput
   adjustments?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordCreateManyInput = {
+  exceptionalShiftId?: string | null
   id?: string
   employeeAssignmentId: string
   shiftAssignmentId?: string | null
@@ -622,8 +673,10 @@ export type AttendanceRecordCreateManyInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -644,8 +697,10 @@ export type AttendanceRecordUpdateManyMutationInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -659,6 +714,7 @@ export type AttendanceRecordUpdateManyMutationInput = {
 }
 
 export type AttendanceRecordUncheckedUpdateManyInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -668,8 +724,10 @@ export type AttendanceRecordUncheckedUpdateManyInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -699,6 +757,7 @@ export type AttendanceRecordEmployeeAssignmentIdWorkDateCompoundUniqueInput = {
 }
 
 export type AttendanceRecordCountOrderByAggregateInput = {
+  exceptionalShiftId?: Prisma.SortOrder
   id?: Prisma.SortOrder
   employeeAssignmentId?: Prisma.SortOrder
   shiftAssignmentId?: Prisma.SortOrder
@@ -708,8 +767,10 @@ export type AttendanceRecordCountOrderByAggregateInput = {
   scheduledStartAt?: Prisma.SortOrder
   scheduledEndAt?: Prisma.SortOrder
   requiredMinutes?: Prisma.SortOrder
+  requiredShiftSnapshot?: Prisma.SortOrder
   firstCheckInAt?: Prisma.SortOrder
   lastCheckOutAt?: Prisma.SortOrder
+  workAllocation?: Prisma.SortOrder
   workedMinutes?: Prisma.SortOrder
   breakMinutes?: Prisma.SortOrder
   overtimeMinutes?: Prisma.SortOrder
@@ -733,6 +794,7 @@ export type AttendanceRecordAvgOrderByAggregateInput = {
 }
 
 export type AttendanceRecordMaxOrderByAggregateInput = {
+  exceptionalShiftId?: Prisma.SortOrder
   id?: Prisma.SortOrder
   employeeAssignmentId?: Prisma.SortOrder
   shiftAssignmentId?: Prisma.SortOrder
@@ -758,6 +820,7 @@ export type AttendanceRecordMaxOrderByAggregateInput = {
 }
 
 export type AttendanceRecordMinOrderByAggregateInput = {
+  exceptionalShiftId?: Prisma.SortOrder
   id?: Prisma.SortOrder
   employeeAssignmentId?: Prisma.SortOrder
   shiftAssignmentId?: Prisma.SortOrder
@@ -996,6 +1059,62 @@ export type AttendanceRecordUpdateOneRequiredWithoutAdjustmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AttendanceRecordUpdateToOneWithWhereWithoutAdjustmentsInput, Prisma.AttendanceRecordUpdateWithoutAdjustmentsInput>, Prisma.AttendanceRecordUncheckedUpdateWithoutAdjustmentsInput>
 }
 
+export type AttendanceRecordCreateNestedOneWithoutSpecialOvertimeDecisionsInput = {
+  create?: Prisma.XOR<Prisma.AttendanceRecordCreateWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceRecordUncheckedCreateWithoutSpecialOvertimeDecisionsInput>
+  connectOrCreate?: Prisma.AttendanceRecordCreateOrConnectWithoutSpecialOvertimeDecisionsInput
+  connect?: Prisma.AttendanceRecordWhereUniqueInput
+}
+
+export type AttendanceRecordUpdateOneRequiredWithoutSpecialOvertimeDecisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.AttendanceRecordCreateWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceRecordUncheckedCreateWithoutSpecialOvertimeDecisionsInput>
+  connectOrCreate?: Prisma.AttendanceRecordCreateOrConnectWithoutSpecialOvertimeDecisionsInput
+  upsert?: Prisma.AttendanceRecordUpsertWithoutSpecialOvertimeDecisionsInput
+  connect?: Prisma.AttendanceRecordWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AttendanceRecordUpdateToOneWithWhereWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceRecordUpdateWithoutSpecialOvertimeDecisionsInput>, Prisma.AttendanceRecordUncheckedUpdateWithoutSpecialOvertimeDecisionsInput>
+}
+
+export type AttendanceRecordCreateNestedManyWithoutExceptionalShiftInput = {
+  create?: Prisma.XOR<Prisma.AttendanceRecordCreateWithoutExceptionalShiftInput, Prisma.AttendanceRecordUncheckedCreateWithoutExceptionalShiftInput> | Prisma.AttendanceRecordCreateWithoutExceptionalShiftInput[] | Prisma.AttendanceRecordUncheckedCreateWithoutExceptionalShiftInput[]
+  connectOrCreate?: Prisma.AttendanceRecordCreateOrConnectWithoutExceptionalShiftInput | Prisma.AttendanceRecordCreateOrConnectWithoutExceptionalShiftInput[]
+  createMany?: Prisma.AttendanceRecordCreateManyExceptionalShiftInputEnvelope
+  connect?: Prisma.AttendanceRecordWhereUniqueInput | Prisma.AttendanceRecordWhereUniqueInput[]
+}
+
+export type AttendanceRecordUncheckedCreateNestedManyWithoutExceptionalShiftInput = {
+  create?: Prisma.XOR<Prisma.AttendanceRecordCreateWithoutExceptionalShiftInput, Prisma.AttendanceRecordUncheckedCreateWithoutExceptionalShiftInput> | Prisma.AttendanceRecordCreateWithoutExceptionalShiftInput[] | Prisma.AttendanceRecordUncheckedCreateWithoutExceptionalShiftInput[]
+  connectOrCreate?: Prisma.AttendanceRecordCreateOrConnectWithoutExceptionalShiftInput | Prisma.AttendanceRecordCreateOrConnectWithoutExceptionalShiftInput[]
+  createMany?: Prisma.AttendanceRecordCreateManyExceptionalShiftInputEnvelope
+  connect?: Prisma.AttendanceRecordWhereUniqueInput | Prisma.AttendanceRecordWhereUniqueInput[]
+}
+
+export type AttendanceRecordUpdateManyWithoutExceptionalShiftNestedInput = {
+  create?: Prisma.XOR<Prisma.AttendanceRecordCreateWithoutExceptionalShiftInput, Prisma.AttendanceRecordUncheckedCreateWithoutExceptionalShiftInput> | Prisma.AttendanceRecordCreateWithoutExceptionalShiftInput[] | Prisma.AttendanceRecordUncheckedCreateWithoutExceptionalShiftInput[]
+  connectOrCreate?: Prisma.AttendanceRecordCreateOrConnectWithoutExceptionalShiftInput | Prisma.AttendanceRecordCreateOrConnectWithoutExceptionalShiftInput[]
+  upsert?: Prisma.AttendanceRecordUpsertWithWhereUniqueWithoutExceptionalShiftInput | Prisma.AttendanceRecordUpsertWithWhereUniqueWithoutExceptionalShiftInput[]
+  createMany?: Prisma.AttendanceRecordCreateManyExceptionalShiftInputEnvelope
+  set?: Prisma.AttendanceRecordWhereUniqueInput | Prisma.AttendanceRecordWhereUniqueInput[]
+  disconnect?: Prisma.AttendanceRecordWhereUniqueInput | Prisma.AttendanceRecordWhereUniqueInput[]
+  delete?: Prisma.AttendanceRecordWhereUniqueInput | Prisma.AttendanceRecordWhereUniqueInput[]
+  connect?: Prisma.AttendanceRecordWhereUniqueInput | Prisma.AttendanceRecordWhereUniqueInput[]
+  update?: Prisma.AttendanceRecordUpdateWithWhereUniqueWithoutExceptionalShiftInput | Prisma.AttendanceRecordUpdateWithWhereUniqueWithoutExceptionalShiftInput[]
+  updateMany?: Prisma.AttendanceRecordUpdateManyWithWhereWithoutExceptionalShiftInput | Prisma.AttendanceRecordUpdateManyWithWhereWithoutExceptionalShiftInput[]
+  deleteMany?: Prisma.AttendanceRecordScalarWhereInput | Prisma.AttendanceRecordScalarWhereInput[]
+}
+
+export type AttendanceRecordUncheckedUpdateManyWithoutExceptionalShiftNestedInput = {
+  create?: Prisma.XOR<Prisma.AttendanceRecordCreateWithoutExceptionalShiftInput, Prisma.AttendanceRecordUncheckedCreateWithoutExceptionalShiftInput> | Prisma.AttendanceRecordCreateWithoutExceptionalShiftInput[] | Prisma.AttendanceRecordUncheckedCreateWithoutExceptionalShiftInput[]
+  connectOrCreate?: Prisma.AttendanceRecordCreateOrConnectWithoutExceptionalShiftInput | Prisma.AttendanceRecordCreateOrConnectWithoutExceptionalShiftInput[]
+  upsert?: Prisma.AttendanceRecordUpsertWithWhereUniqueWithoutExceptionalShiftInput | Prisma.AttendanceRecordUpsertWithWhereUniqueWithoutExceptionalShiftInput[]
+  createMany?: Prisma.AttendanceRecordCreateManyExceptionalShiftInputEnvelope
+  set?: Prisma.AttendanceRecordWhereUniqueInput | Prisma.AttendanceRecordWhereUniqueInput[]
+  disconnect?: Prisma.AttendanceRecordWhereUniqueInput | Prisma.AttendanceRecordWhereUniqueInput[]
+  delete?: Prisma.AttendanceRecordWhereUniqueInput | Prisma.AttendanceRecordWhereUniqueInput[]
+  connect?: Prisma.AttendanceRecordWhereUniqueInput | Prisma.AttendanceRecordWhereUniqueInput[]
+  update?: Prisma.AttendanceRecordUpdateWithWhereUniqueWithoutExceptionalShiftInput | Prisma.AttendanceRecordUpdateWithWhereUniqueWithoutExceptionalShiftInput[]
+  updateMany?: Prisma.AttendanceRecordUpdateManyWithWhereWithoutExceptionalShiftInput | Prisma.AttendanceRecordUpdateManyWithWhereWithoutExceptionalShiftInput[]
+  deleteMany?: Prisma.AttendanceRecordScalarWhereInput | Prisma.AttendanceRecordScalarWhereInput[]
+}
+
 export type AttendanceRecordCreateWithoutApprovedByInput = {
   id?: string
   workDate: Date | string
@@ -1003,8 +1122,10 @@ export type AttendanceRecordCreateWithoutApprovedByInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1015,14 +1136,17 @@ export type AttendanceRecordCreateWithoutApprovedByInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftCreateNestedOneWithoutAttendanceRecordsInput
   employeeAssignment: Prisma.EmployeeAssignmentCreateNestedOneWithoutAttendanceRecordsInput
   shiftAssignment?: Prisma.ShiftAssignmentCreateNestedOneWithoutAttendanceRecordsInput
   checkpointLocation?: Prisma.OrganizationLocationCreateNestedOneWithoutAttendanceRecordsInput
   events?: Prisma.AttendanceEventCreateNestedManyWithoutAttendanceRecordInput
   adjustments?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordUncheckedCreateWithoutApprovedByInput = {
+  exceptionalShiftId?: string | null
   id?: string
   employeeAssignmentId: string
   shiftAssignmentId?: string | null
@@ -1032,8 +1156,10 @@ export type AttendanceRecordUncheckedCreateWithoutApprovedByInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1046,6 +1172,7 @@ export type AttendanceRecordUncheckedCreateWithoutApprovedByInput = {
   updatedAt?: Date | string
   events?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutAttendanceRecordInput
   adjustments?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordCreateOrConnectWithoutApprovedByInput = {
@@ -1078,6 +1205,7 @@ export type AttendanceRecordScalarWhereInput = {
   AND?: Prisma.AttendanceRecordScalarWhereInput | Prisma.AttendanceRecordScalarWhereInput[]
   OR?: Prisma.AttendanceRecordScalarWhereInput[]
   NOT?: Prisma.AttendanceRecordScalarWhereInput | Prisma.AttendanceRecordScalarWhereInput[]
+  exceptionalShiftId?: Prisma.StringNullableFilter<"AttendanceRecord"> | string | null
   id?: Prisma.StringFilter<"AttendanceRecord"> | string
   employeeAssignmentId?: Prisma.StringFilter<"AttendanceRecord"> | string
   shiftAssignmentId?: Prisma.StringNullableFilter<"AttendanceRecord"> | string | null
@@ -1087,8 +1215,10 @@ export type AttendanceRecordScalarWhereInput = {
   scheduledStartAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
   scheduledEndAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
   requiredMinutes?: Prisma.IntFilter<"AttendanceRecord"> | number
+  requiredShiftSnapshot?: Prisma.JsonNullableFilter<"AttendanceRecord">
   firstCheckInAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
   lastCheckOutAt?: Prisma.DateTimeNullableFilter<"AttendanceRecord"> | Date | string | null
+  workAllocation?: Prisma.JsonNullableFilter<"AttendanceRecord">
   workedMinutes?: Prisma.IntFilter<"AttendanceRecord"> | number
   breakMinutes?: Prisma.IntFilter<"AttendanceRecord"> | number
   overtimeMinutes?: Prisma.IntFilter<"AttendanceRecord"> | number
@@ -1109,8 +1239,10 @@ export type AttendanceRecordCreateWithoutCheckpointLocationInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1121,14 +1253,17 @@ export type AttendanceRecordCreateWithoutCheckpointLocationInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftCreateNestedOneWithoutAttendanceRecordsInput
   employeeAssignment: Prisma.EmployeeAssignmentCreateNestedOneWithoutAttendanceRecordsInput
   shiftAssignment?: Prisma.ShiftAssignmentCreateNestedOneWithoutAttendanceRecordsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutAttendanceApprovalsInput
   events?: Prisma.AttendanceEventCreateNestedManyWithoutAttendanceRecordInput
   adjustments?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordUncheckedCreateWithoutCheckpointLocationInput = {
+  exceptionalShiftId?: string | null
   id?: string
   employeeAssignmentId: string
   shiftAssignmentId?: string | null
@@ -1137,8 +1272,10 @@ export type AttendanceRecordUncheckedCreateWithoutCheckpointLocationInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1152,6 +1289,7 @@ export type AttendanceRecordUncheckedCreateWithoutCheckpointLocationInput = {
   updatedAt?: Date | string
   events?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutAttendanceRecordInput
   adjustments?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordCreateOrConnectWithoutCheckpointLocationInput = {
@@ -1187,8 +1325,10 @@ export type AttendanceRecordCreateWithoutEmployeeAssignmentInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1199,14 +1339,17 @@ export type AttendanceRecordCreateWithoutEmployeeAssignmentInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftCreateNestedOneWithoutAttendanceRecordsInput
   shiftAssignment?: Prisma.ShiftAssignmentCreateNestedOneWithoutAttendanceRecordsInput
   checkpointLocation?: Prisma.OrganizationLocationCreateNestedOneWithoutAttendanceRecordsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutAttendanceApprovalsInput
   events?: Prisma.AttendanceEventCreateNestedManyWithoutAttendanceRecordInput
   adjustments?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordUncheckedCreateWithoutEmployeeAssignmentInput = {
+  exceptionalShiftId?: string | null
   id?: string
   shiftAssignmentId?: string | null
   checkpointLocationId?: string | null
@@ -1215,8 +1358,10 @@ export type AttendanceRecordUncheckedCreateWithoutEmployeeAssignmentInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1230,6 +1375,7 @@ export type AttendanceRecordUncheckedCreateWithoutEmployeeAssignmentInput = {
   updatedAt?: Date | string
   events?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutAttendanceRecordInput
   adjustments?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordCreateOrConnectWithoutEmployeeAssignmentInput = {
@@ -1265,8 +1411,10 @@ export type AttendanceRecordCreateWithoutShiftAssignmentInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1277,14 +1425,17 @@ export type AttendanceRecordCreateWithoutShiftAssignmentInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftCreateNestedOneWithoutAttendanceRecordsInput
   employeeAssignment: Prisma.EmployeeAssignmentCreateNestedOneWithoutAttendanceRecordsInput
   checkpointLocation?: Prisma.OrganizationLocationCreateNestedOneWithoutAttendanceRecordsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutAttendanceApprovalsInput
   events?: Prisma.AttendanceEventCreateNestedManyWithoutAttendanceRecordInput
   adjustments?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordUncheckedCreateWithoutShiftAssignmentInput = {
+  exceptionalShiftId?: string | null
   id?: string
   employeeAssignmentId: string
   checkpointLocationId?: string | null
@@ -1293,8 +1444,10 @@ export type AttendanceRecordUncheckedCreateWithoutShiftAssignmentInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1308,6 +1461,7 @@ export type AttendanceRecordUncheckedCreateWithoutShiftAssignmentInput = {
   updatedAt?: Date | string
   events?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutAttendanceRecordInput
   adjustments?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordCreateOrConnectWithoutShiftAssignmentInput = {
@@ -1343,8 +1497,10 @@ export type AttendanceRecordCreateWithoutEventsInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1355,14 +1511,17 @@ export type AttendanceRecordCreateWithoutEventsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftCreateNestedOneWithoutAttendanceRecordsInput
   employeeAssignment: Prisma.EmployeeAssignmentCreateNestedOneWithoutAttendanceRecordsInput
   shiftAssignment?: Prisma.ShiftAssignmentCreateNestedOneWithoutAttendanceRecordsInput
   checkpointLocation?: Prisma.OrganizationLocationCreateNestedOneWithoutAttendanceRecordsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutAttendanceApprovalsInput
   adjustments?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordUncheckedCreateWithoutEventsInput = {
+  exceptionalShiftId?: string | null
   id?: string
   employeeAssignmentId: string
   shiftAssignmentId?: string | null
@@ -1372,8 +1531,10 @@ export type AttendanceRecordUncheckedCreateWithoutEventsInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1386,6 +1547,7 @@ export type AttendanceRecordUncheckedCreateWithoutEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   adjustments?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordCreateOrConnectWithoutEventsInput = {
@@ -1411,8 +1573,10 @@ export type AttendanceRecordUpdateWithoutEventsInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1423,14 +1587,17 @@ export type AttendanceRecordUpdateWithoutEventsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftUpdateOneWithoutAttendanceRecordsNestedInput
   employeeAssignment?: Prisma.EmployeeAssignmentUpdateOneRequiredWithoutAttendanceRecordsNestedInput
   shiftAssignment?: Prisma.ShiftAssignmentUpdateOneWithoutAttendanceRecordsNestedInput
   checkpointLocation?: Prisma.OrganizationLocationUpdateOneWithoutAttendanceRecordsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutAttendanceApprovalsNestedInput
   adjustments?: Prisma.AttendanceAdjustmentUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordUncheckedUpdateWithoutEventsInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1440,8 +1607,10 @@ export type AttendanceRecordUncheckedUpdateWithoutEventsInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1454,6 +1623,7 @@ export type AttendanceRecordUncheckedUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   adjustments?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordCreateWithoutAdjustmentsInput = {
@@ -1463,8 +1633,10 @@ export type AttendanceRecordCreateWithoutAdjustmentsInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1475,14 +1647,17 @@ export type AttendanceRecordCreateWithoutAdjustmentsInput = {
   approvedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftCreateNestedOneWithoutAttendanceRecordsInput
   employeeAssignment: Prisma.EmployeeAssignmentCreateNestedOneWithoutAttendanceRecordsInput
   shiftAssignment?: Prisma.ShiftAssignmentCreateNestedOneWithoutAttendanceRecordsInput
   checkpointLocation?: Prisma.OrganizationLocationCreateNestedOneWithoutAttendanceRecordsInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutAttendanceApprovalsInput
   events?: Prisma.AttendanceEventCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordUncheckedCreateWithoutAdjustmentsInput = {
+  exceptionalShiftId?: string | null
   id?: string
   employeeAssignmentId: string
   shiftAssignmentId?: string | null
@@ -1492,8 +1667,10 @@ export type AttendanceRecordUncheckedCreateWithoutAdjustmentsInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1506,6 +1683,7 @@ export type AttendanceRecordUncheckedCreateWithoutAdjustmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   events?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutRecordInput
 }
 
 export type AttendanceRecordCreateOrConnectWithoutAdjustmentsInput = {
@@ -1531,8 +1709,10 @@ export type AttendanceRecordUpdateWithoutAdjustmentsInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1543,14 +1723,17 @@ export type AttendanceRecordUpdateWithoutAdjustmentsInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftUpdateOneWithoutAttendanceRecordsNestedInput
   employeeAssignment?: Prisma.EmployeeAssignmentUpdateOneRequiredWithoutAttendanceRecordsNestedInput
   shiftAssignment?: Prisma.ShiftAssignmentUpdateOneWithoutAttendanceRecordsNestedInput
   checkpointLocation?: Prisma.OrganizationLocationUpdateOneWithoutAttendanceRecordsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutAttendanceApprovalsNestedInput
   events?: Prisma.AttendanceEventUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordUncheckedUpdateWithoutAdjustmentsInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1560,8 +1743,10 @@ export type AttendanceRecordUncheckedUpdateWithoutAdjustmentsInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1574,9 +1759,41 @@ export type AttendanceRecordUncheckedUpdateWithoutAdjustmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.AttendanceEventUncheckedUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutRecordNestedInput
 }
 
-export type AttendanceRecordCreateManyApprovedByInput = {
+export type AttendanceRecordCreateWithoutSpecialOvertimeDecisionsInput = {
+  id?: string
+  workDate: Date | string
+  timeZone?: string
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  firstCheckInAt?: Date | string | null
+  lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workedMinutes?: number
+  breakMinutes?: number
+  overtimeMinutes?: number
+  lateMinutes?: number
+  earlyLeaveMinutes?: number
+  status?: $Enums.AttendanceRecordStatus
+  notes?: string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftCreateNestedOneWithoutAttendanceRecordsInput
+  employeeAssignment: Prisma.EmployeeAssignmentCreateNestedOneWithoutAttendanceRecordsInput
+  shiftAssignment?: Prisma.ShiftAssignmentCreateNestedOneWithoutAttendanceRecordsInput
+  checkpointLocation?: Prisma.OrganizationLocationCreateNestedOneWithoutAttendanceRecordsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutAttendanceApprovalsInput
+  events?: Prisma.AttendanceEventCreateNestedManyWithoutAttendanceRecordInput
+  adjustments?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutAttendanceRecordInput
+}
+
+export type AttendanceRecordUncheckedCreateWithoutSpecialOvertimeDecisionsInput = {
+  exceptionalShiftId?: string | null
   id?: string
   employeeAssignmentId: string
   shiftAssignmentId?: string | null
@@ -1586,8 +1803,202 @@ export type AttendanceRecordCreateManyApprovedByInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workedMinutes?: number
+  breakMinutes?: number
+  overtimeMinutes?: number
+  lateMinutes?: number
+  earlyLeaveMinutes?: number
+  status?: $Enums.AttendanceRecordStatus
+  notes?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  events?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutAttendanceRecordInput
+  adjustments?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutAttendanceRecordInput
+}
+
+export type AttendanceRecordCreateOrConnectWithoutSpecialOvertimeDecisionsInput = {
+  where: Prisma.AttendanceRecordWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttendanceRecordCreateWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceRecordUncheckedCreateWithoutSpecialOvertimeDecisionsInput>
+}
+
+export type AttendanceRecordUpsertWithoutSpecialOvertimeDecisionsInput = {
+  update: Prisma.XOR<Prisma.AttendanceRecordUpdateWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceRecordUncheckedUpdateWithoutSpecialOvertimeDecisionsInput>
+  create: Prisma.XOR<Prisma.AttendanceRecordCreateWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceRecordUncheckedCreateWithoutSpecialOvertimeDecisionsInput>
+  where?: Prisma.AttendanceRecordWhereInput
+}
+
+export type AttendanceRecordUpdateToOneWithWhereWithoutSpecialOvertimeDecisionsInput = {
+  where?: Prisma.AttendanceRecordWhereInput
+  data: Prisma.XOR<Prisma.AttendanceRecordUpdateWithoutSpecialOvertimeDecisionsInput, Prisma.AttendanceRecordUncheckedUpdateWithoutSpecialOvertimeDecisionsInput>
+}
+
+export type AttendanceRecordUpdateWithoutSpecialOvertimeDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timeZone?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  lateMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  earlyLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttendanceRecordStatusFieldUpdateOperationsInput | $Enums.AttendanceRecordStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftUpdateOneWithoutAttendanceRecordsNestedInput
+  employeeAssignment?: Prisma.EmployeeAssignmentUpdateOneRequiredWithoutAttendanceRecordsNestedInput
+  shiftAssignment?: Prisma.ShiftAssignmentUpdateOneWithoutAttendanceRecordsNestedInput
+  checkpointLocation?: Prisma.OrganizationLocationUpdateOneWithoutAttendanceRecordsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutAttendanceApprovalsNestedInput
+  events?: Prisma.AttendanceEventUpdateManyWithoutAttendanceRecordNestedInput
+  adjustments?: Prisma.AttendanceAdjustmentUpdateManyWithoutAttendanceRecordNestedInput
+}
+
+export type AttendanceRecordUncheckedUpdateWithoutSpecialOvertimeDecisionsInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkpointLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timeZone?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  lateMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  earlyLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttendanceRecordStatusFieldUpdateOperationsInput | $Enums.AttendanceRecordStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.AttendanceEventUncheckedUpdateManyWithoutAttendanceRecordNestedInput
+  adjustments?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutAttendanceRecordNestedInput
+}
+
+export type AttendanceRecordCreateWithoutExceptionalShiftInput = {
+  id?: string
+  workDate: Date | string
+  timeZone?: string
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  firstCheckInAt?: Date | string | null
+  lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workedMinutes?: number
+  breakMinutes?: number
+  overtimeMinutes?: number
+  lateMinutes?: number
+  earlyLeaveMinutes?: number
+  status?: $Enums.AttendanceRecordStatus
+  notes?: string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  employeeAssignment: Prisma.EmployeeAssignmentCreateNestedOneWithoutAttendanceRecordsInput
+  shiftAssignment?: Prisma.ShiftAssignmentCreateNestedOneWithoutAttendanceRecordsInput
+  checkpointLocation?: Prisma.OrganizationLocationCreateNestedOneWithoutAttendanceRecordsInput
+  approvedBy?: Prisma.UserCreateNestedOneWithoutAttendanceApprovalsInput
+  events?: Prisma.AttendanceEventCreateNestedManyWithoutAttendanceRecordInput
+  adjustments?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutRecordInput
+}
+
+export type AttendanceRecordUncheckedCreateWithoutExceptionalShiftInput = {
+  id?: string
+  employeeAssignmentId: string
+  shiftAssignmentId?: string | null
+  checkpointLocationId?: string | null
+  workDate: Date | string
+  timeZone?: string
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  firstCheckInAt?: Date | string | null
+  lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workedMinutes?: number
+  breakMinutes?: number
+  overtimeMinutes?: number
+  lateMinutes?: number
+  earlyLeaveMinutes?: number
+  status?: $Enums.AttendanceRecordStatus
+  notes?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  events?: Prisma.AttendanceEventUncheckedCreateNestedManyWithoutAttendanceRecordInput
+  adjustments?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutAttendanceRecordInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutRecordInput
+}
+
+export type AttendanceRecordCreateOrConnectWithoutExceptionalShiftInput = {
+  where: Prisma.AttendanceRecordWhereUniqueInput
+  create: Prisma.XOR<Prisma.AttendanceRecordCreateWithoutExceptionalShiftInput, Prisma.AttendanceRecordUncheckedCreateWithoutExceptionalShiftInput>
+}
+
+export type AttendanceRecordCreateManyExceptionalShiftInputEnvelope = {
+  data: Prisma.AttendanceRecordCreateManyExceptionalShiftInput | Prisma.AttendanceRecordCreateManyExceptionalShiftInput[]
+  skipDuplicates?: boolean
+}
+
+export type AttendanceRecordUpsertWithWhereUniqueWithoutExceptionalShiftInput = {
+  where: Prisma.AttendanceRecordWhereUniqueInput
+  update: Prisma.XOR<Prisma.AttendanceRecordUpdateWithoutExceptionalShiftInput, Prisma.AttendanceRecordUncheckedUpdateWithoutExceptionalShiftInput>
+  create: Prisma.XOR<Prisma.AttendanceRecordCreateWithoutExceptionalShiftInput, Prisma.AttendanceRecordUncheckedCreateWithoutExceptionalShiftInput>
+}
+
+export type AttendanceRecordUpdateWithWhereUniqueWithoutExceptionalShiftInput = {
+  where: Prisma.AttendanceRecordWhereUniqueInput
+  data: Prisma.XOR<Prisma.AttendanceRecordUpdateWithoutExceptionalShiftInput, Prisma.AttendanceRecordUncheckedUpdateWithoutExceptionalShiftInput>
+}
+
+export type AttendanceRecordUpdateManyWithWhereWithoutExceptionalShiftInput = {
+  where: Prisma.AttendanceRecordScalarWhereInput
+  data: Prisma.XOR<Prisma.AttendanceRecordUpdateManyMutationInput, Prisma.AttendanceRecordUncheckedUpdateManyWithoutExceptionalShiftInput>
+}
+
+export type AttendanceRecordCreateManyApprovedByInput = {
+  exceptionalShiftId?: string | null
+  id?: string
+  employeeAssignmentId: string
+  shiftAssignmentId?: string | null
+  checkpointLocationId?: string | null
+  workDate: Date | string
+  timeZone?: string
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  firstCheckInAt?: Date | string | null
+  lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1607,8 +2018,10 @@ export type AttendanceRecordUpdateWithoutApprovedByInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1619,14 +2032,17 @@ export type AttendanceRecordUpdateWithoutApprovedByInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftUpdateOneWithoutAttendanceRecordsNestedInput
   employeeAssignment?: Prisma.EmployeeAssignmentUpdateOneRequiredWithoutAttendanceRecordsNestedInput
   shiftAssignment?: Prisma.ShiftAssignmentUpdateOneWithoutAttendanceRecordsNestedInput
   checkpointLocation?: Prisma.OrganizationLocationUpdateOneWithoutAttendanceRecordsNestedInput
   events?: Prisma.AttendanceEventUpdateManyWithoutAttendanceRecordNestedInput
   adjustments?: Prisma.AttendanceAdjustmentUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordUncheckedUpdateWithoutApprovedByInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1636,8 +2052,10 @@ export type AttendanceRecordUncheckedUpdateWithoutApprovedByInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1650,9 +2068,11 @@ export type AttendanceRecordUncheckedUpdateWithoutApprovedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.AttendanceEventUncheckedUpdateManyWithoutAttendanceRecordNestedInput
   adjustments?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordUncheckedUpdateManyWithoutApprovedByInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1662,8 +2082,10 @@ export type AttendanceRecordUncheckedUpdateManyWithoutApprovedByInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1677,6 +2099,7 @@ export type AttendanceRecordUncheckedUpdateManyWithoutApprovedByInput = {
 }
 
 export type AttendanceRecordCreateManyCheckpointLocationInput = {
+  exceptionalShiftId?: string | null
   id?: string
   employeeAssignmentId: string
   shiftAssignmentId?: string | null
@@ -1685,8 +2108,10 @@ export type AttendanceRecordCreateManyCheckpointLocationInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1707,8 +2132,10 @@ export type AttendanceRecordUpdateWithoutCheckpointLocationInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1719,14 +2146,17 @@ export type AttendanceRecordUpdateWithoutCheckpointLocationInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftUpdateOneWithoutAttendanceRecordsNestedInput
   employeeAssignment?: Prisma.EmployeeAssignmentUpdateOneRequiredWithoutAttendanceRecordsNestedInput
   shiftAssignment?: Prisma.ShiftAssignmentUpdateOneWithoutAttendanceRecordsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutAttendanceApprovalsNestedInput
   events?: Prisma.AttendanceEventUpdateManyWithoutAttendanceRecordNestedInput
   adjustments?: Prisma.AttendanceAdjustmentUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordUncheckedUpdateWithoutCheckpointLocationInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1735,8 +2165,10 @@ export type AttendanceRecordUncheckedUpdateWithoutCheckpointLocationInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1750,9 +2182,11 @@ export type AttendanceRecordUncheckedUpdateWithoutCheckpointLocationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.AttendanceEventUncheckedUpdateManyWithoutAttendanceRecordNestedInput
   adjustments?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordUncheckedUpdateManyWithoutCheckpointLocationInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1761,8 +2195,10 @@ export type AttendanceRecordUncheckedUpdateManyWithoutCheckpointLocationInput = 
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1777,6 +2213,7 @@ export type AttendanceRecordUncheckedUpdateManyWithoutCheckpointLocationInput = 
 }
 
 export type AttendanceRecordCreateManyEmployeeAssignmentInput = {
+  exceptionalShiftId?: string | null
   id?: string
   shiftAssignmentId?: string | null
   checkpointLocationId?: string | null
@@ -1785,8 +2222,10 @@ export type AttendanceRecordCreateManyEmployeeAssignmentInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1807,8 +2246,10 @@ export type AttendanceRecordUpdateWithoutEmployeeAssignmentInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1819,14 +2260,17 @@ export type AttendanceRecordUpdateWithoutEmployeeAssignmentInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftUpdateOneWithoutAttendanceRecordsNestedInput
   shiftAssignment?: Prisma.ShiftAssignmentUpdateOneWithoutAttendanceRecordsNestedInput
   checkpointLocation?: Prisma.OrganizationLocationUpdateOneWithoutAttendanceRecordsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutAttendanceApprovalsNestedInput
   events?: Prisma.AttendanceEventUpdateManyWithoutAttendanceRecordNestedInput
   adjustments?: Prisma.AttendanceAdjustmentUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordUncheckedUpdateWithoutEmployeeAssignmentInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkpointLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1835,8 +2279,10 @@ export type AttendanceRecordUncheckedUpdateWithoutEmployeeAssignmentInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1850,9 +2296,11 @@ export type AttendanceRecordUncheckedUpdateWithoutEmployeeAssignmentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.AttendanceEventUncheckedUpdateManyWithoutAttendanceRecordNestedInput
   adjustments?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordUncheckedUpdateManyWithoutEmployeeAssignmentInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkpointLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1861,8 +2309,10 @@ export type AttendanceRecordUncheckedUpdateManyWithoutEmployeeAssignmentInput = 
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1877,6 +2327,7 @@ export type AttendanceRecordUncheckedUpdateManyWithoutEmployeeAssignmentInput = 
 }
 
 export type AttendanceRecordCreateManyShiftAssignmentInput = {
+  exceptionalShiftId?: string | null
   id?: string
   employeeAssignmentId: string
   checkpointLocationId?: string | null
@@ -1885,8 +2336,10 @@ export type AttendanceRecordCreateManyShiftAssignmentInput = {
   scheduledStartAt?: Date | string | null
   scheduledEndAt?: Date | string | null
   requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Date | string | null
   lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: number
   breakMinutes?: number
   overtimeMinutes?: number
@@ -1907,8 +2360,10 @@ export type AttendanceRecordUpdateWithoutShiftAssignmentInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1919,14 +2374,17 @@ export type AttendanceRecordUpdateWithoutShiftAssignmentInput = {
   approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  exceptionalShift?: Prisma.ExceptionalShiftUpdateOneWithoutAttendanceRecordsNestedInput
   employeeAssignment?: Prisma.EmployeeAssignmentUpdateOneRequiredWithoutAttendanceRecordsNestedInput
   checkpointLocation?: Prisma.OrganizationLocationUpdateOneWithoutAttendanceRecordsNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutAttendanceApprovalsNestedInput
   events?: Prisma.AttendanceEventUpdateManyWithoutAttendanceRecordNestedInput
   adjustments?: Prisma.AttendanceAdjustmentUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordUncheckedUpdateWithoutShiftAssignmentInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   checkpointLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1935,8 +2393,10 @@ export type AttendanceRecordUncheckedUpdateWithoutShiftAssignmentInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1950,9 +2410,11 @@ export type AttendanceRecordUncheckedUpdateWithoutShiftAssignmentInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.AttendanceEventUncheckedUpdateManyWithoutAttendanceRecordNestedInput
   adjustments?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutRecordNestedInput
 }
 
 export type AttendanceRecordUncheckedUpdateManyWithoutShiftAssignmentInput = {
+  exceptionalShiftId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   id?: Prisma.StringFieldUpdateOperationsInput | string
   employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
   checkpointLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1961,8 +2423,124 @@ export type AttendanceRecordUncheckedUpdateManyWithoutShiftAssignmentInput = {
   scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  lateMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  earlyLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttendanceRecordStatusFieldUpdateOperationsInput | $Enums.AttendanceRecordStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AttendanceRecordCreateManyExceptionalShiftInput = {
+  id?: string
+  employeeAssignmentId: string
+  shiftAssignmentId?: string | null
+  checkpointLocationId?: string | null
+  workDate: Date | string
+  timeZone?: string
+  scheduledStartAt?: Date | string | null
+  scheduledEndAt?: Date | string | null
+  requiredMinutes?: number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  firstCheckInAt?: Date | string | null
+  lastCheckOutAt?: Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workedMinutes?: number
+  breakMinutes?: number
+  overtimeMinutes?: number
+  lateMinutes?: number
+  earlyLeaveMinutes?: number
+  status?: $Enums.AttendanceRecordStatus
+  notes?: string | null
+  approvedByUserId?: string | null
+  approvedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AttendanceRecordUpdateWithoutExceptionalShiftInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timeZone?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  lateMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  earlyLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttendanceRecordStatusFieldUpdateOperationsInput | $Enums.AttendanceRecordStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employeeAssignment?: Prisma.EmployeeAssignmentUpdateOneRequiredWithoutAttendanceRecordsNestedInput
+  shiftAssignment?: Prisma.ShiftAssignmentUpdateOneWithoutAttendanceRecordsNestedInput
+  checkpointLocation?: Prisma.OrganizationLocationUpdateOneWithoutAttendanceRecordsNestedInput
+  approvedBy?: Prisma.UserUpdateOneWithoutAttendanceApprovalsNestedInput
+  events?: Prisma.AttendanceEventUpdateManyWithoutAttendanceRecordNestedInput
+  adjustments?: Prisma.AttendanceAdjustmentUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutRecordNestedInput
+}
+
+export type AttendanceRecordUncheckedUpdateWithoutExceptionalShiftInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkpointLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timeZone?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  lateMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  earlyLeaveMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumAttendanceRecordStatusFieldUpdateOperationsInput | $Enums.AttendanceRecordStatus
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.AttendanceEventUncheckedUpdateManyWithoutAttendanceRecordNestedInput
+  adjustments?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutAttendanceRecordNestedInput
+  specialOvertimeDecisions?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutRecordNestedInput
+}
+
+export type AttendanceRecordUncheckedUpdateManyWithoutExceptionalShiftInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeAssignmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  shiftAssignmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkpointLocationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  timeZone?: Prisma.StringFieldUpdateOperationsInput | string
+  scheduledStartAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  scheduledEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  requiredMinutes?: Prisma.IntFieldUpdateOperationsInput | number
+  requiredShiftSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  firstCheckInAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastCheckOutAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  workAllocation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   workedMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   breakMinutes?: Prisma.IntFieldUpdateOperationsInput | number
   overtimeMinutes?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1984,11 +2562,13 @@ export type AttendanceRecordUncheckedUpdateManyWithoutShiftAssignmentInput = {
 export type AttendanceRecordCountOutputType = {
   events: number
   adjustments: number
+  specialOvertimeDecisions: number
 }
 
 export type AttendanceRecordCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   events?: boolean | AttendanceRecordCountOutputTypeCountEventsArgs
   adjustments?: boolean | AttendanceRecordCountOutputTypeCountAdjustmentsArgs
+  specialOvertimeDecisions?: boolean | AttendanceRecordCountOutputTypeCountSpecialOvertimeDecisionsArgs
 }
 
 /**
@@ -2015,8 +2595,16 @@ export type AttendanceRecordCountOutputTypeCountAdjustmentsArgs<ExtArgs extends 
   where?: Prisma.AttendanceAdjustmentWhereInput
 }
 
+/**
+ * AttendanceRecordCountOutputType without action
+ */
+export type AttendanceRecordCountOutputTypeCountSpecialOvertimeDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SpecialOvertimeDecisionWhereInput
+}
+
 
 export type AttendanceRecordSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  exceptionalShiftId?: boolean
   id?: boolean
   employeeAssignmentId?: boolean
   shiftAssignmentId?: boolean
@@ -2026,8 +2614,10 @@ export type AttendanceRecordSelect<ExtArgs extends runtime.Types.Extensions.Inte
   scheduledStartAt?: boolean
   scheduledEndAt?: boolean
   requiredMinutes?: boolean
+  requiredShiftSnapshot?: boolean
   firstCheckInAt?: boolean
   lastCheckOutAt?: boolean
+  workAllocation?: boolean
   workedMinutes?: boolean
   breakMinutes?: boolean
   overtimeMinutes?: boolean
@@ -2039,16 +2629,19 @@ export type AttendanceRecordSelect<ExtArgs extends runtime.Types.Extensions.Inte
   approvedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  exceptionalShift?: boolean | Prisma.AttendanceRecord$exceptionalShiftArgs<ExtArgs>
   employeeAssignment?: boolean | Prisma.EmployeeAssignmentDefaultArgs<ExtArgs>
   shiftAssignment?: boolean | Prisma.AttendanceRecord$shiftAssignmentArgs<ExtArgs>
   checkpointLocation?: boolean | Prisma.AttendanceRecord$checkpointLocationArgs<ExtArgs>
   approvedBy?: boolean | Prisma.AttendanceRecord$approvedByArgs<ExtArgs>
   events?: boolean | Prisma.AttendanceRecord$eventsArgs<ExtArgs>
   adjustments?: boolean | Prisma.AttendanceRecord$adjustmentsArgs<ExtArgs>
+  specialOvertimeDecisions?: boolean | Prisma.AttendanceRecord$specialOvertimeDecisionsArgs<ExtArgs>
   _count?: boolean | Prisma.AttendanceRecordCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["attendanceRecord"]>
 
 export type AttendanceRecordSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  exceptionalShiftId?: boolean
   id?: boolean
   employeeAssignmentId?: boolean
   shiftAssignmentId?: boolean
@@ -2058,8 +2651,10 @@ export type AttendanceRecordSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   scheduledStartAt?: boolean
   scheduledEndAt?: boolean
   requiredMinutes?: boolean
+  requiredShiftSnapshot?: boolean
   firstCheckInAt?: boolean
   lastCheckOutAt?: boolean
+  workAllocation?: boolean
   workedMinutes?: boolean
   breakMinutes?: boolean
   overtimeMinutes?: boolean
@@ -2071,6 +2666,7 @@ export type AttendanceRecordSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   approvedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  exceptionalShift?: boolean | Prisma.AttendanceRecord$exceptionalShiftArgs<ExtArgs>
   employeeAssignment?: boolean | Prisma.EmployeeAssignmentDefaultArgs<ExtArgs>
   shiftAssignment?: boolean | Prisma.AttendanceRecord$shiftAssignmentArgs<ExtArgs>
   checkpointLocation?: boolean | Prisma.AttendanceRecord$checkpointLocationArgs<ExtArgs>
@@ -2078,6 +2674,7 @@ export type AttendanceRecordSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
 }, ExtArgs["result"]["attendanceRecord"]>
 
 export type AttendanceRecordSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  exceptionalShiftId?: boolean
   id?: boolean
   employeeAssignmentId?: boolean
   shiftAssignmentId?: boolean
@@ -2087,8 +2684,10 @@ export type AttendanceRecordSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   scheduledStartAt?: boolean
   scheduledEndAt?: boolean
   requiredMinutes?: boolean
+  requiredShiftSnapshot?: boolean
   firstCheckInAt?: boolean
   lastCheckOutAt?: boolean
+  workAllocation?: boolean
   workedMinutes?: boolean
   breakMinutes?: boolean
   overtimeMinutes?: boolean
@@ -2100,6 +2699,7 @@ export type AttendanceRecordSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   approvedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  exceptionalShift?: boolean | Prisma.AttendanceRecord$exceptionalShiftArgs<ExtArgs>
   employeeAssignment?: boolean | Prisma.EmployeeAssignmentDefaultArgs<ExtArgs>
   shiftAssignment?: boolean | Prisma.AttendanceRecord$shiftAssignmentArgs<ExtArgs>
   checkpointLocation?: boolean | Prisma.AttendanceRecord$checkpointLocationArgs<ExtArgs>
@@ -2107,6 +2707,7 @@ export type AttendanceRecordSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
 }, ExtArgs["result"]["attendanceRecord"]>
 
 export type AttendanceRecordSelectScalar = {
+  exceptionalShiftId?: boolean
   id?: boolean
   employeeAssignmentId?: boolean
   shiftAssignmentId?: boolean
@@ -2116,8 +2717,10 @@ export type AttendanceRecordSelectScalar = {
   scheduledStartAt?: boolean
   scheduledEndAt?: boolean
   requiredMinutes?: boolean
+  requiredShiftSnapshot?: boolean
   firstCheckInAt?: boolean
   lastCheckOutAt?: boolean
+  workAllocation?: boolean
   workedMinutes?: boolean
   breakMinutes?: boolean
   overtimeMinutes?: boolean
@@ -2131,23 +2734,27 @@ export type AttendanceRecordSelectScalar = {
   updatedAt?: boolean
 }
 
-export type AttendanceRecordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeAssignmentId" | "shiftAssignmentId" | "checkpointLocationId" | "workDate" | "timeZone" | "scheduledStartAt" | "scheduledEndAt" | "requiredMinutes" | "firstCheckInAt" | "lastCheckOutAt" | "workedMinutes" | "breakMinutes" | "overtimeMinutes" | "lateMinutes" | "earlyLeaveMinutes" | "status" | "notes" | "approvedByUserId" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["attendanceRecord"]>
+export type AttendanceRecordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"exceptionalShiftId" | "id" | "employeeAssignmentId" | "shiftAssignmentId" | "checkpointLocationId" | "workDate" | "timeZone" | "scheduledStartAt" | "scheduledEndAt" | "requiredMinutes" | "requiredShiftSnapshot" | "firstCheckInAt" | "lastCheckOutAt" | "workAllocation" | "workedMinutes" | "breakMinutes" | "overtimeMinutes" | "lateMinutes" | "earlyLeaveMinutes" | "status" | "notes" | "approvedByUserId" | "approvedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["attendanceRecord"]>
 export type AttendanceRecordInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  exceptionalShift?: boolean | Prisma.AttendanceRecord$exceptionalShiftArgs<ExtArgs>
   employeeAssignment?: boolean | Prisma.EmployeeAssignmentDefaultArgs<ExtArgs>
   shiftAssignment?: boolean | Prisma.AttendanceRecord$shiftAssignmentArgs<ExtArgs>
   checkpointLocation?: boolean | Prisma.AttendanceRecord$checkpointLocationArgs<ExtArgs>
   approvedBy?: boolean | Prisma.AttendanceRecord$approvedByArgs<ExtArgs>
   events?: boolean | Prisma.AttendanceRecord$eventsArgs<ExtArgs>
   adjustments?: boolean | Prisma.AttendanceRecord$adjustmentsArgs<ExtArgs>
+  specialOvertimeDecisions?: boolean | Prisma.AttendanceRecord$specialOvertimeDecisionsArgs<ExtArgs>
   _count?: boolean | Prisma.AttendanceRecordCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AttendanceRecordIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  exceptionalShift?: boolean | Prisma.AttendanceRecord$exceptionalShiftArgs<ExtArgs>
   employeeAssignment?: boolean | Prisma.EmployeeAssignmentDefaultArgs<ExtArgs>
   shiftAssignment?: boolean | Prisma.AttendanceRecord$shiftAssignmentArgs<ExtArgs>
   checkpointLocation?: boolean | Prisma.AttendanceRecord$checkpointLocationArgs<ExtArgs>
   approvedBy?: boolean | Prisma.AttendanceRecord$approvedByArgs<ExtArgs>
 }
 export type AttendanceRecordIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  exceptionalShift?: boolean | Prisma.AttendanceRecord$exceptionalShiftArgs<ExtArgs>
   employeeAssignment?: boolean | Prisma.EmployeeAssignmentDefaultArgs<ExtArgs>
   shiftAssignment?: boolean | Prisma.AttendanceRecord$shiftAssignmentArgs<ExtArgs>
   checkpointLocation?: boolean | Prisma.AttendanceRecord$checkpointLocationArgs<ExtArgs>
@@ -2157,14 +2764,17 @@ export type AttendanceRecordIncludeUpdateManyAndReturn<ExtArgs extends runtime.T
 export type $AttendanceRecordPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AttendanceRecord"
   objects: {
+    exceptionalShift: Prisma.$ExceptionalShiftPayload<ExtArgs> | null
     employeeAssignment: Prisma.$EmployeeAssignmentPayload<ExtArgs>
     shiftAssignment: Prisma.$ShiftAssignmentPayload<ExtArgs> | null
     checkpointLocation: Prisma.$OrganizationLocationPayload<ExtArgs> | null
     approvedBy: Prisma.$UserPayload<ExtArgs> | null
     events: Prisma.$AttendanceEventPayload<ExtArgs>[]
     adjustments: Prisma.$AttendanceAdjustmentPayload<ExtArgs>[]
+    specialOvertimeDecisions: Prisma.$SpecialOvertimeDecisionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
+    exceptionalShiftId: string | null
     id: string
     employeeAssignmentId: string
     shiftAssignmentId: string | null
@@ -2174,8 +2784,10 @@ export type $AttendanceRecordPayload<ExtArgs extends runtime.Types.Extensions.In
     scheduledStartAt: Date | null
     scheduledEndAt: Date | null
     requiredMinutes: number
+    requiredShiftSnapshot: runtime.JsonValue | null
     firstCheckInAt: Date | null
     lastCheckOutAt: Date | null
+    workAllocation: runtime.JsonValue | null
     workedMinutes: number
     breakMinutes: number
     overtimeMinutes: number
@@ -2270,8 +2882,8 @@ export interface AttendanceRecordDelegate<ExtArgs extends runtime.Types.Extensio
    * // Get first 10 AttendanceRecords
    * const attendanceRecords = await prisma.attendanceRecord.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const attendanceRecordWithIdOnly = await prisma.attendanceRecord.findMany({ select: { id: true } })
+   * // Only select the `exceptionalShiftId`
+   * const attendanceRecordWithExceptionalShiftIdOnly = await prisma.attendanceRecord.findMany({ select: { exceptionalShiftId: true } })
    * 
    */
   findMany<T extends AttendanceRecordFindManyArgs>(args?: Prisma.SelectSubset<T, AttendanceRecordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -2315,9 +2927,9 @@ export interface AttendanceRecordDelegate<ExtArgs extends runtime.Types.Extensio
    *   ]
    * })
    * 
-   * // Create many AttendanceRecords and only return the `id`
-   * const attendanceRecordWithIdOnly = await prisma.attendanceRecord.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many AttendanceRecords and only return the `exceptionalShiftId`
+   * const attendanceRecordWithExceptionalShiftIdOnly = await prisma.attendanceRecord.createManyAndReturn({
+   *   select: { exceptionalShiftId: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -2406,9 +3018,9 @@ export interface AttendanceRecordDelegate<ExtArgs extends runtime.Types.Extensio
    *   ]
    * })
    * 
-   * // Update zero or more AttendanceRecords and only return the `id`
-   * const attendanceRecordWithIdOnly = await prisma.attendanceRecord.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more AttendanceRecords and only return the `exceptionalShiftId`
+   * const attendanceRecordWithExceptionalShiftIdOnly = await prisma.attendanceRecord.updateManyAndReturn({
+   *   select: { exceptionalShiftId: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -2581,12 +3193,14 @@ readonly fields: AttendanceRecordFieldRefs;
  */
 export interface Prisma__AttendanceRecordClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  exceptionalShift<T extends Prisma.AttendanceRecord$exceptionalShiftArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceRecord$exceptionalShiftArgs<ExtArgs>>): Prisma.Prisma__ExceptionalShiftClient<runtime.Types.Result.GetResult<Prisma.$ExceptionalShiftPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   employeeAssignment<T extends Prisma.EmployeeAssignmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmployeeAssignmentDefaultArgs<ExtArgs>>): Prisma.Prisma__EmployeeAssignmentClient<runtime.Types.Result.GetResult<Prisma.$EmployeeAssignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   shiftAssignment<T extends Prisma.AttendanceRecord$shiftAssignmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceRecord$shiftAssignmentArgs<ExtArgs>>): Prisma.Prisma__ShiftAssignmentClient<runtime.Types.Result.GetResult<Prisma.$ShiftAssignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   checkpointLocation<T extends Prisma.AttendanceRecord$checkpointLocationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceRecord$checkpointLocationArgs<ExtArgs>>): Prisma.Prisma__OrganizationLocationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationLocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   approvedBy<T extends Prisma.AttendanceRecord$approvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceRecord$approvedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   events<T extends Prisma.AttendanceRecord$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceRecord$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   adjustments<T extends Prisma.AttendanceRecord$adjustmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceRecord$adjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceAdjustmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  specialOvertimeDecisions<T extends Prisma.AttendanceRecord$specialOvertimeDecisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AttendanceRecord$specialOvertimeDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SpecialOvertimeDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2616,6 +3230,7 @@ export interface Prisma__AttendanceRecordClient<T, Null = never, ExtArgs extends
  * Fields of the AttendanceRecord model
  */
 export interface AttendanceRecordFieldRefs {
+  readonly exceptionalShiftId: Prisma.FieldRef<"AttendanceRecord", 'String'>
   readonly id: Prisma.FieldRef<"AttendanceRecord", 'String'>
   readonly employeeAssignmentId: Prisma.FieldRef<"AttendanceRecord", 'String'>
   readonly shiftAssignmentId: Prisma.FieldRef<"AttendanceRecord", 'String'>
@@ -2625,8 +3240,10 @@ export interface AttendanceRecordFieldRefs {
   readonly scheduledStartAt: Prisma.FieldRef<"AttendanceRecord", 'DateTime'>
   readonly scheduledEndAt: Prisma.FieldRef<"AttendanceRecord", 'DateTime'>
   readonly requiredMinutes: Prisma.FieldRef<"AttendanceRecord", 'Int'>
+  readonly requiredShiftSnapshot: Prisma.FieldRef<"AttendanceRecord", 'Json'>
   readonly firstCheckInAt: Prisma.FieldRef<"AttendanceRecord", 'DateTime'>
   readonly lastCheckOutAt: Prisma.FieldRef<"AttendanceRecord", 'DateTime'>
+  readonly workAllocation: Prisma.FieldRef<"AttendanceRecord", 'Json'>
   readonly workedMinutes: Prisma.FieldRef<"AttendanceRecord", 'Int'>
   readonly breakMinutes: Prisma.FieldRef<"AttendanceRecord", 'Int'>
   readonly overtimeMinutes: Prisma.FieldRef<"AttendanceRecord", 'Int'>
@@ -3034,6 +3651,25 @@ export type AttendanceRecordDeleteManyArgs<ExtArgs extends runtime.Types.Extensi
 }
 
 /**
+ * AttendanceRecord.exceptionalShift
+ */
+export type AttendanceRecord$exceptionalShiftArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExceptionalShift
+   */
+  select?: Prisma.ExceptionalShiftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExceptionalShift
+   */
+  omit?: Prisma.ExceptionalShiftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExceptionalShiftInclude<ExtArgs> | null
+  where?: Prisma.ExceptionalShiftWhereInput
+}
+
+/**
  * AttendanceRecord.shiftAssignment
  */
 export type AttendanceRecord$shiftAssignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3136,6 +3772,30 @@ export type AttendanceRecord$adjustmentsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.AttendanceAdjustmentScalarFieldEnum | Prisma.AttendanceAdjustmentScalarFieldEnum[]
+}
+
+/**
+ * AttendanceRecord.specialOvertimeDecisions
+ */
+export type AttendanceRecord$specialOvertimeDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SpecialOvertimeDecision
+   */
+  select?: Prisma.SpecialOvertimeDecisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SpecialOvertimeDecision
+   */
+  omit?: Prisma.SpecialOvertimeDecisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SpecialOvertimeDecisionInclude<ExtArgs> | null
+  where?: Prisma.SpecialOvertimeDecisionWhereInput
+  orderBy?: Prisma.SpecialOvertimeDecisionOrderByWithRelationInput | Prisma.SpecialOvertimeDecisionOrderByWithRelationInput[]
+  cursor?: Prisma.SpecialOvertimeDecisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SpecialOvertimeDecisionScalarFieldEnum | Prisma.SpecialOvertimeDecisionScalarFieldEnum[]
 }
 
 /**

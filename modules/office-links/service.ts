@@ -18,9 +18,9 @@ async function parentRights(tx:Tx,userId:string,p:Parent,now:Date){
   }
   if(p.scope==='oversight'&&!await grant(tx,userId,'correspondence.oversight.view'))throw new LinkError('دسترسی معتبر نیست.',403);
   const ids=p.scope==='mine'?(await tx.employeeAssignment.findMany({where:{userId},select:{id:true}})).map(a=>a.id):[];
-  const l=await tx.correspondenceLetter.findFirst({where:{id:p.id,...(p.scope==='mine'?{OR:[{senderUserId:userId},{referrals:{some:{targetUserId:userId}}},{currentReviewerAssignmentId:{in:ids}},{actions:{some:{OR:[{actorAssignmentId:{in:ids}},{toAssignmentId:{in:ids}}]}}}]}:{})},select:{id:true,status:true,currentReviewerAssignmentId:true}});
+  const l=await tx.correspondenceLetter.findFirst({where:{id:p.id,...(p.scope==='mine'?{OR:[{senderUserId:userId},{referrals:{some:{targetUserId:userId}}},{currentReviewerAssignmentId:{in:ids}},{actions:{some:{OR:[{actorAssignmentId:{in:ids}},{toAssignmentId:{in:ids}}]}}}]}:{})},select:{id:true,status:true,currentReviewerAssignmentId:true,revisionPending:true}});
   if(!l)throw new LinkError('رکورد در دسترس نیست.',404);
-  return p.scope==='mine'&&l.status==='PENDING'&&!!l.currentReviewerAssignmentId&&await active(tx,userId,l.currentReviewerAssignmentId,now);
+  return p.scope==='mine'&&l.status==='PENDING'&&!l.revisionPending&&!!l.currentReviewerAssignmentId&&await active(tx,userId,l.currentReviewerAssignmentId,now);
 }
 async function canReadKind(tx:Tx,userId:string,k:RecordKind){for(const permission of RECORD_GRANTS[k])if(!await grant(tx,userId,permission))return false;return true;}
 type RecordView={id:string;label:string;status:string|null;href:string|null};

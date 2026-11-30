@@ -124,6 +124,9 @@ export const ModelName = {
   CorrespondenceReferral: 'CorrespondenceReferral',
   CorrespondenceMonthlyQuota: 'CorrespondenceMonthlyQuota',
   AttendanceMonthlyPeriod: 'AttendanceMonthlyPeriod',
+  ScheduledOvertimeDecision: 'ScheduledOvertimeDecision',
+  SpecialOvertimeDecision: 'SpecialOvertimeDecision',
+  MonthlyWorkReviewSnapshot: 'MonthlyWorkReviewSnapshot',
   MonthlyWorkSummary: 'MonthlyWorkSummary',
   LeaveRequest: 'LeaveRequest',
   LeaveApprovalStep: 'LeaveApprovalStep',
@@ -172,7 +175,13 @@ export const ModelName = {
   OfficeRecordLink: 'OfficeRecordLink',
   NotificationReceipt: 'NotificationReceipt',
   NotificationOutboxState: 'NotificationOutboxState',
-  NotificationOutbox: 'NotificationOutbox'
+  NotificationOutbox: 'NotificationOutbox',
+  CorrespondenceDestinationRule: 'CorrespondenceDestinationRule',
+  CustomerCrmAssignment: 'CustomerCrmAssignment',
+  CustomerCrmShare: 'CustomerCrmShare',
+  CorrespondenceWorkflowTemplate: 'CorrespondenceWorkflowTemplate',
+  CorrespondenceWorkflowVersion: 'CorrespondenceWorkflowVersion',
+  ExceptionalShift: 'ExceptionalShift'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1214,6 +1223,7 @@ export type EmployeeProfileScalarFieldEnum = (typeof EmployeeProfileScalarFieldE
 
 
 export const AttendanceRecordScalarFieldEnum = {
+  exceptionalShiftId: 'exceptionalShiftId',
   id: 'id',
   employeeAssignmentId: 'employeeAssignmentId',
   shiftAssignmentId: 'shiftAssignmentId',
@@ -1223,8 +1233,10 @@ export const AttendanceRecordScalarFieldEnum = {
   scheduledStartAt: 'scheduledStartAt',
   scheduledEndAt: 'scheduledEndAt',
   requiredMinutes: 'requiredMinutes',
+  requiredShiftSnapshot: 'requiredShiftSnapshot',
   firstCheckInAt: 'firstCheckInAt',
   lastCheckOutAt: 'lastCheckOutAt',
+  workAllocation: 'workAllocation',
   workedMinutes: 'workedMinutes',
   breakMinutes: 'breakMinutes',
   overtimeMinutes: 'overtimeMinutes',
@@ -1402,7 +1414,15 @@ export const CorrespondenceLetterScalarFieldEnum = {
   persianMonth: 'persianMonth',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  version: 'version'
+  version: 'version',
+  returnMode: 'returnMode',
+  routeStack: 'routeStack',
+  returnStarted: 'returnStarted',
+  responseDeliveredAt: 'responseDeliveredAt',
+  revisionPending: 'revisionPending',
+  workflowPlan: 'workflowPlan',
+  workflowStep: 'workflowStep',
+  workflowDueAt: 'workflowDueAt'
 } as const
 
 export type CorrespondenceLetterScalarFieldEnum = (typeof CorrespondenceLetterScalarFieldEnum)[keyof typeof CorrespondenceLetterScalarFieldEnum]
@@ -1417,6 +1437,7 @@ export const CorrespondenceHistoryScalarFieldEnum = {
   fromAssignmentId: 'fromAssignmentId',
   toAssignmentId: 'toAssignmentId',
   note: 'note',
+  revisionSnapshot: 'revisionSnapshot',
   createdAt: 'createdAt'
 } as const
 
@@ -1426,6 +1447,8 @@ export type CorrespondenceHistoryScalarFieldEnum = (typeof CorrespondenceHistory
 export const CorrespondenceReferralScalarFieldEnum = {
   id: 'id',
   letterId: 'letterId',
+  workflowRound: 'workflowRound',
+  parentReferralId: 'parentReferralId',
   fromAssignmentId: 'fromAssignmentId',
   fromUserId: 'fromUserId',
   targetAssignmentId: 'targetAssignmentId',
@@ -1476,10 +1499,71 @@ export const AttendanceMonthlyPeriodScalarFieldEnum = {
 export type AttendanceMonthlyPeriodScalarFieldEnum = (typeof AttendanceMonthlyPeriodScalarFieldEnum)[keyof typeof AttendanceMonthlyPeriodScalarFieldEnum]
 
 
+export const ScheduledOvertimeDecisionScalarFieldEnum = {
+  id: 'id',
+  periodId: 'periodId',
+  employeeUserId: 'employeeUserId',
+  workDate: 'workDate',
+  reviewerUserId: 'reviewerUserId',
+  evidenceKey: 'evidenceKey',
+  schemaVersion: 'schemaVersion',
+  periodRevision: 'periodRevision',
+  status: 'status',
+  compensatedMilliseconds: 'compensatedMilliseconds',
+  candidateMilliseconds: 'candidateMilliseconds',
+  excludedMilliseconds: 'excludedMilliseconds',
+  approvedMinutes: 'approvedMinutes',
+  rejectedMilliseconds: 'rejectedMilliseconds',
+  reason: 'reason',
+  decidedAt: 'decidedAt',
+  previousDecisionId: 'previousDecisionId'
+} as const
+
+export type ScheduledOvertimeDecisionScalarFieldEnum = (typeof ScheduledOvertimeDecisionScalarFieldEnum)[keyof typeof ScheduledOvertimeDecisionScalarFieldEnum]
+
+
+export const SpecialOvertimeDecisionScalarFieldEnum = {
+  id: 'id',
+  periodId: 'periodId',
+  employeeUserId: 'employeeUserId',
+  recordId: 'recordId',
+  workDate: 'workDate',
+  civilDate: 'civilDate',
+  reviewerUserId: 'reviewerUserId',
+  periodRevision: 'periodRevision',
+  evidenceKey: 'evidenceKey',
+  dayKind: 'dayKind',
+  selectedIntervals: 'selectedIntervals',
+  candidateMilliseconds: 'candidateMilliseconds',
+  selectedMilliseconds: 'selectedMilliseconds',
+  selectedNetMilliseconds: 'selectedNetMilliseconds',
+  selectedNightNetMilliseconds: 'selectedNightNetMilliseconds',
+  reason: 'reason',
+  decidedAt: 'decidedAt'
+} as const
+
+export type SpecialOvertimeDecisionScalarFieldEnum = (typeof SpecialOvertimeDecisionScalarFieldEnum)[keyof typeof SpecialOvertimeDecisionScalarFieldEnum]
+
+
+export const MonthlyWorkReviewSnapshotScalarFieldEnum = {
+  id: 'id',
+  periodId: 'periodId',
+  employeeUserId: 'employeeUserId',
+  reviewerUserId: 'reviewerUserId',
+  periodRevision: 'periodRevision',
+  evidenceKey: 'evidenceKey',
+  payload: 'payload',
+  calculatedAt: 'calculatedAt'
+} as const
+
+export type MonthlyWorkReviewSnapshotScalarFieldEnum = (typeof MonthlyWorkReviewSnapshotScalarFieldEnum)[keyof typeof MonthlyWorkReviewSnapshotScalarFieldEnum]
+
+
 export const MonthlyWorkSummaryScalarFieldEnum = {
   id: 'id',
   periodId: 'periodId',
   employeeUserId: 'employeeUserId',
+  classifiedAllocation: 'classifiedAllocation',
   requiredMinutes: 'requiredMinutes',
   workedMinutes: 'workedMinutes',
   holidayWorkMinutes: 'holidayWorkMinutes',
@@ -1507,6 +1591,8 @@ export const LeaveRequestScalarFieldEnum = {
   endAt: 'endAt',
   requestedMinutes: 'requestedMinutes',
   approvedMinutes: 'approvedMinutes',
+  leaveScheduleSnapshot: 'leaveScheduleSnapshot',
+  earlyReturn: 'earlyReturn',
   status: 'status',
   reason: 'reason',
   submittedAt: 'submittedAt',
@@ -2300,6 +2386,92 @@ export const NotificationOutboxScalarFieldEnum = {
 } as const
 
 export type NotificationOutboxScalarFieldEnum = (typeof NotificationOutboxScalarFieldEnum)[keyof typeof NotificationOutboxScalarFieldEnum]
+
+
+export const CorrespondenceDestinationRuleScalarFieldEnum = {
+  assignmentId: 'assignmentId',
+  action: 'action',
+  mode: 'mode',
+  unitIds: 'unitIds',
+  targetAssignmentIds: 'targetAssignmentIds',
+  version: 'version',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CorrespondenceDestinationRuleScalarFieldEnum = (typeof CorrespondenceDestinationRuleScalarFieldEnum)[keyof typeof CorrespondenceDestinationRuleScalarFieldEnum]
+
+
+export const CustomerCrmAssignmentScalarFieldEnum = {
+  customerId: 'customerId',
+  ownerUserId: 'ownerUserId',
+  revision: 'revision',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerCrmAssignmentScalarFieldEnum = (typeof CustomerCrmAssignmentScalarFieldEnum)[keyof typeof CustomerCrmAssignmentScalarFieldEnum]
+
+
+export const CustomerCrmShareScalarFieldEnum = {
+  customerId: 'customerId',
+  userId: 'userId',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerCrmShareScalarFieldEnum = (typeof CustomerCrmShareScalarFieldEnum)[keyof typeof CustomerCrmShareScalarFieldEnum]
+
+
+export const CorrespondenceWorkflowTemplateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  definition: 'definition',
+  revision: 'revision',
+  publishedVersion: 'publishedVersion',
+  createdByUserId: 'createdByUserId',
+  updatedByUserId: 'updatedByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CorrespondenceWorkflowTemplateScalarFieldEnum = (typeof CorrespondenceWorkflowTemplateScalarFieldEnum)[keyof typeof CorrespondenceWorkflowTemplateScalarFieldEnum]
+
+
+export const CorrespondenceWorkflowVersionScalarFieldEnum = {
+  templateId: 'templateId',
+  version: 'version',
+  name: 'name',
+  definition: 'definition',
+  publishedByUserId: 'publishedByUserId',
+  publishedAt: 'publishedAt'
+} as const
+
+export type CorrespondenceWorkflowVersionScalarFieldEnum = (typeof CorrespondenceWorkflowVersionScalarFieldEnum)[keyof typeof CorrespondenceWorkflowVersionScalarFieldEnum]
+
+
+export const ExceptionalShiftScalarFieldEnum = {
+  id: 'id',
+  employeeAssignmentId: 'employeeAssignmentId',
+  workDate: 'workDate',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  mandatory: 'mandatory',
+  title: 'title',
+  reason: 'reason',
+  status: 'status',
+  version: 'version',
+  requestedByUserId: 'requestedByUserId',
+  reviewedByUserId: 'reviewedByUserId',
+  reviewedAt: 'reviewedAt',
+  reviewReason: 'reviewReason',
+  cancelledAt: 'cancelledAt',
+  cancelledByUserId: 'cancelledByUserId',
+  cancellationReason: 'cancellationReason',
+  replacesShiftId: 'replacesShiftId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExceptionalShiftScalarFieldEnum = (typeof ExceptionalShiftScalarFieldEnum)[keyof typeof ExceptionalShiftScalarFieldEnum]
 
 
 export const SortOrder = {

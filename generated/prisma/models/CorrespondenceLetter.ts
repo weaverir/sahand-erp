@@ -28,10 +28,12 @@ export type AggregateCorrespondenceLetter = {
 
 export type CorrespondenceLetterAvgAggregateOutputType = {
   version: number | null
+  workflowStep: number | null
 }
 
 export type CorrespondenceLetterSumAggregateOutputType = {
   version: number | null
+  workflowStep: number | null
 }
 
 export type CorrespondenceLetterMinAggregateOutputType = {
@@ -47,6 +49,12 @@ export type CorrespondenceLetterMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   version: number | null
+  returnMode: $Enums.CorrespondenceReturnMode | null
+  returnStarted: boolean | null
+  responseDeliveredAt: Date | null
+  revisionPending: boolean | null
+  workflowStep: number | null
+  workflowDueAt: Date | null
 }
 
 export type CorrespondenceLetterMaxAggregateOutputType = {
@@ -62,6 +70,12 @@ export type CorrespondenceLetterMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   version: number | null
+  returnMode: $Enums.CorrespondenceReturnMode | null
+  returnStarted: boolean | null
+  responseDeliveredAt: Date | null
+  revisionPending: boolean | null
+  workflowStep: number | null
+  workflowDueAt: Date | null
 }
 
 export type CorrespondenceLetterCountAggregateOutputType = {
@@ -77,16 +91,26 @@ export type CorrespondenceLetterCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   version: number
+  returnMode: number
+  routeStack: number
+  returnStarted: number
+  responseDeliveredAt: number
+  revisionPending: number
+  workflowPlan: number
+  workflowStep: number
+  workflowDueAt: number
   _all: number
 }
 
 
 export type CorrespondenceLetterAvgAggregateInputType = {
   version?: true
+  workflowStep?: true
 }
 
 export type CorrespondenceLetterSumAggregateInputType = {
   version?: true
+  workflowStep?: true
 }
 
 export type CorrespondenceLetterMinAggregateInputType = {
@@ -102,6 +126,12 @@ export type CorrespondenceLetterMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   version?: true
+  returnMode?: true
+  returnStarted?: true
+  responseDeliveredAt?: true
+  revisionPending?: true
+  workflowStep?: true
+  workflowDueAt?: true
 }
 
 export type CorrespondenceLetterMaxAggregateInputType = {
@@ -117,6 +147,12 @@ export type CorrespondenceLetterMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   version?: true
+  returnMode?: true
+  returnStarted?: true
+  responseDeliveredAt?: true
+  revisionPending?: true
+  workflowStep?: true
+  workflowDueAt?: true
 }
 
 export type CorrespondenceLetterCountAggregateInputType = {
@@ -132,6 +168,14 @@ export type CorrespondenceLetterCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   version?: true
+  returnMode?: true
+  routeStack?: true
+  returnStarted?: true
+  responseDeliveredAt?: true
+  revisionPending?: true
+  workflowPlan?: true
+  workflowStep?: true
+  workflowDueAt?: true
   _all?: true
 }
 
@@ -234,6 +278,14 @@ export type CorrespondenceLetterGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   version: number
+  returnMode: $Enums.CorrespondenceReturnMode | null
+  routeStack: string[]
+  returnStarted: boolean
+  responseDeliveredAt: Date | null
+  revisionPending: boolean
+  workflowPlan: runtime.JsonValue | null
+  workflowStep: number
+  workflowDueAt: Date | null
   _count: CorrespondenceLetterCountAggregateOutputType | null
   _avg: CorrespondenceLetterAvgAggregateOutputType | null
   _sum: CorrespondenceLetterSumAggregateOutputType | null
@@ -272,6 +324,14 @@ export type CorrespondenceLetterWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"CorrespondenceLetter"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CorrespondenceLetter"> | Date | string
   version?: Prisma.IntFilter<"CorrespondenceLetter"> | number
+  returnMode?: Prisma.EnumCorrespondenceReturnModeNullableFilter<"CorrespondenceLetter"> | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.StringNullableListFilter<"CorrespondenceLetter">
+  returnStarted?: Prisma.BoolFilter<"CorrespondenceLetter"> | boolean
+  responseDeliveredAt?: Prisma.DateTimeNullableFilter<"CorrespondenceLetter"> | Date | string | null
+  revisionPending?: Prisma.BoolFilter<"CorrespondenceLetter"> | boolean
+  workflowPlan?: Prisma.JsonNullableFilter<"CorrespondenceLetter">
+  workflowStep?: Prisma.IntFilter<"CorrespondenceLetter"> | number
+  workflowDueAt?: Prisma.DateTimeNullableFilter<"CorrespondenceLetter"> | Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkListRelationFilter
   officeTasks?: Prisma.OfficeTaskListRelationFilter
   actions?: Prisma.CorrespondenceHistoryListRelationFilter
@@ -291,6 +351,14 @@ export type CorrespondenceLetterOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   version?: Prisma.SortOrder
+  returnMode?: Prisma.SortOrderInput | Prisma.SortOrder
+  routeStack?: Prisma.SortOrder
+  returnStarted?: Prisma.SortOrder
+  responseDeliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  revisionPending?: Prisma.SortOrder
+  workflowPlan?: Prisma.SortOrderInput | Prisma.SortOrder
+  workflowStep?: Prisma.SortOrder
+  workflowDueAt?: Prisma.SortOrderInput | Prisma.SortOrder
   recordLinks?: Prisma.OfficeRecordLinkOrderByRelationAggregateInput
   officeTasks?: Prisma.OfficeTaskOrderByRelationAggregateInput
   actions?: Prisma.CorrespondenceHistoryOrderByRelationAggregateInput
@@ -313,6 +381,14 @@ export type CorrespondenceLetterWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"CorrespondenceLetter"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CorrespondenceLetter"> | Date | string
   version?: Prisma.IntFilter<"CorrespondenceLetter"> | number
+  returnMode?: Prisma.EnumCorrespondenceReturnModeNullableFilter<"CorrespondenceLetter"> | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.StringNullableListFilter<"CorrespondenceLetter">
+  returnStarted?: Prisma.BoolFilter<"CorrespondenceLetter"> | boolean
+  responseDeliveredAt?: Prisma.DateTimeNullableFilter<"CorrespondenceLetter"> | Date | string | null
+  revisionPending?: Prisma.BoolFilter<"CorrespondenceLetter"> | boolean
+  workflowPlan?: Prisma.JsonNullableFilter<"CorrespondenceLetter">
+  workflowStep?: Prisma.IntFilter<"CorrespondenceLetter"> | number
+  workflowDueAt?: Prisma.DateTimeNullableFilter<"CorrespondenceLetter"> | Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkListRelationFilter
   officeTasks?: Prisma.OfficeTaskListRelationFilter
   actions?: Prisma.CorrespondenceHistoryListRelationFilter
@@ -332,6 +408,14 @@ export type CorrespondenceLetterOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   version?: Prisma.SortOrder
+  returnMode?: Prisma.SortOrderInput | Prisma.SortOrder
+  routeStack?: Prisma.SortOrder
+  returnStarted?: Prisma.SortOrder
+  responseDeliveredAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  revisionPending?: Prisma.SortOrder
+  workflowPlan?: Prisma.SortOrderInput | Prisma.SortOrder
+  workflowStep?: Prisma.SortOrder
+  workflowDueAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CorrespondenceLetterCountOrderByAggregateInput
   _avg?: Prisma.CorrespondenceLetterAvgOrderByAggregateInput
   _max?: Prisma.CorrespondenceLetterMaxOrderByAggregateInput
@@ -355,6 +439,14 @@ export type CorrespondenceLetterScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CorrespondenceLetter"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CorrespondenceLetter"> | Date | string
   version?: Prisma.IntWithAggregatesFilter<"CorrespondenceLetter"> | number
+  returnMode?: Prisma.EnumCorrespondenceReturnModeNullableWithAggregatesFilter<"CorrespondenceLetter"> | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.StringNullableListFilter<"CorrespondenceLetter">
+  returnStarted?: Prisma.BoolWithAggregatesFilter<"CorrespondenceLetter"> | boolean
+  responseDeliveredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CorrespondenceLetter"> | Date | string | null
+  revisionPending?: Prisma.BoolWithAggregatesFilter<"CorrespondenceLetter"> | boolean
+  workflowPlan?: Prisma.JsonNullableWithAggregatesFilter<"CorrespondenceLetter">
+  workflowStep?: Prisma.IntWithAggregatesFilter<"CorrespondenceLetter"> | number
+  workflowDueAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CorrespondenceLetter"> | Date | string | null
 }
 
 export type CorrespondenceLetterCreateInput = {
@@ -370,6 +462,14 @@ export type CorrespondenceLetterCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  returnMode?: $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterCreaterouteStackInput | string[]
+  returnStarted?: boolean
+  responseDeliveredAt?: Date | string | null
+  revisionPending?: boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: number
+  workflowDueAt?: Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkCreateNestedManyWithoutLetterInput
   officeTasks?: Prisma.OfficeTaskCreateNestedManyWithoutLetterInput
   actions?: Prisma.CorrespondenceHistoryCreateNestedManyWithoutLetterInput
@@ -389,6 +489,14 @@ export type CorrespondenceLetterUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  returnMode?: $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterCreaterouteStackInput | string[]
+  returnStarted?: boolean
+  responseDeliveredAt?: Date | string | null
+  revisionPending?: boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: number
+  workflowDueAt?: Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkUncheckedCreateNestedManyWithoutLetterInput
   officeTasks?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutLetterInput
   actions?: Prisma.CorrespondenceHistoryUncheckedCreateNestedManyWithoutLetterInput
@@ -408,6 +516,14 @@ export type CorrespondenceLetterUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  returnMode?: Prisma.NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterUpdaterouteStackInput | string[]
+  returnStarted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: Prisma.IntFieldUpdateOperationsInput | number
+  workflowDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkUpdateManyWithoutLetterNestedInput
   officeTasks?: Prisma.OfficeTaskUpdateManyWithoutLetterNestedInput
   actions?: Prisma.CorrespondenceHistoryUpdateManyWithoutLetterNestedInput
@@ -427,6 +543,14 @@ export type CorrespondenceLetterUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  returnMode?: Prisma.NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterUpdaterouteStackInput | string[]
+  returnStarted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: Prisma.IntFieldUpdateOperationsInput | number
+  workflowDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkUncheckedUpdateManyWithoutLetterNestedInput
   officeTasks?: Prisma.OfficeTaskUncheckedUpdateManyWithoutLetterNestedInput
   actions?: Prisma.CorrespondenceHistoryUncheckedUpdateManyWithoutLetterNestedInput
@@ -446,6 +570,14 @@ export type CorrespondenceLetterCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  returnMode?: $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterCreaterouteStackInput | string[]
+  returnStarted?: boolean
+  responseDeliveredAt?: Date | string | null
+  revisionPending?: boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: number
+  workflowDueAt?: Date | string | null
 }
 
 export type CorrespondenceLetterUpdateManyMutationInput = {
@@ -461,6 +593,14 @@ export type CorrespondenceLetterUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  returnMode?: Prisma.NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterUpdaterouteStackInput | string[]
+  returnStarted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: Prisma.IntFieldUpdateOperationsInput | number
+  workflowDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type CorrespondenceLetterUncheckedUpdateManyInput = {
@@ -476,6 +616,22 @@ export type CorrespondenceLetterUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  returnMode?: Prisma.NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterUpdaterouteStackInput | string[]
+  returnStarted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: Prisma.IntFieldUpdateOperationsInput | number
+  workflowDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type CorrespondenceLetterCountOrderByAggregateInput = {
@@ -491,10 +647,19 @@ export type CorrespondenceLetterCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   version?: Prisma.SortOrder
+  returnMode?: Prisma.SortOrder
+  routeStack?: Prisma.SortOrder
+  returnStarted?: Prisma.SortOrder
+  responseDeliveredAt?: Prisma.SortOrder
+  revisionPending?: Prisma.SortOrder
+  workflowPlan?: Prisma.SortOrder
+  workflowStep?: Prisma.SortOrder
+  workflowDueAt?: Prisma.SortOrder
 }
 
 export type CorrespondenceLetterAvgOrderByAggregateInput = {
   version?: Prisma.SortOrder
+  workflowStep?: Prisma.SortOrder
 }
 
 export type CorrespondenceLetterMaxOrderByAggregateInput = {
@@ -510,6 +675,12 @@ export type CorrespondenceLetterMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   version?: Prisma.SortOrder
+  returnMode?: Prisma.SortOrder
+  returnStarted?: Prisma.SortOrder
+  responseDeliveredAt?: Prisma.SortOrder
+  revisionPending?: Prisma.SortOrder
+  workflowStep?: Prisma.SortOrder
+  workflowDueAt?: Prisma.SortOrder
 }
 
 export type CorrespondenceLetterMinOrderByAggregateInput = {
@@ -525,10 +696,17 @@ export type CorrespondenceLetterMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   version?: Prisma.SortOrder
+  returnMode?: Prisma.SortOrder
+  returnStarted?: Prisma.SortOrder
+  responseDeliveredAt?: Prisma.SortOrder
+  revisionPending?: Prisma.SortOrder
+  workflowStep?: Prisma.SortOrder
+  workflowDueAt?: Prisma.SortOrder
 }
 
 export type CorrespondenceLetterSumOrderByAggregateInput = {
   version?: Prisma.SortOrder
+  workflowStep?: Prisma.SortOrder
 }
 
 export type CorrespondenceLetterScalarRelationFilter = {
@@ -541,12 +719,25 @@ export type CorrespondenceLetterNullableScalarRelationFilter = {
   isNot?: Prisma.CorrespondenceLetterWhereInput | null
 }
 
+export type CorrespondenceLetterCreaterouteStackInput = {
+  set: string[]
+}
+
 export type EnumCorrespondencePriorityFieldUpdateOperationsInput = {
   set?: $Enums.CorrespondencePriority
 }
 
 export type EnumCorrespondenceStatusFieldUpdateOperationsInput = {
   set?: $Enums.CorrespondenceStatus
+}
+
+export type NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput = {
+  set?: $Enums.CorrespondenceReturnMode | null
+}
+
+export type CorrespondenceLetterUpdaterouteStackInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type CorrespondenceLetterCreateNestedOneWithoutActionsInput = {
@@ -622,6 +813,14 @@ export type CorrespondenceLetterCreateWithoutActionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  returnMode?: $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterCreaterouteStackInput | string[]
+  returnStarted?: boolean
+  responseDeliveredAt?: Date | string | null
+  revisionPending?: boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: number
+  workflowDueAt?: Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkCreateNestedManyWithoutLetterInput
   officeTasks?: Prisma.OfficeTaskCreateNestedManyWithoutLetterInput
   referrals?: Prisma.CorrespondenceReferralCreateNestedManyWithoutLetterInput
@@ -640,6 +839,14 @@ export type CorrespondenceLetterUncheckedCreateWithoutActionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  returnMode?: $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterCreaterouteStackInput | string[]
+  returnStarted?: boolean
+  responseDeliveredAt?: Date | string | null
+  revisionPending?: boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: number
+  workflowDueAt?: Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkUncheckedCreateNestedManyWithoutLetterInput
   officeTasks?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutLetterInput
   referrals?: Prisma.CorrespondenceReferralUncheckedCreateNestedManyWithoutLetterInput
@@ -674,6 +881,14 @@ export type CorrespondenceLetterUpdateWithoutActionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  returnMode?: Prisma.NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterUpdaterouteStackInput | string[]
+  returnStarted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: Prisma.IntFieldUpdateOperationsInput | number
+  workflowDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkUpdateManyWithoutLetterNestedInput
   officeTasks?: Prisma.OfficeTaskUpdateManyWithoutLetterNestedInput
   referrals?: Prisma.CorrespondenceReferralUpdateManyWithoutLetterNestedInput
@@ -692,6 +907,14 @@ export type CorrespondenceLetterUncheckedUpdateWithoutActionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  returnMode?: Prisma.NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterUpdaterouteStackInput | string[]
+  returnStarted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: Prisma.IntFieldUpdateOperationsInput | number
+  workflowDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkUncheckedUpdateManyWithoutLetterNestedInput
   officeTasks?: Prisma.OfficeTaskUncheckedUpdateManyWithoutLetterNestedInput
   referrals?: Prisma.CorrespondenceReferralUncheckedUpdateManyWithoutLetterNestedInput
@@ -710,6 +933,14 @@ export type CorrespondenceLetterCreateWithoutReferralsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  returnMode?: $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterCreaterouteStackInput | string[]
+  returnStarted?: boolean
+  responseDeliveredAt?: Date | string | null
+  revisionPending?: boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: number
+  workflowDueAt?: Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkCreateNestedManyWithoutLetterInput
   officeTasks?: Prisma.OfficeTaskCreateNestedManyWithoutLetterInput
   actions?: Prisma.CorrespondenceHistoryCreateNestedManyWithoutLetterInput
@@ -728,6 +959,14 @@ export type CorrespondenceLetterUncheckedCreateWithoutReferralsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  returnMode?: $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterCreaterouteStackInput | string[]
+  returnStarted?: boolean
+  responseDeliveredAt?: Date | string | null
+  revisionPending?: boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: number
+  workflowDueAt?: Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkUncheckedCreateNestedManyWithoutLetterInput
   officeTasks?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutLetterInput
   actions?: Prisma.CorrespondenceHistoryUncheckedCreateNestedManyWithoutLetterInput
@@ -762,6 +1001,14 @@ export type CorrespondenceLetterUpdateWithoutReferralsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  returnMode?: Prisma.NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterUpdaterouteStackInput | string[]
+  returnStarted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: Prisma.IntFieldUpdateOperationsInput | number
+  workflowDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkUpdateManyWithoutLetterNestedInput
   officeTasks?: Prisma.OfficeTaskUpdateManyWithoutLetterNestedInput
   actions?: Prisma.CorrespondenceHistoryUpdateManyWithoutLetterNestedInput
@@ -780,6 +1027,14 @@ export type CorrespondenceLetterUncheckedUpdateWithoutReferralsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  returnMode?: Prisma.NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterUpdaterouteStackInput | string[]
+  returnStarted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: Prisma.IntFieldUpdateOperationsInput | number
+  workflowDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkUncheckedUpdateManyWithoutLetterNestedInput
   officeTasks?: Prisma.OfficeTaskUncheckedUpdateManyWithoutLetterNestedInput
   actions?: Prisma.CorrespondenceHistoryUncheckedUpdateManyWithoutLetterNestedInput
@@ -798,6 +1053,14 @@ export type CorrespondenceLetterCreateWithoutOfficeTasksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  returnMode?: $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterCreaterouteStackInput | string[]
+  returnStarted?: boolean
+  responseDeliveredAt?: Date | string | null
+  revisionPending?: boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: number
+  workflowDueAt?: Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkCreateNestedManyWithoutLetterInput
   actions?: Prisma.CorrespondenceHistoryCreateNestedManyWithoutLetterInput
   referrals?: Prisma.CorrespondenceReferralCreateNestedManyWithoutLetterInput
@@ -816,6 +1079,14 @@ export type CorrespondenceLetterUncheckedCreateWithoutOfficeTasksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  returnMode?: $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterCreaterouteStackInput | string[]
+  returnStarted?: boolean
+  responseDeliveredAt?: Date | string | null
+  revisionPending?: boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: number
+  workflowDueAt?: Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkUncheckedCreateNestedManyWithoutLetterInput
   actions?: Prisma.CorrespondenceHistoryUncheckedCreateNestedManyWithoutLetterInput
   referrals?: Prisma.CorrespondenceReferralUncheckedCreateNestedManyWithoutLetterInput
@@ -850,6 +1121,14 @@ export type CorrespondenceLetterUpdateWithoutOfficeTasksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  returnMode?: Prisma.NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterUpdaterouteStackInput | string[]
+  returnStarted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: Prisma.IntFieldUpdateOperationsInput | number
+  workflowDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkUpdateManyWithoutLetterNestedInput
   actions?: Prisma.CorrespondenceHistoryUpdateManyWithoutLetterNestedInput
   referrals?: Prisma.CorrespondenceReferralUpdateManyWithoutLetterNestedInput
@@ -868,6 +1147,14 @@ export type CorrespondenceLetterUncheckedUpdateWithoutOfficeTasksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  returnMode?: Prisma.NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterUpdaterouteStackInput | string[]
+  returnStarted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: Prisma.IntFieldUpdateOperationsInput | number
+  workflowDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   recordLinks?: Prisma.OfficeRecordLinkUncheckedUpdateManyWithoutLetterNestedInput
   actions?: Prisma.CorrespondenceHistoryUncheckedUpdateManyWithoutLetterNestedInput
   referrals?: Prisma.CorrespondenceReferralUncheckedUpdateManyWithoutLetterNestedInput
@@ -886,6 +1173,14 @@ export type CorrespondenceLetterCreateWithoutRecordLinksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  returnMode?: $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterCreaterouteStackInput | string[]
+  returnStarted?: boolean
+  responseDeliveredAt?: Date | string | null
+  revisionPending?: boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: number
+  workflowDueAt?: Date | string | null
   officeTasks?: Prisma.OfficeTaskCreateNestedManyWithoutLetterInput
   actions?: Prisma.CorrespondenceHistoryCreateNestedManyWithoutLetterInput
   referrals?: Prisma.CorrespondenceReferralCreateNestedManyWithoutLetterInput
@@ -904,6 +1199,14 @@ export type CorrespondenceLetterUncheckedCreateWithoutRecordLinksInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   version?: number
+  returnMode?: $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterCreaterouteStackInput | string[]
+  returnStarted?: boolean
+  responseDeliveredAt?: Date | string | null
+  revisionPending?: boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: number
+  workflowDueAt?: Date | string | null
   officeTasks?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutLetterInput
   actions?: Prisma.CorrespondenceHistoryUncheckedCreateNestedManyWithoutLetterInput
   referrals?: Prisma.CorrespondenceReferralUncheckedCreateNestedManyWithoutLetterInput
@@ -938,6 +1241,14 @@ export type CorrespondenceLetterUpdateWithoutRecordLinksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  returnMode?: Prisma.NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterUpdaterouteStackInput | string[]
+  returnStarted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: Prisma.IntFieldUpdateOperationsInput | number
+  workflowDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   officeTasks?: Prisma.OfficeTaskUpdateManyWithoutLetterNestedInput
   actions?: Prisma.CorrespondenceHistoryUpdateManyWithoutLetterNestedInput
   referrals?: Prisma.CorrespondenceReferralUpdateManyWithoutLetterNestedInput
@@ -956,6 +1267,14 @@ export type CorrespondenceLetterUncheckedUpdateWithoutRecordLinksInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
+  returnMode?: Prisma.NullableEnumCorrespondenceReturnModeFieldUpdateOperationsInput | $Enums.CorrespondenceReturnMode | null
+  routeStack?: Prisma.CorrespondenceLetterUpdaterouteStackInput | string[]
+  returnStarted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseDeliveredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  revisionPending?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  workflowPlan?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  workflowStep?: Prisma.IntFieldUpdateOperationsInput | number
+  workflowDueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   officeTasks?: Prisma.OfficeTaskUncheckedUpdateManyWithoutLetterNestedInput
   actions?: Prisma.CorrespondenceHistoryUncheckedUpdateManyWithoutLetterNestedInput
   referrals?: Prisma.CorrespondenceReferralUncheckedUpdateManyWithoutLetterNestedInput
@@ -1032,6 +1351,14 @@ export type CorrespondenceLetterSelect<ExtArgs extends runtime.Types.Extensions.
   createdAt?: boolean
   updatedAt?: boolean
   version?: boolean
+  returnMode?: boolean
+  routeStack?: boolean
+  returnStarted?: boolean
+  responseDeliveredAt?: boolean
+  revisionPending?: boolean
+  workflowPlan?: boolean
+  workflowStep?: boolean
+  workflowDueAt?: boolean
   recordLinks?: boolean | Prisma.CorrespondenceLetter$recordLinksArgs<ExtArgs>
   officeTasks?: boolean | Prisma.CorrespondenceLetter$officeTasksArgs<ExtArgs>
   actions?: boolean | Prisma.CorrespondenceLetter$actionsArgs<ExtArgs>
@@ -1052,6 +1379,14 @@ export type CorrespondenceLetterSelectCreateManyAndReturn<ExtArgs extends runtim
   createdAt?: boolean
   updatedAt?: boolean
   version?: boolean
+  returnMode?: boolean
+  routeStack?: boolean
+  returnStarted?: boolean
+  responseDeliveredAt?: boolean
+  revisionPending?: boolean
+  workflowPlan?: boolean
+  workflowStep?: boolean
+  workflowDueAt?: boolean
 }, ExtArgs["result"]["correspondenceLetter"]>
 
 export type CorrespondenceLetterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1067,6 +1402,14 @@ export type CorrespondenceLetterSelectUpdateManyAndReturn<ExtArgs extends runtim
   createdAt?: boolean
   updatedAt?: boolean
   version?: boolean
+  returnMode?: boolean
+  routeStack?: boolean
+  returnStarted?: boolean
+  responseDeliveredAt?: boolean
+  revisionPending?: boolean
+  workflowPlan?: boolean
+  workflowStep?: boolean
+  workflowDueAt?: boolean
 }, ExtArgs["result"]["correspondenceLetter"]>
 
 export type CorrespondenceLetterSelectScalar = {
@@ -1082,9 +1425,17 @@ export type CorrespondenceLetterSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   version?: boolean
+  returnMode?: boolean
+  routeStack?: boolean
+  returnStarted?: boolean
+  responseDeliveredAt?: boolean
+  revisionPending?: boolean
+  workflowPlan?: boolean
+  workflowStep?: boolean
+  workflowDueAt?: boolean
 }
 
-export type CorrespondenceLetterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subject" | "body" | "priority" | "status" | "senderUserId" | "senderAssignmentId" | "currentReviewerAssignmentId" | "persianMonth" | "createdAt" | "updatedAt" | "version", ExtArgs["result"]["correspondenceLetter"]>
+export type CorrespondenceLetterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "subject" | "body" | "priority" | "status" | "senderUserId" | "senderAssignmentId" | "currentReviewerAssignmentId" | "persianMonth" | "createdAt" | "updatedAt" | "version" | "returnMode" | "routeStack" | "returnStarted" | "responseDeliveredAt" | "revisionPending" | "workflowPlan" | "workflowStep" | "workflowDueAt", ExtArgs["result"]["correspondenceLetter"]>
 export type CorrespondenceLetterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   recordLinks?: boolean | Prisma.CorrespondenceLetter$recordLinksArgs<ExtArgs>
   officeTasks?: boolean | Prisma.CorrespondenceLetter$officeTasksArgs<ExtArgs>
@@ -1116,6 +1467,14 @@ export type $CorrespondenceLetterPayload<ExtArgs extends runtime.Types.Extension
     createdAt: Date
     updatedAt: Date
     version: number
+    returnMode: $Enums.CorrespondenceReturnMode | null
+    routeStack: string[]
+    returnStarted: boolean
+    responseDeliveredAt: Date | null
+    revisionPending: boolean
+    workflowPlan: runtime.JsonValue | null
+    workflowStep: number
+    workflowDueAt: Date | null
   }, ExtArgs["result"]["correspondenceLetter"]>
   composites: {}
 }
@@ -1555,6 +1914,14 @@ export interface CorrespondenceLetterFieldRefs {
   readonly createdAt: Prisma.FieldRef<"CorrespondenceLetter", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CorrespondenceLetter", 'DateTime'>
   readonly version: Prisma.FieldRef<"CorrespondenceLetter", 'Int'>
+  readonly returnMode: Prisma.FieldRef<"CorrespondenceLetter", 'CorrespondenceReturnMode'>
+  readonly routeStack: Prisma.FieldRef<"CorrespondenceLetter", 'String[]'>
+  readonly returnStarted: Prisma.FieldRef<"CorrespondenceLetter", 'Boolean'>
+  readonly responseDeliveredAt: Prisma.FieldRef<"CorrespondenceLetter", 'DateTime'>
+  readonly revisionPending: Prisma.FieldRef<"CorrespondenceLetter", 'Boolean'>
+  readonly workflowPlan: Prisma.FieldRef<"CorrespondenceLetter", 'Json'>
+  readonly workflowStep: Prisma.FieldRef<"CorrespondenceLetter", 'Int'>
+  readonly workflowDueAt: Prisma.FieldRef<"CorrespondenceLetter", 'DateTime'>
 }
     
 

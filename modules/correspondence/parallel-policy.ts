@@ -4,7 +4,10 @@ export const referralKinds = ["ACTION", "INFORMATION", "REVIEW", "APPROVAL", "FO
 export type ReferralKind = typeof referralKinds[number];
 export type ReferralPriority = "NORMAL" | "URGENT";
 export type ParallelTarget = { assignmentId: string; note: string; dueAt: string | null; referralKind: ReferralKind; priority: ReferralPriority };
-export type ParallelCommand = { kind: "CREATE"; expectedVersion: number; assignmentId: string; targets: ParallelTarget[] } | { kind: "REPLY" | "INTERIM_REPLY"; expectedVersion: number; referralId: string; note: string };
+export const nestedReferralPermission = "correspondence.referral.delegate";
+export const MAX_REFERRAL_DEPTH = 8;
+export const MAX_NESTED_LETTER_REFERRALS = 200;
+export type ParallelCommand = { kind: "CREATE"; expectedVersion: number; assignmentId: string; targets: ParallelTarget[] } | { kind: "DELEGATE"; expectedVersion: number; parentReferralId: string; targets: ParallelTarget[] } | { kind: "REPLY" | "INTERIM_REPLY" | "WORKFLOW_APPROVE" | "WORKFLOW_REJECT"; expectedVersion: number; referralId: string; note: string };
 const invalid = () => new CorrespondencePolicyError("INVALID_PARALLEL", "اطلاعات پاراف نامعتبر است.");
 function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw invalid();
@@ -25,12 +28,12 @@ export function parseParallelCommand(raw: unknown, now: Date): ParallelCommand {
   const x = record(raw);
   const expectedVersion = x.expectedVersion;
   if (typeof expectedVersion !== "number" || !Number.isSafeInteger(expectedVersion) || expectedVersion < 0) throw invalid();
-  if (x.kind === "REPLY" || x.kind === "INTERIM_REPLY") {
+  if (x.kind === "REPLY" || x.kind === "INTERIM_REPLY" || x.kind === "WORKFLOW_APPROVE" || x.kind === "WORKFLOW_REJECT") {
     exactKeys(x, ["kind", "expectedVersion", "referralId", "note"]);
     return { kind: x.kind, expectedVersion, referralId: id(x.referralId), note: note(x.note) };
   }
-  if (x.kind !== "CREATE") throw invalid();
-  exactKeys(x, ["kind", "expectedVersion", "assignmentId", "targets"]);
+  if (x.kind !== "CREATE" && x.kind !== "DELEGATE") throw invalid();
+  exactKeys(x, ["kind", "expectedVersion", x.kind === "CREATE" ? "assignmentId" : "parentReferralId", "targets"]);
   if (!Array.isArray(x.targets) || x.targets.length < 1 || x.targets.length > 10) throw invalid();
   const seen = new Set<string>();
   const targets: ParallelTarget[] = x.targets.map((rawTarget): ParallelTarget => {
@@ -52,7 +55,7 @@ export function parseParallelCommand(raw: unknown, now: Date): ParallelCommand {
     }
     return { assignmentId, note: note(t.note), dueAt, referralKind: referralKind as ReferralKind, priority };
   });
-  return { kind: "CREATE", expectedVersion, assignmentId: id(x.assignmentId), targets };
+  return x.kind === "CREATE" ? { kind: "CREATE", expectedVersion, assignmentId: id(x.assignmentId), targets } : { kind: "DELEGATE", expectedVersion, parentReferralId: id(x.parentReferralId), targets };
 }
 export function assertParallelVersion(expected: number, actual: number) {
   if (expected !== actual) throw new CorrespondencePolicyError("STALE_VERSION", "نامه تغییر کرده است؛ دوباره بارگذاری کنید.");
@@ -75,4 +78,36 @@ export function referralDeadlineState(referral: { status: string; dueAt: Date | 
   const remaining = referral.dueAt.getTime() - now.getTime();
   if (!Number.isFinite(remaining)) return "NONE";
   return remaining <= 0 ? "OVERDUE" : remaining <= 24 * 60 * 60 * 1000 ? "DUE_SOON" : "NONE";
+}
+
+/** Display the recorded tree in stable sibling order. Invalid legacy links never recurse indefinitely. */
+export function orderReferralTree<T extends { id: string; parentReferralId?: string | null }>(rows: readonly T[]): { row: T; depth: number }[] {
+  const ids = new Set(rows.map(row => row.id));
+  const children = new Map<string, T[]>();
+  const roots: T[] = [];
+  for (const row of rows) {
+    if (!row.parentReferralId || !ids.has(row.parentReferralId)) roots.push(row);
+    else {
+      const siblings = children.get(row.parentReferralId) ?? [];
+      siblings.push(row);
+      children.set(row.parentReferralId, siblings);
+    }
+  }
+  const result: { row: T; depth: number }[] = [];
+  const seen = new Set<string>();
+  function append(root: T) {
+    const stack = [{ row: root, depth: 0 }];
+    while (stack.length) {
+      const next = stack.pop();
+      if (!next || seen.has(next.row.id)) continue;
+      seen.add(next.row.id);
+      result.push(next);
+      if (next.depth >= MAX_REFERRAL_DEPTH - 1) continue;
+      const descendants = children.get(next.row.id) ?? [];
+      for (let i = descendants.length - 1; i >= 0; i--) stack.push({ row: descendants[i], depth: next.depth + 1 });
+    }
+  }
+  for (const root of roots) append(root);
+  for (const row of rows) if (!seen.has(row.id)) append(row);
+  return result;
 }

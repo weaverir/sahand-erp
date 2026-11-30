@@ -33,15 +33,12 @@ export default function LocalMobileAttendance() {
   );
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<MediaStream | null>(null);
-  const location = useRef<Position | null>(null);
   const [gps, setGps] = useState("در انتظار GPS");
   const [status, setStatus] = useState("آماده شروع");
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     if (!navigator.geolocation) return;
     const id = navigator.geolocation.watchPosition(p => {
-      location.current = { latitude: p.coords.latitude, longitude: p.coords.longitude,
-        accuracyMeters: p.coords.accuracy, timestamp: p.timestamp };
       setGps(`دقت: ${Math.round(p.coords.accuracy)} متر`);
     }, e => setGps(e.message), { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
     return () => navigator.geolocation.clearWatch(id);
@@ -51,6 +48,8 @@ export default function LocalMobileAttendance() {
   async function capture(action: "CHECK_IN" | "CHECK_OUT") {
     setBusy(true);
     try {
+      if (!window.isSecureContext || !navigator.geolocation || !navigator.mediaDevices?.getUserMedia)
+        throw new Error("برای استفاده از GPS و دوربین، سایت را با HTTPS روی گوشی باز کنید.");
       const c = await post<Challenge>("/api/attendance/challenges", { action });
       const s = await post<{ sessionToken: string }>("/api/attendance/local/session", { challengeId: c.challengeId, nonce: c.nonce });
       setStatus("در حال دریافت تصاویر زنده؛ دوربین را ثابت نگه دارید.");
@@ -68,14 +67,19 @@ export default function LocalMobileAttendance() {
         const frameBase64 = canvas.toDataURL("image/jpeg", 0.72).split(",")[1];
         await post("/api/attendance/local/frame", { sessionToken: s.sessionToken, challengeId: c.challengeId, nonce: c.nonce, frameBase64 });
       }
-      const p = location.current;
-      if (!p || Date.now() - p.timestamp > 10000 || p.accuracyMeters > 30)
-        throw new Error("موقعیت مکانی تازه و دقیق در دسترس نیست.");
-      await post(`/api/attendance/challenges/${encodeURIComponent(c.challengeId)}/verify`, {
-        nonce: c.nonce, latitude: p.latitude, longitude: p.longitude,
-        accuracyMeters: p.accuracyMeters, liveSessionToken: s.sessionToken,
+      // Request fresh coordinates AFTER the camera sequence, not a cached initial fix.
+      const fresh = await new Promise<GeolocationPosition>((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, maximumAge: 0, timeout: 12000 });
       });
-      setStatus("حضور توسط سرور ثبت شد.");
+      const p: Position = { latitude: fresh.coords.latitude, longitude: fresh.coords.longitude, accuracyMeters: fresh.coords.accuracy, timestamp: fresh.timestamp };
+      if (!p || Date.now() - p.timestamp > 10000 || p.accuracyMeters > 25)
+        throw new Error("موقعیت مکانی تازه و دقیق در دسترس نیست.");
+      const result = await post<{ leaveReturn?: { status: string; refundedMinutes?: number } }>(`/api/attendance/challenges/${encodeURIComponent(c.challengeId)}/verify`, {
+        nonce: c.nonce, latitude: p.latitude, longitude: p.longitude,
+        accuracyMeters: p.accuracyMeters, gpsTimestamp: p.timestamp, liveSessionToken: s.sessionToken,
+      });
+      const early = result.leaveReturn;
+      setStatus(early?.status === "APPLIED" ? `حضور ثبت شد؛ ${early.refundedMinutes ?? 0} دقیقه به مانده مرخصی برگشت.` : early?.status === "REVIEW_REQUIRED" ? "حضور ثبت شد؛ بازگشت زودهنگام از مرخصی نیازمند بررسی منابع انسانی است." : "حضور توسط سرور ثبت شد.");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "ثبت حضور ناموفق بود.");
     } finally {
@@ -92,6 +96,7 @@ export default function LocalMobileAttendance() {
       <button disabled={busy} onClick={() => void capture("CHECK_IN")}>ثبت ورود</button>
       <button disabled={busy} onClick={() => void capture("CHECK_OUT")}>ثبت خروج</button>
     </div>
+    <p>محدوده مجاز حداکثر ۲۵ متر از نقطه ثبت‌شده شرکت است. GPS دقیق و HTTPS لازم است.</p>
     <p>پردازش روی سرور خصوصی است. ثبت حضور تا فعال شدن مدل معتبر Liveness عمداً رد می‌شود.</p>
   </main>;
 }

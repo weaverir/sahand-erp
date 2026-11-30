@@ -20,49 +20,105 @@ function parsed(value: string): number {
   }
   return n;
 }
-function normalized(items: MinuteInterval[]): Array<[number, number]> {
-  const sorted = items.map(({startAt,endAt}) => {
+type Range = [number, number];
+const MINUTE = 60_000;
+
+/** Half-open, sorted, disjoint intervals. Legacy monthly callers may union
+ * overlapping duty; diagnostic callers must reject ambiguous obligations. */
+export function normalizeWorkIntervals(items: readonly MinuteInterval[], allowSeconds = false, rejectOverlap = false): Range[] {
+  const sorted = items.map(({startAt,endAt}): Range => {
     const start = parsed(startAt), end = parsed(endAt);
-    if (end <= start || start % 60000 !== 0 || end % 60000 !== 0) {
+    if (end <= start || (!allowSeconds && (start % MINUTE !== 0 || end % MINUTE !== 0))) {
       throw new Error("Intervals must be positive and minute-aligned");
     }
-    return [start,end] as [number,number];
+    return [start,end];
   }).sort((a,b)=>a[0]-b[0]);
-  const result: Array<[number,number]> = [];
+  const result: Range[] = [];
   for (const [start,end] of sorted) {
-    const last = result[result.length-1];
-    if (last && start <= last[1]) last[1] = Math.max(last[1],end);
-    else result.push([start,end]);
+    const last = result.at(-1);
+    if (last && start <= last[1]) {
+      if (rejectOverlap && start < last[1]) throw new Error("Overlapping required intervals");
+      last[1] = Math.max(last[1],end);
+    } else result.push([start,end]);
   }
   return result;
 }
-function intersection(a: Array<[number,number]>, b: Array<[number,number]>): number {
-  let i=0,j=0,total=0;
-  while (i<a.length && j<b.length) {
-    total += Math.max(0,Math.min(a[i][1],b[j][1])-Math.max(a[i][0],b[j][0]));
-    if(a[i][1]<b[j][1]) i++; else j++;
-  }
-  return total/60000;
+function clip(items: readonly Range[], start: number, end: number): Range[] {
+  return items.flatMap(([a,b]): Range[] => {
+    const s = Math.max(a,start), e = Math.min(b,end);
+    return s < e ? [[s,e]] : [];
+  });
 }
-export function calculateDailyWork(input: DailyWorkInput): DailyWorkResult {
-  const required=normalized(input.required);
-  const attendance=normalized(input.attendance);
-  const leave=normalized(input.approvedLeave);
-  const workedMinutes=intersection(required,attendance);
-  // Presence takes precedence over approved leave in overlapping intervals.
-  const leaveCoveredMinutes=intersection(required,leave)-intersection(required, normalized([
-    ...input.approvedLeave.flatMap(l => {
-      const ls=parsed(l.startAt),le=parsed(l.endAt);
-      return input.attendance.flatMap(a => {
-        const s=Math.max(ls,parsed(a.startAt)),e=Math.min(le,parsed(a.endAt));
-        return s<e?[{startAt:new Date(s).toISOString(),endAt:new Date(e).toISOString()}]:[];
-      });
-    })
-  ]));
-  const requiredMinutes=required.reduce((s,[a,b])=>s+(b-a)/60000,0);
-  const coveredMinutes=workedMinutes+leaveCoveredMinutes;
+function duration(items: readonly Range[]): number {
+  return items.reduce((sum,[a,b]) => sum + (b-a),0);
+}
+function subtract(items: readonly Range[], coverage: readonly Range[]): Range[] {
+  const result: Range[] = [];
+  for (const [a,b] of items) {
+    let cursor = a;
+    for (const [s,e] of clip(coverage,a,b)) {
+      if (cursor < s) result.push([cursor,s]);
+      cursor = Math.max(cursor,e);
+    }
+    if (cursor < b) result.push([cursor,b]);
+  }
+  return result;
+}
+
+/** Shared exact coverage for the daily diagnostic and monthly reducer.
+ * Presence takes precedence over leave; overlap is reported independently.
+ * No outside-shift compensation or overtime authorization is inferred. */
+export function calculateExactDailyCoverage(input: DailyWorkInput, preciseAttendance = false, rejectOverlappingDuty = false) {
+  const required = normalizeWorkIntervals(input.required,false,rejectOverlappingDuty);
+  const presence = normalizeWorkIntervals(input.attendance,preciseAttendance);
+  const leave = normalizeWorkIntervals(input.approvedLeave,preciseAttendance);
+  const result = {
+    required: duration(required), presence: duration(presence),
+    inShiftPresence: 0, approvedLeave: 0, outsideShiftPresence: 0,
+    leavePresenceOverlap: 0, late: 0, early: 0, internalGap: 0,
+    missedSegment: 0, uncovered: 0,
+  };
+  for (const [a,b] of required) {
+    const attended = clip(presence,a,b);
+    const missed = subtract([[a,b]],attended);
+    const excused = clip(leave,a,b);
+    const unexcused = subtract(missed,excused);
+    const worked = duration(attended), uncovered = duration(unexcused);
+    const leaveCovered = b-a-worked-uncovered;
+    result.inShiftPresence += worked;
+    result.approvedLeave += leaveCovered;
+    result.leavePresenceOverlap += duration(excused)-leaveCovered;
+    result.uncovered += uncovered;
+    if (!attended.length) {
+      result.missedSegment += uncovered;
+      continue;
+    }
+    const first = attended[0][0], last = attended[attended.length-1][1];
+    result.late += duration(clip(unexcused,a,first));
+    result.early += duration(clip(unexcused,last,b));
+    result.internalGap += duration(clip(unexcused,first,last));
+  }
+  result.outsideShiftPresence = result.presence-result.inShiftPresence;
+  if (Object.values(result).some(n => !Number.isSafeInteger(n) || n < 0) ||
+      result.required !== result.inShiftPresence+result.approvedLeave+result.uncovered ||
+      result.uncovered !== result.late+result.early+result.internalGap+result.missedSegment) {
+    throw new Error("Inconsistent deficit allocation");
+  }
+  return result;
+}
+
+/** Preserve the existing conservative integer-minute totals, including
+ * independent flooring of presence and leave. Do not round deficit buckets. */
+export function roundDailyCoverage(exact: ReturnType<typeof calculateExactDailyCoverage>): DailyWorkResult {
+  const requiredMinutes = exact.required/MINUTE;
+  const workedMinutes = Math.floor(exact.inShiftPresence/MINUTE);
+  const leaveCoveredMinutes = Math.floor(exact.approvedLeave/MINUTE);
+  const coveredMinutes = workedMinutes+leaveCoveredMinutes;
   return {requiredMinutes,workedMinutes,leaveCoveredMinutes,coveredMinutes,
-    uncoveredMinutes:Math.max(0,requiredMinutes-coveredMinutes)};
+    uncoveredMinutes: Math.max(0,requiredMinutes-coveredMinutes)};
+}
+export function calculateDailyWork(input: DailyWorkInput, preciseAttendance = false): DailyWorkResult {
+  return roundDailyCoverage(calculateExactDailyCoverage(input,preciseAttendance));
 }
 export function monthlyLeaveBalance(openingMinutes:number,creditMinutes:number,usedMinutes:number):number {
   for(const n of [openingMinutes,creditMinutes,usedMinutes]) if(!Number.isSafeInteger(n)) throw new Error("Minute amounts must be safe integers");

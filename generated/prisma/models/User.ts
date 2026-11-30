@@ -238,6 +238,17 @@ export type UserWhereInput = {
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotListRelationFilter
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotListRelationFilter
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionListRelationFilter
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionListRelationFilter
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionListRelationFilter
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionListRelationFilter
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftListRelationFilter
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftListRelationFilter
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftListRelationFilter
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentListRelationFilter
+  crmCustomersShared?: Prisma.CustomerCrmShareListRelationFilter
   notificationReceipts?: Prisma.NotificationReceiptListRelationFilter
   officeTasksCreated?: Prisma.OfficeTaskListRelationFilter
   officeTasksAssigned?: Prisma.OfficeTaskListRelationFilter
@@ -325,6 +336,17 @@ export type UserOrderByWithRelationInput = {
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotOrderByRelationAggregateInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotOrderByRelationAggregateInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionOrderByRelationAggregateInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionOrderByRelationAggregateInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionOrderByRelationAggregateInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionOrderByRelationAggregateInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftOrderByRelationAggregateInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftOrderByRelationAggregateInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftOrderByRelationAggregateInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentOrderByRelationAggregateInput
+  crmCustomersShared?: Prisma.CustomerCrmShareOrderByRelationAggregateInput
   notificationReceipts?: Prisma.NotificationReceiptOrderByRelationAggregateInput
   officeTasksCreated?: Prisma.OfficeTaskOrderByRelationAggregateInput
   officeTasksAssigned?: Prisma.OfficeTaskOrderByRelationAggregateInput
@@ -415,6 +437,17 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotListRelationFilter
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotListRelationFilter
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionListRelationFilter
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionListRelationFilter
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionListRelationFilter
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionListRelationFilter
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftListRelationFilter
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftListRelationFilter
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftListRelationFilter
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentListRelationFilter
+  crmCustomersShared?: Prisma.CustomerCrmShareListRelationFilter
   notificationReceipts?: Prisma.NotificationReceiptListRelationFilter
   officeTasksCreated?: Prisma.OfficeTaskListRelationFilter
   officeTasksAssigned?: Prisma.OfficeTaskListRelationFilter
@@ -538,6 +571,17 @@ export type UserCreateInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -625,6 +669,17 @@ export type UserUncheckedCreateInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -712,6 +767,17 @@ export type UserUpdateInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -799,6 +865,17 @@ export type UserUncheckedUpdateInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -1269,6 +1346,90 @@ export type UserUpdateOneWithoutClosedMonthlyPeriodsNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClosedMonthlyPeriodsInput, Prisma.UserUpdateWithoutClosedMonthlyPeriodsInput>, Prisma.UserUncheckedUpdateWithoutClosedMonthlyPeriodsInput>
+}
+
+export type UserCreateNestedOneWithoutScheduledOvertimeEmployeesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutScheduledOvertimeEmployeesInput, Prisma.UserUncheckedCreateWithoutScheduledOvertimeEmployeesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutScheduledOvertimeEmployeesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutScheduledOvertimeReviewsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutScheduledOvertimeReviewsInput, Prisma.UserUncheckedCreateWithoutScheduledOvertimeReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutScheduledOvertimeReviewsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutScheduledOvertimeEmployeesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutScheduledOvertimeEmployeesInput, Prisma.UserUncheckedCreateWithoutScheduledOvertimeEmployeesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutScheduledOvertimeEmployeesInput
+  upsert?: Prisma.UserUpsertWithoutScheduledOvertimeEmployeesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutScheduledOvertimeEmployeesInput, Prisma.UserUpdateWithoutScheduledOvertimeEmployeesInput>, Prisma.UserUncheckedUpdateWithoutScheduledOvertimeEmployeesInput>
+}
+
+export type UserUpdateOneRequiredWithoutScheduledOvertimeReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutScheduledOvertimeReviewsInput, Prisma.UserUncheckedCreateWithoutScheduledOvertimeReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutScheduledOvertimeReviewsInput
+  upsert?: Prisma.UserUpsertWithoutScheduledOvertimeReviewsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutScheduledOvertimeReviewsInput, Prisma.UserUpdateWithoutScheduledOvertimeReviewsInput>, Prisma.UserUncheckedUpdateWithoutScheduledOvertimeReviewsInput>
+}
+
+export type UserCreateNestedOneWithoutSpecialOvertimeEmployeesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSpecialOvertimeEmployeesInput, Prisma.UserUncheckedCreateWithoutSpecialOvertimeEmployeesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSpecialOvertimeEmployeesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutSpecialOvertimeReviewsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSpecialOvertimeReviewsInput, Prisma.UserUncheckedCreateWithoutSpecialOvertimeReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSpecialOvertimeReviewsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSpecialOvertimeEmployeesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSpecialOvertimeEmployeesInput, Prisma.UserUncheckedCreateWithoutSpecialOvertimeEmployeesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSpecialOvertimeEmployeesInput
+  upsert?: Prisma.UserUpsertWithoutSpecialOvertimeEmployeesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSpecialOvertimeEmployeesInput, Prisma.UserUpdateWithoutSpecialOvertimeEmployeesInput>, Prisma.UserUncheckedUpdateWithoutSpecialOvertimeEmployeesInput>
+}
+
+export type UserUpdateOneRequiredWithoutSpecialOvertimeReviewsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSpecialOvertimeReviewsInput, Prisma.UserUncheckedCreateWithoutSpecialOvertimeReviewsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSpecialOvertimeReviewsInput
+  upsert?: Prisma.UserUpsertWithoutSpecialOvertimeReviewsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSpecialOvertimeReviewsInput, Prisma.UserUpdateWithoutSpecialOvertimeReviewsInput>, Prisma.UserUncheckedUpdateWithoutSpecialOvertimeReviewsInput>
+}
+
+export type UserCreateNestedOneWithoutMonthlyWorkReviewEmployeesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMonthlyWorkReviewEmployeesInput, Prisma.UserUncheckedCreateWithoutMonthlyWorkReviewEmployeesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMonthlyWorkReviewEmployeesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutMonthlyWorkReviewActorsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMonthlyWorkReviewActorsInput, Prisma.UserUncheckedCreateWithoutMonthlyWorkReviewActorsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMonthlyWorkReviewActorsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutMonthlyWorkReviewEmployeesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMonthlyWorkReviewEmployeesInput, Prisma.UserUncheckedCreateWithoutMonthlyWorkReviewEmployeesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMonthlyWorkReviewEmployeesInput
+  upsert?: Prisma.UserUpsertWithoutMonthlyWorkReviewEmployeesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMonthlyWorkReviewEmployeesInput, Prisma.UserUpdateWithoutMonthlyWorkReviewEmployeesInput>, Prisma.UserUncheckedUpdateWithoutMonthlyWorkReviewEmployeesInput>
+}
+
+export type UserUpdateOneRequiredWithoutMonthlyWorkReviewActorsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMonthlyWorkReviewActorsInput, Prisma.UserUncheckedCreateWithoutMonthlyWorkReviewActorsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMonthlyWorkReviewActorsInput
+  upsert?: Prisma.UserUpsertWithoutMonthlyWorkReviewActorsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMonthlyWorkReviewActorsInput, Prisma.UserUpdateWithoutMonthlyWorkReviewActorsInput>, Prisma.UserUncheckedUpdateWithoutMonthlyWorkReviewActorsInput>
 }
 
 export type UserCreateNestedOneWithoutMonthlyWorkSummariesInput = {
@@ -2037,6 +2198,82 @@ export type UserUpdateOneRequiredWithoutNotificationReceiptsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationReceiptsInput, Prisma.UserUpdateWithoutNotificationReceiptsInput>, Prisma.UserUncheckedUpdateWithoutNotificationReceiptsInput>
 }
 
+export type UserCreateNestedOneWithoutCrmCustomersOwnedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCrmCustomersOwnedInput, Prisma.UserUncheckedCreateWithoutCrmCustomersOwnedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCrmCustomersOwnedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCrmCustomersOwnedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCrmCustomersOwnedInput, Prisma.UserUncheckedCreateWithoutCrmCustomersOwnedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCrmCustomersOwnedInput
+  upsert?: Prisma.UserUpsertWithoutCrmCustomersOwnedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCrmCustomersOwnedInput, Prisma.UserUpdateWithoutCrmCustomersOwnedInput>, Prisma.UserUncheckedUpdateWithoutCrmCustomersOwnedInput>
+}
+
+export type UserCreateNestedOneWithoutCrmCustomersSharedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCrmCustomersSharedInput, Prisma.UserUncheckedCreateWithoutCrmCustomersSharedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCrmCustomersSharedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCrmCustomersSharedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCrmCustomersSharedInput, Prisma.UserUncheckedCreateWithoutCrmCustomersSharedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCrmCustomersSharedInput
+  upsert?: Prisma.UserUpsertWithoutCrmCustomersSharedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCrmCustomersSharedInput, Prisma.UserUpdateWithoutCrmCustomersSharedInput>, Prisma.UserUncheckedUpdateWithoutCrmCustomersSharedInput>
+}
+
+export type UserCreateNestedOneWithoutExceptionalShiftsRequestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExceptionalShiftsRequestedInput, Prisma.UserUncheckedCreateWithoutExceptionalShiftsRequestedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExceptionalShiftsRequestedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutExceptionalShiftsReviewedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExceptionalShiftsReviewedInput, Prisma.UserUncheckedCreateWithoutExceptionalShiftsReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExceptionalShiftsReviewedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutExceptionalShiftsCancelledInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExceptionalShiftsCancelledInput, Prisma.UserUncheckedCreateWithoutExceptionalShiftsCancelledInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExceptionalShiftsCancelledInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutExceptionalShiftsRequestedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExceptionalShiftsRequestedInput, Prisma.UserUncheckedCreateWithoutExceptionalShiftsRequestedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExceptionalShiftsRequestedInput
+  upsert?: Prisma.UserUpsertWithoutExceptionalShiftsRequestedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExceptionalShiftsRequestedInput, Prisma.UserUpdateWithoutExceptionalShiftsRequestedInput>, Prisma.UserUncheckedUpdateWithoutExceptionalShiftsRequestedInput>
+}
+
+export type UserUpdateOneWithoutExceptionalShiftsReviewedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExceptionalShiftsReviewedInput, Prisma.UserUncheckedCreateWithoutExceptionalShiftsReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExceptionalShiftsReviewedInput
+  upsert?: Prisma.UserUpsertWithoutExceptionalShiftsReviewedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExceptionalShiftsReviewedInput, Prisma.UserUpdateWithoutExceptionalShiftsReviewedInput>, Prisma.UserUncheckedUpdateWithoutExceptionalShiftsReviewedInput>
+}
+
+export type UserUpdateOneWithoutExceptionalShiftsCancelledNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutExceptionalShiftsCancelledInput, Prisma.UserUncheckedCreateWithoutExceptionalShiftsCancelledInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutExceptionalShiftsCancelledInput
+  upsert?: Prisma.UserUpsertWithoutExceptionalShiftsCancelledInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutExceptionalShiftsCancelledInput, Prisma.UserUpdateWithoutExceptionalShiftsCancelledInput>, Prisma.UserUncheckedUpdateWithoutExceptionalShiftsCancelledInput>
+}
+
 export type UserCreateWithoutPurchaseReceiptsInput = {
   id?: string
   username: string
@@ -2050,6 +2287,17 @@ export type UserCreateWithoutPurchaseReceiptsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -2136,6 +2384,17 @@ export type UserUncheckedCreateWithoutPurchaseReceiptsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -2238,6 +2497,17 @@ export type UserUpdateWithoutPurchaseReceiptsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -2324,6 +2594,17 @@ export type UserUncheckedUpdateWithoutPurchaseReceiptsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -2410,6 +2691,17 @@ export type UserCreateWithoutRolesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -2496,6 +2788,17 @@ export type UserUncheckedCreateWithoutRolesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -2598,6 +2901,17 @@ export type UserUpdateWithoutRolesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -2684,6 +2998,17 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -2770,6 +3095,17 @@ export type UserCreateWithoutSessionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -2856,6 +3192,17 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -2958,6 +3305,17 @@ export type UserUpdateWithoutSessionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -3044,6 +3402,17 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -3130,6 +3499,17 @@ export type UserCreateWithoutAuditLogsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -3216,6 +3596,17 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -3318,6 +3709,17 @@ export type UserUpdateWithoutAuditLogsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -3404,6 +3806,17 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -3490,6 +3903,17 @@ export type UserCreateWithoutCandidateApplicationInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -3576,6 +4000,17 @@ export type UserUncheckedCreateWithoutCandidateApplicationInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -3678,6 +4113,17 @@ export type UserUpdateWithoutCandidateApplicationInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -3764,6 +4210,17 @@ export type UserUncheckedUpdateWithoutCandidateApplicationInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -3850,6 +4307,17 @@ export type UserCreateWithoutUploadedCandidateDocumentsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -3936,6 +4404,17 @@ export type UserUncheckedCreateWithoutUploadedCandidateDocumentsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -4038,6 +4517,17 @@ export type UserUpdateWithoutUploadedCandidateDocumentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -4124,6 +4614,17 @@ export type UserUncheckedUpdateWithoutUploadedCandidateDocumentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -4210,6 +4711,17 @@ export type UserCreateWithoutApplicationReviewsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -4296,6 +4808,17 @@ export type UserUncheckedCreateWithoutApplicationReviewsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -4398,6 +4921,17 @@ export type UserUpdateWithoutApplicationReviewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -4484,6 +5018,17 @@ export type UserUncheckedUpdateWithoutApplicationReviewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -4570,6 +5115,17 @@ export type UserCreateWithoutEmployeeAssignmentsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -4656,6 +5212,17 @@ export type UserUncheckedCreateWithoutEmployeeAssignmentsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -4758,6 +5325,17 @@ export type UserUpdateWithoutEmployeeAssignmentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -4844,6 +5422,17 @@ export type UserUncheckedUpdateWithoutEmployeeAssignmentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -4930,6 +5519,17 @@ export type UserCreateWithoutEmployeeProfileInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -5016,6 +5616,17 @@ export type UserUncheckedCreateWithoutEmployeeProfileInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -5118,6 +5729,17 @@ export type UserUpdateWithoutEmployeeProfileInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -5204,6 +5826,17 @@ export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -5290,6 +5923,17 @@ export type UserCreateWithoutAttendanceApprovalsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -5376,6 +6020,17 @@ export type UserUncheckedCreateWithoutAttendanceApprovalsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -5478,6 +6133,17 @@ export type UserUpdateWithoutAttendanceApprovalsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -5564,6 +6230,17 @@ export type UserUncheckedUpdateWithoutAttendanceApprovalsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -5650,6 +6327,17 @@ export type UserCreateWithoutAttendanceAdjustmentRequestsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -5736,6 +6424,17 @@ export type UserUncheckedCreateWithoutAttendanceAdjustmentRequestsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -5827,6 +6526,17 @@ export type UserCreateWithoutAttendanceAdjustmentReviewsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -5913,6 +6623,17 @@ export type UserUncheckedCreateWithoutAttendanceAdjustmentReviewsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -6015,6 +6736,17 @@ export type UserUpdateWithoutAttendanceAdjustmentRequestsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -6101,6 +6833,17 @@ export type UserUncheckedUpdateWithoutAttendanceAdjustmentRequestsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -6198,6 +6941,17 @@ export type UserUpdateWithoutAttendanceAdjustmentReviewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -6284,6 +7038,17 @@ export type UserUncheckedUpdateWithoutAttendanceAdjustmentReviewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -6370,6 +7135,17 @@ export type UserCreateWithoutAttendanceChallengesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -6456,6 +7232,17 @@ export type UserUncheckedCreateWithoutAttendanceChallengesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -6558,6 +7345,17 @@ export type UserUpdateWithoutAttendanceChallengesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -6644,6 +7442,17 @@ export type UserUncheckedUpdateWithoutAttendanceChallengesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -6730,6 +7539,17 @@ export type UserCreateWithoutFaceIdentityProfileInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -6816,6 +7636,17 @@ export type UserUncheckedCreateWithoutFaceIdentityProfileInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -6918,6 +7749,17 @@ export type UserUpdateWithoutFaceIdentityProfileInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -7004,6 +7846,17 @@ export type UserUncheckedUpdateWithoutFaceIdentityProfileInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -7090,6 +7943,17 @@ export type UserCreateWithoutWeeklyShiftSchedulesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -7176,6 +8040,17 @@ export type UserUncheckedCreateWithoutWeeklyShiftSchedulesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -7267,6 +8142,17 @@ export type UserCreateWithoutCreatedShiftSchedulesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -7353,6 +8239,17 @@ export type UserUncheckedCreateWithoutCreatedShiftSchedulesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -7444,6 +8341,17 @@ export type UserCreateWithoutSubmittedShiftSchedulesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -7530,6 +8438,17 @@ export type UserUncheckedCreateWithoutSubmittedShiftSchedulesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -7621,6 +8540,17 @@ export type UserCreateWithoutReviewedShiftSchedulesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -7707,6 +8637,17 @@ export type UserUncheckedCreateWithoutReviewedShiftSchedulesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -7809,6 +8750,17 @@ export type UserUpdateWithoutWeeklyShiftSchedulesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -7895,6 +8847,17 @@ export type UserUncheckedUpdateWithoutWeeklyShiftSchedulesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -7992,6 +8955,17 @@ export type UserUpdateWithoutCreatedShiftSchedulesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -8078,6 +9052,17 @@ export type UserUncheckedUpdateWithoutCreatedShiftSchedulesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -8175,6 +9160,17 @@ export type UserUpdateWithoutSubmittedShiftSchedulesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -8261,6 +9257,17 @@ export type UserUncheckedUpdateWithoutSubmittedShiftSchedulesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -8358,6 +9365,17 @@ export type UserUpdateWithoutReviewedShiftSchedulesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -8444,6 +9462,17 @@ export type UserUncheckedUpdateWithoutReviewedShiftSchedulesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -8530,6 +9559,17 @@ export type UserCreateWithoutShiftScheduleRevisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -8616,6 +9656,17 @@ export type UserUncheckedCreateWithoutShiftScheduleRevisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -8718,6 +9769,17 @@ export type UserUpdateWithoutShiftScheduleRevisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -8804,6 +9866,17 @@ export type UserUncheckedUpdateWithoutShiftScheduleRevisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -8890,6 +9963,17 @@ export type UserCreateWithoutClosedMonthlyPeriodsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -8976,6 +10060,17 @@ export type UserUncheckedCreateWithoutClosedMonthlyPeriodsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -9078,6 +10173,17 @@ export type UserUpdateWithoutClosedMonthlyPeriodsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -9164,6 +10270,17 @@ export type UserUncheckedUpdateWithoutClosedMonthlyPeriodsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -9237,6 +10354,2430 @@ export type UserUncheckedUpdateWithoutClosedMonthlyPeriodsInput = {
   productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
 }
 
+export type UserCreateWithoutScheduledOvertimeEmployeesInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutScheduledOvertimeEmployeesInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutScheduledOvertimeEmployeesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutScheduledOvertimeEmployeesInput, Prisma.UserUncheckedCreateWithoutScheduledOvertimeEmployeesInput>
+}
+
+export type UserCreateWithoutScheduledOvertimeReviewsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutScheduledOvertimeReviewsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutScheduledOvertimeReviewsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutScheduledOvertimeReviewsInput, Prisma.UserUncheckedCreateWithoutScheduledOvertimeReviewsInput>
+}
+
+export type UserUpsertWithoutScheduledOvertimeEmployeesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutScheduledOvertimeEmployeesInput, Prisma.UserUncheckedUpdateWithoutScheduledOvertimeEmployeesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutScheduledOvertimeEmployeesInput, Prisma.UserUncheckedCreateWithoutScheduledOvertimeEmployeesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutScheduledOvertimeEmployeesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutScheduledOvertimeEmployeesInput, Prisma.UserUncheckedUpdateWithoutScheduledOvertimeEmployeesInput>
+}
+
+export type UserUpdateWithoutScheduledOvertimeEmployeesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutScheduledOvertimeEmployeesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutScheduledOvertimeReviewsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutScheduledOvertimeReviewsInput, Prisma.UserUncheckedUpdateWithoutScheduledOvertimeReviewsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutScheduledOvertimeReviewsInput, Prisma.UserUncheckedCreateWithoutScheduledOvertimeReviewsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutScheduledOvertimeReviewsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutScheduledOvertimeReviewsInput, Prisma.UserUncheckedUpdateWithoutScheduledOvertimeReviewsInput>
+}
+
+export type UserUpdateWithoutScheduledOvertimeReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutScheduledOvertimeReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutSpecialOvertimeEmployeesInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutSpecialOvertimeEmployeesInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutSpecialOvertimeEmployeesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSpecialOvertimeEmployeesInput, Prisma.UserUncheckedCreateWithoutSpecialOvertimeEmployeesInput>
+}
+
+export type UserCreateWithoutSpecialOvertimeReviewsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutSpecialOvertimeReviewsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutSpecialOvertimeReviewsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSpecialOvertimeReviewsInput, Prisma.UserUncheckedCreateWithoutSpecialOvertimeReviewsInput>
+}
+
+export type UserUpsertWithoutSpecialOvertimeEmployeesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSpecialOvertimeEmployeesInput, Prisma.UserUncheckedUpdateWithoutSpecialOvertimeEmployeesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSpecialOvertimeEmployeesInput, Prisma.UserUncheckedCreateWithoutSpecialOvertimeEmployeesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSpecialOvertimeEmployeesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSpecialOvertimeEmployeesInput, Prisma.UserUncheckedUpdateWithoutSpecialOvertimeEmployeesInput>
+}
+
+export type UserUpdateWithoutSpecialOvertimeEmployeesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSpecialOvertimeEmployeesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutSpecialOvertimeReviewsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSpecialOvertimeReviewsInput, Prisma.UserUncheckedUpdateWithoutSpecialOvertimeReviewsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSpecialOvertimeReviewsInput, Prisma.UserUncheckedCreateWithoutSpecialOvertimeReviewsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSpecialOvertimeReviewsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSpecialOvertimeReviewsInput, Prisma.UserUncheckedUpdateWithoutSpecialOvertimeReviewsInput>
+}
+
+export type UserUpdateWithoutSpecialOvertimeReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSpecialOvertimeReviewsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutMonthlyWorkReviewEmployeesInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutMonthlyWorkReviewEmployeesInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutMonthlyWorkReviewEmployeesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMonthlyWorkReviewEmployeesInput, Prisma.UserUncheckedCreateWithoutMonthlyWorkReviewEmployeesInput>
+}
+
+export type UserCreateWithoutMonthlyWorkReviewActorsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutMonthlyWorkReviewActorsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutMonthlyWorkReviewActorsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMonthlyWorkReviewActorsInput, Prisma.UserUncheckedCreateWithoutMonthlyWorkReviewActorsInput>
+}
+
+export type UserUpsertWithoutMonthlyWorkReviewEmployeesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMonthlyWorkReviewEmployeesInput, Prisma.UserUncheckedUpdateWithoutMonthlyWorkReviewEmployeesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMonthlyWorkReviewEmployeesInput, Prisma.UserUncheckedCreateWithoutMonthlyWorkReviewEmployeesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMonthlyWorkReviewEmployeesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMonthlyWorkReviewEmployeesInput, Prisma.UserUncheckedUpdateWithoutMonthlyWorkReviewEmployeesInput>
+}
+
+export type UserUpdateWithoutMonthlyWorkReviewEmployeesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMonthlyWorkReviewEmployeesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutMonthlyWorkReviewActorsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMonthlyWorkReviewActorsInput, Prisma.UserUncheckedUpdateWithoutMonthlyWorkReviewActorsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMonthlyWorkReviewActorsInput, Prisma.UserUncheckedCreateWithoutMonthlyWorkReviewActorsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMonthlyWorkReviewActorsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMonthlyWorkReviewActorsInput, Prisma.UserUncheckedUpdateWithoutMonthlyWorkReviewActorsInput>
+}
+
+export type UserUpdateWithoutMonthlyWorkReviewActorsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMonthlyWorkReviewActorsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
 export type UserCreateWithoutMonthlyWorkSummariesInput = {
   id?: string
   username: string
@@ -9250,6 +12791,17 @@ export type UserCreateWithoutMonthlyWorkSummariesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -9336,6 +12888,17 @@ export type UserUncheckedCreateWithoutMonthlyWorkSummariesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -9438,6 +13001,17 @@ export type UserUpdateWithoutMonthlyWorkSummariesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -9524,6 +13098,17 @@ export type UserUncheckedUpdateWithoutMonthlyWorkSummariesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -9610,6 +13195,17 @@ export type UserCreateWithoutLeaveRequestsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -9696,6 +13292,17 @@ export type UserUncheckedCreateWithoutLeaveRequestsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -9798,6 +13405,17 @@ export type UserUpdateWithoutLeaveRequestsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -9884,6 +13502,17 @@ export type UserUncheckedUpdateWithoutLeaveRequestsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -9970,6 +13599,17 @@ export type UserCreateWithoutLeaveApprovalDecisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -10056,6 +13696,17 @@ export type UserUncheckedCreateWithoutLeaveApprovalDecisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -10158,6 +13809,17 @@ export type UserUpdateWithoutLeaveApprovalDecisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -10244,6 +13906,17 @@ export type UserUncheckedUpdateWithoutLeaveApprovalDecisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -10330,6 +14003,17 @@ export type UserCreateWithoutLeaveLedgerEntriesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -10416,6 +14100,17 @@ export type UserUncheckedCreateWithoutLeaveLedgerEntriesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -10507,6 +14202,17 @@ export type UserCreateWithoutLeaveLedgerCreatorsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -10593,6 +14299,17 @@ export type UserUncheckedCreateWithoutLeaveLedgerCreatorsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -10695,6 +14412,17 @@ export type UserUpdateWithoutLeaveLedgerEntriesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -10781,6 +14509,17 @@ export type UserUncheckedUpdateWithoutLeaveLedgerEntriesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -10878,6 +14617,17 @@ export type UserUpdateWithoutLeaveLedgerCreatorsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -10964,6 +14714,17 @@ export type UserUncheckedUpdateWithoutLeaveLedgerCreatorsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -11050,6 +14811,17 @@ export type UserCreateWithoutLeaveOpeningBalancesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -11136,6 +14908,17 @@ export type UserUncheckedCreateWithoutLeaveOpeningBalancesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -11227,6 +15010,17 @@ export type UserCreateWithoutLeaveOpeningsCreatedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -11313,6 +15107,17 @@ export type UserUncheckedCreateWithoutLeaveOpeningsCreatedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -11415,6 +15220,17 @@ export type UserUpdateWithoutLeaveOpeningBalancesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -11501,6 +15317,17 @@ export type UserUncheckedUpdateWithoutLeaveOpeningBalancesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -11598,6 +15425,17 @@ export type UserUpdateWithoutLeaveOpeningsCreatedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -11684,6 +15522,17 @@ export type UserUncheckedUpdateWithoutLeaveOpeningsCreatedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -11770,6 +15619,17 @@ export type UserCreateWithoutMaterialKitReceivedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -11856,6 +15716,17 @@ export type UserUncheckedCreateWithoutMaterialKitReceivedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -11947,6 +15818,17 @@ export type UserCreateWithoutMaterialKitPreparedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -12033,6 +15915,17 @@ export type UserUncheckedCreateWithoutMaterialKitPreparedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -12124,6 +16017,17 @@ export type UserCreateWithoutMaterialKitIssuedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -12210,6 +16114,17 @@ export type UserUncheckedCreateWithoutMaterialKitIssuedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -12312,6 +16227,17 @@ export type UserUpdateWithoutMaterialKitReceivedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -12398,6 +16324,17 @@ export type UserUncheckedUpdateWithoutMaterialKitReceivedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -12495,6 +16432,17 @@ export type UserUpdateWithoutMaterialKitPreparedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -12581,6 +16529,17 @@ export type UserUncheckedUpdateWithoutMaterialKitPreparedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -12678,6 +16637,17 @@ export type UserUpdateWithoutMaterialKitIssuedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -12764,6 +16734,17 @@ export type UserUncheckedUpdateWithoutMaterialKitIssuedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -12850,6 +16831,17 @@ export type UserCreateWithoutProductionSessionsSupervisedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -12936,6 +16928,17 @@ export type UserUncheckedCreateWithoutProductionSessionsSupervisedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -13027,6 +17030,17 @@ export type UserCreateWithoutProductionSessionsCreatedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -13113,6 +17127,17 @@ export type UserUncheckedCreateWithoutProductionSessionsCreatedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -13215,6 +17240,17 @@ export type UserUpdateWithoutProductionSessionsSupervisedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -13301,6 +17337,17 @@ export type UserUncheckedUpdateWithoutProductionSessionsSupervisedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -13398,6 +17445,17 @@ export type UserUpdateWithoutProductionSessionsCreatedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -13484,6 +17542,17 @@ export type UserUncheckedUpdateWithoutProductionSessionsCreatedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -13570,6 +17639,17 @@ export type UserCreateWithoutMachineOperatorAssignmentsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -13656,6 +17736,17 @@ export type UserUncheckedCreateWithoutMachineOperatorAssignmentsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -13747,6 +17838,17 @@ export type UserCreateWithoutMachineAssignmentsCreatedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -13833,6 +17935,17 @@ export type UserUncheckedCreateWithoutMachineAssignmentsCreatedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -13935,6 +18048,17 @@ export type UserUpdateWithoutMachineOperatorAssignmentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -14021,6 +18145,17 @@ export type UserUncheckedUpdateWithoutMachineOperatorAssignmentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -14118,6 +18253,17 @@ export type UserUpdateWithoutMachineAssignmentsCreatedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -14204,6 +18350,17 @@ export type UserUncheckedUpdateWithoutMachineAssignmentsCreatedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -14290,6 +18447,17 @@ export type UserCreateWithoutDowntimeReportsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -14376,6 +18544,17 @@ export type UserUncheckedCreateWithoutDowntimeReportsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -14467,6 +18646,17 @@ export type UserCreateWithoutDowntimeDecisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -14553,6 +18743,17 @@ export type UserUncheckedCreateWithoutDowntimeDecisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -14655,6 +18856,17 @@ export type UserUpdateWithoutDowntimeReportsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -14741,6 +18953,17 @@ export type UserUncheckedUpdateWithoutDowntimeReportsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -14838,6 +19061,17 @@ export type UserUpdateWithoutDowntimeDecisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -14924,6 +19158,17 @@ export type UserUncheckedUpdateWithoutDowntimeDecisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -15010,6 +19255,17 @@ export type UserCreateWithoutProductionHandoffsOfferedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -15096,6 +19352,17 @@ export type UserUncheckedCreateWithoutProductionHandoffsOfferedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -15187,6 +19454,17 @@ export type UserCreateWithoutProductionHandoffsAcceptedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -15273,6 +19551,17 @@ export type UserUncheckedCreateWithoutProductionHandoffsAcceptedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -15364,6 +19653,17 @@ export type UserCreateWithoutProductionHandoffsSubmittedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -15450,6 +19750,17 @@ export type UserUncheckedCreateWithoutProductionHandoffsSubmittedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -15541,6 +19852,17 @@ export type UserCreateWithoutProductionHandoffsVerifiedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -15627,6 +19949,17 @@ export type UserUncheckedCreateWithoutProductionHandoffsVerifiedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -15729,6 +20062,17 @@ export type UserUpdateWithoutProductionHandoffsOfferedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -15815,6 +20159,17 @@ export type UserUncheckedUpdateWithoutProductionHandoffsOfferedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -15912,6 +20267,17 @@ export type UserUpdateWithoutProductionHandoffsAcceptedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -15998,6 +20364,17 @@ export type UserUncheckedUpdateWithoutProductionHandoffsAcceptedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -16095,6 +20472,17 @@ export type UserUpdateWithoutProductionHandoffsSubmittedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -16181,6 +20569,17 @@ export type UserUncheckedUpdateWithoutProductionHandoffsSubmittedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -16278,6 +20677,17 @@ export type UserUpdateWithoutProductionHandoffsVerifiedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -16364,6 +20774,17 @@ export type UserUncheckedUpdateWithoutProductionHandoffsVerifiedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -16450,6 +20871,17 @@ export type UserCreateWithoutMaterialReportsSubmittedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -16536,6 +20968,17 @@ export type UserUncheckedCreateWithoutMaterialReportsSubmittedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -16627,6 +21070,17 @@ export type UserCreateWithoutMaterialReportsReviewedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -16713,6 +21167,17 @@ export type UserUncheckedCreateWithoutMaterialReportsReviewedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -16815,6 +21280,17 @@ export type UserUpdateWithoutMaterialReportsSubmittedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -16901,6 +21377,17 @@ export type UserUncheckedUpdateWithoutMaterialReportsSubmittedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -16998,6 +21485,17 @@ export type UserUpdateWithoutMaterialReportsReviewedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -17084,6 +21582,17 @@ export type UserUncheckedUpdateWithoutMaterialReportsReviewedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -17170,6 +21679,17 @@ export type UserCreateWithoutProductionReturnsRequestedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -17256,6 +21776,17 @@ export type UserUncheckedCreateWithoutProductionReturnsRequestedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -17347,6 +21878,17 @@ export type UserCreateWithoutProductionReturnsReceivedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -17433,6 +21975,17 @@ export type UserUncheckedCreateWithoutProductionReturnsReceivedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -17535,6 +22088,17 @@ export type UserUpdateWithoutProductionReturnsRequestedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -17621,6 +22185,17 @@ export type UserUncheckedUpdateWithoutProductionReturnsRequestedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -17718,6 +22293,17 @@ export type UserUpdateWithoutProductionReturnsReceivedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -17804,6 +22390,17 @@ export type UserUncheckedUpdateWithoutProductionReturnsReceivedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -17890,6 +22487,17 @@ export type UserCreateWithoutProductionOperatorCapacityInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -17976,6 +22584,17 @@ export type UserUncheckedCreateWithoutProductionOperatorCapacityInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -18078,6 +22697,17 @@ export type UserUpdateWithoutProductionOperatorCapacityInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -18164,6 +22794,17 @@ export type UserUncheckedUpdateWithoutProductionOperatorCapacityInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -18250,6 +22891,17 @@ export type UserCreateWithoutProductionOperatorQualificationsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -18336,6 +22988,17 @@ export type UserUncheckedCreateWithoutProductionOperatorQualificationsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -18438,6 +23101,17 @@ export type UserUpdateWithoutProductionOperatorQualificationsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -18524,6 +23198,17 @@ export type UserUncheckedUpdateWithoutProductionOperatorQualificationsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -18610,6 +23295,17 @@ export type UserCreateWithoutProductionQualityPlansInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -18696,6 +23392,17 @@ export type UserUncheckedCreateWithoutProductionQualityPlansInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -18798,6 +23505,17 @@ export type UserUpdateWithoutProductionQualityPlansInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -18884,6 +23602,17 @@ export type UserUncheckedUpdateWithoutProductionQualityPlansInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -18970,6 +23699,17 @@ export type UserCreateWithoutProductionQualityInspectionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -19056,6 +23796,17 @@ export type UserUncheckedCreateWithoutProductionQualityInspectionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -19158,6 +23909,17 @@ export type UserUpdateWithoutProductionQualityInspectionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -19244,6 +24006,17 @@ export type UserUncheckedUpdateWithoutProductionQualityInspectionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -19330,6 +24103,17 @@ export type UserCreateWithoutFinishedRequestsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -19416,6 +24200,17 @@ export type UserUncheckedCreateWithoutFinishedRequestsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -19507,6 +24302,17 @@ export type UserCreateWithoutFinishedReceivesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -19593,6 +24399,17 @@ export type UserUncheckedCreateWithoutFinishedReceivesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -19684,6 +24501,17 @@ export type UserCreateWithoutFinishedQualityDecisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -19770,6 +24598,17 @@ export type UserUncheckedCreateWithoutFinishedQualityDecisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -19872,6 +24711,17 @@ export type UserUpdateWithoutFinishedRequestsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -19958,6 +24808,17 @@ export type UserUncheckedUpdateWithoutFinishedRequestsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -20055,6 +24916,17 @@ export type UserUpdateWithoutFinishedReceivesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -20141,6 +25013,17 @@ export type UserUncheckedUpdateWithoutFinishedReceivesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -20238,6 +25121,17 @@ export type UserUpdateWithoutFinishedQualityDecisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -20324,6 +25218,17 @@ export type UserUncheckedUpdateWithoutFinishedQualityDecisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -20410,6 +25315,17 @@ export type UserCreateWithoutMaintenanceRequestsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -20496,6 +25412,17 @@ export type UserUncheckedCreateWithoutMaintenanceRequestsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -20587,6 +25514,17 @@ export type UserCreateWithoutMaintenanceWorkInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -20673,6 +25611,17 @@ export type UserUncheckedCreateWithoutMaintenanceWorkInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -20775,6 +25724,17 @@ export type UserUpdateWithoutMaintenanceRequestsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -20861,6 +25821,17 @@ export type UserUncheckedUpdateWithoutMaintenanceRequestsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -20958,6 +25929,17 @@ export type UserUpdateWithoutMaintenanceWorkInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -21044,6 +26026,17 @@ export type UserUncheckedUpdateWithoutMaintenanceWorkInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -21130,6 +26123,17 @@ export type UserCreateWithoutMaintenanceEventsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -21216,6 +26220,17 @@ export type UserUncheckedCreateWithoutMaintenanceEventsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -21318,6 +26333,17 @@ export type UserUpdateWithoutMaintenanceEventsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -21404,6 +26430,17 @@ export type UserUncheckedUpdateWithoutMaintenanceEventsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -21490,6 +26527,17 @@ export type UserCreateWithoutClosedSupplyPurchaseCyclesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -21576,6 +26624,17 @@ export type UserUncheckedCreateWithoutClosedSupplyPurchaseCyclesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -21667,6 +26726,17 @@ export type UserCreateWithoutPurchaseRequestsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -21753,6 +26823,17 @@ export type UserUncheckedCreateWithoutPurchaseRequestsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -21844,6 +26925,17 @@ export type UserCreateWithoutPurchaseDecisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -21930,6 +27022,17 @@ export type UserUncheckedCreateWithoutPurchaseDecisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -22032,6 +27135,17 @@ export type UserUpdateWithoutClosedSupplyPurchaseCyclesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -22118,6 +27232,17 @@ export type UserUncheckedUpdateWithoutClosedSupplyPurchaseCyclesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -22215,6 +27340,17 @@ export type UserUpdateWithoutPurchaseRequestsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -22301,6 +27437,17 @@ export type UserUncheckedUpdateWithoutPurchaseRequestsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -22398,6 +27545,17 @@ export type UserUpdateWithoutPurchaseDecisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -22484,6 +27642,17 @@ export type UserUncheckedUpdateWithoutPurchaseDecisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -22570,6 +27739,17 @@ export type UserCreateWithoutPurchaseOrdersInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -22656,6 +27836,17 @@ export type UserUncheckedCreateWithoutPurchaseOrdersInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -22747,6 +27938,17 @@ export type UserCreateWithoutPurchaseOrderDecisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -22833,6 +28035,17 @@ export type UserUncheckedCreateWithoutPurchaseOrderDecisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -22935,6 +28148,17 @@ export type UserUpdateWithoutPurchaseOrdersInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -23021,6 +28245,17 @@ export type UserUncheckedUpdateWithoutPurchaseOrdersInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -23118,6 +28353,17 @@ export type UserUpdateWithoutPurchaseOrderDecisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -23204,6 +28450,17 @@ export type UserUncheckedUpdateWithoutPurchaseOrderDecisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -23290,6 +28547,17 @@ export type UserCreateWithoutStockCountsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -23376,6 +28644,17 @@ export type UserUncheckedCreateWithoutStockCountsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -23467,6 +28746,17 @@ export type UserCreateWithoutStockCountDecisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -23553,6 +28843,17 @@ export type UserUncheckedCreateWithoutStockCountDecisionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -23655,6 +28956,17 @@ export type UserUpdateWithoutStockCountsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -23741,6 +29053,17 @@ export type UserUncheckedUpdateWithoutStockCountsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -23838,6 +29161,17 @@ export type UserUpdateWithoutStockCountDecisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -23924,6 +29258,17 @@ export type UserUncheckedUpdateWithoutStockCountDecisionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -24010,6 +29355,17 @@ export type UserCreateWithoutSalesIntakesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -24096,6 +29452,17 @@ export type UserUncheckedCreateWithoutSalesIntakesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -24187,6 +29554,17 @@ export type UserCreateWithoutSalesReviewsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -24273,6 +29651,17 @@ export type UserUncheckedCreateWithoutSalesReviewsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -24364,6 +29753,17 @@ export type UserCreateWithoutProductionReviewsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -24450,6 +29850,17 @@ export type UserUncheckedCreateWithoutProductionReviewsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -24552,6 +29963,17 @@ export type UserUpdateWithoutSalesIntakesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -24638,6 +30060,17 @@ export type UserUncheckedUpdateWithoutSalesIntakesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -24735,6 +30168,17 @@ export type UserUpdateWithoutSalesReviewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -24821,6 +30265,17 @@ export type UserUncheckedUpdateWithoutSalesReviewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -24918,6 +30373,17 @@ export type UserUpdateWithoutProductionReviewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -25004,6 +30470,17 @@ export type UserUncheckedUpdateWithoutProductionReviewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -25090,6 +30567,17 @@ export type UserCreateWithoutSalesProductionReleasesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -25176,6 +30664,17 @@ export type UserUncheckedCreateWithoutSalesProductionReleasesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -25278,6 +30777,17 @@ export type UserUpdateWithoutSalesProductionReleasesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -25364,6 +30874,17 @@ export type UserUncheckedUpdateWithoutSalesProductionReleasesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -25450,6 +30971,17 @@ export type UserCreateWithoutApprovedApsBaselinesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -25536,6 +31068,17 @@ export type UserUncheckedCreateWithoutApprovedApsBaselinesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -25627,6 +31170,17 @@ export type UserCreateWithoutRevokedApsBaselinesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -25713,6 +31267,17 @@ export type UserUncheckedCreateWithoutRevokedApsBaselinesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -25815,6 +31380,17 @@ export type UserUpdateWithoutApprovedApsBaselinesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -25901,6 +31477,17 @@ export type UserUncheckedUpdateWithoutApprovedApsBaselinesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -25998,6 +31585,17 @@ export type UserUpdateWithoutRevokedApsBaselinesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -26084,6 +31682,17 @@ export type UserUncheckedUpdateWithoutRevokedApsBaselinesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -26170,6 +31779,17 @@ export type UserCreateWithoutApsTimelineReadsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -26256,6 +31876,17 @@ export type UserUncheckedCreateWithoutApsTimelineReadsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -26358,6 +31989,17 @@ export type UserUpdateWithoutApsTimelineReadsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -26444,6 +32086,17 @@ export type UserUncheckedUpdateWithoutApsTimelineReadsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -26530,6 +32183,17 @@ export type UserCreateWithoutOfficeTasksCreatedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
   officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
@@ -26616,6 +32280,17 @@ export type UserUncheckedCreateWithoutOfficeTasksCreatedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
   officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
@@ -26707,6 +32382,17 @@ export type UserCreateWithoutOfficeTasksAssignedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
@@ -26793,6 +32479,17 @@ export type UserUncheckedCreateWithoutOfficeTasksAssignedInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
@@ -26895,6 +32592,17 @@ export type UserUpdateWithoutOfficeTasksCreatedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
   officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
@@ -26981,6 +32689,17 @@ export type UserUncheckedUpdateWithoutOfficeTasksCreatedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
   officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
@@ -27078,6 +32797,17 @@ export type UserUpdateWithoutOfficeTasksAssignedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
@@ -27164,6 +32894,17 @@ export type UserUncheckedUpdateWithoutOfficeTasksAssignedInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
@@ -27250,6 +32991,17 @@ export type UserCreateWithoutOfficeTaskEventsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
@@ -27336,6 +33088,17 @@ export type UserUncheckedCreateWithoutOfficeTaskEventsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
@@ -27438,6 +33201,17 @@ export type UserUpdateWithoutOfficeTaskEventsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
@@ -27524,6 +33298,17 @@ export type UserUncheckedUpdateWithoutOfficeTaskEventsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
   notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
@@ -27610,6 +33395,17 @@ export type UserCreateWithoutNotificationReceiptsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
   officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
@@ -27696,6 +33492,17 @@ export type UserUncheckedCreateWithoutNotificationReceiptsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
   officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
@@ -27798,6 +33605,17 @@ export type UserUpdateWithoutNotificationReceiptsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
   officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
@@ -27884,6 +33702,2037 @@ export type UserUncheckedUpdateWithoutNotificationReceiptsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutCrmCustomersOwnedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutCrmCustomersOwnedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutCrmCustomersOwnedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCrmCustomersOwnedInput, Prisma.UserUncheckedCreateWithoutCrmCustomersOwnedInput>
+}
+
+export type UserUpsertWithoutCrmCustomersOwnedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCrmCustomersOwnedInput, Prisma.UserUncheckedUpdateWithoutCrmCustomersOwnedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCrmCustomersOwnedInput, Prisma.UserUncheckedCreateWithoutCrmCustomersOwnedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCrmCustomersOwnedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCrmCustomersOwnedInput, Prisma.UserUncheckedUpdateWithoutCrmCustomersOwnedInput>
+}
+
+export type UserUpdateWithoutCrmCustomersOwnedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCrmCustomersOwnedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutCrmCustomersSharedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutCrmCustomersSharedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutCrmCustomersSharedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCrmCustomersSharedInput, Prisma.UserUncheckedCreateWithoutCrmCustomersSharedInput>
+}
+
+export type UserUpsertWithoutCrmCustomersSharedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCrmCustomersSharedInput, Prisma.UserUncheckedUpdateWithoutCrmCustomersSharedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCrmCustomersSharedInput, Prisma.UserUncheckedCreateWithoutCrmCustomersSharedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCrmCustomersSharedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCrmCustomersSharedInput, Prisma.UserUncheckedUpdateWithoutCrmCustomersSharedInput>
+}
+
+export type UserUpdateWithoutCrmCustomersSharedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCrmCustomersSharedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutExceptionalShiftsRequestedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutExceptionalShiftsRequestedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutExceptionalShiftsRequestedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutExceptionalShiftsRequestedInput, Prisma.UserUncheckedCreateWithoutExceptionalShiftsRequestedInput>
+}
+
+export type UserCreateWithoutExceptionalShiftsReviewedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutExceptionalShiftsReviewedInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutExceptionalShiftsReviewedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutExceptionalShiftsReviewedInput, Prisma.UserUncheckedCreateWithoutExceptionalShiftsReviewedInput>
+}
+
+export type UserCreateWithoutExceptionalShiftsCancelledInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutExceptionalShiftsCancelledInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutExceptionalShiftsCancelledInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutExceptionalShiftsCancelledInput, Prisma.UserUncheckedCreateWithoutExceptionalShiftsCancelledInput>
+}
+
+export type UserUpsertWithoutExceptionalShiftsRequestedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutExceptionalShiftsRequestedInput, Prisma.UserUncheckedUpdateWithoutExceptionalShiftsRequestedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutExceptionalShiftsRequestedInput, Prisma.UserUncheckedCreateWithoutExceptionalShiftsRequestedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutExceptionalShiftsRequestedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutExceptionalShiftsRequestedInput, Prisma.UserUncheckedUpdateWithoutExceptionalShiftsRequestedInput>
+}
+
+export type UserUpdateWithoutExceptionalShiftsRequestedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutExceptionalShiftsRequestedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutExceptionalShiftsReviewedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutExceptionalShiftsReviewedInput, Prisma.UserUncheckedUpdateWithoutExceptionalShiftsReviewedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutExceptionalShiftsReviewedInput, Prisma.UserUncheckedCreateWithoutExceptionalShiftsReviewedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutExceptionalShiftsReviewedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutExceptionalShiftsReviewedInput, Prisma.UserUncheckedUpdateWithoutExceptionalShiftsReviewedInput>
+}
+
+export type UserUpdateWithoutExceptionalShiftsReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutExceptionalShiftsReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUpsertWithoutExceptionalShiftsCancelledInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutExceptionalShiftsCancelledInput, Prisma.UserUncheckedUpdateWithoutExceptionalShiftsCancelledInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutExceptionalShiftsCancelledInput, Prisma.UserUncheckedCreateWithoutExceptionalShiftsCancelledInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutExceptionalShiftsCancelledInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutExceptionalShiftsCancelledInput, Prisma.UserUncheckedUpdateWithoutExceptionalShiftsCancelledInput>
+}
+
+export type UserUpdateWithoutExceptionalShiftsCancelledInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutExceptionalShiftsCancelledInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
   officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
   officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
   officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
@@ -27963,6 +35812,17 @@ export type UserUncheckedUpdateWithoutNotificationReceiptsInput = {
  */
 
 export type UserCountOutputType = {
+  monthlyWorkReviewEmployees: number
+  monthlyWorkReviewActors: number
+  specialOvertimeEmployees: number
+  specialOvertimeReviews: number
+  scheduledOvertimeEmployees: number
+  scheduledOvertimeReviews: number
+  exceptionalShiftsRequested: number
+  exceptionalShiftsReviewed: number
+  exceptionalShiftsCancelled: number
+  crmCustomersOwned: number
+  crmCustomersShared: number
   notificationReceipts: number
   officeTasksCreated: number
   officeTasksAssigned: number
@@ -28034,6 +35894,17 @@ export type UserCountOutputType = {
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  monthlyWorkReviewEmployees?: boolean | UserCountOutputTypeCountMonthlyWorkReviewEmployeesArgs
+  monthlyWorkReviewActors?: boolean | UserCountOutputTypeCountMonthlyWorkReviewActorsArgs
+  specialOvertimeEmployees?: boolean | UserCountOutputTypeCountSpecialOvertimeEmployeesArgs
+  specialOvertimeReviews?: boolean | UserCountOutputTypeCountSpecialOvertimeReviewsArgs
+  scheduledOvertimeEmployees?: boolean | UserCountOutputTypeCountScheduledOvertimeEmployeesArgs
+  scheduledOvertimeReviews?: boolean | UserCountOutputTypeCountScheduledOvertimeReviewsArgs
+  exceptionalShiftsRequested?: boolean | UserCountOutputTypeCountExceptionalShiftsRequestedArgs
+  exceptionalShiftsReviewed?: boolean | UserCountOutputTypeCountExceptionalShiftsReviewedArgs
+  exceptionalShiftsCancelled?: boolean | UserCountOutputTypeCountExceptionalShiftsCancelledArgs
+  crmCustomersOwned?: boolean | UserCountOutputTypeCountCrmCustomersOwnedArgs
+  crmCustomersShared?: boolean | UserCountOutputTypeCountCrmCustomersSharedArgs
   notificationReceipts?: boolean | UserCountOutputTypeCountNotificationReceiptsArgs
   officeTasksCreated?: boolean | UserCountOutputTypeCountOfficeTasksCreatedArgs
   officeTasksAssigned?: boolean | UserCountOutputTypeCountOfficeTasksAssignedArgs
@@ -28112,6 +35983,83 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMonthlyWorkReviewEmployeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MonthlyWorkReviewSnapshotWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMonthlyWorkReviewActorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MonthlyWorkReviewSnapshotWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSpecialOvertimeEmployeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SpecialOvertimeDecisionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSpecialOvertimeReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SpecialOvertimeDecisionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountScheduledOvertimeEmployeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ScheduledOvertimeDecisionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountScheduledOvertimeReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ScheduledOvertimeDecisionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountExceptionalShiftsRequestedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExceptionalShiftWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountExceptionalShiftsReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExceptionalShiftWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountExceptionalShiftsCancelledArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ExceptionalShiftWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCrmCustomersOwnedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerCrmAssignmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCrmCustomersSharedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerCrmShareWhereInput
 }
 
 /**
@@ -28604,6 +36552,17 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  monthlyWorkReviewEmployees?: boolean | Prisma.User$monthlyWorkReviewEmployeesArgs<ExtArgs>
+  monthlyWorkReviewActors?: boolean | Prisma.User$monthlyWorkReviewActorsArgs<ExtArgs>
+  specialOvertimeEmployees?: boolean | Prisma.User$specialOvertimeEmployeesArgs<ExtArgs>
+  specialOvertimeReviews?: boolean | Prisma.User$specialOvertimeReviewsArgs<ExtArgs>
+  scheduledOvertimeEmployees?: boolean | Prisma.User$scheduledOvertimeEmployeesArgs<ExtArgs>
+  scheduledOvertimeReviews?: boolean | Prisma.User$scheduledOvertimeReviewsArgs<ExtArgs>
+  exceptionalShiftsRequested?: boolean | Prisma.User$exceptionalShiftsRequestedArgs<ExtArgs>
+  exceptionalShiftsReviewed?: boolean | Prisma.User$exceptionalShiftsReviewedArgs<ExtArgs>
+  exceptionalShiftsCancelled?: boolean | Prisma.User$exceptionalShiftsCancelledArgs<ExtArgs>
+  crmCustomersOwned?: boolean | Prisma.User$crmCustomersOwnedArgs<ExtArgs>
+  crmCustomersShared?: boolean | Prisma.User$crmCustomersSharedArgs<ExtArgs>
   notificationReceipts?: boolean | Prisma.User$notificationReceiptsArgs<ExtArgs>
   officeTasksCreated?: boolean | Prisma.User$officeTasksCreatedArgs<ExtArgs>
   officeTasksAssigned?: boolean | Prisma.User$officeTasksAssignedArgs<ExtArgs>
@@ -28726,6 +36685,17 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "email" | "phone" | "fullName" | "passwordHash" | "isActive" | "accessLevel" | "isSystem" | "lastLoginAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  monthlyWorkReviewEmployees?: boolean | Prisma.User$monthlyWorkReviewEmployeesArgs<ExtArgs>
+  monthlyWorkReviewActors?: boolean | Prisma.User$monthlyWorkReviewActorsArgs<ExtArgs>
+  specialOvertimeEmployees?: boolean | Prisma.User$specialOvertimeEmployeesArgs<ExtArgs>
+  specialOvertimeReviews?: boolean | Prisma.User$specialOvertimeReviewsArgs<ExtArgs>
+  scheduledOvertimeEmployees?: boolean | Prisma.User$scheduledOvertimeEmployeesArgs<ExtArgs>
+  scheduledOvertimeReviews?: boolean | Prisma.User$scheduledOvertimeReviewsArgs<ExtArgs>
+  exceptionalShiftsRequested?: boolean | Prisma.User$exceptionalShiftsRequestedArgs<ExtArgs>
+  exceptionalShiftsReviewed?: boolean | Prisma.User$exceptionalShiftsReviewedArgs<ExtArgs>
+  exceptionalShiftsCancelled?: boolean | Prisma.User$exceptionalShiftsCancelledArgs<ExtArgs>
+  crmCustomersOwned?: boolean | Prisma.User$crmCustomersOwnedArgs<ExtArgs>
+  crmCustomersShared?: boolean | Prisma.User$crmCustomersSharedArgs<ExtArgs>
   notificationReceipts?: boolean | Prisma.User$notificationReceiptsArgs<ExtArgs>
   officeTasksCreated?: boolean | Prisma.User$officeTasksCreatedArgs<ExtArgs>
   officeTasksAssigned?: boolean | Prisma.User$officeTasksAssignedArgs<ExtArgs>
@@ -28806,6 +36776,17 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    monthlyWorkReviewEmployees: Prisma.$MonthlyWorkReviewSnapshotPayload<ExtArgs>[]
+    monthlyWorkReviewActors: Prisma.$MonthlyWorkReviewSnapshotPayload<ExtArgs>[]
+    specialOvertimeEmployees: Prisma.$SpecialOvertimeDecisionPayload<ExtArgs>[]
+    specialOvertimeReviews: Prisma.$SpecialOvertimeDecisionPayload<ExtArgs>[]
+    scheduledOvertimeEmployees: Prisma.$ScheduledOvertimeDecisionPayload<ExtArgs>[]
+    scheduledOvertimeReviews: Prisma.$ScheduledOvertimeDecisionPayload<ExtArgs>[]
+    exceptionalShiftsRequested: Prisma.$ExceptionalShiftPayload<ExtArgs>[]
+    exceptionalShiftsReviewed: Prisma.$ExceptionalShiftPayload<ExtArgs>[]
+    exceptionalShiftsCancelled: Prisma.$ExceptionalShiftPayload<ExtArgs>[]
+    crmCustomersOwned: Prisma.$CustomerCrmAssignmentPayload<ExtArgs>[]
+    crmCustomersShared: Prisma.$CustomerCrmSharePayload<ExtArgs>[]
     notificationReceipts: Prisma.$NotificationReceiptPayload<ExtArgs>[]
     officeTasksCreated: Prisma.$OfficeTaskPayload<ExtArgs>[]
     officeTasksAssigned: Prisma.$OfficeTaskPayload<ExtArgs>[]
@@ -29286,6 +37267,17 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  monthlyWorkReviewEmployees<T extends Prisma.User$monthlyWorkReviewEmployeesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$monthlyWorkReviewEmployeesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MonthlyWorkReviewSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  monthlyWorkReviewActors<T extends Prisma.User$monthlyWorkReviewActorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$monthlyWorkReviewActorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MonthlyWorkReviewSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  specialOvertimeEmployees<T extends Prisma.User$specialOvertimeEmployeesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$specialOvertimeEmployeesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SpecialOvertimeDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  specialOvertimeReviews<T extends Prisma.User$specialOvertimeReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$specialOvertimeReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SpecialOvertimeDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  scheduledOvertimeEmployees<T extends Prisma.User$scheduledOvertimeEmployeesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$scheduledOvertimeEmployeesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ScheduledOvertimeDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  scheduledOvertimeReviews<T extends Prisma.User$scheduledOvertimeReviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$scheduledOvertimeReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ScheduledOvertimeDecisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  exceptionalShiftsRequested<T extends Prisma.User$exceptionalShiftsRequestedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$exceptionalShiftsRequestedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExceptionalShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  exceptionalShiftsReviewed<T extends Prisma.User$exceptionalShiftsReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$exceptionalShiftsReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExceptionalShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  exceptionalShiftsCancelled<T extends Prisma.User$exceptionalShiftsCancelledArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$exceptionalShiftsCancelledArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExceptionalShiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  crmCustomersOwned<T extends Prisma.User$crmCustomersOwnedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$crmCustomersOwnedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerCrmAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  crmCustomersShared<T extends Prisma.User$crmCustomersSharedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$crmCustomersSharedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerCrmSharePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notificationReceipts<T extends Prisma.User$notificationReceiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationReceiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   officeTasksCreated<T extends Prisma.User$officeTasksCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$officeTasksCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   officeTasksAssigned<T extends Prisma.User$officeTasksAssignedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$officeTasksAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfficeTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -29784,6 +37776,270 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.monthlyWorkReviewEmployees
+ */
+export type User$monthlyWorkReviewEmployeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MonthlyWorkReviewSnapshot
+   */
+  select?: Prisma.MonthlyWorkReviewSnapshotSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MonthlyWorkReviewSnapshot
+   */
+  omit?: Prisma.MonthlyWorkReviewSnapshotOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MonthlyWorkReviewSnapshotInclude<ExtArgs> | null
+  where?: Prisma.MonthlyWorkReviewSnapshotWhereInput
+  orderBy?: Prisma.MonthlyWorkReviewSnapshotOrderByWithRelationInput | Prisma.MonthlyWorkReviewSnapshotOrderByWithRelationInput[]
+  cursor?: Prisma.MonthlyWorkReviewSnapshotWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MonthlyWorkReviewSnapshotScalarFieldEnum | Prisma.MonthlyWorkReviewSnapshotScalarFieldEnum[]
+}
+
+/**
+ * User.monthlyWorkReviewActors
+ */
+export type User$monthlyWorkReviewActorsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MonthlyWorkReviewSnapshot
+   */
+  select?: Prisma.MonthlyWorkReviewSnapshotSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MonthlyWorkReviewSnapshot
+   */
+  omit?: Prisma.MonthlyWorkReviewSnapshotOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MonthlyWorkReviewSnapshotInclude<ExtArgs> | null
+  where?: Prisma.MonthlyWorkReviewSnapshotWhereInput
+  orderBy?: Prisma.MonthlyWorkReviewSnapshotOrderByWithRelationInput | Prisma.MonthlyWorkReviewSnapshotOrderByWithRelationInput[]
+  cursor?: Prisma.MonthlyWorkReviewSnapshotWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MonthlyWorkReviewSnapshotScalarFieldEnum | Prisma.MonthlyWorkReviewSnapshotScalarFieldEnum[]
+}
+
+/**
+ * User.specialOvertimeEmployees
+ */
+export type User$specialOvertimeEmployeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SpecialOvertimeDecision
+   */
+  select?: Prisma.SpecialOvertimeDecisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SpecialOvertimeDecision
+   */
+  omit?: Prisma.SpecialOvertimeDecisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SpecialOvertimeDecisionInclude<ExtArgs> | null
+  where?: Prisma.SpecialOvertimeDecisionWhereInput
+  orderBy?: Prisma.SpecialOvertimeDecisionOrderByWithRelationInput | Prisma.SpecialOvertimeDecisionOrderByWithRelationInput[]
+  cursor?: Prisma.SpecialOvertimeDecisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SpecialOvertimeDecisionScalarFieldEnum | Prisma.SpecialOvertimeDecisionScalarFieldEnum[]
+}
+
+/**
+ * User.specialOvertimeReviews
+ */
+export type User$specialOvertimeReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SpecialOvertimeDecision
+   */
+  select?: Prisma.SpecialOvertimeDecisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SpecialOvertimeDecision
+   */
+  omit?: Prisma.SpecialOvertimeDecisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SpecialOvertimeDecisionInclude<ExtArgs> | null
+  where?: Prisma.SpecialOvertimeDecisionWhereInput
+  orderBy?: Prisma.SpecialOvertimeDecisionOrderByWithRelationInput | Prisma.SpecialOvertimeDecisionOrderByWithRelationInput[]
+  cursor?: Prisma.SpecialOvertimeDecisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SpecialOvertimeDecisionScalarFieldEnum | Prisma.SpecialOvertimeDecisionScalarFieldEnum[]
+}
+
+/**
+ * User.scheduledOvertimeEmployees
+ */
+export type User$scheduledOvertimeEmployeesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ScheduledOvertimeDecision
+   */
+  select?: Prisma.ScheduledOvertimeDecisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ScheduledOvertimeDecision
+   */
+  omit?: Prisma.ScheduledOvertimeDecisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ScheduledOvertimeDecisionInclude<ExtArgs> | null
+  where?: Prisma.ScheduledOvertimeDecisionWhereInput
+  orderBy?: Prisma.ScheduledOvertimeDecisionOrderByWithRelationInput | Prisma.ScheduledOvertimeDecisionOrderByWithRelationInput[]
+  cursor?: Prisma.ScheduledOvertimeDecisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ScheduledOvertimeDecisionScalarFieldEnum | Prisma.ScheduledOvertimeDecisionScalarFieldEnum[]
+}
+
+/**
+ * User.scheduledOvertimeReviews
+ */
+export type User$scheduledOvertimeReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ScheduledOvertimeDecision
+   */
+  select?: Prisma.ScheduledOvertimeDecisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ScheduledOvertimeDecision
+   */
+  omit?: Prisma.ScheduledOvertimeDecisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ScheduledOvertimeDecisionInclude<ExtArgs> | null
+  where?: Prisma.ScheduledOvertimeDecisionWhereInput
+  orderBy?: Prisma.ScheduledOvertimeDecisionOrderByWithRelationInput | Prisma.ScheduledOvertimeDecisionOrderByWithRelationInput[]
+  cursor?: Prisma.ScheduledOvertimeDecisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ScheduledOvertimeDecisionScalarFieldEnum | Prisma.ScheduledOvertimeDecisionScalarFieldEnum[]
+}
+
+/**
+ * User.exceptionalShiftsRequested
+ */
+export type User$exceptionalShiftsRequestedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExceptionalShift
+   */
+  select?: Prisma.ExceptionalShiftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExceptionalShift
+   */
+  omit?: Prisma.ExceptionalShiftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExceptionalShiftInclude<ExtArgs> | null
+  where?: Prisma.ExceptionalShiftWhereInput
+  orderBy?: Prisma.ExceptionalShiftOrderByWithRelationInput | Prisma.ExceptionalShiftOrderByWithRelationInput[]
+  cursor?: Prisma.ExceptionalShiftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExceptionalShiftScalarFieldEnum | Prisma.ExceptionalShiftScalarFieldEnum[]
+}
+
+/**
+ * User.exceptionalShiftsReviewed
+ */
+export type User$exceptionalShiftsReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExceptionalShift
+   */
+  select?: Prisma.ExceptionalShiftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExceptionalShift
+   */
+  omit?: Prisma.ExceptionalShiftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExceptionalShiftInclude<ExtArgs> | null
+  where?: Prisma.ExceptionalShiftWhereInput
+  orderBy?: Prisma.ExceptionalShiftOrderByWithRelationInput | Prisma.ExceptionalShiftOrderByWithRelationInput[]
+  cursor?: Prisma.ExceptionalShiftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExceptionalShiftScalarFieldEnum | Prisma.ExceptionalShiftScalarFieldEnum[]
+}
+
+/**
+ * User.exceptionalShiftsCancelled
+ */
+export type User$exceptionalShiftsCancelledArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ExceptionalShift
+   */
+  select?: Prisma.ExceptionalShiftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ExceptionalShift
+   */
+  omit?: Prisma.ExceptionalShiftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ExceptionalShiftInclude<ExtArgs> | null
+  where?: Prisma.ExceptionalShiftWhereInput
+  orderBy?: Prisma.ExceptionalShiftOrderByWithRelationInput | Prisma.ExceptionalShiftOrderByWithRelationInput[]
+  cursor?: Prisma.ExceptionalShiftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ExceptionalShiftScalarFieldEnum | Prisma.ExceptionalShiftScalarFieldEnum[]
+}
+
+/**
+ * User.crmCustomersOwned
+ */
+export type User$crmCustomersOwnedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerCrmAssignment
+   */
+  select?: Prisma.CustomerCrmAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerCrmAssignment
+   */
+  omit?: Prisma.CustomerCrmAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerCrmAssignmentInclude<ExtArgs> | null
+  where?: Prisma.CustomerCrmAssignmentWhereInput
+  orderBy?: Prisma.CustomerCrmAssignmentOrderByWithRelationInput | Prisma.CustomerCrmAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerCrmAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerCrmAssignmentScalarFieldEnum | Prisma.CustomerCrmAssignmentScalarFieldEnum[]
+}
+
+/**
+ * User.crmCustomersShared
+ */
+export type User$crmCustomersSharedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerCrmShare
+   */
+  select?: Prisma.CustomerCrmShareSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerCrmShare
+   */
+  omit?: Prisma.CustomerCrmShareOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerCrmShareInclude<ExtArgs> | null
+  where?: Prisma.CustomerCrmShareWhereInput
+  orderBy?: Prisma.CustomerCrmShareOrderByWithRelationInput | Prisma.CustomerCrmShareOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerCrmShareWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerCrmShareScalarFieldEnum | Prisma.CustomerCrmShareScalarFieldEnum[]
 }
 
 /**

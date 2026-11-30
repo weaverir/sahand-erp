@@ -4,6 +4,7 @@ export type LeaveWorkspaceRow = {
   id: string; employee: string; unit: string; status: string; startAt: string; endAt: string;
   leaveTypeKey: string; requestedMinutes: number; approvalSteps: LeaveStepView[];
   canDecide: boolean; reason?: string | null;
+  earlyReturn?: { status: string; returnedAt: string; originalEndAt: string; refundedMinutes?: number; usedMinutes?: number } | null;
 };
 export type LeaveFlow = 'production' | 'office' | 'unknown';
 export type LeaveFilter = { query: string; flow: 'all' | LeaveFlow; status: string; unit: string; mine: boolean };
