@@ -1393,6 +1393,7 @@ model User {
   leaveOpeningsCreated LeaveOpeningBalance[] @relation("LeaveOpeningCreator")
 
   roles UserRole[]
+  directPermissions UserPermission[]
   materialKitPrepared MaterialIssueKit[] @relation("MaterialKitPreparer")
   materialKitIssued MaterialIssueKit[] @relation("MaterialKitIssuer")
   materialKitReceived MaterialIssueKit[] @relation("MaterialKitReceiver")
@@ -1529,6 +1530,7 @@ model Permission {
   createdAt DateTime @default(now())
 
   assignmentPermissions EmployeeAssignmentPermission[]
+  userPermissions UserPermission[]
 
   @@unique([moduleId, resource, action])
   @@index([moduleId])
@@ -1557,6 +1559,25 @@ model UserRole {
   @@index([roleId])
   @@index([userId, isActive])
   @@index([expiresAt])
+}
+
+// Independent per-user override. Existing assignment permissions remain unchanged.
+model UserPermission {
+  id String @id @default(cuid())
+  userId String
+  permissionId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Restrict)
+  isAllowed Boolean @default(true)
+  scope DataScope @default(OWN)
+  isActive Boolean @default(true)
+  assignedById String?
+  expiresAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([userId, permissionId])
+  @@index([permissionId])
+  @@index([userId, isActive])
 }
 
 model RolePermission {

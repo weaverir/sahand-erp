@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
 
 type Particle = {
   x: number;
@@ -46,6 +47,12 @@ function getServerSnapshot() {
 }
 
 export default function ParticleBackground() {
+  const pathname = usePathname();
+  if (pathname === "/attendance/mobile" || pathname === "/attendance/local-mobile") return null;
+  return <AnimatedParticleBackground />;
+}
+
+function AnimatedParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mounted = useSyncExternalStore(
     subscribeToClient,

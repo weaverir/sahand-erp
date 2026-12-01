@@ -20,6 +20,8 @@ import {
   BarChart3,
   CalendarDays,
   Clock3,
+  MapPin,
+  ScanFace,
   ChevronDown,
   ClipboardList,
   ClipboardCheck,
@@ -78,6 +80,7 @@ const mainNavigation: NavItem[] = [
   { title: "داشبورد", href: "/dashboard", icon: LayoutDashboard, permission: "dashboard.dashboard.view" },
   { title: "نامه‌نگاری سازمانی و کارتابل", href: "/correspondence", icon: ClipboardList },
   { title: "وظایف و دستورات مدیریتی", href: "/tasks", icon: ClipboardCheck, permission: "correspondence.task.view" },
+  { title: "ثبت ورود و خروج", href: "/attendance/mobile", icon: ScanFace, permission: "attendance.attendance.create" },
   { title: "ترددهای من", href: "/attendance/my", icon: Clock3 },
   { title: "شیفت‌های استثنایی من", href: "/attendance/exceptional-shifts", icon: CalendarDays },
   { title: "درخواست و مانده مرخصی من", href: "/attendance/leave", icon: CalendarDays },
@@ -93,11 +96,13 @@ const hrNavigation: NavItem[] = [
   { title: "مدیریت شیفت و برنامه هفتگی", href: "/hr/shifts", icon: Clock3, permission: "attendance.shift.view" },
   { title: "مدیریت تقویم تعطیلات", href: "/hr/holidays", icon: CalendarDays, permission: "attendance.attendance.view" },
   { title: "تأیید پرونده‌های استخدامی", href: "/hr/recruitment", icon: UserCheck, permission: ["hr.recruitment.view", "hr.recruitment.initial.review.hr", "hr.recruitment.documents.review.hr"] },
+  { title: "مدیریت بیومتریک پرسنل", href: "/hr/personnel/biometrics", icon: ScanFace, requiredGlobalPermissions: ["hr.personnel.view", "hr.personnel.update"] },
   { title: "فهرست کارکنان", href: "/hr/personnel", icon: Users, permission: "hr.personnel.view" },
   { title: "کارکنان فعلی", href: "/hr/personnel/current", icon: UserCheck, permission: "hr.personnel.view" },
   { title: "کارکنان سابق", href: "/hr/personnel/former", icon: Users, permission: "hr.personnel.view" },
 ];
 const organizationNavigation: NavItem[] = [
+  { title: "محدوده مکانی حضور و غیاب", href: "/organization/attendance-locations", icon: MapPin, requiredGlobalPermissions: ["organization.locations.manage"] },
   {
     title: "چارت سازمانی",
     href: "/organization",

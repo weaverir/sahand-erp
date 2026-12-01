@@ -13,9 +13,9 @@ export async function POST(request: NextRequest) {
     actorId = authorization.user.id;
     const actor = await prisma.user.findUnique({
       where: { id: actorId },
-      select: { roles: { where: { isActive: true, role: { isActive: true, key: "hr_manager" } }, select: { id: true } } },
+      select: { isSystem: true, roles: { where: { isActive: true, OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }], role: { isActive: true, key: "hr_manager" } }, select: { id: true } } },
     });
-    if (!actor?.roles.length) return reply({ error: "ثبت مانده افتتاحیه فقط برای مدیر منابع انسانی مجاز است." }, 403);
+    if (authorization.permission.isSystemAdmin || actor?.isSystem || !actor?.roles.length) return reply({ error: "ثبت مانده افتتاحیه فقط برای مدیر منابع انسانی مجاز است." }, 403);
   } catch {
     return reply({ error: "درخواست یا مجوز ثبت مانده معتبر نیست." }, 403);
   }

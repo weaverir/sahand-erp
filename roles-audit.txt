@@ -1,0 +1,945 @@
+﻿
+========== ROLES ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé key                     Γöé name                      Γöé active Γöé system Γöé total Γöé allowed Γöé global Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'accountant'            Γöé '╪¡╪│╪º╪¿╪»╪º╪▒'                 Γöé true   Γöé false  Γöé 10    Γöé 10      Γöé 0      Γöé
+Γöé 1       Γöé 'ceo'                   Γöé '┘à╪»█î╪▒╪╣╪º┘à┘ä'                Γöé true   Γöé false  Γöé 7     Γöé 7       Γöé 7      Γöé
+Γöé 2       Γöé 'ceo_deputy'            Γöé '┘é╪º╪ª┘à ┘à┘é╪º┘à ┘à╪»█î╪▒╪╣╪º┘à┘ä'      Γöé true   Γöé false  Γöé 5     Γöé 5       Γöé 5      Γöé
+Γöé 3       Γöé 'demo_hr'               Γöé '╪¬╪ú█î█î╪»┌⌐┘å┘å╪»┘ç ┘à┘å╪º╪¿╪╣ ╪º┘å╪│╪º┘å█î' Γöé true   Γöé false  Γöé 14    Γöé 14      Γöé 14     Γöé
+Γöé 4       Γöé 'demo_manager'          Γöé '┘à╪»█î╪▒ ┘à╪│╪¬┘é┘ä'              Γöé true   Γöé false  Γöé 22    Γöé 22      Γöé 22     Γöé
+Γöé 5       Γöé 'demo_op_a'             Γöé '╪º┘╛╪▒╪º╪¬┘ê╪▒ ╪º┘ä┘ü'             Γöé true   Γöé false  Γöé 16    Γöé 16      Γöé 16     Γöé
+Γöé 6       Γöé 'demo_op_b'             Γöé '╪º┘╛╪▒╪º╪¬┘ê╪▒ ╪¿'               Γöé true   Γöé false  Γöé 16    Γöé 16      Γöé 16     Γöé
+Γöé 7       Γöé 'demo_op_c'             Γöé '╪º┘╛╪▒╪º╪¬┘ê╪▒ ╪¼'               Γöé true   Γöé false  Γöé 16    Γöé 16      Γöé 16     Γöé
+Γöé 8       Γöé 'demo_planner'          Γöé '╪¿╪▒┘å╪º┘à┘çΓÇî╪▒█î╪▓ ╪¬┘ê┘ä█î╪»'         Γöé true   Γöé false  Γöé 23    Γöé 23      Γöé 23     Γöé
+Γöé 9       Γöé 'demo_qc'               Γöé '╪¿╪º╪▓╪▒╪│ ┌⌐█î┘ü█î╪¬ ╪¬┘ê┘ä█î╪»'       Γöé true   Γöé false  Γöé 15    Γöé 15      Γöé 15     Γöé
+Γöé 10      Γöé 'demo_supervisor'       Γöé '╪│╪▒┘╛╪▒╪│╪¬ ╪«╪╖'               Γöé true   Γöé false  Γöé 18    Γöé 18      Γöé 18     Γöé
+Γöé 11      Γöé 'demo_tech'             Γöé '╪¬┌⌐┘å╪│█î┘å ╪¬╪╣┘à█î╪▒╪º╪¬'          Γöé true   Γöé false  Γöé 15    Γöé 15      Γöé 15     Γöé
+Γöé 12      Γöé 'demo_viewer'           Γöé '┘à╪┤╪º┘ç╪»┘çΓÇî┌»╪▒'                Γöé true   Γöé false  Γöé 14    Γöé 14      Γöé 14     Γöé
+Γöé 13      Γöé 'demo_warehouse'        Γöé '╪º┘å╪¿╪º╪▒╪»╪º╪▒'                Γöé true   Γöé false  Γöé 20    Γöé 20      Γöé 20     Γöé
+Γöé 14      Γöé 'demo_warehouse_qc'     Γöé '╪¿╪º╪▓╪▒╪│ ┌⌐█î┘ü█î╪¬ ╪º┘å╪¿╪º╪▒'       Γöé true   Γöé false  Γöé 17    Γöé 17      Γöé 17     Γöé
+Γöé 15      Γöé 'employee'              Γöé '┌⌐╪º╪▒┘à┘å╪»'                  Γöé true   Γöé false  Γöé 3     Γöé 3       Γöé 0      Γöé
+Γöé 16      Γöé 'hr_manager'            Γöé '┘à╪»█î╪▒ ┘à┘å╪º╪¿╪╣ ╪º┘å╪│╪º┘å█î'       Γöé true   Γöé false  Γöé 84    Γöé 84      Γöé 84     Γöé
+Γöé 17      Γöé 'production_manager'    Γöé '┘à╪»█î╪▒ ╪¬┘ê┘ä█î╪»'              Γöé true   Γöé false  Γöé 37    Γöé 37      Γöé 0      Γöé
+Γöé 18      Γöé 'production_operator'   Γöé '╪º┘╛╪▒╪º╪¬┘ê╪▒ ╪¬┘ê┘ä█î╪»'           Γöé true   Γöé false  Γöé 5     Γöé 5       Γöé 0      Γöé
+Γöé 19      Γöé 'production_supervisor' Γöé '╪│╪▒┘╛╪▒╪│╪¬ ╪¬┘ê┘ä█î╪»'            Γöé true   Γöé false  Γöé 37    Γöé 37      Γöé 0      Γöé
+Γöé 20      Γöé 'quality_inspector'     Γöé '╪¿╪º╪▓╪▒╪│ ┌⌐█î┘ü█î╪¬'             Γöé true   Γöé false  Γöé 12    Γöé 12      Γöé 0      Γöé
+Γöé 21      Γöé 'sales_staff'           Γöé '┌⌐╪º╪▒╪┤┘å╪º╪│ ┘ü╪▒┘ê╪┤'            Γöé true   Γöé false  Γöé 29    Γöé 29      Γöé 0      Γöé
+Γöé 22      Γöé 'system_admin'          Γöé '┘à╪»█î╪▒ ╪│█î╪│╪¬┘à'              Γöé true   Γöé true   Γöé 253   Γöé 253     Γöé 253    Γöé
+Γöé 23      Γöé 'warehouse_staff'       Γöé '╪º┘å╪¿╪º╪▒╪»╪º╪▒'                Γöé true   Γöé false  Γöé 35    Γöé 35      Γöé 0      Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== accountant ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                   Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'accounting.payroll.view'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'accounting.payroll.create'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'accounting.payroll.update'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'accounting.payroll.approve' Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'accounting.payroll.export'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'accounting.payslip.view'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'accounting.payslip.create'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'accounting.payslip.update'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'accounting.payslip.approve' Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'accounting.payslip.export'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== ceo ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                                  Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'hr.recruitment.initial.review.executive'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'hr.recruitment.documents.review.executive' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'organization.chart.view'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'organization.locations.manage'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'organization.units.manage'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'organization.positions.manage'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'organization.assignments.manage'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== ceo_deputy ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                        Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'organization.locations.manage'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'organization.units.manage'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'organization.positions.manage'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'organization.assignments.manage' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'organization.chart.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== demo_hr ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                        Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'dashboard.dashboard.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'items.items.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.aps.view'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.maintenance.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.performance.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.telemetry.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.work_order.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_issue.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.view'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.purchase_order.view'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.purchase_request.view' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.stock.view'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.stock_count.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'warehouse.notification.receive'  Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== demo_manager ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                           Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'dashboard.dashboard.view'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'items.items.view'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.aps.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.maintenance.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.performance.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.telemetry.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.work_order.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_issue.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.purchase_order.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.purchase_request.view'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.stock.view'               Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.stock_count.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'production.work_order.update'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'production.work_order.create'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'production.work_order.approve'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 16      Γöé 'production.quality.plan.approve'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 17      Γöé 'production.maintenance.release'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 18      Γöé 'warehouse.purchase_request.approve' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 19      Γöé 'warehouse.purchase_order.approve'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 20      Γöé 'warehouse.goods_receipt.approve'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 21      Γöé 'warehouse.notification.receive'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== demo_op_a ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                            Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'dashboard.dashboard.view'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'items.items.view'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.aps.view'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.maintenance.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.performance.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.telemetry.view'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.work_order.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_issue.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.purchase_order.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.purchase_request.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.stock.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.stock_count.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'production.work_order.update'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'production.finished_receipt.request' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'warehouse.notification.receive'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== demo_op_b ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                            Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'dashboard.dashboard.view'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'items.items.view'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.aps.view'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.maintenance.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.performance.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.telemetry.view'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.work_order.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_issue.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.purchase_order.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.purchase_request.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.stock.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.stock_count.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'production.work_order.update'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'production.finished_receipt.request' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'warehouse.notification.receive'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== demo_op_c ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                            Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'dashboard.dashboard.view'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'items.items.view'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.aps.view'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.maintenance.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.performance.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.telemetry.view'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.work_order.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_issue.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.purchase_order.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.purchase_request.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.stock.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.stock_count.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'production.work_order.update'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'production.finished_receipt.request' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'warehouse.notification.receive'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== demo_planner ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                          Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'dashboard.dashboard.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'items.items.view'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.aps.view'               Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.maintenance.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.performance.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.telemetry.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.work_order.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_issue.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.purchase_order.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.purchase_request.view'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.stock.view'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.stock_count.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'production.work_order.update'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'production.work_order.create'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'production.work_order.approve'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 16      Γöé 'items.items.create'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 17      Γöé 'items.items.update'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 18      Γöé 'warehouse.purchase_request.create' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 19      Γöé 'warehouse.purchase_order.create'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 20      Γöé 'production.quality.plan.approve'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 21      Γöé 'production.telemetry.configure'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 22      Γöé 'warehouse.notification.receive'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== demo_qc ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                        Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'dashboard.dashboard.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'items.items.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.aps.view'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.maintenance.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.performance.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.telemetry.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.work_order.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_issue.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.view'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.purchase_order.view'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.purchase_request.view' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.stock.view'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.stock_count.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'production.quality.approve'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'warehouse.notification.receive'  Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== demo_supervisor ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                        Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'dashboard.dashboard.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'items.items.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.aps.view'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.maintenance.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.performance.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.telemetry.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.work_order.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_issue.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.view'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.purchase_order.view'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.purchase_request.view' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.stock.view'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.stock_count.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'production.work_order.update'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'production.work_order.create'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'production.work_order.approve'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 16      Γöé 'production.maintenance.request'  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 17      Γöé 'warehouse.notification.receive'  Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== demo_tech ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                        Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'dashboard.dashboard.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'items.items.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.aps.view'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.maintenance.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.performance.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.telemetry.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.work_order.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_issue.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.view'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.purchase_order.view'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.purchase_request.view' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.stock.view'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.stock_count.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'production.maintenance.work'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'warehouse.notification.receive'  Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== demo_viewer ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                        Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'dashboard.dashboard.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'items.items.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.aps.view'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.maintenance.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.performance.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.telemetry.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.work_order.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_issue.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.view'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.purchase_order.view'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.purchase_request.view' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.stock.view'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.stock_count.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'warehouse.notification.receive'  Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== demo_warehouse ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                            Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'dashboard.dashboard.view'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'items.items.view'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.aps.view'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.maintenance.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.performance.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.telemetry.view'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.work_order.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_issue.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.purchase_order.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.purchase_request.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.stock.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.stock_count.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'warehouse.goods_receipt.create'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'warehouse.goods_receipt.approve'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'warehouse.goods_issue.create'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 16      Γöé 'warehouse.goods_issue.approve'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 17      Γöé 'warehouse.stock_count.create'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 18      Γöé 'production.finished_receipt.receive' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 19      Γöé 'warehouse.notification.receive'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== demo_warehouse_qc ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                            Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'dashboard.dashboard.view'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'items.items.view'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.aps.view'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.maintenance.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.performance.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.telemetry.view'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.work_order.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_issue.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.view'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.purchase_order.view'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.purchase_request.view'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.stock.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.stock_count.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'warehouse.goods_receipt.approve'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'warehouse.stock_count.approve'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'production.finished_receipt.quality' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 16      Γöé 'warehouse.notification.receive'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== employee ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                        Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'organization.chart.view'         Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'attendance.attendance.view'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'attendance.notification.receive' Γöé 'OWN' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== hr_manager ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                                 Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'hr.recruitment.documents.review.hr'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'hr.recruitment.initial.review.hr'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'organization.chart.view'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'organization.locations.manage'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'organization.units.manage'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'organization.positions.manage'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'organization.assignments.manage'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'attendance.attendance.approve'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'attendance.attendance.assign'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'attendance.attendance.create'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'attendance.attendance.delete'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'attendance.attendance.export'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'attendance.attendance.update'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'attendance.attendance.view'               Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'attendance.holiday_calendar.approve'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'attendance.holiday_calendar.assign'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 16      Γöé 'attendance.holiday_calendar.create'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 17      Γöé 'attendance.holiday_calendar.delete'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 18      Γöé 'attendance.holiday_calendar.export'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 19      Γöé 'attendance.holiday_calendar.update'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 20      Γöé 'attendance.holiday_calendar.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 21      Γöé 'attendance.shift.approve'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 22      Γöé 'attendance.shift.assign'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 23      Γöé 'attendance.shift.create'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 24      Γöé 'attendance.shift.delete'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 25      Γöé 'attendance.shift.export'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 26      Γöé 'attendance.shift.update'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 27      Γöé 'attendance.shift.view'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 28      Γöé 'attendance.shift_assignment.approve'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 29      Γöé 'attendance.shift_assignment.assign'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 30      Γöé 'attendance.shift_assignment.create'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 31      Γöé 'attendance.shift_assignment.delete'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 32      Γöé 'attendance.shift_assignment.export'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 33      Γöé 'attendance.shift_assignment.update'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 34      Γöé 'attendance.shift_assignment.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 35      Γöé 'dashboard.dashboard.view'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 36      Γöé 'hr.attendance.approve'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 37      Γöé 'hr.attendance.create'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 38      Γöé 'hr.attendance.delete'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 39      Γöé 'hr.attendance.export'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 40      Γöé 'hr.attendance.update'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 41      Γöé 'hr.attendance.view'                       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 42      Γöé 'hr.leave.approve'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 43      Γöé 'hr.leave.create'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 44      Γöé 'hr.leave.reject'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 45      Γöé 'hr.leave.update'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 46      Γöé 'hr.leave.view'                            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 47      Γöé 'hr.payroll.approve'                       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 48      Γöé 'hr.payroll.create'                        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 49      Γöé 'hr.payroll.export'                        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 50      Γöé 'hr.payroll.update'                        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 51      Γöé 'hr.payroll.view'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 52      Γöé 'hr.personnel.approve'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 53      Γöé 'hr.personnel.create'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 54      Γöé 'hr.personnel.delete'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 55      Γöé 'hr.personnel.export'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 56      Γöé 'hr.personnel.update'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 57      Γöé 'hr.personnel.view'                        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 58      Γöé 'hr.recruitment.approve'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 59      Γöé 'hr.recruitment.create'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 60      Γöé 'hr.recruitment.delete'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 61      Γöé 'hr.recruitment.export'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 62      Γöé 'hr.recruitment.reject'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 63      Γöé 'hr.recruitment.update'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 64      Γöé 'hr.recruitment.view'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 65      Γöé 'hr.shift.approve'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 66      Γöé 'hr.shift.create'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 67      Γöé 'hr.shift.delete'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 68      Γöé 'hr.shift.export'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 69      Γöé 'hr.shift.update'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 70      Γöé 'hr.shift.view'                            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 71      Γöé 'hr.shifts.approve'                        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 72      Γöé 'hr.shifts.create'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 73      Γöé 'hr.shifts.delete'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 74      Γöé 'hr.shifts.update'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 75      Γöé 'hr.shifts.view'                           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 76      Γöé 'organization.access.view'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 77      Γöé 'organization.access.manage'               Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 78      Γöé 'organization.audit.view'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 79      Γöé 'correspondence.oversight.view'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 80      Γöé 'correspondence.task.view'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 81      Γöé 'correspondence.task.oversight'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 82      Γöé 'correspondence.task_notification.receive' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 83      Γöé 'attendance.notification.receive'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== production_manager ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                                Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'production.work_order.approve'           Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'production.work_order.update'            Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.work_order.delete'            Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.production_run.delete'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.production_run.approve'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.material_consumption.view'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.production_run.cancel'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'production.production_run.start'         Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'production.production_run.export'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'production.material_consumption.update'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'production.material_consumption.delete'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'production.material_consumption.create'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'production.material_consumption.cancel'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'production.production_output.update'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'production.production_output.delete'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'production.material_consumption.start'   Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 16      Γöé 'production.production_output.cancel'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 17      Γöé 'production.material_consumption.stop'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 18      Γöé 'production.material_consumption.export'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 19      Γöé 'production.production_output.view'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 20      Γöé 'production.production_output.create'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 21      Γöé 'production.production_output.start'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 22      Γöé 'production.production_output.stop'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 23      Γöé 'production.work_order.start'             Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 24      Γöé 'production.work_order.export'            Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 25      Γöé 'production.production_run.view'          Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 26      Γöé 'production.production_run.create'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 27      Γöé 'production.production_run.update'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 28      Γöé 'production.work_order.create'            Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 29      Γöé 'production.work_order.cancel'            Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 30      Γöé 'production.work_order.stop'              Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 31      Γöé 'production.work_order.view'              Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 32      Γöé 'production.production_run.stop'          Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 33      Γöé 'production.material_consumption.approve' Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 34      Γöé 'production.production_output.export'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 35      Γöé 'production.production_output.approve'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 36      Γöé 'attendance.shift.view'                   Γöé 'OWN' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== production_operator ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                             Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'production.material_consumption.view' Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'production.production_output.view'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.production_run.view'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'organization.chart.view'              Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.work_order.view'           Γöé 'OWN' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== production_supervisor ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                                Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'production.work_order.approve'           Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'production.work_order.update'            Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'production.work_order.delete'            Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'production.production_run.delete'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'production.production_run.approve'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'production.material_consumption.view'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'production.production_run.cancel'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'production.production_run.start'         Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'production.production_run.export'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'production.material_consumption.update'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'production.material_consumption.delete'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'production.material_consumption.create'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'production.material_consumption.cancel'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'production.production_output.update'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'production.production_output.delete'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'production.material_consumption.start'   Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 16      Γöé 'production.production_output.cancel'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 17      Γöé 'production.material_consumption.stop'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 18      Γöé 'production.material_consumption.export'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 19      Γöé 'production.production_output.view'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 20      Γöé 'production.production_output.create'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 21      Γöé 'production.production_output.start'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 22      Γöé 'production.production_output.stop'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 23      Γöé 'production.work_order.start'             Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 24      Γöé 'production.work_order.export'            Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 25      Γöé 'production.production_run.view'          Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 26      Γöé 'production.production_run.create'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 27      Γöé 'production.production_run.update'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 28      Γöé 'production.work_order.create'            Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 29      Γöé 'production.work_order.cancel'            Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 30      Γöé 'production.work_order.stop'              Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 31      Γöé 'production.work_order.view'              Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 32      Γöé 'production.production_run.stop'          Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 33      Γöé 'production.material_consumption.approve' Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 34      Γöé 'production.production_output.export'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 35      Γöé 'production.production_output.approve'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 36      Γöé 'attendance.shift.view'                   Γöé 'OWN' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== quality_inspector ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                       Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'quality.inspection.update'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'quality.inspection.approve'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'quality.inspection.reject'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'quality.inspection.view'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'quality.inspection.create'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'quality.inspection.export'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'quality.quality_report.create'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'quality.quality_report.approve' Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'quality.quality_report.reject'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'quality.quality_report.update'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'quality.quality_report.export'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'quality.quality_report.view'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== sales_staff ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                   Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'sales.customer.update'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'sales.customer.delete'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'sales.customer.approve'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'sales.customer.view'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'sales.customer.create'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'sales.customer.cancel'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'sales.customer.export'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'sales.quotation.create'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'sales.quotation.view'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'sales.sales_order.cancel'   Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'sales.sales_order.export'   Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'sales.delivery.view'        Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'sales.delivery.update'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'sales.delivery.delete'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'sales.delivery.create'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'sales.delivery.cancel'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 16      Γöé 'sales.delivery.export'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 17      Γöé 'sales.quotation.cancel'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 18      Γöé 'sales.sales_order.view'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 19      Γöé 'sales.sales_order.delete'   Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 20      Γöé 'sales.sales_order.approve'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 21      Γöé 'sales.quotation.export'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 22      Γöé 'sales.sales_order.create'   Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 23      Γöé 'sales.quotation.delete'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 24      Γöé 'sales.quotation.update'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 25      Γöé 'sales.sales_order.update'   Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 26      Γöé 'sales.delivery.approve'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 27      Γöé 'sales.quotation.approve'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 28      Γöé 'sales.notification.receive' Γöé 'OWN' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== system_admin ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                                  Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'warehouse.stock.delete'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'production.work_order.cancel'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'warehouse.stock.approve'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'warehouse.stock.cancel'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'warehouse.goods_receipt.view'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'warehouse.goods_receipt.create'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'warehouse.goods_receipt.update'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.stock.update'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.delete'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.goods_receipt.cancel'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.goods_receipt.export'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.goods_issue.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'production.work_order.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'warehouse.goods_issue.update'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'warehouse.stock_transfer.view'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'warehouse.goods_issue.approve'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 16      Γöé 'warehouse.goods_issue.cancel'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 17      Γöé 'warehouse.goods_issue.export'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 18      Γöé 'production.production_run.stop'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 19      Γöé 'warehouse.goods_issue.create'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 20      Γöé 'warehouse.stock_transfer.delete'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 21      Γöé 'warehouse.warehouse.view'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 22      Γöé 'warehouse.stock_transfer.approve'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 23      Γöé 'warehouse.goods_issue.delete'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 24      Γöé 'warehouse.stock_transfer.export'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 25      Γöé 'warehouse.warehouse.update'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 26      Γöé 'warehouse.warehouse.create'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 27      Γöé 'production.production_run.delete'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 28      Γöé 'warehouse.warehouse.delete'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 29      Γöé 'warehouse.stock_transfer.update'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 30      Γöé 'warehouse.warehouse.cancel'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 31      Γöé 'dashboard.dashboard.view'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 32      Γöé 'items.items.update'                        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 33      Γöé 'production.work_order.delete'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 34      Γöé 'items.items.delete'                        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 35      Γöé 'warehouse.warehouse.approve'               Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 36      Γöé 'production.work_order.approve'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 37      Γöé 'warehouse.warehouse.export'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 38      Γöé 'warehouse.stock.create'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 39      Γöé 'items.items.export'                        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 40      Γöé 'production.work_order.create'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 41      Γöé 'warehouse.stock.view'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 42      Γöé 'production.production_run.approve'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 43      Γöé 'production.work_order.start'               Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 44      Γöé 'production.production_run.start'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 45      Γöé 'production.production_run.export'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 46      Γöé 'production.work_order.export'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 47      Γöé 'production.material_consumption.create'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 48      Γöé 'production.work_order.update'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 49      Γöé 'production.production_run.update'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 50      Γöé 'production.production_run.cancel'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 51      Γöé 'production.material_consumption.view'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 52      Γöé 'production.production_run.create'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 53      Γöé 'production.work_order.stop'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 54      Γöé 'warehouse.goods_receipt.approve'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 55      Γöé 'warehouse.stock.export'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 56      Γöé 'warehouse.stock_transfer.create'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 57      Γöé 'items.items.create'                        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 58      Γöé 'production.production_run.view'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 59      Γöé 'production.material_consumption.export'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 60      Γöé 'production.production_output.view'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 61      Γöé 'production.production_output.create'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 62      Γöé 'quality.quality_report.view'               Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 63      Γöé 'production.production_output.delete'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 64      Γöé 'production.production_output.start'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 65      Γöé 'production.material_consumption.start'     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 66      Γöé 'sales.customer.update'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 67      Γöé 'sales.customer.view'                       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 68      Γöé 'production.production_output.stop'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 69      Γöé 'sales.customer.create'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 70      Γöé 'sales.customer.approve'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 71      Γöé 'quality.quality_report.export'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 72      Γöé 'sales.customer.delete'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 73      Γöé 'production.production_output.cancel'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 74      Γöé 'sales.customer.cancel'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 75      Γöé 'sales.quotation.export'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 76      Γöé 'sales.sales_order.cancel'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 77      Γöé 'production.material_consumption.approve'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 78      Γöé 'sales.quotation.view'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 79      Γöé 'sales.quotation.create'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 80      Γöé 'sales.customer.export'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 81      Γöé 'production.production_output.approve'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 82      Γöé 'sales.sales_order.create'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 83      Γöé 'production.production_output.export'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 84      Γöé 'sales.quotation.update'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 85      Γöé 'sales.sales_order.export'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 86      Γöé 'sales.delivery.view'                       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 87      Γöé 'production.production_output.update'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 88      Γöé 'sales.delivery.create'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 89      Γöé 'sales.delivery.update'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 90      Γöé 'sales.delivery.delete'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 91      Γöé 'sales.delivery.cancel'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 92      Γöé 'quality.inspection.view'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 93      Γöé 'quality.inspection.update'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 94      Γöé 'production.material_consumption.delete'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 95      Γöé 'quality.inspection.create'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 96      Γöé 'quality.inspection.reject'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 97      Γöé 'quality.inspection.approve'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 98      Γöé 'quality.inspection.export'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 99      Γöé 'sales.delivery.export'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 100     Γöé 'quality.quality_report.create'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 101     Γöé 'quality.quality_report.update'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 102     Γöé 'quality.quality_report.approve'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 103     Γöé 'sales.quotation.approve'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 104     Γöé 'quality.quality_report.reject'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 105     Γöé 'sales.sales_order.view'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 106     Γöé 'users.user.create'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 107     Γöé 'users.user.update'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 108     Γöé 'production.material_consumption.cancel'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 109     Γöé 'users.user.delete'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 110     Γöé 'users.user.assign'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 111     Γöé 'users.user.view'                           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 112     Γöé 'sales.quotation.cancel'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 113     Γöé 'sales.sales_order.delete'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 114     Γöé 'sales.sales_order.approve'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 115     Γöé 'sales.quotation.delete'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 116     Γöé 'production.material_consumption.stop'      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 117     Γöé 'sales.delivery.approve'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 118     Γöé 'settings.settings.view'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 119     Γöé 'users.permission.create'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 120     Γöé 'items.items.view'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 121     Γöé 'users.permission.update'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 122     Γöé 'users.role.view'                           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 123     Γöé 'users.role.create'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 124     Γöé 'users.permission.delete'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 125     Γöé 'organization.chart.view'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 126     Γöé 'settings.settings.update'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 127     Γöé 'users.permission.assign'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 128     Γöé 'users.permission.export'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 129     Γöé 'organization.assignments.manage'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 130     Γöé 'reports.reports.view'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 131     Γöé 'reports.reports.export'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 132     Γöé 'production.material_consumption.update'    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 133     Γöé 'hr.recruitment.initial.review.hr'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 134     Γöé 'hr.recruitment.initial.review.executive'   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 135     Γöé 'hr.recruitment.documents.review.hr'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 136     Γöé 'warehouse.stock_transfer.cancel'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 137     Γöé 'sales.sales_order.update'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 138     Γöé 'users.role.assign'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 139     Γöé 'users.role.update'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 140     Γöé 'users.user.export'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 141     Γöé 'users.role.delete'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 142     Γöé 'users.role.export'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 143     Γöé 'users.permission.view'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 144     Γöé 'organization.assignment.view'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 145     Γöé 'organization.assignment.create'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 146     Γöé 'organization.assignment.update'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 147     Γöé 'hr.recruitment.reject'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 148     Γöé 'hr.shifts.update'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 149     Γöé 'hr.shifts.delete'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 150     Γöé 'hr.shifts.approve'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 151     Γöé 'hr.personnel.update'                       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 152     Γöé 'hr.personnel.delete'                       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 153     Γöé 'hr.personnel.export'                       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 154     Γöé 'hr.recruitment.view'                       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 155     Γöé 'hr.recruitment.create'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 156     Γöé 'hr.recruitment.update'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 157     Γöé 'hr.recruitment.approve'                    Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 158     Γöé 'hr.attendance.view'                        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 159     Γöé 'hr.attendance.create'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 160     Γöé 'hr.attendance.update'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 161     Γöé 'hr.attendance.export'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 162     Γöé 'hr.leave.create'                           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 163     Γöé 'hr.leave.update'                           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 164     Γöé 'hr.leave.approve'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 165     Γöé 'hr.leave.reject'                           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 166     Γöé 'hr.payroll.view'                           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 167     Γöé 'hr.payroll.create'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 168     Γöé 'hr.payroll.update'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 169     Γöé 'hr.payroll.approve'                        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 170     Γöé 'hr.payroll.export'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 171     Γöé 'organization.access.view'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 172     Γöé 'organization.access.manage'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 173     Γöé 'organization.audit.view'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 174     Γöé 'organization.relationships.view'           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 175     Γöé 'organization.relationships.manage'         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 176     Γöé 'hr.personnel.approve'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 177     Γöé 'hr.recruitment.delete'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 178     Γöé 'hr.recruitment.export'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 179     Γöé 'hr.attendance.delete'                      Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 180     Γöé 'hr.attendance.approve'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 181     Γöé 'hr.shift.view'                             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 182     Γöé 'hr.recruitment.documents.review.executive' Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 183     Γöé 'organization.position.delete'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 184     Γöé 'organization.locations.manage'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 185     Γöé 'organization.positions.manage'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 186     Γöé 'organization.position.assign'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 187     Γöé 'organization.units.manage'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 188     Γöé 'hr.shifts.view'                            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 189     Γöé 'hr.shifts.create'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 190     Γöé 'hr.leave.view'                             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 191     Γöé 'hr.personnel.view'                         Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 192     Γöé 'hr.personnel.create'                       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 193     Γöé 'hr.shift.create'                           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 194     Γöé 'hr.shift.update'                           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 195     Γöé 'hr.shift.delete'                           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 196     Γöé 'hr.shift.approve'                          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 197     Γöé 'hr.shift.export'                           Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 198     Γöé 'organization.department.view'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 199     Γöé 'organization.department.create'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 200     Γöé 'organization.department.update'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 201     Γöé 'organization.department.delete'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 202     Γöé 'organization.department.assign'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 203     Γöé 'organization.position.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 204     Γöé 'organization.position.create'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 205     Γöé 'organization.position.update'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 206     Γöé 'organization.assignment.delete'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 207     Γöé 'organization.assignment.assign'            Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 208     Γöé 'correspondence.letter.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 209     Γöé 'correspondence.letter.create'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 210     Γöé 'correspondence.letter.update'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 211     Γöé 'correspondence.letter.delete'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 212     Γöé 'correspondence.letter.approve'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 213     Γöé 'correspondence.letter.forward'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 214     Γöé 'correspondence.letter.reply'               Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 215     Γöé 'attendance.attendance.view'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 216     Γöé 'attendance.attendance.create'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 217     Γöé 'attendance.attendance.update'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 218     Γöé 'attendance.attendance.delete'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 219     Γöé 'attendance.attendance.assign'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 220     Γöé 'attendance.attendance.approve'             Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 221     Γöé 'attendance.attendance.export'              Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 222     Γöé 'attendance.shift.view'                     Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 223     Γöé 'attendance.shift.create'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 224     Γöé 'attendance.shift.update'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 225     Γöé 'attendance.shift.delete'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 226     Γöé 'attendance.shift.assign'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 227     Γöé 'attendance.shift.approve'                  Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 228     Γöé 'attendance.shift.export'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 229     Γöé 'attendance.shift_assignment.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 230     Γöé 'attendance.shift_assignment.create'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 231     Γöé 'attendance.shift_assignment.update'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 232     Γöé 'attendance.shift_assignment.delete'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 233     Γöé 'accounting.payroll.view'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 234     Γöé 'accounting.payroll.create'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 235     Γöé 'accounting.payroll.update'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 236     Γöé 'accounting.payroll.approve'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 237     Γöé 'accounting.payroll.export'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 238     Γöé 'accounting.payslip.view'                   Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 239     Γöé 'accounting.payslip.create'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 240     Γöé 'accounting.payslip.update'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 241     Γöé 'accounting.payslip.approve'                Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 242     Γöé 'accounting.payslip.export'                 Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 243     Γöé 'attendance.shift_assignment.assign'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 244     Γöé 'attendance.shift_assignment.approve'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 245     Γöé 'attendance.shift_assignment.export'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 246     Γöé 'attendance.holiday_calendar.view'          Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 247     Γöé 'attendance.holiday_calendar.create'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 248     Γöé 'attendance.holiday_calendar.update'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 249     Γöé 'attendance.holiday_calendar.delete'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 250     Γöé 'attendance.holiday_calendar.assign'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 251     Γöé 'attendance.holiday_calendar.approve'       Γöé 'ALL' Γöé true    Γöé true         Γöé
+Γöé 252     Γöé 'attendance.holiday_calendar.export'        Γöé 'ALL' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== warehouse_staff ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                         Γöé scope Γöé allowed Γöé moduleActive Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'warehouse.stock.update'           Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 1       Γöé 'warehouse.stock.delete'           Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 2       Γöé 'warehouse.stock.approve'          Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 3       Γöé 'warehouse.stock.cancel'           Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 4       Γöé 'warehouse.goods_receipt.update'   Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 5       Γöé 'warehouse.goods_receipt.delete'   Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 6       Γöé 'warehouse.goods_receipt.create'   Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 7       Γöé 'warehouse.goods_receipt.cancel'   Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 8       Γöé 'warehouse.goods_receipt.export'   Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 9       Γöé 'warehouse.goods_issue.view'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 10      Γöé 'warehouse.goods_issue.create'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 11      Γöé 'warehouse.goods_issue.update'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 12      Γöé 'warehouse.goods_issue.approve'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 13      Γöé 'warehouse.goods_issue.cancel'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 14      Γöé 'warehouse.goods_issue.export'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 15      Γöé 'warehouse.stock_transfer.view'    Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 16      Γöé 'warehouse.stock_transfer.update'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 17      Γöé 'warehouse.stock_transfer.delete'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 18      Γöé 'warehouse.stock_transfer.approve' Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 19      Γöé 'warehouse.warehouse.view'         Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 20      Γöé 'warehouse.warehouse.update'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 21      Γöé 'warehouse.warehouse.delete'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 22      Γöé 'warehouse.stock_transfer.export'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 23      Γöé 'warehouse.warehouse.approve'      Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 24      Γöé 'warehouse.warehouse.cancel'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 25      Γöé 'warehouse.warehouse.create'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 26      Γöé 'warehouse.warehouse.export'       Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 27      Γöé 'warehouse.stock.create'           Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 28      Γöé 'warehouse.stock.view'             Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 29      Γöé 'warehouse.stock.export'           Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 30      Γöé 'warehouse.stock_transfer.create'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 31      Γöé 'warehouse.stock_transfer.cancel'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 32      Γöé 'warehouse.goods_issue.delete'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 33      Γöé 'warehouse.goods_receipt.approve'  Γöé 'OWN' Γöé true    Γöé true         Γöé
+Γöé 34      Γöé 'warehouse.goods_receipt.view'     Γöé 'OWN' Γöé true    Γöé true         Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== PERMISSIONS WITHOUT ACTIVE ROLE GRANTS ==========
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé (index) Γöé permission                                 Γöé module           Γöé active Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé 0       Γöé 'correspondence.close'                     Γöé 'correspondence' Γöé true   Γöé
+Γöé 1       Γöé 'correspondence.notification.receive'      Γöé 'correspondence' Γöé true   Γöé
+Γöé 2       Γöé 'correspondence.referral.cross_unit'       Γöé 'correspondence' Γöé true   Γöé
+Γöé 3       Γöé 'correspondence.referral.delegate'         Γöé 'correspondence' Γöé true   Γöé
+Γöé 4       Γöé 'correspondence.referral.direct_send'      Γöé 'correspondence' Γöé true   Γöé
+Γöé 5       Γöé 'correspondence.referral.down'             Γöé 'correspondence' Γöé true   Γöé
+Γöé 6       Γöé 'correspondence.referral.request_revision' Γöé 'correspondence' Γöé true   Γöé
+Γöé 7       Γöé 'correspondence.referral.same_unit'        Γöé 'correspondence' Γöé true   Γöé
+Γöé 8       Γöé 'correspondence.referral.skip_up'          Γöé 'correspondence' Γöé true   Γöé
+Γöé 9       Γöé 'correspondence.referral.workflow_alert'   Γöé 'correspondence' Γöé true   Γöé
+Γöé 10      Γöé 'correspondence.referral.workflow_edit'    Γöé 'correspondence' Γöé true   Γöé
+Γöé 11      Γöé 'correspondence.referral.workflow_publish' Γöé 'correspondence' Γöé true   Γöé
+Γöé 12      Γöé 'correspondence.referral.workflow_recover' Γöé 'correspondence' Γöé true   Γöé
+Γöé 13      Γöé 'correspondence.referral.workflow_step'    Γöé 'correspondence' Γöé true   Γöé
+Γöé 14      Γöé 'correspondence.referral.workflow_use'     Γöé 'correspondence' Γöé true   Γöé
+Γöé 15      Γöé 'correspondence.referral.workflow_view'    Γöé 'correspondence' Γöé true   Γöé
+Γöé 16      Γöé 'correspondence.return.chain'              Γöé 'correspondence' Γöé true   Γöé
+Γöé 17      Γöé 'correspondence.return.direct'             Γöé 'correspondence' Γöé true   Γöé
+Γöé 18      Γöé 'correspondence.return.selective'          Γöé 'correspondence' Γöé true   Γöé
+Γöé 19      Γöé 'correspondence.task.create'               Γöé 'correspondence' Γöé true   Γöé
+Γöé 20      Γöé 'correspondence.task.review'               Γöé 'correspondence' Γöé true   Γöé
+Γöé 21      Γöé 'correspondence.task.update'               Γöé 'correspondence' Γöé true   Γöé
+Γöé 22      Γöé 'production.aps.approve'                   Γöé 'production'     Γöé true   Γöé
+Γöé 23      Γöé 'production.notification.receive'          Γöé 'production'     Γöé true   Γöé
+Γöé 24      Γöé 'production.performance.target.manage'     Γöé 'production'     Γöé true   Γöé
+Γöé 25      Γöé 'production.performance.target.view'       Γöé 'production'     Γöé true   Γöé
+Γöé 26      Γöé 'production.performance.upstream.manage'   Γöé 'production'     Γöé true   Γöé
+Γöé 27      Γöé 'production.performance.upstream.review'   Γöé 'production'     Γöé true   Γöé
+Γöé 28      Γöé 'production.sales_review.approve'          Γöé 'production'     Γöé true   Γöé
+Γöé 29      Γöé 'production.sales_review.release'          Γöé 'production'     Γöé true   Γöé
+Γöé 30      Γöé 'production.sales_review.view'             Γöé 'production'     Γöé true   Γöé
+Γöé 31      Γöé 'sales.customer.assign'                    Γöé 'sales'          Γöé true   Γöé
+Γöé 32      Γöé 'warehouse.packing.confirm'                Γöé 'warehouse'      Γöé true   Γöé
+Γöé 33      Γöé 'warehouse.packing.dispatch'               Γöé 'warehouse'      Γöé true   Γöé
+Γöé 34      Γöé 'warehouse.packing.manage'                 Γöé 'warehouse'      Γöé true   Γöé
+Γöé 35      Γöé 'warehouse.packing.materials'              Γöé 'warehouse'      Γöé true   Γöé
+Γöé 36      Γöé 'warehouse.packing.reverse'                Γöé 'warehouse'      Γöé true   Γöé
+Γöé 37      Γöé 'warehouse.packing.view'                   Γöé 'warehouse'      Γöé true   Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+========== SUMMARY ==========
+Total roles: 24
+Total permissions: 320

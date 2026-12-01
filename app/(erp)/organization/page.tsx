@@ -16,6 +16,7 @@ import MoveUnitDialog from "@/components/organization/move-unit-dialog";
 import PositionsManager from "@/components/organization/positions-manager";
 import AssignmentsManager from "@/components/organization/assignments-manager";
 import RelationshipsManager from "@/components/organization/relationships-manager";
+import UserAccessManager from "@/components/organization/user-access-manager";
 import AssignmentAccessManager from "@/components/organization/assignment-access-manager";
 import AuditLogPanel from "@/components/organization/audit-log-panel";
 
@@ -25,7 +26,7 @@ const nav: { id: Tab; label: string; description: string; icon: LucideIcon }[] =
   { id: "positions", label: "سمت‌های سازمانی", description: "تعریف و مدیریت جایگاه‌ها", icon: BriefcaseBusiness },
   { id: "assignments", label: "انتصاب کارکنان", description: "تخصیص افراد به سمت‌ها", icon: Users },
   { id: "relationships", label: "روابط سازمانی", description: "ارتباط میان انتصاب‌ها", icon: GitBranch },
-  { id: "access", label: "سطوح دسترسی", description: "مجوزهای اختصاصی انتصاب", icon: ShieldCheck },
+  { id: "access", label: "سطوح دسترسی", description: "نقش و مجوز فردی و انتصاب", icon: ShieldCheck },
   { id: "audit", label: "تاریخچه تغییرات", description: "سوابق و ردپای عملیات", icon: History },
 ];
 
@@ -162,8 +163,9 @@ export default function OrganizationPage() {
               </div>
             </div>}
             {tab === "positions" && <div className={`${panel} min-w-0 overflow-hidden p-3 sm:p-5`}><PositionsManager/></div>}
-            {tab === "assignments" && <div className={`${panel} min-w-0 overflow-hidden p-3 sm:p-5`}><AssignmentsManager units={units} positions={positions} locations={locations}/></div>}
+            {tab === "assignments" && <div className={`${panel} min-w-0 overflow-hidden p-3 sm:p-5`}><AssignmentsManager units={units} positions={positions} locations={locations} onUpdated={refresh}/></div>}
             {tab === "relationships" && <div className={`${panel} min-w-0 overflow-hidden p-3 sm:p-5`}><RelationshipsManager assignments={assignments}/></div>}
+            {tab === "access" && <UserAccessManager/>}
             {tab === "access" && <section className={`${panel} overflow-hidden`}><div className="flex flex-col gap-3 border-b border-[var(--border)] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"><div><h3 className="flex items-center gap-2 font-black"><ShieldCheck size={19} className="text-blue-600"/> دسترسی‌های اختصاصی انتصاب‌ها</h3><p className={`mt-1 text-xs leading-6 ${subtle}`}>برای هر انتصاب، مجوزهای اختصاصی آن را مشاهده و تنظیم کنید.</p></div><div className="relative"><Search size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"/><input value={accessQuery} onChange={(e) => setAccessQuery(e.target.value)} placeholder="جست‌وجوی کارمند یا سمت..." className="w-full rounded-xl border border-[var(--border)] bg-transparent py-2.5 pl-3 pr-9 text-sm outline-none focus:border-blue-500 sm:w-64"/></div></div><div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-5">{filteredAssignments.map((a) => <article key={a.id} className="flex min-w-0 flex-col justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--muted)]/20 p-4 sm:flex-row sm:items-center"><div className="flex min-w-0 items-center gap-3"><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600"><Users size={19}/></div><div className="min-w-0"><p className="truncate text-sm font-bold">{a.user?.fullName || a.userId}</p><p className={`mt-1 text-xs leading-5 ${subtle}`}>{a.position?.title || "بدون سمت"} · {a.organizationUnit?.name || "بدون واحد"}</p></div></div><button type="button" onClick={() => setAccess(a)} className={`${outlineButton} shrink-0 text-xs`}><ShieldCheck size={15}/> تنظیم دسترسی</button></article>)}{filteredAssignments.length === 0 && <div className={`col-span-full py-12 text-center text-sm ${subtle}`}>انتصابی با این مشخصات پیدا نشد.</div>}</div></section>}
             {tab === "audit" && <div className={`${panel} min-w-0 overflow-hidden p-3 sm:p-5`}><AuditLogPanel/></div>}
           </>}

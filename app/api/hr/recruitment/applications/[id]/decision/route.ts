@@ -15,6 +15,9 @@ import {
 import { prisma } from "@/libs/prisma";
 import { AUTH_COOKIE_NAMES } from "@/modules/auth/auth.constants";
 import { getAuthenticatedUser } from "@/modules/auth/auth.service";
+import { assertSameOriginRequest } from "@/modules/auth/auth.middleware";
+import { checkPermission } from "@/modules/permissions/access-control";
+import { recruitmentPermissionKey } from "@/modules/recruitment/recruitment.authorization";
 
 type Context = {
   params: Promise<{ id: string }>;
@@ -141,6 +144,8 @@ async function getActor() {
     where: {
       id: authUser.id,
       isActive: true,
+      accessLevel: "ERP",
+      isSystem: false,
     },
     select: {
       id: true,
@@ -279,6 +284,7 @@ export async function POST(
   context: Context
 ) {
   try {
+    try { assertSameOriginRequest(request); } catch { throw new DecisionError("مبدأ درخواست مجاز نیست.", 403); }
     const actor = await getActor();
 
     const body = await request.json();
@@ -299,6 +305,11 @@ export async function POST(
       throw new DecisionError(
         "مرحله بررسی معتبر نیست."
       );
+    }
+
+    const grant = await checkPermission({ userId: actor.id, permission: recruitmentPermissionKey(stage, actor.reviewerType) });
+    if (!grant.allowed || grant.isSystemAdmin || !grant.scopes.includes("ALL")) {
+      throw new DecisionError("مجوز سراسری بررسی این مرحله را ندارید.", 403);
     }
 
     if (

@@ -202,6 +202,7 @@ export async function PATCH(
       "locationId",
       "managerAssignmentId",
       "expectedManagerAssignmentId",
+      "expectedUpdatedAt",
       "assignmentType",
       "isPrimary",
       "startDate",
@@ -220,6 +221,21 @@ export async function PATCH(
         400
       );
     }
+
+    // The details editor sends a revision and only location/notes. Do not mix it
+    // with changes to membership, permissions or reporting relationships.
+    if ((body.locationId !== undefined || body.expectedUpdatedAt !== undefined) && !authorization.permission.scopes.includes("ALL")) {
+      return errorResponse("برای ویرایش محل خدمت و جزئیات انتصاب، مجوز سراسری مدیریت انتصاب لازم است.", 403);
+    }
+    if (body.expectedUpdatedAt !== undefined && (
+      typeof body.expectedUpdatedAt !== "string" ||
+      Number.isNaN(Date.parse(body.expectedUpdatedAt)) ||
+      Object.keys(body).some(key => !["expectedUpdatedAt", "locationId", "notes"].includes(key)) ||
+      (body.locationId === undefined && body.notes === undefined)
+    )) {
+      return errorResponse("نسخه یا فیلدهای ویرایش جزئیات انتصاب معتبر نیست.", 400);
+    }
+    if (body.locationId === "") return errorResponse("شناسه محل خدمت معتبر نیست.", 400);
 
     if (body.managerAssignmentId !== undefined && !authorization.permission.scopes.includes("ALL")) {
       return errorResponse("برای تغییر مدیر مستقیم، مجوز سراسری مدیریت انتصاب لازم است.", 403);
@@ -325,6 +341,17 @@ export async function PATCH(
 
         if (!existing) {
           throw new Error("ASSIGNMENT_NOT_FOUND");
+        }
+
+        if (body.expectedUpdatedAt !== undefined) {
+          if (existing.updatedAt.toISOString() !== body.expectedUpdatedAt) {
+            throw new ManagerChainError("انتصاب هم‌زمان تغییر کرده است. فهرست را به‌روز کنید و دوباره ویرایش کنید.", 409);
+          }
+          if (existing.status !== "ACTIVE" || (existing.endDate && existing.endDate <= new Date())) {
+            throw new ManagerChainError("فقط انتصاب فعال و پایان‌نیافته قابل ویرایش است.", 409);
+          }
+          if ((body.locationId === undefined || body.locationId === existing.locationId) &&
+              (body.notes === undefined || body.notes === existing.notes)) return existing;
         }
 
         if (body.expectedManagerAssignmentId !== undefined && body.expectedManagerAssignmentId !== existing.managerAssignmentId) {
@@ -720,6 +747,7 @@ data: {
               responsibilityTitle:
                 existing.responsibilityTitle,
               locationId: existing.locationId,
+              notes: existing.notes,
               managerAssignmentId:
                 existing.managerAssignmentId,
               status: existing.status,
@@ -739,6 +767,7 @@ data: {
               responsibilityTitle:
                 updated.responsibilityTitle,
               locationId: updated.locationId,
+              notes: updated.notes,
               managerAssignmentId:
                 updated.managerAssignmentId,
               status: updated.status,

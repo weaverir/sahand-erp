@@ -1,13 +1,21 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Allow development access through the local network IP
+  allowedDevOrigins: ["192.168.1.87"],
+
   experimental: {
-    agentFeedback: true,
+    agentFeedback: false,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+
+  cacheComponents: false,
+  partialPrefetching: false,
+
   turbopack: {
+    // Explicitly use the Sahand ERP project directory
+    root: process.cwd(),
+
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

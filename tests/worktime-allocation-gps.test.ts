@@ -36,12 +36,13 @@ test("incomplete, duplicated and automatic checkout cannot authorize an allocati
   const start=p("CHECK_IN","2026-11-28T07:00:00+03:30"), end=p("CHECK_OUT","2026-11-28T15:00:00+03:30");
   assert.throws(()=>allocationPresence([start])); assert.throws(()=>allocationPresence([start,start,end])); assert.throws(()=>allocationPresence([start,{...end,type:"AUTO_CHECK_OUT"}]));
 });
-test("25 m ceiling cannot be enlarged by configured 50 m; tighter settings preserved", () => {
-  assert.equal(effectiveGeofenceRadius(50),25); assert.equal(effectiveGeofenceRadius(12),12);
-  assert.equal(geofenceAllows(20,5,50),true); assert.equal(geofenceAllows(20.001,5,50),false);
-  assert.equal(geofenceAllows(0,25,50),true); assert.equal(geofenceAllows(0,25.1,50),false);
-  assert.equal(geofenceAllows(10,3,12),false); assert.equal(geofenceAllows(0,0,25),false);
-  assert.equal(geofenceAllows(NaN,5,25),false); assert.throws(()=>effectiveGeofenceRadius(0));
+test("independent 50 m limits, tighter location settings preserved", () => {
+  assert.equal(effectiveGeofenceRadius(50),50); assert.equal(effectiveGeofenceRadius(100),50); assert.equal(effectiveGeofenceRadius(12),12);
+  assert.equal(geofenceAllows(15,20,50),true); assert.equal(geofenceAllows(50,50,50),true);
+  assert.equal(geofenceAllows(50.001,1,50),false); assert.equal(geofenceAllows(0,50.001,50),false);
+  assert.equal(geofenceAllows(10,35,12),true); assert.equal(geofenceAllows(12.001,1,12),false);
+  for (const x of [0,-1,NaN,Infinity]) assert.equal(geofenceAllows(0,x,50),false);
+  assert.equal(geofenceAllows(NaN,5,50),false); assert.equal(geofenceAllows(-1,5,50),false); assert.throws(()=>effectiveGeofenceRadius(0));
 });
 test("freshness and coordinate checks reject stale, far future and impossible coordinates", () => {
   const now=1700000000000;

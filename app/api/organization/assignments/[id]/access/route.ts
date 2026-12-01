@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/libs/prisma";
+import { assertSameOriginRequest } from "@/modules/auth/auth.middleware";
 import {
   audit,
   jsonError,
@@ -15,8 +16,6 @@ type Context = {
 const VALID_SCOPES = [
   "ALL",
   "OWN",
-  "UNIT",
-  "SUBTREE",
   "DEPARTMENT",
   "ASSIGNED",
 ] as const;
@@ -79,6 +78,7 @@ export async function GET(_request: NextRequest, context: Context) {
 // POST - ASSIGN ROLE OR MULTIPLE PERMISSIONS
 export async function POST(request: NextRequest, context: Context) {
   try {
+    try { assertSameOriginRequest(request); } catch { throw new OrganizationApiError("مبدأ درخواست مجاز نیست.", 403); }
     const { actor } = await requireOrganizationAccess(
       "organization.access.manage"
     );
@@ -286,6 +286,7 @@ export async function POST(request: NextRequest, context: Context) {
 // DELETE - REVOKE ACCESS
 export async function DELETE(request: NextRequest, context: Context) {
   try {
+    try { assertSameOriginRequest(request); } catch { throw new OrganizationApiError("مبدأ درخواست مجاز نیست.", 403); }
     const { actor } = await requireOrganizationAccess(
       "organization.access.manage"
     );

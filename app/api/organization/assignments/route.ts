@@ -339,6 +339,14 @@ export async function GET(request: NextRequest) {
       "organization.chart.view"
     );
 
+    let canEditDetails = false;
+    try {
+      await authorizeGlobalRequest(request, "organization.assignments.manage");
+      canEditDetails = true;
+    } catch (error) {
+      if (!(error instanceof PermissionDeniedError)) throw error;
+    }
+
     const assignments =
       await prisma.employeeAssignment.findMany({
         include: {
@@ -413,6 +421,7 @@ export async function GET(request: NextRequest) {
     return successResponse({
       assignments,
       count: assignments.length,
+      canEditDetails,
     });
 
   } catch (error) {

@@ -32,9 +32,9 @@ export function scheduleCovers(segments: readonly Segment[], startsAt: Date, end
   if (first > +startsAt || last < +endsAt) return false;
   return now < startsAt || (now < endsAt && segments.some(s => s.startsAt <= now && now < s.endsAt));
 }
-export type PresenceEvent = { eventType: string; occurredAt: Date; source: string; geofencePassed: boolean | null; verifications: readonly {verificationType: string; status: string}[] };
+export type PresenceEvent = { eventType: string; occurredAt: Date; source: string; geofencePassed: boolean | null; verifications: readonly {verificationType: string; status: string; provider?: string | null; details?: unknown}[] };
 export type PresenceRecord = { status: string; events: readonly PresenceEvent[] };
-export function verifiedPresence(records: readonly PresenceRecord[], now: Date) {
+export function verifiedPresence(records: readonly PresenceRecord[], now: Date, allowMatchOnly = false) {
   // Only raw server-verified PWA evidence. No attendance adjustments or offline
   // unverified punches are promoted to proof of physical presence.
   if (records.some(r => r.events.length > 1000)) return false;
@@ -45,7 +45,18 @@ export function verifiedPresence(records: readonly PresenceRecord[], now: Date) 
   const entry = [...events].reverse().find(e => e.eventType === "CHECK_IN");
   if (!last || !entry || !["CHECK_IN", "BREAK_END"].includes(last.eventType) || last.occurredAt > now || entry.occurredAt > now || +now - +entry.occurredAt > 16 * 3600000) return false;
   if (events.some(e => e.occurredAt > now)) return false;
-  const proof = (e: PresenceEvent) => e.source === "PWA" && e.geofencePassed === true && ["GPS", "FACE", "LIVENESS"].every(t => e.verifications.some(v => v.verificationType === t && v.status === "PASSED") && !e.verifications.some(v => v.verificationType === t && v.status !== "PASSED"));
+  const proof = (e: PresenceEvent) => {
+    if (e.source !== "PWA" || e.geofencePassed !== true) return false;
+    const passed = (type: string) => e.verifications.some(v => v.verificationType === type && v.status === "PASSED") && !e.verifications.some(v => v.verificationType === type && v.status !== "PASSED");
+    if (!passed("GPS") || !passed("FACE")) return false;
+    if (passed("LIVENESS")) return true;
+    if (!allowMatchOnly || e.verifications.some(v => v.verificationType === "LIVENESS")) return false;
+    return e.verifications.some(v => {
+      if (v.verificationType !== "FACE" || v.status !== "PASSED" || v.provider !== "SAHAND_LOCAL_SFACE" || !v.details || typeof v.details !== "object" || Array.isArray(v.details)) return false;
+      const details = v.details as Record<string, unknown>;
+      return details.mode === "FACE_MATCH_ONLY" && details.livenessPerformed === false;
+    });
+  };
   return proof(entry) && !events.slice(events.lastIndexOf(entry) + 1).some(e => ["CHECK_OUT", "AUTO_CHECK_OUT"].includes(e.eventType));
 }
 export function rankCandidates<T extends {operatorUserId:string; eligible:boolean; usedMachines:number; maxMachines:number}>(rows: readonly T[]): T[] {

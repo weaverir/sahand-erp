@@ -277,6 +277,7 @@ export type UserWhereInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceListRelationFilter
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceListRelationFilter
   roles?: Prisma.UserRoleListRelationFilter
+  directPermissions?: Prisma.UserPermissionListRelationFilter
   materialKitPrepared?: Prisma.MaterialIssueKitListRelationFilter
   materialKitIssued?: Prisma.MaterialIssueKitListRelationFilter
   materialKitReceived?: Prisma.MaterialIssueKitListRelationFilter
@@ -375,6 +376,7 @@ export type UserOrderByWithRelationInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceOrderByRelationAggregateInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceOrderByRelationAggregateInput
   roles?: Prisma.UserRoleOrderByRelationAggregateInput
+  directPermissions?: Prisma.UserPermissionOrderByRelationAggregateInput
   materialKitPrepared?: Prisma.MaterialIssueKitOrderByRelationAggregateInput
   materialKitIssued?: Prisma.MaterialIssueKitOrderByRelationAggregateInput
   materialKitReceived?: Prisma.MaterialIssueKitOrderByRelationAggregateInput
@@ -476,6 +478,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceListRelationFilter
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceListRelationFilter
   roles?: Prisma.UserRoleListRelationFilter
+  directPermissions?: Prisma.UserPermissionListRelationFilter
   materialKitPrepared?: Prisma.MaterialIssueKitListRelationFilter
   materialKitIssued?: Prisma.MaterialIssueKitListRelationFilter
   materialKitReceived?: Prisma.MaterialIssueKitListRelationFilter
@@ -610,6 +613,7 @@ export type UserCreateInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -708,6 +712,7 @@ export type UserUncheckedCreateInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -806,6 +811,7 @@ export type UserUpdateInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -904,6 +910,7 @@ export type UserUncheckedUpdateInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -1082,6 +1089,20 @@ export type UserUpdateOneRequiredWithoutRolesNestedInput = {
   upsert?: Prisma.UserUpsertWithoutRolesInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRolesInput, Prisma.UserUpdateWithoutRolesInput>, Prisma.UserUncheckedUpdateWithoutRolesInput>
+}
+
+export type UserCreateNestedOneWithoutDirectPermissionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDirectPermissionsInput, Prisma.UserUncheckedCreateWithoutDirectPermissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDirectPermissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutDirectPermissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDirectPermissionsInput, Prisma.UserUncheckedCreateWithoutDirectPermissionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDirectPermissionsInput
+  upsert?: Prisma.UserUpsertWithoutDirectPermissionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDirectPermissionsInput, Prisma.UserUpdateWithoutDirectPermissionsInput>, Prisma.UserUncheckedUpdateWithoutDirectPermissionsInput>
 }
 
 export type UserCreateNestedOneWithoutSessionsInput = {
@@ -2325,6 +2346,7 @@ export type UserCreateWithoutPurchaseReceiptsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -2422,6 +2444,7 @@ export type UserUncheckedCreateWithoutPurchaseReceiptsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -2535,6 +2558,7 @@ export type UserUpdateWithoutPurchaseReceiptsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -2632,6 +2656,7 @@ export type UserUncheckedUpdateWithoutPurchaseReceiptsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -2729,6 +2754,7 @@ export type UserCreateWithoutRolesInput = {
   finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -2826,6 +2852,7 @@ export type UserUncheckedCreateWithoutRolesInput = {
   finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -2939,6 +2966,7 @@ export type UserUpdateWithoutRolesInput = {
   finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -3036,6 +3064,415 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserCreateWithoutDirectPermissionsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserUncheckedCreateWithoutDirectPermissionsInput = {
+  id?: string
+  username: string
+  email?: string | null
+  phone?: string | null
+  fullName: string
+  passwordHash: string
+  isActive?: boolean
+  accessLevel?: $Enums.UserAccessLevel
+  isSystem?: boolean
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutEmployeeInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedCreateNestedManyWithoutReviewerInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutEmployeeInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedCreateNestedManyWithoutReviewerInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutRequestedByInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutReviewedByInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedCreateNestedManyWithoutCancelledByInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedManyWithoutOwnerInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedCreateNestedManyWithoutUserInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedCreateNestedManyWithoutUserInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutCreatorInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedCreateNestedManyWithoutTargetInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedCreateNestedManyWithoutActorInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedCreateNestedManyWithoutUserInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutApprovedByInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedCreateNestedManyWithoutRevokedByInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutCreatorInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutSalesActorInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedCreateNestedManyWithoutProductionActorInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedCreateNestedManyWithoutActorInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutCreatorInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedCreateNestedManyWithoutPurchaseReceiptCreatorInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedCreateNestedManyWithoutDeciderInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutRequesterInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutDeciderInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutSupplyCycleClosedByInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutRequesterInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedCreateNestedManyWithoutTechnicianInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedCreateNestedManyWithoutActorInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutRequestedByInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutReceivedByInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
+  materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
+  materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutOperatorInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUncheckedCreateNestedOneWithoutOperatorInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUncheckedCreateNestedManyWithoutOperatorInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutReportedByInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUncheckedCreateNestedManyWithoutDecidedByInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutOfferedByInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutAcceptedByInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutSubmittedByInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUncheckedCreateNestedManyWithoutVerifiedByInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUncheckedCreateNestedManyWithoutCreatedByInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUncheckedCreateNestedManyWithoutInspectorInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReportedByInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUncheckedCreateNestedManyWithoutReviewedByInput
+  sessions?: Prisma.UserSessionUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  candidateApplication?: Prisma.CandidateApplicationUncheckedCreateNestedOneWithoutUserInput
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  applicationReviews?: Prisma.ApplicationApprovalUncheckedCreateNestedManyWithoutReviewerInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUncheckedCreateNestedManyWithoutUserInput
+  attendanceApprovals?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutApprovedByInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutRequestedByInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUncheckedCreateNestedManyWithoutReviewedByInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUncheckedCreateNestedManyWithoutUserInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUncheckedCreateNestedOneWithoutUserInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutEmployeeInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUncheckedCreateNestedManyWithoutReviewedByInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUncheckedCreateNestedManyWithoutActorInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUncheckedCreateNestedManyWithoutReviewerInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutEmployeeInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUncheckedCreateNestedManyWithoutCreatedByInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUncheckedCreateNestedManyWithoutEmployeeInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUncheckedCreateNestedManyWithoutClosedByInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutRequestedByInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUncheckedCreateNestedManyWithoutReceivedByInput
+}
+
+export type UserCreateOrConnectWithoutDirectPermissionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDirectPermissionsInput, Prisma.UserUncheckedCreateWithoutDirectPermissionsInput>
+}
+
+export type UserUpsertWithoutDirectPermissionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDirectPermissionsInput, Prisma.UserUncheckedUpdateWithoutDirectPermissionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDirectPermissionsInput, Prisma.UserUncheckedCreateWithoutDirectPermissionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDirectPermissionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDirectPermissionsInput, Prisma.UserUncheckedUpdateWithoutDirectPermissionsInput>
+}
+
+export type UserUpdateWithoutDirectPermissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
+  materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
+  materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
+  productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
+  productionSessionsCreated?: Prisma.ProductionShiftSessionUpdateManyWithoutCreatedByNestedInput
+  machineOperatorAssignments?: Prisma.ProductionMachineAssignmentUpdateManyWithoutOperatorNestedInput
+  productionOperatorCapacity?: Prisma.ProductionOperatorCapacityUpdateOneWithoutOperatorNestedInput
+  productionOperatorQualifications?: Prisma.ProductionOperatorQualificationUpdateManyWithoutOperatorNestedInput
+  machineAssignmentsCreated?: Prisma.ProductionMachineAssignmentUpdateManyWithoutAssignedByNestedInput
+  downtimeReports?: Prisma.ProductionMachineDowntimeUpdateManyWithoutReportedByNestedInput
+  downtimeDecisions?: Prisma.ProductionMachineDowntimeUpdateManyWithoutDecidedByNestedInput
+  productionHandoffsOffered?: Prisma.ProductionStationHandoffUpdateManyWithoutOfferedByNestedInput
+  productionHandoffsAccepted?: Prisma.ProductionStationHandoffUpdateManyWithoutAcceptedByNestedInput
+  productionHandoffsSubmitted?: Prisma.ProductionStationHandoffUpdateManyWithoutSubmittedByNestedInput
+  productionHandoffsVerified?: Prisma.ProductionStationHandoffUpdateManyWithoutVerifiedByNestedInput
+  productionQualityPlans?: Prisma.ProductionQualityPlanUpdateManyWithoutCreatedByNestedInput
+  productionQualityInspections?: Prisma.ProductionQualityInspectionUpdateManyWithoutInspectorNestedInput
+  materialReportsSubmitted?: Prisma.ProductionMaterialReportUpdateManyWithoutReportedByNestedInput
+  materialReportsReviewed?: Prisma.ProductionMaterialReportUpdateManyWithoutReviewedByNestedInput
+  sessions?: Prisma.UserSessionUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  candidateApplication?: Prisma.CandidateApplicationUpdateOneWithoutUserNestedInput
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  applicationReviews?: Prisma.ApplicationApprovalUpdateManyWithoutReviewerNestedInput
+  uploadedCandidateDocuments?: Prisma.CandidateDocumentUpdateManyWithoutUploadedByNestedInput
+  employeeAssignments?: Prisma.EmployeeAssignmentUpdateManyWithoutUserNestedInput
+  attendanceApprovals?: Prisma.AttendanceRecordUpdateManyWithoutApprovedByNestedInput
+  attendanceAdjustmentRequests?: Prisma.AttendanceAdjustmentUpdateManyWithoutRequestedByNestedInput
+  attendanceAdjustmentReviews?: Prisma.AttendanceAdjustmentUpdateManyWithoutReviewedByNestedInput
+  attendanceChallenges?: Prisma.AttendanceChallengeUpdateManyWithoutUserNestedInput
+  faceIdentityProfile?: Prisma.FaceIdentityProfileUpdateOneWithoutUserNestedInput
+  weeklyShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutEmployeeNestedInput
+  createdShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutCreatedByNestedInput
+  submittedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutSubmittedByNestedInput
+  reviewedShiftSchedules?: Prisma.EmployeeShiftScheduleUpdateManyWithoutReviewedByNestedInput
+  shiftScheduleRevisions?: Prisma.EmployeeShiftScheduleRevisionUpdateManyWithoutActorNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutEmployeeNestedInput
+  leaveApprovalDecisions?: Prisma.LeaveApprovalStepUpdateManyWithoutReviewerNestedInput
+  leaveLedgerEntries?: Prisma.LeaveLedgerEntryUpdateManyWithoutEmployeeNestedInput
+  leaveLedgerCreators?: Prisma.LeaveLedgerEntryUpdateManyWithoutCreatedByNestedInput
+  monthlyWorkSummaries?: Prisma.MonthlyWorkSummaryUpdateManyWithoutEmployeeNestedInput
+  closedMonthlyPeriods?: Prisma.AttendanceMonthlyPeriodUpdateManyWithoutClosedByNestedInput
+  productionReturnsRequested?: Prisma.ProductionMaterialReturnUpdateManyWithoutRequestedByNestedInput
+  productionReturnsReceived?: Prisma.ProductionMaterialReturnUpdateManyWithoutReceivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDirectPermissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  accessLevel?: Prisma.EnumUserAccessLevelFieldUpdateOperationsInput | $Enums.UserAccessLevel
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  monthlyWorkReviewEmployees?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutEmployeeNestedInput
+  monthlyWorkReviewActors?: Prisma.MonthlyWorkReviewSnapshotUncheckedUpdateManyWithoutReviewerNestedInput
+  specialOvertimeEmployees?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  specialOvertimeReviews?: Prisma.SpecialOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  scheduledOvertimeEmployees?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutEmployeeNestedInput
+  scheduledOvertimeReviews?: Prisma.ScheduledOvertimeDecisionUncheckedUpdateManyWithoutReviewerNestedInput
+  exceptionalShiftsRequested?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutRequestedByNestedInput
+  exceptionalShiftsReviewed?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutReviewedByNestedInput
+  exceptionalShiftsCancelled?: Prisma.ExceptionalShiftUncheckedUpdateManyWithoutCancelledByNestedInput
+  crmCustomersOwned?: Prisma.CustomerCrmAssignmentUncheckedUpdateManyWithoutOwnerNestedInput
+  crmCustomersShared?: Prisma.CustomerCrmShareUncheckedUpdateManyWithoutUserNestedInput
+  notificationReceipts?: Prisma.NotificationReceiptUncheckedUpdateManyWithoutUserNestedInput
+  officeTasksCreated?: Prisma.OfficeTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  officeTasksAssigned?: Prisma.OfficeTaskUncheckedUpdateManyWithoutTargetNestedInput
+  officeTaskEvents?: Prisma.OfficeTaskEventUncheckedUpdateManyWithoutActorNestedInput
+  apsTimelineReads?: Prisma.ApsTimelineReadUncheckedUpdateManyWithoutUserNestedInput
+  approvedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutApprovedByNestedInput
+  revokedApsBaselines?: Prisma.ProductionApsBaselineUncheckedUpdateManyWithoutRevokedByNestedInput
+  salesIntakes?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutCreatorNestedInput
+  salesReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutSalesActorNestedInput
+  productionReviews?: Prisma.SalesProductionReviewUncheckedUpdateManyWithoutProductionActorNestedInput
+  salesProductionReleases?: Prisma.SalesProductionReleaseUncheckedUpdateManyWithoutActorNestedInput
+  stockCounts?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutCreatorNestedInput
+  stockCountDecisions?: Prisma.WarehouseStockCountUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseReceipts?: Prisma.GoodsReceiptUncheckedUpdateManyWithoutPurchaseReceiptCreatorNestedInput
+  purchaseOrders?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  purchaseOrderDecisions?: Prisma.WarehousePurchaseOrderUncheckedUpdateManyWithoutDeciderNestedInput
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  purchaseDecisions?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutDeciderNestedInput
+  closedSupplyPurchaseCycles?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutSupplyCycleClosedByNestedInput
+  maintenanceRequests?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutRequesterNestedInput
+  maintenanceWork?: Prisma.ProductionMaintenanceTicketUncheckedUpdateManyWithoutTechnicianNestedInput
+  maintenanceEvents?: Prisma.ProductionMaintenanceEventUncheckedUpdateManyWithoutActorNestedInput
+  finishedRequests?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutRequestedByNestedInput
+  finishedReceives?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutReceivedByNestedInput
+  finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
+  leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
+  leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -3134,6 +3571,7 @@ export type UserCreateWithoutSessionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -3231,6 +3669,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -3344,6 +3783,7 @@ export type UserUpdateWithoutSessionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -3441,6 +3881,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -3538,6 +3979,7 @@ export type UserCreateWithoutAuditLogsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -3635,6 +4077,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -3748,6 +4191,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -3845,6 +4289,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -3942,6 +4387,7 @@ export type UserCreateWithoutCandidateApplicationInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -4039,6 +4485,7 @@ export type UserUncheckedCreateWithoutCandidateApplicationInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -4152,6 +4599,7 @@ export type UserUpdateWithoutCandidateApplicationInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -4249,6 +4697,7 @@ export type UserUncheckedUpdateWithoutCandidateApplicationInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -4346,6 +4795,7 @@ export type UserCreateWithoutUploadedCandidateDocumentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -4443,6 +4893,7 @@ export type UserUncheckedCreateWithoutUploadedCandidateDocumentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -4556,6 +5007,7 @@ export type UserUpdateWithoutUploadedCandidateDocumentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -4653,6 +5105,7 @@ export type UserUncheckedUpdateWithoutUploadedCandidateDocumentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -4750,6 +5203,7 @@ export type UserCreateWithoutApplicationReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -4847,6 +5301,7 @@ export type UserUncheckedCreateWithoutApplicationReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -4960,6 +5415,7 @@ export type UserUpdateWithoutApplicationReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -5057,6 +5513,7 @@ export type UserUncheckedUpdateWithoutApplicationReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -5154,6 +5611,7 @@ export type UserCreateWithoutEmployeeAssignmentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -5251,6 +5709,7 @@ export type UserUncheckedCreateWithoutEmployeeAssignmentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -5364,6 +5823,7 @@ export type UserUpdateWithoutEmployeeAssignmentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -5461,6 +5921,7 @@ export type UserUncheckedUpdateWithoutEmployeeAssignmentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -5558,6 +6019,7 @@ export type UserCreateWithoutEmployeeProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -5655,6 +6117,7 @@ export type UserUncheckedCreateWithoutEmployeeProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -5768,6 +6231,7 @@ export type UserUpdateWithoutEmployeeProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -5865,6 +6329,7 @@ export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -5962,6 +6427,7 @@ export type UserCreateWithoutAttendanceApprovalsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -6059,6 +6525,7 @@ export type UserUncheckedCreateWithoutAttendanceApprovalsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -6172,6 +6639,7 @@ export type UserUpdateWithoutAttendanceApprovalsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -6269,6 +6737,7 @@ export type UserUncheckedUpdateWithoutAttendanceApprovalsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -6366,6 +6835,7 @@ export type UserCreateWithoutAttendanceAdjustmentRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -6463,6 +6933,7 @@ export type UserUncheckedCreateWithoutAttendanceAdjustmentRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -6565,6 +7036,7 @@ export type UserCreateWithoutAttendanceAdjustmentReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -6662,6 +7134,7 @@ export type UserUncheckedCreateWithoutAttendanceAdjustmentReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -6775,6 +7248,7 @@ export type UserUpdateWithoutAttendanceAdjustmentRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -6872,6 +7346,7 @@ export type UserUncheckedUpdateWithoutAttendanceAdjustmentRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -6980,6 +7455,7 @@ export type UserUpdateWithoutAttendanceAdjustmentReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -7077,6 +7553,7 @@ export type UserUncheckedUpdateWithoutAttendanceAdjustmentReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -7174,6 +7651,7 @@ export type UserCreateWithoutAttendanceChallengesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -7271,6 +7749,7 @@ export type UserUncheckedCreateWithoutAttendanceChallengesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -7384,6 +7863,7 @@ export type UserUpdateWithoutAttendanceChallengesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -7481,6 +7961,7 @@ export type UserUncheckedUpdateWithoutAttendanceChallengesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -7578,6 +8059,7 @@ export type UserCreateWithoutFaceIdentityProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -7675,6 +8157,7 @@ export type UserUncheckedCreateWithoutFaceIdentityProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -7788,6 +8271,7 @@ export type UserUpdateWithoutFaceIdentityProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -7885,6 +8369,7 @@ export type UserUncheckedUpdateWithoutFaceIdentityProfileInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -7982,6 +8467,7 @@ export type UserCreateWithoutWeeklyShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -8079,6 +8565,7 @@ export type UserUncheckedCreateWithoutWeeklyShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -8181,6 +8668,7 @@ export type UserCreateWithoutCreatedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -8278,6 +8766,7 @@ export type UserUncheckedCreateWithoutCreatedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -8380,6 +8869,7 @@ export type UserCreateWithoutSubmittedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -8477,6 +8967,7 @@ export type UserUncheckedCreateWithoutSubmittedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -8579,6 +9070,7 @@ export type UserCreateWithoutReviewedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -8676,6 +9168,7 @@ export type UserUncheckedCreateWithoutReviewedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -8789,6 +9282,7 @@ export type UserUpdateWithoutWeeklyShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -8886,6 +9380,7 @@ export type UserUncheckedUpdateWithoutWeeklyShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -8994,6 +9489,7 @@ export type UserUpdateWithoutCreatedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -9091,6 +9587,7 @@ export type UserUncheckedUpdateWithoutCreatedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -9199,6 +9696,7 @@ export type UserUpdateWithoutSubmittedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -9296,6 +9794,7 @@ export type UserUncheckedUpdateWithoutSubmittedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -9404,6 +9903,7 @@ export type UserUpdateWithoutReviewedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -9501,6 +10001,7 @@ export type UserUncheckedUpdateWithoutReviewedShiftSchedulesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -9598,6 +10099,7 @@ export type UserCreateWithoutShiftScheduleRevisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -9695,6 +10197,7 @@ export type UserUncheckedCreateWithoutShiftScheduleRevisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -9808,6 +10311,7 @@ export type UserUpdateWithoutShiftScheduleRevisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -9905,6 +10409,7 @@ export type UserUncheckedUpdateWithoutShiftScheduleRevisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -10002,6 +10507,7 @@ export type UserCreateWithoutClosedMonthlyPeriodsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -10099,6 +10605,7 @@ export type UserUncheckedCreateWithoutClosedMonthlyPeriodsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -10212,6 +10719,7 @@ export type UserUpdateWithoutClosedMonthlyPeriodsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -10309,6 +10817,7 @@ export type UserUncheckedUpdateWithoutClosedMonthlyPeriodsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -10405,6 +10914,7 @@ export type UserCreateWithoutScheduledOvertimeEmployeesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -10502,6 +11012,7 @@ export type UserUncheckedCreateWithoutScheduledOvertimeEmployeesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -10604,6 +11115,7 @@ export type UserCreateWithoutScheduledOvertimeReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -10701,6 +11213,7 @@ export type UserUncheckedCreateWithoutScheduledOvertimeReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -10814,6 +11327,7 @@ export type UserUpdateWithoutScheduledOvertimeEmployeesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -10911,6 +11425,7 @@ export type UserUncheckedUpdateWithoutScheduledOvertimeEmployeesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -11019,6 +11534,7 @@ export type UserUpdateWithoutScheduledOvertimeReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -11116,6 +11632,7 @@ export type UserUncheckedUpdateWithoutScheduledOvertimeReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -11213,6 +11730,7 @@ export type UserCreateWithoutSpecialOvertimeEmployeesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -11310,6 +11828,7 @@ export type UserUncheckedCreateWithoutSpecialOvertimeEmployeesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -11412,6 +11931,7 @@ export type UserCreateWithoutSpecialOvertimeReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -11509,6 +12029,7 @@ export type UserUncheckedCreateWithoutSpecialOvertimeReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -11622,6 +12143,7 @@ export type UserUpdateWithoutSpecialOvertimeEmployeesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -11719,6 +12241,7 @@ export type UserUncheckedUpdateWithoutSpecialOvertimeEmployeesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -11827,6 +12350,7 @@ export type UserUpdateWithoutSpecialOvertimeReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -11924,6 +12448,7 @@ export type UserUncheckedUpdateWithoutSpecialOvertimeReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -12021,6 +12546,7 @@ export type UserCreateWithoutMonthlyWorkReviewEmployeesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -12118,6 +12644,7 @@ export type UserUncheckedCreateWithoutMonthlyWorkReviewEmployeesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -12220,6 +12747,7 @@ export type UserCreateWithoutMonthlyWorkReviewActorsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -12317,6 +12845,7 @@ export type UserUncheckedCreateWithoutMonthlyWorkReviewActorsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -12430,6 +12959,7 @@ export type UserUpdateWithoutMonthlyWorkReviewEmployeesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -12527,6 +13057,7 @@ export type UserUncheckedUpdateWithoutMonthlyWorkReviewEmployeesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -12635,6 +13166,7 @@ export type UserUpdateWithoutMonthlyWorkReviewActorsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -12732,6 +13264,7 @@ export type UserUncheckedUpdateWithoutMonthlyWorkReviewActorsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -12830,6 +13363,7 @@ export type UserCreateWithoutMonthlyWorkSummariesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -12927,6 +13461,7 @@ export type UserUncheckedCreateWithoutMonthlyWorkSummariesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -13040,6 +13575,7 @@ export type UserUpdateWithoutMonthlyWorkSummariesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -13137,6 +13673,7 @@ export type UserUncheckedUpdateWithoutMonthlyWorkSummariesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -13234,6 +13771,7 @@ export type UserCreateWithoutLeaveRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -13331,6 +13869,7 @@ export type UserUncheckedCreateWithoutLeaveRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -13444,6 +13983,7 @@ export type UserUpdateWithoutLeaveRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -13541,6 +14081,7 @@ export type UserUncheckedUpdateWithoutLeaveRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -13638,6 +14179,7 @@ export type UserCreateWithoutLeaveApprovalDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -13735,6 +14277,7 @@ export type UserUncheckedCreateWithoutLeaveApprovalDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -13848,6 +14391,7 @@ export type UserUpdateWithoutLeaveApprovalDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -13945,6 +14489,7 @@ export type UserUncheckedUpdateWithoutLeaveApprovalDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -14042,6 +14587,7 @@ export type UserCreateWithoutLeaveLedgerEntriesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -14139,6 +14685,7 @@ export type UserUncheckedCreateWithoutLeaveLedgerEntriesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -14241,6 +14788,7 @@ export type UserCreateWithoutLeaveLedgerCreatorsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -14338,6 +14886,7 @@ export type UserUncheckedCreateWithoutLeaveLedgerCreatorsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -14451,6 +15000,7 @@ export type UserUpdateWithoutLeaveLedgerEntriesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -14548,6 +15098,7 @@ export type UserUncheckedUpdateWithoutLeaveLedgerEntriesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -14656,6 +15207,7 @@ export type UserUpdateWithoutLeaveLedgerCreatorsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -14753,6 +15305,7 @@ export type UserUncheckedUpdateWithoutLeaveLedgerCreatorsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -14849,6 +15402,7 @@ export type UserCreateWithoutLeaveOpeningBalancesInput = {
   finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -14946,6 +15500,7 @@ export type UserUncheckedCreateWithoutLeaveOpeningBalancesInput = {
   finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -15048,6 +15603,7 @@ export type UserCreateWithoutLeaveOpeningsCreatedInput = {
   finishedQualityDecisions?: Prisma.ProductionFinishedReceiptCreateNestedManyWithoutInspectedByInput
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -15145,6 +15701,7 @@ export type UserUncheckedCreateWithoutLeaveOpeningsCreatedInput = {
   finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedCreateNestedManyWithoutInspectedByInput
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -15258,6 +15815,7 @@ export type UserUpdateWithoutLeaveOpeningBalancesInput = {
   finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -15355,6 +15913,7 @@ export type UserUncheckedUpdateWithoutLeaveOpeningBalancesInput = {
   finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -15463,6 +16022,7 @@ export type UserUpdateWithoutLeaveOpeningsCreatedInput = {
   finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUpdateManyWithoutInspectedByNestedInput
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -15560,6 +16120,7 @@ export type UserUncheckedUpdateWithoutLeaveOpeningsCreatedInput = {
   finishedQualityDecisions?: Prisma.ProductionFinishedReceiptUncheckedUpdateManyWithoutInspectedByNestedInput
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -15658,6 +16219,7 @@ export type UserCreateWithoutMaterialKitReceivedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
@@ -15755,6 +16317,7 @@ export type UserUncheckedCreateWithoutMaterialKitReceivedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
@@ -15857,6 +16420,7 @@ export type UserCreateWithoutMaterialKitPreparedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
   productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
@@ -15954,6 +16518,7 @@ export type UserUncheckedCreateWithoutMaterialKitPreparedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
   productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
@@ -16056,6 +16621,7 @@ export type UserCreateWithoutMaterialKitIssuedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
   productionSessionsSupervised?: Prisma.ProductionShiftSessionCreateNestedManyWithoutSupervisorInput
@@ -16153,6 +16719,7 @@ export type UserUncheckedCreateWithoutMaterialKitIssuedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
   productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedCreateNestedManyWithoutSupervisorInput
@@ -16266,6 +16833,7 @@ export type UserUpdateWithoutMaterialKitReceivedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
@@ -16363,6 +16931,7 @@ export type UserUncheckedUpdateWithoutMaterialKitReceivedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
@@ -16471,6 +17040,7 @@ export type UserUpdateWithoutMaterialKitPreparedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
   productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
@@ -16568,6 +17138,7 @@ export type UserUncheckedUpdateWithoutMaterialKitPreparedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
   productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
@@ -16676,6 +17247,7 @@ export type UserUpdateWithoutMaterialKitIssuedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
   productionSessionsSupervised?: Prisma.ProductionShiftSessionUpdateManyWithoutSupervisorNestedInput
@@ -16773,6 +17345,7 @@ export type UserUncheckedUpdateWithoutMaterialKitIssuedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
   productionSessionsSupervised?: Prisma.ProductionShiftSessionUncheckedUpdateManyWithoutSupervisorNestedInput
@@ -16870,6 +17443,7 @@ export type UserCreateWithoutProductionSessionsSupervisedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -16967,6 +17541,7 @@ export type UserUncheckedCreateWithoutProductionSessionsSupervisedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -17069,6 +17644,7 @@ export type UserCreateWithoutProductionSessionsCreatedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -17166,6 +17742,7 @@ export type UserUncheckedCreateWithoutProductionSessionsCreatedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -17279,6 +17856,7 @@ export type UserUpdateWithoutProductionSessionsSupervisedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -17376,6 +17954,7 @@ export type UserUncheckedUpdateWithoutProductionSessionsSupervisedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -17484,6 +18063,7 @@ export type UserUpdateWithoutProductionSessionsCreatedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -17581,6 +18161,7 @@ export type UserUncheckedUpdateWithoutProductionSessionsCreatedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -17678,6 +18259,7 @@ export type UserCreateWithoutMachineOperatorAssignmentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -17775,6 +18357,7 @@ export type UserUncheckedCreateWithoutMachineOperatorAssignmentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -17877,6 +18460,7 @@ export type UserCreateWithoutMachineAssignmentsCreatedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -17974,6 +18558,7 @@ export type UserUncheckedCreateWithoutMachineAssignmentsCreatedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -18087,6 +18672,7 @@ export type UserUpdateWithoutMachineOperatorAssignmentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -18184,6 +18770,7 @@ export type UserUncheckedUpdateWithoutMachineOperatorAssignmentsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -18292,6 +18879,7 @@ export type UserUpdateWithoutMachineAssignmentsCreatedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -18389,6 +18977,7 @@ export type UserUncheckedUpdateWithoutMachineAssignmentsCreatedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -18486,6 +19075,7 @@ export type UserCreateWithoutDowntimeReportsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -18583,6 +19173,7 @@ export type UserUncheckedCreateWithoutDowntimeReportsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -18685,6 +19276,7 @@ export type UserCreateWithoutDowntimeDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -18782,6 +19374,7 @@ export type UserUncheckedCreateWithoutDowntimeDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -18895,6 +19488,7 @@ export type UserUpdateWithoutDowntimeReportsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -18992,6 +19586,7 @@ export type UserUncheckedUpdateWithoutDowntimeReportsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -19100,6 +19695,7 @@ export type UserUpdateWithoutDowntimeDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -19197,6 +19793,7 @@ export type UserUncheckedUpdateWithoutDowntimeDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -19294,6 +19891,7 @@ export type UserCreateWithoutProductionHandoffsOfferedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -19391,6 +19989,7 @@ export type UserUncheckedCreateWithoutProductionHandoffsOfferedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -19493,6 +20092,7 @@ export type UserCreateWithoutProductionHandoffsAcceptedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -19590,6 +20190,7 @@ export type UserUncheckedCreateWithoutProductionHandoffsAcceptedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -19692,6 +20293,7 @@ export type UserCreateWithoutProductionHandoffsSubmittedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -19789,6 +20391,7 @@ export type UserUncheckedCreateWithoutProductionHandoffsSubmittedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -19891,6 +20494,7 @@ export type UserCreateWithoutProductionHandoffsVerifiedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -19988,6 +20592,7 @@ export type UserUncheckedCreateWithoutProductionHandoffsVerifiedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -20101,6 +20706,7 @@ export type UserUpdateWithoutProductionHandoffsOfferedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -20198,6 +20804,7 @@ export type UserUncheckedUpdateWithoutProductionHandoffsOfferedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -20306,6 +20913,7 @@ export type UserUpdateWithoutProductionHandoffsAcceptedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -20403,6 +21011,7 @@ export type UserUncheckedUpdateWithoutProductionHandoffsAcceptedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -20511,6 +21120,7 @@ export type UserUpdateWithoutProductionHandoffsSubmittedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -20608,6 +21218,7 @@ export type UserUncheckedUpdateWithoutProductionHandoffsSubmittedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -20716,6 +21327,7 @@ export type UserUpdateWithoutProductionHandoffsVerifiedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -20813,6 +21425,7 @@ export type UserUncheckedUpdateWithoutProductionHandoffsVerifiedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -20910,6 +21523,7 @@ export type UserCreateWithoutMaterialReportsSubmittedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -21007,6 +21621,7 @@ export type UserUncheckedCreateWithoutMaterialReportsSubmittedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -21109,6 +21724,7 @@ export type UserCreateWithoutMaterialReportsReviewedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -21206,6 +21822,7 @@ export type UserUncheckedCreateWithoutMaterialReportsReviewedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -21319,6 +21936,7 @@ export type UserUpdateWithoutMaterialReportsSubmittedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -21416,6 +22034,7 @@ export type UserUncheckedUpdateWithoutMaterialReportsSubmittedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -21524,6 +22143,7 @@ export type UserUpdateWithoutMaterialReportsReviewedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -21621,6 +22241,7 @@ export type UserUncheckedUpdateWithoutMaterialReportsReviewedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -21718,6 +22339,7 @@ export type UserCreateWithoutProductionReturnsRequestedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -21815,6 +22437,7 @@ export type UserUncheckedCreateWithoutProductionReturnsRequestedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -21917,6 +22540,7 @@ export type UserCreateWithoutProductionReturnsReceivedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -22014,6 +22638,7 @@ export type UserUncheckedCreateWithoutProductionReturnsReceivedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -22127,6 +22752,7 @@ export type UserUpdateWithoutProductionReturnsRequestedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -22224,6 +22850,7 @@ export type UserUncheckedUpdateWithoutProductionReturnsRequestedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -22332,6 +22959,7 @@ export type UserUpdateWithoutProductionReturnsReceivedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -22429,6 +23057,7 @@ export type UserUncheckedUpdateWithoutProductionReturnsReceivedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -22526,6 +23155,7 @@ export type UserCreateWithoutProductionOperatorCapacityInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -22623,6 +23253,7 @@ export type UserUncheckedCreateWithoutProductionOperatorCapacityInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -22736,6 +23367,7 @@ export type UserUpdateWithoutProductionOperatorCapacityInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -22833,6 +23465,7 @@ export type UserUncheckedUpdateWithoutProductionOperatorCapacityInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -22930,6 +23563,7 @@ export type UserCreateWithoutProductionOperatorQualificationsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -23027,6 +23661,7 @@ export type UserUncheckedCreateWithoutProductionOperatorQualificationsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -23140,6 +23775,7 @@ export type UserUpdateWithoutProductionOperatorQualificationsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -23237,6 +23873,7 @@ export type UserUncheckedUpdateWithoutProductionOperatorQualificationsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -23334,6 +23971,7 @@ export type UserCreateWithoutProductionQualityPlansInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -23431,6 +24069,7 @@ export type UserUncheckedCreateWithoutProductionQualityPlansInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -23544,6 +24183,7 @@ export type UserUpdateWithoutProductionQualityPlansInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -23641,6 +24281,7 @@ export type UserUncheckedUpdateWithoutProductionQualityPlansInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -23738,6 +24379,7 @@ export type UserCreateWithoutProductionQualityInspectionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -23835,6 +24477,7 @@ export type UserUncheckedCreateWithoutProductionQualityInspectionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -23948,6 +24591,7 @@ export type UserUpdateWithoutProductionQualityInspectionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -24045,6 +24689,7 @@ export type UserUncheckedUpdateWithoutProductionQualityInspectionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -24141,6 +24786,7 @@ export type UserCreateWithoutFinishedRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -24238,6 +24884,7 @@ export type UserUncheckedCreateWithoutFinishedRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -24340,6 +24987,7 @@ export type UserCreateWithoutFinishedReceivesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -24437,6 +25085,7 @@ export type UserUncheckedCreateWithoutFinishedReceivesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -24539,6 +25188,7 @@ export type UserCreateWithoutFinishedQualityDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -24636,6 +25286,7 @@ export type UserUncheckedCreateWithoutFinishedQualityDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -24749,6 +25400,7 @@ export type UserUpdateWithoutFinishedRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -24846,6 +25498,7 @@ export type UserUncheckedUpdateWithoutFinishedRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -24954,6 +25607,7 @@ export type UserUpdateWithoutFinishedReceivesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -25051,6 +25705,7 @@ export type UserUncheckedUpdateWithoutFinishedReceivesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -25159,6 +25814,7 @@ export type UserUpdateWithoutFinishedQualityDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -25256,6 +25912,7 @@ export type UserUncheckedUpdateWithoutFinishedQualityDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -25353,6 +26010,7 @@ export type UserCreateWithoutMaintenanceRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -25450,6 +26108,7 @@ export type UserUncheckedCreateWithoutMaintenanceRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -25552,6 +26211,7 @@ export type UserCreateWithoutMaintenanceWorkInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -25649,6 +26309,7 @@ export type UserUncheckedCreateWithoutMaintenanceWorkInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -25762,6 +26423,7 @@ export type UserUpdateWithoutMaintenanceRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -25859,6 +26521,7 @@ export type UserUncheckedUpdateWithoutMaintenanceRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -25967,6 +26630,7 @@ export type UserUpdateWithoutMaintenanceWorkInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -26064,6 +26728,7 @@ export type UserUncheckedUpdateWithoutMaintenanceWorkInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -26161,6 +26826,7 @@ export type UserCreateWithoutMaintenanceEventsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -26258,6 +26924,7 @@ export type UserUncheckedCreateWithoutMaintenanceEventsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -26371,6 +27038,7 @@ export type UserUpdateWithoutMaintenanceEventsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -26468,6 +27136,7 @@ export type UserUncheckedUpdateWithoutMaintenanceEventsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -26565,6 +27234,7 @@ export type UserCreateWithoutClosedSupplyPurchaseCyclesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -26662,6 +27332,7 @@ export type UserUncheckedCreateWithoutClosedSupplyPurchaseCyclesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -26764,6 +27435,7 @@ export type UserCreateWithoutPurchaseRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -26861,6 +27533,7 @@ export type UserUncheckedCreateWithoutPurchaseRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -26963,6 +27636,7 @@ export type UserCreateWithoutPurchaseDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -27060,6 +27734,7 @@ export type UserUncheckedCreateWithoutPurchaseDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -27173,6 +27848,7 @@ export type UserUpdateWithoutClosedSupplyPurchaseCyclesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -27270,6 +27946,7 @@ export type UserUncheckedUpdateWithoutClosedSupplyPurchaseCyclesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -27378,6 +28055,7 @@ export type UserUpdateWithoutPurchaseRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -27475,6 +28153,7 @@ export type UserUncheckedUpdateWithoutPurchaseRequestsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -27583,6 +28262,7 @@ export type UserUpdateWithoutPurchaseDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -27680,6 +28360,7 @@ export type UserUncheckedUpdateWithoutPurchaseDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -27777,6 +28458,7 @@ export type UserCreateWithoutPurchaseOrdersInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -27874,6 +28556,7 @@ export type UserUncheckedCreateWithoutPurchaseOrdersInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -27976,6 +28659,7 @@ export type UserCreateWithoutPurchaseOrderDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -28073,6 +28757,7 @@ export type UserUncheckedCreateWithoutPurchaseOrderDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -28186,6 +28871,7 @@ export type UserUpdateWithoutPurchaseOrdersInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -28283,6 +28969,7 @@ export type UserUncheckedUpdateWithoutPurchaseOrdersInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -28391,6 +29078,7 @@ export type UserUpdateWithoutPurchaseOrderDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -28488,6 +29176,7 @@ export type UserUncheckedUpdateWithoutPurchaseOrderDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -28585,6 +29274,7 @@ export type UserCreateWithoutStockCountsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -28682,6 +29372,7 @@ export type UserUncheckedCreateWithoutStockCountsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -28784,6 +29475,7 @@ export type UserCreateWithoutStockCountDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -28881,6 +29573,7 @@ export type UserUncheckedCreateWithoutStockCountDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -28994,6 +29687,7 @@ export type UserUpdateWithoutStockCountsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -29091,6 +29785,7 @@ export type UserUncheckedUpdateWithoutStockCountsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -29199,6 +29894,7 @@ export type UserUpdateWithoutStockCountDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -29296,6 +29992,7 @@ export type UserUncheckedUpdateWithoutStockCountDecisionsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -29393,6 +30090,7 @@ export type UserCreateWithoutSalesIntakesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -29490,6 +30188,7 @@ export type UserUncheckedCreateWithoutSalesIntakesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -29592,6 +30291,7 @@ export type UserCreateWithoutSalesReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -29689,6 +30389,7 @@ export type UserUncheckedCreateWithoutSalesReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -29791,6 +30492,7 @@ export type UserCreateWithoutProductionReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -29888,6 +30590,7 @@ export type UserUncheckedCreateWithoutProductionReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -30001,6 +30704,7 @@ export type UserUpdateWithoutSalesIntakesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -30098,6 +30802,7 @@ export type UserUncheckedUpdateWithoutSalesIntakesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -30206,6 +30911,7 @@ export type UserUpdateWithoutSalesReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -30303,6 +31009,7 @@ export type UserUncheckedUpdateWithoutSalesReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -30411,6 +31118,7 @@ export type UserUpdateWithoutProductionReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -30508,6 +31216,7 @@ export type UserUncheckedUpdateWithoutProductionReviewsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -30605,6 +31314,7 @@ export type UserCreateWithoutSalesProductionReleasesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -30702,6 +31412,7 @@ export type UserUncheckedCreateWithoutSalesProductionReleasesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -30815,6 +31526,7 @@ export type UserUpdateWithoutSalesProductionReleasesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -30912,6 +31624,7 @@ export type UserUncheckedUpdateWithoutSalesProductionReleasesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -31009,6 +31722,7 @@ export type UserCreateWithoutApprovedApsBaselinesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -31106,6 +31820,7 @@ export type UserUncheckedCreateWithoutApprovedApsBaselinesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -31208,6 +31923,7 @@ export type UserCreateWithoutRevokedApsBaselinesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -31305,6 +32021,7 @@ export type UserUncheckedCreateWithoutRevokedApsBaselinesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -31418,6 +32135,7 @@ export type UserUpdateWithoutApprovedApsBaselinesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -31515,6 +32233,7 @@ export type UserUncheckedUpdateWithoutApprovedApsBaselinesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -31623,6 +32342,7 @@ export type UserUpdateWithoutRevokedApsBaselinesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -31720,6 +32440,7 @@ export type UserUncheckedUpdateWithoutRevokedApsBaselinesInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -31817,6 +32538,7 @@ export type UserCreateWithoutApsTimelineReadsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -31914,6 +32636,7 @@ export type UserUncheckedCreateWithoutApsTimelineReadsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -32027,6 +32750,7 @@ export type UserUpdateWithoutApsTimelineReadsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -32124,6 +32848,7 @@ export type UserUncheckedUpdateWithoutApsTimelineReadsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -32221,6 +32946,7 @@ export type UserCreateWithoutOfficeTasksCreatedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -32318,6 +33044,7 @@ export type UserUncheckedCreateWithoutOfficeTasksCreatedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -32420,6 +33147,7 @@ export type UserCreateWithoutOfficeTasksAssignedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -32517,6 +33245,7 @@ export type UserUncheckedCreateWithoutOfficeTasksAssignedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -32630,6 +33359,7 @@ export type UserUpdateWithoutOfficeTasksCreatedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -32727,6 +33457,7 @@ export type UserUncheckedUpdateWithoutOfficeTasksCreatedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -32835,6 +33566,7 @@ export type UserUpdateWithoutOfficeTasksAssignedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -32932,6 +33664,7 @@ export type UserUncheckedUpdateWithoutOfficeTasksAssignedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -33029,6 +33762,7 @@ export type UserCreateWithoutOfficeTaskEventsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -33126,6 +33860,7 @@ export type UserUncheckedCreateWithoutOfficeTaskEventsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -33239,6 +33974,7 @@ export type UserUpdateWithoutOfficeTaskEventsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -33336,6 +34072,7 @@ export type UserUncheckedUpdateWithoutOfficeTaskEventsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -33433,6 +34170,7 @@ export type UserCreateWithoutNotificationReceiptsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -33530,6 +34268,7 @@ export type UserUncheckedCreateWithoutNotificationReceiptsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -33643,6 +34382,7 @@ export type UserUpdateWithoutNotificationReceiptsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -33740,6 +34480,7 @@ export type UserUncheckedUpdateWithoutNotificationReceiptsInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -33837,6 +34578,7 @@ export type UserCreateWithoutCrmCustomersOwnedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -33934,6 +34676,7 @@ export type UserUncheckedCreateWithoutCrmCustomersOwnedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -34047,6 +34790,7 @@ export type UserUpdateWithoutCrmCustomersOwnedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -34144,6 +34888,7 @@ export type UserUncheckedUpdateWithoutCrmCustomersOwnedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -34241,6 +34986,7 @@ export type UserCreateWithoutCrmCustomersSharedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -34338,6 +35084,7 @@ export type UserUncheckedCreateWithoutCrmCustomersSharedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -34451,6 +35198,7 @@ export type UserUpdateWithoutCrmCustomersSharedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -34548,6 +35296,7 @@ export type UserUncheckedUpdateWithoutCrmCustomersSharedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -34645,6 +35394,7 @@ export type UserCreateWithoutExceptionalShiftsRequestedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -34742,6 +35492,7 @@ export type UserUncheckedCreateWithoutExceptionalShiftsRequestedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -34844,6 +35595,7 @@ export type UserCreateWithoutExceptionalShiftsReviewedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -34941,6 +35693,7 @@ export type UserUncheckedCreateWithoutExceptionalShiftsReviewedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -35043,6 +35796,7 @@ export type UserCreateWithoutExceptionalShiftsCancelledInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitCreateNestedManyWithoutReceiverInput
@@ -35140,6 +35894,7 @@ export type UserUncheckedCreateWithoutExceptionalShiftsCancelledInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutEmployeeInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedCreateNestedManyWithoutCreatedByInput
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  directPermissions?: Prisma.UserPermissionUncheckedCreateNestedManyWithoutUserInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutPreparedByInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutIssuedByInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedCreateNestedManyWithoutReceiverInput
@@ -35253,6 +36008,7 @@ export type UserUpdateWithoutExceptionalShiftsRequestedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -35350,6 +36106,7 @@ export type UserUncheckedUpdateWithoutExceptionalShiftsRequestedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -35458,6 +36215,7 @@ export type UserUpdateWithoutExceptionalShiftsReviewedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -35555,6 +36313,7 @@ export type UserUncheckedUpdateWithoutExceptionalShiftsReviewedInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -35663,6 +36422,7 @@ export type UserUpdateWithoutExceptionalShiftsCancelledInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUpdateManyWithoutReceiverNestedInput
@@ -35760,6 +36520,7 @@ export type UserUncheckedUpdateWithoutExceptionalShiftsCancelledInput = {
   leaveOpeningBalances?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutEmployeeNestedInput
   leaveOpeningsCreated?: Prisma.LeaveOpeningBalanceUncheckedUpdateManyWithoutCreatedByNestedInput
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  directPermissions?: Prisma.UserPermissionUncheckedUpdateManyWithoutUserNestedInput
   materialKitPrepared?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutPreparedByNestedInput
   materialKitIssued?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutIssuedByNestedInput
   materialKitReceived?: Prisma.MaterialIssueKitUncheckedUpdateManyWithoutReceiverNestedInput
@@ -35851,6 +36612,7 @@ export type UserCountOutputType = {
   leaveOpeningBalances: number
   leaveOpeningsCreated: number
   roles: number
+  directPermissions: number
   materialKitPrepared: number
   materialKitIssued: number
   materialKitReceived: number
@@ -35933,6 +36695,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   leaveOpeningBalances?: boolean | UserCountOutputTypeCountLeaveOpeningBalancesArgs
   leaveOpeningsCreated?: boolean | UserCountOutputTypeCountLeaveOpeningsCreatedArgs
   roles?: boolean | UserCountOutputTypeCountRolesArgs
+  directPermissions?: boolean | UserCountOutputTypeCountDirectPermissionsArgs
   materialKitPrepared?: boolean | UserCountOutputTypeCountMaterialKitPreparedArgs
   materialKitIssued?: boolean | UserCountOutputTypeCountMaterialKitIssuedArgs
   materialKitReceived?: boolean | UserCountOutputTypeCountMaterialKitReceivedArgs
@@ -36256,6 +37019,13 @@ export type UserCountOutputTypeCountLeaveOpeningsCreatedArgs<ExtArgs extends run
  */
 export type UserCountOutputTypeCountRolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.UserRoleWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountDirectPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserPermissionWhereInput
 }
 
 /**
@@ -36591,6 +37361,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   leaveOpeningBalances?: boolean | Prisma.User$leaveOpeningBalancesArgs<ExtArgs>
   leaveOpeningsCreated?: boolean | Prisma.User$leaveOpeningsCreatedArgs<ExtArgs>
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
+  directPermissions?: boolean | Prisma.User$directPermissionsArgs<ExtArgs>
   materialKitPrepared?: boolean | Prisma.User$materialKitPreparedArgs<ExtArgs>
   materialKitIssued?: boolean | Prisma.User$materialKitIssuedArgs<ExtArgs>
   materialKitReceived?: boolean | Prisma.User$materialKitReceivedArgs<ExtArgs>
@@ -36724,6 +37495,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   leaveOpeningBalances?: boolean | Prisma.User$leaveOpeningBalancesArgs<ExtArgs>
   leaveOpeningsCreated?: boolean | Prisma.User$leaveOpeningsCreatedArgs<ExtArgs>
   roles?: boolean | Prisma.User$rolesArgs<ExtArgs>
+  directPermissions?: boolean | Prisma.User$directPermissionsArgs<ExtArgs>
   materialKitPrepared?: boolean | Prisma.User$materialKitPreparedArgs<ExtArgs>
   materialKitIssued?: boolean | Prisma.User$materialKitIssuedArgs<ExtArgs>
   materialKitReceived?: boolean | Prisma.User$materialKitReceivedArgs<ExtArgs>
@@ -36815,6 +37587,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     leaveOpeningBalances: Prisma.$LeaveOpeningBalancePayload<ExtArgs>[]
     leaveOpeningsCreated: Prisma.$LeaveOpeningBalancePayload<ExtArgs>[]
     roles: Prisma.$UserRolePayload<ExtArgs>[]
+    directPermissions: Prisma.$UserPermissionPayload<ExtArgs>[]
     materialKitPrepared: Prisma.$MaterialIssueKitPayload<ExtArgs>[]
     materialKitIssued: Prisma.$MaterialIssueKitPayload<ExtArgs>[]
     materialKitReceived: Prisma.$MaterialIssueKitPayload<ExtArgs>[]
@@ -37306,6 +38079,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   leaveOpeningBalances<T extends Prisma.User$leaveOpeningBalancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leaveOpeningBalancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveOpeningBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leaveOpeningsCreated<T extends Prisma.User$leaveOpeningsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$leaveOpeningsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveOpeningBalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   roles<T extends Prisma.User$rolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$rolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  directPermissions<T extends Prisma.User$directPermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$directPermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   materialKitPrepared<T extends Prisma.User$materialKitPreparedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$materialKitPreparedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaterialIssueKitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   materialKitIssued<T extends Prisma.User$materialKitIssuedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$materialKitIssuedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaterialIssueKitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   materialKitReceived<T extends Prisma.User$materialKitReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$materialKitReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MaterialIssueKitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -38712,6 +39486,30 @@ export type User$rolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
   take?: number
   skip?: number
   distinct?: Prisma.UserRoleScalarFieldEnum | Prisma.UserRoleScalarFieldEnum[]
+}
+
+/**
+ * User.directPermissions
+ */
+export type User$directPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserPermission
+   */
+  select?: Prisma.UserPermissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserPermission
+   */
+  omit?: Prisma.UserPermissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserPermissionInclude<ExtArgs> | null
+  where?: Prisma.UserPermissionWhereInput
+  orderBy?: Prisma.UserPermissionOrderByWithRelationInput | Prisma.UserPermissionOrderByWithRelationInput[]
+  cursor?: Prisma.UserPermissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserPermissionScalarFieldEnum | Prisma.UserPermissionScalarFieldEnum[]
 }
 
 /**

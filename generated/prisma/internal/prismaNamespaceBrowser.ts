@@ -82,6 +82,7 @@ export const ModelName = {
   Module: 'Module',
   Permission: 'Permission',
   UserRole: 'UserRole',
+  UserPermission: 'UserPermission',
   RolePermission: 'RolePermission',
   UserSession: 'UserSession',
   AuditLog: 'AuditLog',
@@ -742,6 +743,22 @@ export const UserRoleScalarFieldEnum = {
 } as const
 
 export type UserRoleScalarFieldEnum = (typeof UserRoleScalarFieldEnum)[keyof typeof UserRoleScalarFieldEnum]
+
+
+export const UserPermissionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  permissionId: 'permissionId',
+  isAllowed: 'isAllowed',
+  scope: 'scope',
+  isActive: 'isActive',
+  assignedById: 'assignedById',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserPermissionScalarFieldEnum = (typeof UserPermissionScalarFieldEnum)[keyof typeof UserPermissionScalarFieldEnum]
 
 
 export const RolePermissionScalarFieldEnum = {

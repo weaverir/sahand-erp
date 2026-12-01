@@ -131,16 +131,17 @@ test('actual verify route resolves check-in origin before selecting record and n
 
 // Exercise the actual POST handler, real schedule resolver, punch state machine,
 // calculator and geofence policy. External face/auth and DB are test doubles.
-function verifyFixture({ action = 'CHECK_IN', key = fri, time = '08:00', schedule = {}, existing = null, latitude = 35, closed = false, closedOrigin = null } = {}) {
+function verifyFixture({ action = 'CHECK_IN', key = fri, time = '08:00', schedule = {}, existing = null, latitude = 35, closed = false, closedOrigin = null, rejectFace = false, profileChanged = false } = {}) {
   const f = fixture(schedule), now = local(key,time), writes = [], guards = [];
-  const location = {id:'loc',status:'ACTIVE',geofenceEnabled:true,latitude:35,longitude:51,geofenceRadiusMeters:50};
+  const location = {id:'loc',status:'ACTIVE',geofenceEnabled:true,latitude:35,longitude:51,geofenceRadiusMeters:50,updatedAt:now};
   const nonce = 'nonce'.repeat(8), challenge = {id:'challenge',userId:'employee',employeeAssignmentId:assignment.id,status:'OPEN',consumedAt:null,expiresAt:new Date(+now+60000),action,nonceHash:require('node:crypto').createHash('sha256').update(nonce).digest('hex')};
   const events = existing?.events ? [...existing.events] : [];
-  let record = existing, txOptions;
+  let record = existing, txOptions, profileReads = 0;
+  class FaceRejected extends Error { constructor(){super("face mismatch");this.statusCode=403;} }
   const db = Object.assign(f.tx, {
     employeeAssignment: {...f.tx.employeeAssignment,findFirst:async()=>({...assignment,location,organizationUnit:{location}})},
     attendanceChallenge:{findUnique:async()=>challenge,updateMany:async q=>{writes.push(['challenge',q.data]);return {count:1};}},
-    faceIdentityProfile:{findUnique:async()=>({isActive:true,consentAcceptedAt:now})},
+    faceIdentityProfile:{findUnique:async()=>({id:"profile",updatedAt:++profileReads>1&&profileChanged?new Date(+now+1):now,isActive:true,consentAcceptedAt:now,consentVersion:"attendance-face-v1",referenceImageMimeType:"image/jpeg"})},
     attendanceRecord:{findMany:async()=>record?[{...record,events:[...events]}]:[],create:async q=>{writes.push(['create',q.data]);record={id:'record',approvedAt:null,approvedByUserId:null,...q.data};return record;},update:async q=>{writes.push(['update',q.data]);record={...record,...q.data};return record;}},
     attendanceEvent:{findFirst:async()=>events.at(-1)||null,create:async q=>{writes.push(['event',q.data]);const e={id:'event',...q.data};events.push(e);return e;},findMany:async()=>events},
     attendanceVerification:{createMany:async q=>{writes.push(['verifications',q.data]);return {count:3};}},
@@ -159,7 +160,8 @@ function verifyFixture({ action = 'CHECK_IN', key = fri, time = '08:00', schedul
   const {load}=loadServices(db,{
     '@/generated/prisma/client':types,
     '@/libs/attendance/biometric-crypto':{decryptReferenceImage:()=>Buffer.from('reference')},
-    '@/libs/attendance/face-verification':{FaceProviderUnavailableError:class extends Error{},FaceVerificationRejectedError:class extends Error{},verifyLiveFace:async()=>{guards.push('face');return {provider:'TEST',verificationId:'verified',similarityScore:99};}},
+    '@/libs/attendance/face-match-policy':{faceMatchEnabled:()=>true,secureAttendanceRequest:()=>true},
+    '@/libs/attendance/face-verification':{FaceProviderUnavailableError:class extends Error{},FaceVerificationRejectedError:FaceRejected,verifyLiveFace:async()=>{guards.push('face');if(rejectFace)throw new FaceRejected();return {provider:'SAHAND_LOCAL_SFACE',mode:'FACE_MATCH_ONLY',verificationId:'verified',similarityScore:.9,livenessPassed:false};}},
     '@/libs/api-response':{successResponse:response,errorResponse:(message,status)=>response({message},status)},
     '@/modules/auth/auth.middleware':{assertSameOriginRequest:()=>guards.push('origin'),authorizeRequest:async()=>({user:{id:'employee'}}),RequestOriginError:class extends Error{}},
     '@/modules/auth/auth.service':{AuthError:class extends Error{}},
@@ -176,7 +178,7 @@ function verifyFixture({ action = 'CHECK_IN', key = fri, time = '08:00', schedul
 test('actual verify POST persists approved mandatory holiday snapshot and verified event atomically',async()=>{
   const f=verifyFixture({schedule:{exceptions:[exceptional]}});const r=await f.run();assert.equal(r.status,200);assert.equal(r.data.scheduleSource,'EXCEPTIONAL_SHIFT');
   const created=f.writes.find(([kind])=>kind==='create')[1];assert.equal(created.requiredMinutes,360);assert.equal(created.exceptionalShiftId,'exception');assert.equal(+created.scheduledStartAt,+exceptional.startsAt);assert.equal(+created.scheduledEndAt,+exceptional.endsAt);assert.equal(created.requiredShiftSnapshot.sourceVersion,2);assert.equal(created.requiredShiftSnapshot.sourceId,'exception');
-  assert.deepEqual(f.guards,['origin','face','period','leave-return']);assert.equal(f.options().isolationLevel,'Serializable');assert.equal(f.writes.find(([kind])=>kind==='verifications')[1].length,3);assert.equal(r.data.calculation.proposedOvertimeMinutes,0);
+  assert.deepEqual(f.guards,['origin','face','period','leave-return']);assert.equal(f.options().isolationLevel,'Serializable');assert.equal(f.writes.find(([kind])=>kind==='verifications')[1].length,2);assert.equal(r.data.calculation.proposedOvertimeMinutes,0);
 });
 test('actual verify POST allows unscheduled entry and keeps prior snapshot for checkout after midnight without rereading schedule',async()=>{
   const f=verifyFixture({key:sat,schedule:{shifts:[]}});const r=await f.run();assert.equal(r.status,200);assert.equal(r.data.scheduleSource,'NO_SHIFT');assert.equal(r.data.record.requiredMinutes,0);assert.equal(r.data.calculation.requiresAllocation,true);
@@ -255,3 +257,5 @@ test('checkout preserves snapshot and daily deficit compensation; no plan reread
   const f=verifyFixture({key:sat,time:'15:30',action:'CHECK_OUT',existing:record,schedule:{shifts:[]}});
   const r=await f.run();assert.equal(r.status,200);assert.equal(r.data.record.workedMinutes,480);assert.equal(r.data.record.overtimeMinutes,0);assert.deepEqual(r.data.record.requiredShiftSnapshot,old.requiredShiftSnapshot);assert.equal(f.calls.length,0);
 });
+
+test('real verify POST does not create records on mismatch or a revoked/replaced reference',async()=>{for(const [opt,code] of [[{rejectFace:true},403],[{profileChanged:true},409]]){const f=verifyFixture({...opt,key:sat});const result=await f.run();assert.equal(result.status,code);assert.equal(f.writes.some(([kind])=>['create','update','event','verifications'].includes(kind)),false);}});

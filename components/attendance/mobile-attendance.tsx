@@ -1,6 +1,7 @@
 
 "use client";
 
+import { freshGps, validGpsAccuracy, MAX_GPS_ACCURACY_METERS } from "@/modules/attendance/mobile-geofence-policy";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { FaceLivenessDetectorCore } from "@aws-amplify/ui-react-liveness";
 import { ThemeProvider } from "@aws-amplify/ui-react";
@@ -163,12 +164,15 @@ export default function MobileAttendance() {
 
       if (
         !p ||
-        Date.now() - p.timestamp > 10000 ||
-        p.accuracyMeters > 25
+        !freshGps(p.timestamp, Date.now())
       ) {
         throw new Error(
-          "GPS تازه و دقیق در دسترس نیست؛ دوباره تلاش کنید."
+          "GPS تازه در دسترس نیست؛ دوباره تلاش کنید."
         );
+      }
+
+      if (!validGpsAccuracy(p.accuracyMeters)) {
+        throw new Error(`خطای GPS باید حداکثر ${MAX_GPS_ACCURACY_METERS} متر باشد.`);
       }
 
       if (

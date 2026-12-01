@@ -1,3 +1,4 @@
+import { faceMatchEnabled, secureAttendanceRequest } from "@/libs/attendance/face-match-policy";
 
 import { NextRequest } from "next/server";
 
@@ -51,7 +52,7 @@ import {
   type AttendancePunch,
 } from "@/modules/attendance/attendance-calculator";
 
-import { COMPANY_RADIUS_METERS, effectiveGeofenceRadius, freshGps, geofenceAllows, validGpsCoordinates } from "@/modules/attendance/mobile-geofence-policy";
+import { MAX_GPS_ACCURACY_METERS, effectiveGeofenceRadius, freshGps, geofenceAllows, validGpsAccuracy, validGpsCoordinates } from "@/modules/attendance/mobile-geofence-policy";
 import { assertAttendanceIntervalWritable } from "@/modules/attendance/monthly-period-write-guard";
 import { ClosedMonthlyPeriodError } from "@/modules/attendance/monthly-period-lock-policy";
 import { getTehranWorkDateBounds } from "@/modules/attendance/tehran-work-date-bounds";
@@ -111,13 +112,10 @@ function parseBody(value: unknown): VerifyBody {
   }
 
   if (
-    typeof accuracyMeters !== "number" ||
-    !Number.isFinite(accuracyMeters) ||
-    accuracyMeters <= 0 ||
-    accuracyMeters > COMPANY_RADIUS_METERS
+    !validGpsAccuracy(accuracyMeters)
   ) {
     throw new VerifyError(
-      "دقت GPS کافی نیست؛ دقت باید حداکثر ۲۵ متر باشد.",
+      `دقت GPS کافی نیست؛ خطای موقعیت باید حداکثر ${MAX_GPS_ACCURACY_METERS} متر باشد.`,
       422
     );
   }
@@ -199,7 +197,7 @@ function handleError(error: unknown) {
 
   const parsed = getApiError(error);
 
-  console.error("[ATTENDANCE_VERIFY]", error);
+  console.error("[ATTENDANCE_VERIFY]", error instanceof Error ? error.name : "UnknownError");
 
   return errorResponse(
     parsed.message,
@@ -214,7 +212,10 @@ export async function POST(
   }
 ) {
   let challengeId = "";
+  let ownedChallenge = false;
 
+  if (!faceMatchEnabled()) return Response.json({ error: "ثبت تردد با تطبیق چهره غیرفعال است." }, { status: 503, headers: { "Cache-Control": "no-store, private" } });
+  if (!secureAttendanceRequest(request)) return Response.json({ error: "اتصال HTTPS معتبر لازم است." }, { status: 403, headers: { "Cache-Control": "no-store, private" } });
   try {
     assertSameOriginRequest(request);
 
@@ -256,6 +257,7 @@ export async function POST(
       );
     }
 
+    ownedChallenge = true;
     if (
       challenge.status !==
         AttendanceChallengeStatus.OPEN ||
@@ -381,11 +383,7 @@ export async function POST(
       );
 
       throw new VerifyError(
-        `موقعیت مکانی معتبر نیست؛ فاصله ${Math.round(
-          distance
-        )} متر و خطای GPS برابر ${Math.round(
-          body.accuracyMeters
-        )} متر است.`,
+        `خارج از محدوده مجاز؛ فاصله ${distance.toFixed(1)} متر و شعاع مجاز ${radius} متر است.`,
         403
       );
     }
@@ -400,7 +398,7 @@ export async function POST(
     if (
       !faceProfile ||
       !faceProfile.isActive ||
-      !faceProfile.consentAcceptedAt
+      !faceProfile.consentAcceptedAt || faceProfile.consentVersion !== "attendance-face-v1" || faceProfile.referenceImageMimeType !== "image/jpeg"
     ) {
       throw new VerifyError(
         "تصویر مرجع یا رضایت ثبت‌شده برای احراز چهره وجود ندارد.",
@@ -427,7 +425,8 @@ export async function POST(
       );
     }
 
-    const face = await verifyLiveFace({
+    const face = await (async () => {
+      try { return await verifyLiveFace({
       challengeId: challenge.id,
       challengeNonce: body.nonce,
       userId: auth.user.id,
@@ -437,7 +436,8 @@ export async function POST(
       referenceImage,
       referenceImageMimeType:
         faceProfile.referenceImageMimeType,
-    });
+      }); } finally { referenceImage.fill(0); }
+    })();
 
     const today = getWorkDate(now);
 
@@ -468,6 +468,16 @@ export async function POST(
           );
         }
 
+        // Do not commit using a revoked/replaced reference or changed work location.
+        const latestProfile = await tx.faceIdentityProfile.findUnique({ where: { userId: auth.user.id }, select: { id: true, updatedAt: true, isActive: true, consentAcceptedAt: true } });
+        if (!latestProfile?.isActive || !latestProfile.consentAcceptedAt || latestProfile.id !== faceProfile.id || latestProfile.updatedAt.getTime() !== faceProfile.updatedAt.getTime()) {
+          throw new VerifyError("مرجع چهره تغییر کرده است؛ دوباره تلاش کنید.", 409);
+        }
+        const currentAssignment = await tx.employeeAssignment.findFirst({ where: { id: assignment.id, userId: auth.user.id, status: "ACTIVE", startDate: { lte: new Date() }, OR: [{ endDate: null }, { endDate: { gt: new Date() } }] }, include: { location: true, organizationUnit: { include: { location: true } } } });
+        const currentLocation = currentAssignment?.location ?? currentAssignment?.organizationUnit.location;
+        if (!currentLocation || currentLocation.id !== location.id || currentLocation.updatedAt.getTime() !== location.updatedAt.getTime()) {
+          throw new VerifyError("محل خدمت تغییر کرده است؛ دوباره تلاش کنید.", 409);
+        }
         const consumed =
           await tx.attendanceChallenge.updateMany({
             where: {
@@ -702,7 +712,7 @@ export async function POST(
                 challenge.id,
               notes:
                 `Face provider: ${face.provider}; ` +
-                `verification: ${face.verificationId}`,
+                `verification: ${face.verificationId}; mode: FACE_MATCH_ONLY; liveness: NOT_PERFORMED`,
             },
           });
 
@@ -736,21 +746,10 @@ export async function POST(
                 face.similarityScore,
               provider: face.provider,
               details: {
-                verificationId:
-                  face.verificationId,
-              },
-              verifiedAt: now,
-            },
-            {
-              attendanceEventId: event.id,
-              verificationType:
-                AttendanceVerificationType.LIVENESS,
-              status:
-                AttendanceVerificationStatus.PASSED,
-              provider: face.provider,
-              details: {
-                verificationId:
-                  face.verificationId,
+                verificationId: face.verificationId,
+                mode: "FACE_MATCH_ONLY",
+                livenessPerformed: false,
+                scoreKind: "MINIMUM_RAW_COSINE_CLAMPED_0_1",
               },
               verifiedAt: now,
             },
@@ -880,7 +879,7 @@ export async function POST(
     return response;
   } catch (error) {
     if (
-      challengeId &&
+      ownedChallenge && challengeId &&
       (error instanceof
         FaceVerificationRejectedError ||
         error instanceof VerifyError)

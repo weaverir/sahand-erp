@@ -135,8 +135,6 @@ const ACTION_LABELS: Record<string, string> = {
 
 const SCOPE_LABELS: Record<string, string> = {
   OWN: "فقط اطلاعات شخصی",
-  UNIT: "واحد مربوطه",
-  SUBTREE: "واحد و زیرمجموعه‌ها",
   DEPARTMENT: "کل دپارتمان",
   ASSIGNED: "موارد اختصاص‌یافته",
   ALL: "تمام اطلاعات",

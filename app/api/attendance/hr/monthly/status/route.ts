@@ -15,9 +15,9 @@ export async function POST(request: NextRequest) {
     actorId = auth.user.id;
     const actor = await prisma.user.findUnique({
       where: { id: actorId },
-      select: { roles: { where: { isActive: true, role: { isActive: true, key: "hr_manager" } }, select: { id: true } } },
+      select: { isSystem: true, roles: { where: { isActive: true, OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }], role: { isActive: true, key: "hr_manager" } }, select: { id: true } } },
     });
-    if (!actor?.roles.length) return fail("فقط مدیر منابع انسانی مجاز است.", 403);
+    if (auth.permission.isSystemAdmin || actor?.isSystem || !actor?.roles.length) return fail("فقط مدیر منابع انسانی مجاز است.", 403);
   } catch { return fail("مجوز کافی ندارید.", 403); }
   if (process.env.SAHAND_ENABLE_MONTHLY_CLOSE !== "true") {
     return fail("بستن دوره تا تکمیل آزمون یکپارچگی و فعال‌سازی آگاهانه غیرفعال است.", 409);

@@ -1,0 +1,6 @@
+Test status (local isolated source copy; mocked data, no real database):
+- 74 targeted CJS tests passed, 0 failed: direct-user-access, production-shell-navigation, correction-period-review, correction-period-submit, correspondence-destination-rules, notification-center.
+- 32 selected TypeScript tests passed, 0 failed: attendance HR authorization, leave reviewer authorization, shift guard, monthly period lock, Tehran work date bounds. Executed using a local TypeScript transpile require hook because tsx was not available.
+- 13 changed application TS/TSX files transpiled with zero syntax errors before final packaging; no full type check.
+- Full CJS suite was attempted but did not finish; some tests could not load TypeScript with bare Node; an existing customer-directory static sidebar assertion failed (shell is byte-for-byte unchanged). Correction review mock initially lacked the permission field returned by actual auth middleware, was updated to match the production contract; all targeted correction tests then passed.
+- Not performed: full dependency-aware tsc, ESLint, Prisma validate/generate/migrate, live database integration, browser smoke test. Verify locally before production deployment.

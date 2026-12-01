@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
+import FaceEnrollmentPanel from "@/components/attendance/face-enrollment-panel";
 type Education = {
   id: string;
   degree: string;
@@ -800,6 +801,7 @@ function EmployeePersonnelContent({ employeeId }: { employeeId: string }) {
           />
         </div>
       </Section>
+      <div id="biometrics" className="scroll-mt-24"><FaceEnrollmentPanel key={employee.userId} userId={employee.userId} fullName={employee.user.fullName} /></div>
       {/* PERSONAL INFORMATION */}
       <Section title="مشخصات هویتی و فردی">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

@@ -88,3 +88,11 @@ test('migration retains machine uniqueness and historical default; no stock or a
   assert.match(migration,/CHECK \(\("routingStepId" IS NULL\) = \("allocationMode" = 'LEGACY'\)\)/);
   assert.doesNotMatch(migration,/ALTER TABLE "(?:Stock|Attendance|MaterialIssueKit)/);
 });
+
+test('explicit match-only attendance is accepted only with policy opt-in and server marker',()=>{
+  const e={...entry(),verifications:[proof[0],{...proof[1],provider:'SAHAND_LOCAL_SFACE',details:{mode:'FACE_MATCH_ONLY',livenessPerformed:false}}]};
+  assert.equal(verifiedPresence([rec(e)],date('10:00')),false);
+  assert.equal(verifiedPresence([rec(e)],date('10:00'),true),true);
+  assert.equal(verifiedPresence([rec({...entry(),verifications:proof.slice(0,2)})],date('10:00'),true),false);
+  assert.equal(verifiedPresence([rec({...e,verifications:[...e.verifications,{verificationType:'LIVENESS',status:'FAILED'}]})],date('10:00'),true),false);
+});

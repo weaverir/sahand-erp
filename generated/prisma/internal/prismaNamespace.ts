@@ -423,6 +423,7 @@ export const ModelName = {
   Module: 'Module',
   Permission: 'Permission',
   UserRole: 'UserRole',
+  UserPermission: 'UserPermission',
   RolePermission: 'RolePermission',
   UserSession: 'UserSession',
   AuditLog: 'AuditLog',
@@ -538,7 +539,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "item" | "supplier" | "warehouse" | "stockLocation" | "batch" | "stockBalance" | "stockMovement" | "stockReservation" | "goodsReceipt" | "goodsReceiptLine" | "productProfile" | "bomVersion" | "bomLine" | "routingVersion" | "routingStep" | "workOrder" | "productionRun" | "productionOperation" | "materialConsumption" | "productionOutput" | "qCInspection" | "customer" | "quotation" | "quotationLine" | "salesOrder" | "salesOrderLine" | "delivery" | "deliveryLine" | "user" | "role" | "module" | "permission" | "userRole" | "rolePermission" | "userSession" | "auditLog" | "candidateApplication" | "candidateEducation" | "candidateWorkExperience" | "candidateSkill" | "candidateReference" | "candidateEmergencyContact" | "candidateSensitiveInfo" | "candidateFamilyMember" | "candidateDocument" | "applicationApproval" | "organizationLocation" | "organizationUnit" | "organizationPosition" | "employeeAssignment" | "employeeAssignmentRole" | "employeeAssignmentPermission" | "organizationRelationship" | "organizationAssignmentHistory" | "organizationAuditLog" | "workShift" | "workShiftDay" | "shiftAssignment" | "holidayCalendar" | "holidayCalendarDay" | "employeeProfile" | "attendanceRecord" | "attendanceEvent" | "attendanceVerification" | "attendanceAdjustment" | "attendanceChallenge" | "faceIdentityProfile" | "employeeShiftSchedule" | "employeeShiftScheduleSegment" | "employeeShiftScheduleRevision" | "correspondenceLetter" | "correspondenceHistory" | "correspondenceReferral" | "correspondenceMonthlyQuota" | "attendanceMonthlyPeriod" | "scheduledOvertimeDecision" | "specialOvertimeDecision" | "monthlyWorkReviewSnapshot" | "monthlyWorkSummary" | "leaveRequest" | "leaveApprovalStep" | "leaveLedgerEntry" | "leaveOpeningBalance" | "stockMeasurement" | "materialIssueKit" | "materialIssueKitLine" | "productionMachine" | "productionOperationStandard" | "productionShiftSession" | "productionMachineAssignment" | "productionMachineDowntime" | "productionStationHandoff" | "productionMaterialReport" | "productionMaterialReportLine" | "productionMaterialReturn" | "productionMaterialReturnLine" | "productionScrapCase" | "productionOperatorCapacity" | "productionOperatorQualification" | "productionQualityPlan" | "productionQualityInspection" | "productionFinishedReceipt" | "productionMaintenanceTicket" | "productionMaintenanceEvent" | "productionDeviceTelemetry" | "warehousePurchaseRequest" | "warehousePurchaseOrder" | "warehouseStockCount" | "salesProductionReview" | "salesProductionRelease" | "productionSupplyRequest" | "productionApsBaseline" | "apsTimelineRead" | "crmOrderIntake" | "productionDailyTarget" | "productionUpstreamImpact" | "warehousePackingManifest" | "warehousePackingPackage" | "warehousePackingConfirmation" | "warehousePackingMaterialPosting" | "warehouseOrderDispatch" | "officeTask" | "officeTaskEvent" | "officeRecordLink" | "notificationReceipt" | "notificationOutboxState" | "notificationOutbox" | "correspondenceDestinationRule" | "customerCrmAssignment" | "customerCrmShare" | "correspondenceWorkflowTemplate" | "correspondenceWorkflowVersion" | "exceptionalShift"
+    modelProps: "item" | "supplier" | "warehouse" | "stockLocation" | "batch" | "stockBalance" | "stockMovement" | "stockReservation" | "goodsReceipt" | "goodsReceiptLine" | "productProfile" | "bomVersion" | "bomLine" | "routingVersion" | "routingStep" | "workOrder" | "productionRun" | "productionOperation" | "materialConsumption" | "productionOutput" | "qCInspection" | "customer" | "quotation" | "quotationLine" | "salesOrder" | "salesOrderLine" | "delivery" | "deliveryLine" | "user" | "role" | "module" | "permission" | "userRole" | "userPermission" | "rolePermission" | "userSession" | "auditLog" | "candidateApplication" | "candidateEducation" | "candidateWorkExperience" | "candidateSkill" | "candidateReference" | "candidateEmergencyContact" | "candidateSensitiveInfo" | "candidateFamilyMember" | "candidateDocument" | "applicationApproval" | "organizationLocation" | "organizationUnit" | "organizationPosition" | "employeeAssignment" | "employeeAssignmentRole" | "employeeAssignmentPermission" | "organizationRelationship" | "organizationAssignmentHistory" | "organizationAuditLog" | "workShift" | "workShiftDay" | "shiftAssignment" | "holidayCalendar" | "holidayCalendarDay" | "employeeProfile" | "attendanceRecord" | "attendanceEvent" | "attendanceVerification" | "attendanceAdjustment" | "attendanceChallenge" | "faceIdentityProfile" | "employeeShiftSchedule" | "employeeShiftScheduleSegment" | "employeeShiftScheduleRevision" | "correspondenceLetter" | "correspondenceHistory" | "correspondenceReferral" | "correspondenceMonthlyQuota" | "attendanceMonthlyPeriod" | "scheduledOvertimeDecision" | "specialOvertimeDecision" | "monthlyWorkReviewSnapshot" | "monthlyWorkSummary" | "leaveRequest" | "leaveApprovalStep" | "leaveLedgerEntry" | "leaveOpeningBalance" | "stockMeasurement" | "materialIssueKit" | "materialIssueKitLine" | "productionMachine" | "productionOperationStandard" | "productionShiftSession" | "productionMachineAssignment" | "productionMachineDowntime" | "productionStationHandoff" | "productionMaterialReport" | "productionMaterialReportLine" | "productionMaterialReturn" | "productionMaterialReturnLine" | "productionScrapCase" | "productionOperatorCapacity" | "productionOperatorQualification" | "productionQualityPlan" | "productionQualityInspection" | "productionFinishedReceipt" | "productionMaintenanceTicket" | "productionMaintenanceEvent" | "productionDeviceTelemetry" | "warehousePurchaseRequest" | "warehousePurchaseOrder" | "warehouseStockCount" | "salesProductionReview" | "salesProductionRelease" | "productionSupplyRequest" | "productionApsBaseline" | "apsTimelineRead" | "crmOrderIntake" | "productionDailyTarget" | "productionUpstreamImpact" | "warehousePackingManifest" | "warehousePackingPackage" | "warehousePackingConfirmation" | "warehousePackingMaterialPosting" | "warehouseOrderDispatch" | "officeTask" | "officeTaskEvent" | "officeRecordLink" | "notificationReceipt" | "notificationOutboxState" | "notificationOutbox" | "correspondenceDestinationRule" | "customerCrmAssignment" | "customerCrmShare" | "correspondenceWorkflowTemplate" | "correspondenceWorkflowVersion" | "exceptionalShift"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2981,6 +2982,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserRoleCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserRoleCountAggregateOutputType> | number
+        }
+      }
+    }
+    UserPermission: {
+      payload: Prisma.$UserPermissionPayload<ExtArgs>
+      fields: Prisma.UserPermissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserPermissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserPermissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionPayload>
+        }
+        findFirst: {
+          args: Prisma.UserPermissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserPermissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionPayload>
+        }
+        findMany: {
+          args: Prisma.UserPermissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionPayload>[]
+        }
+        create: {
+          args: Prisma.UserPermissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionPayload>
+        }
+        createMany: {
+          args: Prisma.UserPermissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserPermissionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionPayload>[]
+        }
+        delete: {
+          args: Prisma.UserPermissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionPayload>
+        }
+        update: {
+          args: Prisma.UserPermissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserPermissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserPermissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserPermissionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserPermissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPermissionPayload>
+        }
+        aggregate: {
+          args: Prisma.UserPermissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserPermission>
+        }
+        groupBy: {
+          args: Prisma.UserPermissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserPermissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserPermissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserPermissionCountAggregateOutputType> | number
         }
       }
     }
@@ -10967,6 +11042,22 @@ export const UserRoleScalarFieldEnum = {
 export type UserRoleScalarFieldEnum = (typeof UserRoleScalarFieldEnum)[keyof typeof UserRoleScalarFieldEnum]
 
 
+export const UserPermissionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  permissionId: 'permissionId',
+  isAllowed: 'isAllowed',
+  scope: 'scope',
+  isActive: 'isActive',
+  assignedById: 'assignedById',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserPermissionScalarFieldEnum = (typeof UserPermissionScalarFieldEnum)[keyof typeof UserPermissionScalarFieldEnum]
+
+
 export const RolePermissionScalarFieldEnum = {
   id: 'id',
   roleId: 'roleId',
@@ -14137,6 +14228,7 @@ export type GlobalOmitConfig = {
   module?: Prisma.ModuleOmit
   permission?: Prisma.PermissionOmit
   userRole?: Prisma.UserRoleOmit
+  userPermission?: Prisma.UserPermissionOmit
   rolePermission?: Prisma.RolePermissionOmit
   userSession?: Prisma.UserSessionOmit
   auditLog?: Prisma.AuditLogOmit

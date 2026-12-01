@@ -61,6 +61,14 @@ export async function checkPermission({
     select: {
       id: true,
       accessLevel: true,
+      directPermissions: {
+        where: {
+          isActive: true,
+          OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+          permission: { key: permission, module: { isActive: true } },
+        },
+        select: { isAllowed: true, scope: true },
+      },
 
       roles: {
         where: {
@@ -82,6 +90,7 @@ export async function checkPermission({
                 where: {
                   permission: {
                     key: permission,
+                module: { isActive: true },
                   },
                 },
                 select: {
@@ -136,6 +145,7 @@ export async function checkPermission({
                     where: {
                       permission: {
                         key: permission,
+                module: { isActive: true },
                       },
                     },
                     select: {
@@ -157,6 +167,7 @@ export async function checkPermission({
               ],
               permission: {
                 key: permission,
+                module: { isActive: true },
               },
             },
             select: {
@@ -222,8 +233,10 @@ export async function checkPermission({
     ...assignmentDirectGrants,
   ];
 
+  // Individual overrides can restrict inherited scope, not bypass an explicit legacy deny.
+  const directGrants = user.directPermissions ?? [];
   // منع صریح دسترسی اولویت دارد.
-  if (grants.some((grant) => !grant.isAllowed)) {
+  if ([...grants, ...directGrants].some((grant) => !grant.isAllowed)) {
     return {
       allowed: false,
       scopes: [],
@@ -232,7 +245,7 @@ export async function checkPermission({
     };
   }
 
-  const allowedGrants = grants.filter(
+  const allowedGrants = (directGrants.length ? directGrants : grants).filter(
     (grant) => grant.isAllowed
   );
 

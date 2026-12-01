@@ -28,7 +28,7 @@ function fixture(){
     if(name==='next/server')return {NextResponse:{json:(body,opts)=>Response.json(body,opts)}};
     if(name==='@/generated/prisma/client')return {Prisma:{DbNull:null,TransactionIsolationLevel:{Serializable:'Serializable'},PrismaClientKnownRequestError:KnownError}};
     if(name==='@/libs/prisma')return {prisma:db};
-    if(name==='@/modules/auth/auth.middleware')return {assertSameOriginRequest:()=>{},authorizeGlobalRequest:async(req,permission)=>{assert.equal(permission,'attendance.attendance.update');return {user:{id:controls.actor}};}};
+    if(name==='@/modules/auth/auth.middleware')return {assertSameOriginRequest:()=>{},authorizeGlobalRequest:async(req,permission)=>{assert.equal(permission,'attendance.attendance.update');return {user:{id:controls.actor},permission:{allowed:true,scopes:["ALL"],isSystemAdmin:false}};}};
     if(name==='@/modules/attendance/attendance-hr-edit-window')return {evaluateHrAttendanceEditWindow:()=>({allowed:controls.window})};
     if(name.startsWith('@/'))return load(name.slice(2)+'.ts');
     if(name.startsWith('.'))return load(path.posix.normalize(path.posix.join(path.posix.dirname(file),name))+'.ts');

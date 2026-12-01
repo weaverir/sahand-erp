@@ -11,6 +11,7 @@ type AssignmentKind = "PRIMARY" | "SECONDARY" | "TEMPORARY" | "PROJECT";
 type AssignmentRow = Omit<Assignment, "positionId" | "user"> & {
   user?: NonNullable<Assignment["user"]> & { isActive?: boolean };
   positionId: string | null;
+  updatedAt: string;
   responsibilityTitle?: string | null;
   managerAssignmentId?: string | null;
   managerAssignment?: { id: string; user?: { id: string; fullName?: string }; position?: { title: string } | null; responsibilityTitle?: string | null; organizationUnit?: { name: string } } | null;
@@ -111,6 +112,74 @@ function activeAt(row: AssignmentRow, now: number) {
   return row.status === "ACTIVE" && +new Date(row.startDate) <= now && (!row.endDate || +new Date(row.endDate) > now) && row.user?.isActive !== false;
 }
 
+function serviceLocation(row: AssignmentRow, units: Unit[], locations: Location[]) {
+  const unitLocation = row.status === "ACTIVE" ? units.find(unit => unit.id === row.organizationUnitId)?.location : null;
+  const id = row.locationId || unitLocation?.id;
+  if (!id) return { name: "تعیین نشده", source: "بدون محل خدمت", inactive: false };
+  const location = locations.find(item => item.id === id);
+  return {
+    name: location?.name || (row.locationId ? row.location?.name : unitLocation?.name) || "محل نامشخص",
+    source: row.locationId ? "محل مستقیم انتصاب" : "ارث‌بری از واحد سازمانی",
+    inactive: location?.status === "INACTIVE",
+  };
+}
+
+function AssignmentDetailsEditor({ row, units, locations, close, saved }: {
+  row: AssignmentRow; units: Unit[]; locations: Location[]; close: () => void; saved: () => Promise<void>;
+}) {
+  const [locationId, setLocationId] = useState(row.locationId || "");
+  const [notes, setNotes] = useState(row.notes ?? "");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const busy = useRef(false);
+  const activeLocations = locations.filter(item => item.status === "ACTIVE");
+  const locationChanged = locationId !== (row.locationId || "");
+  const notesChanged = notes !== (row.notes ?? "");
+  const changed = locationChanged || notesChanged;
+  const validLocation = !locationId || activeLocations.some(item => item.id === locationId);
+  const effective = serviceLocation({ ...row, locationId: locationId || null }, units, locations);
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy.current || !changed || !validLocation || !row.updatedAt) return;
+    busy.current = true; setSaving(true); setError("");
+    try {
+      await api(`/api/organization/assignments/${encodeURIComponent(row.id)}`, req("PATCH", {
+        expectedUpdatedAt: row.updatedAt,
+        ...(locationChanged ? { locationId: locationId || null } : {}),
+        ...(notesChanged ? { notes: notes.trim() || null } : {}),
+      }));
+      close(); await saved();
+    } catch (e) { setError(e instanceof Error ? e.message : "ویرایش انتصاب انجام نشد."); }
+    finally { busy.current = false; setSaving(false); }
+  }
+  return <Modal title="ویرایش انتصاب" close={() => { if (!busy.current) close(); }}>
+    <form onSubmit={submit} className="grid gap-4">
+      <div className={soft}>
+        <p className="font-bold">{row.user?.fullName || row.userId}</p>
+        <p className="mt-1 text-sm">{titleOf(row)} · {row.organizationUnit?.name || "—"}</p>
+        <p className="mt-2 text-xs text-[var(--muted)]">نوع انتصاب، مدیر مستقیم، تاریخ شروع، سمت و واحد تغییر نمی‌کنند. این فرم برای اصلاح محل خدمت و یادداشت است؛ انتقال سازمانی فرایند جداگانه دارد.</p>
+      </div>
+      <Field label="محل خدمت"><select className={input} value={locationId} disabled={saving} onChange={event => { setLocationId(event.target.value); setError(""); }}>
+        <option value="">استفاده از محل واحد سازمانی</option>
+        {locationId && !validLocation && <option value={locationId} disabled>محل فعلی غیرفعال یا نامعتبر است؛ محل دیگری انتخاب کنید</option>}
+        {activeLocations.map(item => <option key={item.id} value={item.id}>{item.name} — {item.code}</option>)}
+      </select></Field>
+      <div className="rounded-xl border border-[var(--border)] p-3 text-sm">
+        <p className="flex items-center gap-2 font-semibold"><MapPin size={16}/> محل مؤثر: {effective.name}</p>
+        <p className="mt-1 text-xs text-[var(--muted)]">{effective.source}{effective.inactive ? " (غیرفعال)" : ""}</p>
+        <p className="mt-2 text-xs leading-6 text-[var(--muted)]">مختصات و شعاع این محل را از «محدوده مکانی حضور و غیاب» تنظیم کنید. اگر محل مستقیم انتخاب نشود، سامانه از محل واحد استفاده می‌کند.</p>
+        <a href="/organization/attendance-locations" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-semibold text-[var(--primary)] underline">مدیریت محدوده‌های مکانی (زبانه جدید)</a>
+        <p className="mt-1 text-xs text-[var(--muted)]">اگر محل جدید ساختید، فرم را ببندید و فهرست را به‌روز کنید.</p>
+      </div>
+      <Field label="یادداشت انتصاب"><textarea className={input} rows={3} maxLength={2000} disabled={saving} value={notes} onChange={event => setNotes(event.target.value)}/></Field>
+      <p className="text-xs leading-6 text-[var(--muted)]">تغییر محل بر کنترل موقعیت در ثبت‌های بعدی اثر دارد. سوابق قبلی و شناسه انتصاب حفظ می‌شوند.</p>
+      {!row.updatedAt && <ErrorBox>نسخه انتصاب در دسترس نیست؛ فهرست را به‌روز کنید.</ErrorBox>}
+      {error && <ErrorBox>{error}</ErrorBox>}
+      <div className="flex flex-wrap justify-end gap-2"><button type="button" className={secondary} disabled={saving} onClick={close}>انصراف</button><button type="submit" className={primary} disabled={saving || !changed || !validLocation || !row.updatedAt}>{saving ? "در حال ذخیره…" : "ذخیره تغییرات"}</button></div>
+    </form>
+  </Modal>;
+}
+
 function ManagerEditor({ row, rows, close, saved }: { row: AssignmentRow; rows: AssignmentRow[]; close: () => void; saved: () => Promise<void> }) {
   const [managerId, setManagerId] = useState(row.managerAssignmentId || "");
   const [saving, setSaving] = useState(false);
@@ -159,9 +228,11 @@ function ManagerEditor({ row, rows, close, saved }: { row: AssignmentRow; rows: 
   </Modal>;
 }
 
-export default function AssignmentsManager({ units, positions, locations }: Props) {
+export default function AssignmentsManager({ units, positions, locations, onUpdated }: Props & { onUpdated?: () => void }) {
   const [rows, setRows] = useState<AssignmentRow[]>([]);
   const [open, setOpen] = useState(false);
+  const [editingDetails, setEditingDetails] = useState<AssignmentRow | null>(null);
+  const [canEditDetails, setCanEditDetails] = useState(false);
   const [editingManager, setEditingManager] = useState<AssignmentRow | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -172,6 +243,7 @@ export default function AssignmentsManager({ units, positions, locations }: Prop
     return api("/api/organization/assignments", { signal }).then((response) => {
       if (signal?.aborted) return;
       setRows(list<AssignmentRow>(response, "assignments"));
+      setCanEditDetails((response as { canEditDetails?: boolean } | null)?.canEditDetails === true);
       setError("");
     }).catch((e: unknown) => {
       if (!signal?.aborted) setError(e instanceof Error ? e.message : "دریافت انتصاب‌ها ناموفق بود.");
@@ -192,9 +264,9 @@ export default function AssignmentsManager({ units, positions, locations }: Prop
   const stats = [{label:"انتصاب‌های فعال",value:active.length,icon:Users},{label:"مسئولیت‌های اصلی",value:active.filter(r=>r.isPrimary).length,icon:BriefcaseBusiness},{label:"مسئولیت‌های دیگر",value:active.filter(r=>!r.isPrimary).length,icon:Building2},{label:"کل سوابق انتصاب",value:rows.length,icon:CalendarDays}];
   const filtered = useMemo(()=>rows.filter(r=>{
     if(filter!=="ALL" && r.status!==filter) return false;
-    const text=[r.user?.fullName,r.user?.username,r.userId,r.organizationUnit?.name,units.find(u=>u.id===r.organizationUnitId)?.name,titleOf(r),managerOf(r)].join(" ").toLocaleLowerCase("fa-IR");
+    const text=[r.user?.fullName,r.user?.username,r.userId,r.organizationUnit?.name,units.find(u=>u.id===r.organizationUnitId)?.name,titleOf(r),managerOf(r),serviceLocation(r,units,locations).name].join(" ").toLocaleLowerCase("fa-IR");
     return text.includes(query.trim().toLocaleLowerCase("fa-IR"));
-  }),[rows,filter,query,units]);
+  }),[rows,filter,query,units,locations]);
   async function endAssignment(row:AssignmentRow) {
     if(endingId) return;
     const employee=row.user?.fullName || row.user?.username || row.userId;
@@ -205,15 +277,16 @@ export default function AssignmentsManager({ units, positions, locations }: Prop
     finally{setEndingId(null);}
   }
   return <section dir="rtl" className="grid gap-5 text-[var(--foreground)]">
-    <header className={`${surface} relative overflow-hidden p-5 md:p-7`}><div className="pointer-events-none absolute -left-14 -top-16 size-56 rounded-full bg-[var(--primary)]/10 blur-3xl"/><div className="relative flex flex-wrap items-center justify-between gap-5"><div className="flex items-start gap-4"><div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)]"><Users size={28}/></div><div><p className="mb-1 text-xs font-semibold text-[var(--primary)]">مدیریت منابع انسانی / تشکیلات</p><h2 className="text-xl font-black md:text-2xl">انتصاب و مسئولیت کارکنان</h2><p className="mt-2 max-w-xl text-sm leading-7 text-[var(--muted)]">مسئولیت‌های اصلی، دوم، موقت و پروژه‌ای کارکنان را در واحدهای مختلف مدیریت کنید.</p></div></div><div className="flex flex-wrap gap-2"><button type="button" className={`${secondary} inline-flex items-center gap-2`} onClick={()=>void load()} disabled={loading}><RefreshCw size={16} className={loading?"animate-spin":""}/>بروزرسانی</button><button type="button" className={`${primary} inline-flex items-center gap-2`} onClick={()=>setOpen(true)}><Plus size={17}/>انتصاب جدید</button></div></div></header>
+    <header className={`${surface} relative overflow-hidden p-5 md:p-7`}><div className="pointer-events-none absolute -left-14 -top-16 size-56 rounded-full bg-[var(--primary)]/10 blur-3xl"/><div className="relative flex flex-wrap items-center justify-between gap-5"><div className="flex items-start gap-4"><div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--primary)]/10 text-[var(--primary)]"><Users size={28}/></div><div><p className="mb-1 text-xs font-semibold text-[var(--primary)]">مدیریت منابع انسانی / تشکیلات</p><h2 className="text-xl font-black md:text-2xl">انتصاب و مسئولیت کارکنان</h2><p className="mt-2 max-w-xl text-sm leading-7 text-[var(--muted)]">مسئولیت‌های اصلی، دوم، موقت و پروژه‌ای کارکنان را در واحدهای مختلف مدیریت کنید.</p></div></div><div className="flex flex-wrap gap-2"><button type="button" className={`${secondary} inline-flex items-center gap-2`} onClick={()=>{if(onUpdated) onUpdated(); else void load();}} disabled={loading}><RefreshCw size={16} className={loading?"animate-spin":""}/>بروزرسانی</button><button type="button" className={`${primary} inline-flex items-center gap-2`} onClick={()=>setOpen(true)}><Plus size={17}/>انتصاب جدید</button></div></div></header>
     <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">{stats.map(s=><article key={s.label} className={`${surface} p-4 md:p-5`}><div className="flex items-center justify-between gap-2"><span className="text-xs font-medium text-[var(--muted)] md:text-sm">{s.label}</span><span className="rounded-xl bg-[var(--primary)]/10 p-2 text-[var(--primary)]"><s.icon size={18}/></span></div><p className="mt-3 text-2xl font-black tabular-nums md:text-3xl">{s.value.toLocaleString("fa-IR")}</p></article>)}</div>
     {error&&<ErrorBox>{error}</ErrorBox>}
     <div className={`${surface} overflow-hidden`}><div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] p-4 md:p-5"><div><h3 className="font-bold">فهرست انتصاب‌ها</h3><p className="mt-1 text-xs text-[var(--muted)]">{filtered.length.toLocaleString("fa-IR")} مورد مطابق فیلترها</p></div><div className="flex w-full flex-wrap gap-2 md:w-auto"><div className="relative min-w-[180px] flex-1 md:w-72"><Search size={17} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)]"/><input className={`${input} w-full pr-10`} value={query} onChange={e=>setQuery(e.target.value)} placeholder="جست‌وجوی کارمند، واحد یا سمت..." aria-label="جست‌وجوی انتصاب‌ها"/></div><div className="relative"><select className={`${input} min-w-32 appearance-none pl-8`} value={filter} onChange={e=>setFilter(e.target.value)} aria-label="فیلتر وضعیت"><option value="ALL">همه وضعیت‌ها</option><option value="ACTIVE">فعال</option><option value="ENDED">پایان‌یافته</option><option value="SUSPENDED">معلق</option></select><ChevronDown size={15} className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[var(--muted)]"/></div></div></div>
-      <div className="overflow-x-auto"><table className="w-full min-w-[950px] text-right text-sm"><thead className="bg-black/[0.035] text-xs text-[var(--muted)] dark:bg-white/[0.035]"><tr><th className="p-4 font-semibold">کارمند</th><th className="p-4 font-semibold">جایگاه سازمانی</th><th className="p-4 font-semibold">نوع مسئولیت</th><th className="p-4 font-semibold">مدیر مستقیم</th><th className="p-4 font-semibold">تاریخ شروع</th><th className="p-4 font-semibold">وضعیت</th><th className="p-4 font-semibold">عملیات</th></tr></thead><tbody>{filtered.map(row=>{const employee=row.user?.fullName || row.user?.username || row.userId;return <tr key={row.id} className="border-t border-[var(--border)] transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.025]"><td className="p-4"><div className="flex items-center gap-3"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)]/10 text-xs font-bold text-[var(--primary)]">{initials(employee)}</span><div className="min-w-0"><p className="font-bold">{employee}</p><p className="mt-1 max-w-44 truncate text-xs text-[var(--muted)]" title={row.userId}>{row.user?.username || row.userId}</p></div></div></td><td className="p-4"><p className="font-semibold">{titleOf(row)}</p><p className="mt-1 flex items-center gap-1 text-xs text-[var(--muted)]"><Building2 size={12}/>{row.organizationUnit?.name || units.find(u=>u.id===row.organizationUnitId)?.name || "—"}</p>{!row.positionId&&<span className="mt-1 inline-block text-[11px] text-[var(--primary)]">مسئولیت سفارشی</span>}</td><td className="p-4"><span className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-xs">{kinds[row.assignmentType as AssignmentKind] || row.assignmentType}</span></td><td className="p-4 text-[var(--muted)]"><p>{managerOf(row)}</p>{row.status === "ACTIVE" && <button type="button" disabled={loading || endingId !== null} onClick={() => setEditingManager(row)} className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2 py-1.5 text-xs font-semibold text-[var(--primary)] hover:bg-[var(--primary)]/10 disabled:opacity-50"><Pencil size={13}/>{row.managerAssignmentId ? "تغییر مدیر مستقیم" : "تعیین مدیر مستقیم"}</button>}</td><td className="p-4 text-xs tabular-nums text-[var(--muted)]">{persianDate(row.startDate)}</td><td className="p-4"><span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${row.status==="ACTIVE"?"bg-emerald-500/10 text-emerald-600 dark:text-emerald-400":row.status==="SUSPENDED"?"bg-amber-500/10 text-amber-600":"bg-black/5 text-[var(--muted)] dark:bg-white/10"}`}><span className="size-1.5 rounded-full bg-current"/>{statuses[row.status] || row.status}</span></td><td className="p-4">{row.status==="ACTIVE"?<button type="button" disabled={endingId!==null} onClick={()=>void endAssignment(row)} className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/25 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-500/10 disabled:opacity-50">{endingId===row.id?<LoaderCircle size={14} className="animate-spin"/>:<Ban size={14}/>} {endingId===row.id?"در حال ثبت...":"پایان انتصاب"}</button>:<span className="text-xs text-[var(--muted)]">—</span>}</td></tr>})}</tbody></table></div>
+      <div className="overflow-x-auto"><table className="w-full min-w-[1120px] text-right text-sm"><thead className="bg-black/[0.035] text-xs text-[var(--muted)] dark:bg-white/[0.035]"><tr><th className="p-4 font-semibold">کارمند</th><th className="p-4 font-semibold">جایگاه سازمانی</th><th className="p-4 font-semibold">نوع مسئولیت</th><th className="p-4 font-semibold">مدیر مستقیم</th><th className="p-4 font-semibold">محل خدمت</th><th className="p-4 font-semibold">تاریخ شروع</th><th className="p-4 font-semibold">وضعیت</th><th className="p-4 font-semibold">عملیات</th></tr></thead><tbody>{filtered.map(row=>{const employee=row.user?.fullName || row.user?.username || row.userId;const place=serviceLocation(row,units,locations);return <tr key={row.id} className="border-t border-[var(--border)] transition-colors hover:bg-black/[0.02] dark:hover:bg-white/[0.025]"><td className="p-4"><div className="flex items-center gap-3"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)]/10 text-xs font-bold text-[var(--primary)]">{initials(employee)}</span><div className="min-w-0"><p className="font-bold">{employee}</p><p className="mt-1 max-w-44 truncate text-xs text-[var(--muted)]" title={row.userId}>{row.user?.username || row.userId}</p></div></div></td><td className="p-4"><p className="font-semibold">{titleOf(row)}</p><p className="mt-1 flex items-center gap-1 text-xs text-[var(--muted)]"><Building2 size={12}/>{row.organizationUnit?.name || units.find(u=>u.id===row.organizationUnitId)?.name || "—"}</p>{!row.positionId&&<span className="mt-1 inline-block text-[11px] text-[var(--primary)]">مسئولیت سفارشی</span>}</td><td className="p-4"><span className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-xs">{kinds[row.assignmentType as AssignmentKind] || row.assignmentType}</span></td><td className="p-4 text-[var(--muted)]"><p>{managerOf(row)}</p>{row.status === "ACTIVE" && <button type="button" disabled={loading || endingId !== null} onClick={() => setEditingManager(row)} className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2 py-1.5 text-xs font-semibold text-[var(--primary)] hover:bg-[var(--primary)]/10 disabled:opacity-50"><Pencil size={13}/>{row.managerAssignmentId ? "تغییر مدیر مستقیم" : "تعیین مدیر مستقیم"}</button>}</td><td className="p-4"><p className="flex items-center gap-1 font-medium"><MapPin size={14} className="shrink-0 text-[var(--primary)]"/>{place.name}</p><p className="mt-1 text-xs text-[var(--muted)]">{place.source}{place.inactive ? " (غیرفعال)" : ""}</p></td><td className="p-4 text-xs tabular-nums text-[var(--muted)]">{persianDate(row.startDate)}</td><td className="p-4"><span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${row.status==="ACTIVE"?"bg-emerald-500/10 text-emerald-600 dark:text-emerald-400":row.status==="SUSPENDED"?"bg-amber-500/10 text-amber-600":"bg-black/5 text-[var(--muted)] dark:bg-white/10"}`}><span className="size-1.5 rounded-full bg-current"/>{statuses[row.status] || row.status}</span></td><td className="p-4">{row.status==="ACTIVE"?<div className="flex flex-wrap gap-2">{canEditDetails && <button type="button" disabled={loading || endingId!==null} onClick={()=>setEditingDetails(row)} className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] px-3 py-2 text-xs font-semibold text-[var(--primary)] hover:bg-[var(--primary)]/10 disabled:opacity-50"><Pencil size={14}/>ویرایش انتصاب</button>}<button type="button" disabled={endingId!==null} onClick={()=>void endAssignment(row)} className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/25 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-500/10 disabled:opacity-50">{endingId===row.id?<LoaderCircle size={14} className="animate-spin"/>:<Ban size={14}/>} {endingId===row.id?"در حال ثبت...":"پایان انتصاب"}</button></div>:<span className="text-xs text-[var(--muted)]">—</span>}</td></tr>})}</tbody></table></div>
       {!loading&&filtered.length===0&&<div className="flex flex-col items-center gap-3 px-5 py-16 text-center"><span className="rounded-2xl bg-[var(--primary)]/10 p-4 text-[var(--primary)]"><Users size={27}/></span><p className="font-bold">{rows.length?"موردی با این فیلتر پیدا نشد":"هنوز انتصابی ثبت نشده است"}</p><p className="text-sm text-[var(--muted)]">{rows.length?"عبارت جست‌وجو یا وضعیت را تغییر دهید.":"برای شروع، یک انتصاب جدید تعریف کنید."}</p>{rows.length>0&&<button className={secondary} type="button" onClick={()=>{setQuery("");setFilter("ALL");}}>پاک کردن فیلترها</button>}</div>}
       {loading&&<div className="flex items-center justify-center gap-3 p-12 text-sm text-[var(--muted)]"><LoaderCircle size={20} className="animate-spin"/>در حال دریافت اطلاعات...</div>}
       <div className="border-t border-[var(--border)] px-5 py-3 text-xs text-[var(--muted)]">سوابق انتصاب‌ها پس از پایان مسئولیت حفظ می‌شوند.</div>
     </div>
+    {editingDetails && <AssignmentDetailsEditor row={editingDetails} units={units} locations={locations} close={()=>setEditingDetails(null)} saved={async()=>{if(onUpdated) onUpdated(); else await load();}}/>}
     {editingManager && <ManagerEditor row={editingManager} rows={rows} close={() => setEditingManager(null)} saved={load}/> }
     {open&&<AssignmentForm units={units} positions={positions} locations={locations} assignments={rows} close={()=>setOpen(false)} saved={()=>void load()}/>}
   </section>;

@@ -453,10 +453,6 @@ export type RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput = {
   deleteMany?: Prisma.RolePermissionScalarWhereInput | Prisma.RolePermissionScalarWhereInput[]
 }
 
-export type EnumDataScopeFieldUpdateOperationsInput = {
-  set?: $Enums.DataScope
-}
-
 export type RolePermissionCreateWithoutRoleInput = {
   id?: string
   isAllowed?: boolean

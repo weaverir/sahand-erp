@@ -21,20 +21,22 @@ export async function POST(request: NextRequest, context: Context) {
     assertSameOriginRequest(request);
     const auth = await authorizeGlobalRequest(request, "attendance.attendance.update");
     const reviewerId = auth.user.id;
+    const now = new Date();
+    const activeRole = { isActive: true, OR: [{ expiresAt: null }, { expiresAt: { gt: now } }], role: { isActive: true } };
     const reviewer = await prisma.user.findUnique({
       where: { id: reviewerId },
       select: {
         isActive: true, isSystem: true,
-        roles: { where: { isActive: true }, select: { role: { select: { key: true } } } },
+        roles: { where: activeRole, select: { role: { select: { key: true } } } },
         employeeAssignments: {
-          where: { status: "ACTIVE" },
-          select: { roles: { where: { isActive: true }, select: { role: { select: { key: true } } } } },
+          where: { status: "ACTIVE", startDate: { lte: now }, OR: [{ endDate: null }, { endDate: { gt: now } }] },
+          select: { roles: { where: activeRole, select: { role: { select: { key: true } } } } },
         },
       },
     });
     const globalRoles = reviewer?.roles.map((r) => r.role.key) ?? [];
     const assignmentRoles = reviewer?.employeeAssignments.flatMap((a) => a.roles.map((r) => r.role.key)) ?? [];
-    if (!reviewer?.isActive || reviewer.isSystem || globalRoles.includes("system_admin") ||
+    if (auth.permission.isSystemAdmin || !reviewer?.isActive || reviewer.isSystem || globalRoles.includes("system_admin") ||
         ![...globalRoles, ...assignmentRoles].includes("hr_manager")) {
       return NextResponse.json({ error: "این اقدام فقط برای مدیر منابع انسانی مجاز است." }, { status: 403 });
     }

@@ -55,11 +55,12 @@ async function evaluate(tx: Prisma.TransactionClient, c: Context, operatorUserId
     tx.productionOperatorCapacity.findUnique({where:{operatorUserId},select:{maxMachines:true}}),
     holiday===null ? tx.employeeShiftScheduleSegment.findMany({where:{schedule:{employeeUserId:operatorUserId,status:"APPROVED"},workDate:day,workShiftId:session.workShiftId,startsAt:{lt:session.endsAt},endsAt:{gt:session.startsAt}},select:{startsAt:true,endsAt:true},take:101}) : Promise.resolve(holiday.segments),
     tx.productionMachineAssignment.findMany({where:{...(excludeId?{id:{not:excludeId}}:{}),OR:[{machineId:machine.id},{operatorUserId}],session:{startsAt:{lt:session.endsAt},endsAt:{gt:session.startsAt}}},select:{sessionId:true,routingStepId:true,machineId:true,operatorUserId:true},take:101}),
-    live ? tx.attendanceRecord.findMany({where:{employeeAssignment:{userId:operatorUserId},workDate:{gte:previousDay,lte:day}},select:{status:true,workDate:true,events:{orderBy:[{occurredAt:"asc"},{createdAt:"asc"},{id:"asc"}],take:1001,select:{eventType:true,occurredAt:true,source:true,geofencePassed:true,verifications:{select:{verificationType:true,status:true}}}}},take:21}) : Promise.resolve([]),
+    live ? tx.attendanceRecord.findMany({where:{employeeAssignment:{userId:operatorUserId},workDate:{gte:previousDay,lte:day}},select:{status:true,workDate:true,events:{orderBy:[{occurredAt:"asc"},{createdAt:"asc"},{id:"asc"}],take:1001,select:{eventType:true,occurredAt:true,source:true,geofencePassed:true,verifications:{select:{verificationType:true,status:true,provider:true,details:true}}}}},take:21}) : Promise.resolve([]),
     checkPermission({userId:operatorUserId,permission:"production.work_order.view"},tx),
   ]);
   if (segments.length>100 || bookings.length>100 || records.length>20) fail("اطلاعات بیش از سقف بررسی است؛ بررسی دستی لازم است.");
-  const present=live && verifiedPresence(records,now) && records.some(r=>+r.workDate===+day && verifiedPresence([r],now));
+  const allowMatchOnly = process.env.ATTENDANCE_FACE_MATCH_ONLY_ENABLED === "true";
+  const present=live && verifiedPresence(records,now,allowMatchOnly) && records.some(r=>+r.workDate===+day && verifiedPresence([r],now,allowMatchOnly));
   return {operatorUserId,fullName:operator?.fullName ?? "نامشخص",qualified:qualification?.enabled===true,live,present,exceptionalShiftId:holiday?.exceptionalShiftId??null,
     ...assessCandidate({sessionId:session.id,machineId:machine.id,operatorUserId,machineActive:machine.status==="ACTIVE",machineManaged:machine.managedAssignments,
       orderActive:["RELEASED","IN_PROGRESS"].includes(session.workOrder.status),stepMatches:step.routingVersionId===session.workOrder.routingVersionId && (!step.workCenterCode||step.workCenterCode===machine.workCenterCode),

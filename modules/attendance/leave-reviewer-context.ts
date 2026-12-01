@@ -8,9 +8,18 @@ export async function getLeaveReviewerContext(client: Pick<Prisma.TransactionCli
     isActive: true, isSystem: true, accessLevel: true,
     roles: { where: roleWhere, select: { role: { select: { key: true } } } },
     employeeAssignments: { where: { status: "ACTIVE", startDate: { lte: now }, OR: [{ endDate: null }, { endDate: { gt: now } }] }, select: {
-      id: true, organizationUnitId: true, roles: { where: roleWhere, select: { role: { select: { key: true } } } },
+      id: true, organizationUnitId: true, isPrimary: true, roles: { where: roleWhere, select: { role: { select: { key: true } } } },
     } },
   } });
   if (!actor?.isActive || actor.isSystem || actor.accessLevel !== "ERP") return null;
-  return { roleKeys: new Set([...actor.roles.map(r => r.role.key), ...actor.employeeAssignments.flatMap(a => a.roles.map(r => r.role.key))]), reviewerAssignments: actor.employeeAssignments.map(a => ({ id: a.id, organizationUnitId: a.organizationUnitId, roleKeys: a.roles.map(r => r.role.key) })) };
+  const directRoleKeys = actor.roles.map(r => r.role.key);
+  const primaryAssignments = actor.employeeAssignments.filter(a => a.isPrimary);
+  return {
+    roleKeys: new Set([...directRoleKeys, ...actor.employeeAssignments.flatMap(a => a.roles.map(r => r.role.key))]),
+    reviewerAssignments: actor.employeeAssignments.map(a => ({
+      id: a.id, organizationUnitId: a.organizationUnitId,
+      roleKeys: [...new Set([...a.roles.map(r => r.role.key),
+        ...(primaryAssignments.length === 1 && a.isPrimary && directRoleKeys.includes("production_manager") ? ["production_manager"] : [])])],
+    })),
+  };
 }

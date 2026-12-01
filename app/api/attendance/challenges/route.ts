@@ -1,3 +1,4 @@
+import { faceMatchEnabled, secureAttendanceRequest } from "@/libs/attendance/face-match-policy";
 import { NextRequest } from "next/server";
 import { prisma } from "@/libs/prisma";
 import { errorResponse, successResponse } from "@/libs/api-response";
@@ -22,6 +23,8 @@ function handleError(error: unknown) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!faceMatchEnabled()) return Response.json({ error: "ثبت تردد با تطبیق چهره غیرفعال است." }, { status: 503, headers: { "Cache-Control": "no-store, private" } });
+  if (!secureAttendanceRequest(request)) return Response.json({ error: "اتصال HTTPS معتبر لازم است." }, { status: 403, headers: { "Cache-Control": "no-store, private" } });
   try {
     assertSameOriginRequest(request);
     const auth = await authorizeRequest(request, "attendance.attendance.create");
@@ -51,9 +54,9 @@ export async function POST(request: NextRequest) {
 
     const faceProfile = await prisma.faceIdentityProfile.findUnique({
       where: { userId: auth.user.id },
-      select: { isActive: true, consentAcceptedAt: true },
+      select: { isActive: true, consentAcceptedAt: true, consentVersion: true, referenceImageMimeType: true },
     });
-    if (!faceProfile || !faceProfile.isActive || !faceProfile.consentAcceptedAt) {
+    if (!faceProfile || !faceProfile.isActive || !faceProfile.consentAcceptedAt || faceProfile.consentVersion !== "attendance-face-v1" || faceProfile.referenceImageMimeType !== "image/jpeg") {
       throw new ChallengeError(
         "برای این پرسنل تصویر مرجع و رضایت ثبت‌شده احراز چهره وجود ندارد.",
         409
@@ -82,7 +85,7 @@ export async function POST(request: NextRequest) {
       serverTime: now.toISOString(),
       expiresAt: challenge.expiresAt.toISOString(),
       geofenceRadiusMeters: effectiveGeofenceRadius(location.geofenceRadiusMeters),
-      message: "چالش ایجاد شد؛ احراز زنده چهره و GPS باید پیش از انقضا تکمیل شوند.",
+      message: "چالش ایجاد شد؛ تطبیق چهره و GPS باید پیش از انقضا تکمیل شوند.",
     }, 201);
     response.headers.set("Cache-Control", "no-store, private");
     return response;

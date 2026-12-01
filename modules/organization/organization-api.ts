@@ -49,10 +49,12 @@ export async function requireOrganizationAccess(permission: string) {
   const hasBusinessRole = roleKeys.some(key => businessRoles.includes(key));
 
   // مدیران فنی به چارت واقعی دسترسی دارند؛ هر عملیات تغییردهنده در همین API ثبت حسابرسی می‌شود.
-  if (isSuperAdmin || isSystemAdmin || hasBusinessRole) {
-    if (isSystemAdmin || isSuperAdmin) return { actor, isSystemAdmin, isSuperAdmin };
+  if (isSystemAdmin || isSuperAdmin) return { actor, isSystemAdmin, isSuperAdmin };
+  // Ordinary organization actions use the granted permission, not a hard-coded job title.
+  // Delegation stays restricted to the existing business/technical administrators.
+  if (!permission.startsWith("organization.access.") || hasBusinessRole) {
     const result = await checkPermission({ userId: actor.id, permission });
-    if (result.allowed) return { actor, isSystemAdmin, isSuperAdmin };
+    if (result.allowed && result.scopes.includes("ALL")) return { actor, isSystemAdmin, isSuperAdmin };
   }
   throw new OrganizationApiError("برای این عملیات مجوز سازمانی ندارید.", 403);
 }

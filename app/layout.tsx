@@ -4,11 +4,14 @@ import "./globals.css";
 
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/providers/theme-provider";
+import PwaInstall from "@/components/pwa/pwa-install";
 import ParticleBackground from "@/components/effects/ParticleBackground";
 
 export const metadata: Metadata = {
   title: "Sahand ERP | سیستم مدیریت یکپارچه",
   description: "سامانه مدیریت یکپارچه سهند",
+  appleWebApp: { capable: true, title: "Sahand ERP", statusBarStyle: "default" },
+  icons: { apple: "/pwa/apple-touch-icon.png" },
 };
 
 export default function RootLayout({
@@ -23,6 +26,7 @@ export default function RootLayout({
           <ParticleBackground />
 
           {children}
+          <PwaInstall />
 
           <Toaster
             position="top-center"
