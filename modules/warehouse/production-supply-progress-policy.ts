@@ -9,6 +9,7 @@ function record(v:unknown):Record<string,unknown>{if(!v||typeof v!=='object'||Ar
 function string(v:unknown):string{if(typeof v!=='string'||!v)return fail('اطلاعات مبنای تولید ناقص است.');return v;}
 export function parseSupplyId(value:unknown):string{if(typeof value!=='string'||! /^[A-Za-z0-9_-]{1,128}$/.test(value))throw new DeskError('شناسه درخواست نامعتبر است.',400);return value;}
 export type SupplySource={salesOrderId:string;itemId:string;sku:string;name:string;unit:string;locationId:string;required:string;initialCovered:string;initialShortage:string;requiredBy:string;salesStatus:string;evidence:unknown};
+export type StockSupplySource=Omit<SupplySource,"salesOrderId"|"salesStatus"> & {stockWorkOrderId:string};
 export type SupplyKitLine={itemId:string;batchId:string;reservationId:string;quantity:string;reservation:{id:string;itemId:string;batchId:string|null;locationId:string;referenceType:string;referenceId:string;quantity:string;isActive:boolean}};
 export type SupplyKit={id:string;sequence:number;targetFinishedPieces:number;sourceLocationId:string;status:string;issuedAt:Date|null;issuedByUserId:string|null;acceptedAt:Date|null;lines:SupplyKitLine[]};
 export type SupplyOrder={id:string;lineId:string|null;orderNumber:string;quantity:string;status:string;bomVersionId:string;routingVersionId:string;bomStatus:string;bomSnapshot:unknown;materials:KitMaterial[];kits:SupplyKit[]};
@@ -18,18 +19,20 @@ export type SupplyBalance={itemId:string;batchId:string;verified:string};
 const validDate=(d:Date|null)=>d!==null&&Number.isFinite(d.getTime());
 function quantity(v:string,unit:string){const n=parseStockDecimal(v);if(!KIT_MEASURED_UNIT_SET.has(unit)&&n%scale!==zero)return fail('مقدار شمارشی اعشاری است.');return n;}
 /** Reconcile current kit evidence to the original release; never infer coverage from an incoming receipt. */
-export function calculateSupplyProgress(source:SupplySource,orders:SupplyOrder[],balances:SupplyBalance[],holds:SupplyHold[],movements:SupplyMovement[]){
-  if(!['CONFIRMED','IN_PRODUCTION','PARTIALLY_DELIVERED','DELIVERED','DISPATCHED'].includes(source.salesStatus))return fail('سفارش فروش لغو شده یا نیازمند بررسی است.');
+function reconcileSupplyProgress(source:SupplySource|StockSupplySource,orders:SupplyOrder[],balances:SupplyBalance[],holds:SupplyHold[],movements:SupplyMovement[],allowInitiallyCovered:boolean){
+  const stock='stockWorkOrderId' in source;
+  if(!stock&&!['CONFIRMED','IN_PRODUCTION','PARTIALLY_DELIVERED','DELIVERED','DISPATCHED'].includes(source.salesStatus))return fail('سفارش فروش لغو شده یا نیازمند بررسی است.');
   const evidence=record(source.evidence), required=quantity(source.required,source.unit),initial=quantity(source.initialCovered,source.unit), shortage=quantity(source.initialShortage,source.unit);
-  if(required<=zero||shortage<=zero||initial+shortage!==required||evidence.sourceLocationId!==source.locationId||evidence.start!==source.requiredBy||!Array.isArray(evidence.orders)||!Array.isArray(evidence.needs)||evidence.orders.length!==orders.length||orders.length<1||orders.length>10||evidence.needs.length>200)return fail('سند اولیه درخواست با سفارش تطابق ندارد.');
+  if(required<=zero||(!allowInitiallyCovered&&shortage<=zero)||initial+shortage!==required||evidence.sourceLocationId!==source.locationId||evidence.start!==source.requiredBy||!Array.isArray(evidence.orders)||!Array.isArray(evidence.needs)||evidence.orders.length!==orders.length||orders.length<1||orders.length>10||evidence.needs.length>200)return fail('سند اولیه درخواست با سفارش تطابق ندارد.');
   const original=evidence.needs.map(record).filter(n=>n.itemId===source.itemId);
   if(original.length!==1||original[0].unit!==source.unit||quantity(string(original[0].required),source.unit)!==required||quantity(string(original[0].shortage),source.unit)!==shortage)return fail('کسری اولیه با سند تأیید تولید تطابق ندارد.');
   const identities=new Set<string>(),orderIds=new Set<string>();
   const inputs=orders.map(o=>{
     const row=evidence.orders as unknown[];
-    const match=row.map(record).filter(r=>r.lineId===o.lineId);
-    if(!o.lineId||identities.has(o.lineId)||orderIds.has(o.id)||match.length!==1||match[0].orderNumber!==o.orderNumber||match[0].quantity!==o.quantity||match[0].bomVersionId!==o.bomVersionId||match[0].routingVersionId!==o.routingVersionId||!['RELEASED','IN_PROGRESS','PAUSED','COMPLETED'].includes(o.status)||o.bomStatus!=='APPROVED')return fail('دستور تولید تغییر کرده، لغو شده یا خارج از سند اولیه است.');
-    identities.add(o.lineId);orderIds.add(o.id);
+    const identity=stock?o.id:o.lineId;
+    const match=row.map(record).filter(r=>stock?r.workOrderId===o.id:r.lineId===o.lineId);
+    if(!identity||(stock&&(orders.length!==1||o.id!==source.stockWorkOrderId||o.lineId!==null||evidence.workOrderId!==o.id))||identities.has(identity)||orderIds.has(o.id)||match.length!==1||match[0].orderNumber!==o.orderNumber||match[0].quantity!==o.quantity||match[0].bomVersionId!==o.bomVersionId||match[0].routingVersionId!==o.routingVersionId||!['RELEASED','IN_PROGRESS','PAUSED','COMPLETED'].includes(o.status)||o.bomStatus!=='APPROVED')return fail('دستور تولید تغییر کرده، لغو شده یا خارج از سند اولیه است.');
+    identities.add(identity);orderIds.add(o.id);
     const snapshot=record(o.bomSnapshot);
     if(snapshot.id!==o.bomVersionId||!Array.isArray(snapshot.materials)||snapshot.materials.length!==o.materials.length||o.materials.length>100)return fail('نسخه فرمول ساخت با سند اولیه سازگار نیست.');
     const materials=snapshot.materials.map(v=>{const m=record(v);return {itemId:string(m.itemId),sku:string(m.sku),name:string(m.name),unit:string(m.unit),perFinishedUnit:string(m.perFinishedUnit),wastePercentage:string(m.wastePercentage)};});
@@ -72,7 +75,16 @@ export function calculateSupplyProgress(source:SupplySource,orders:SupplyOrder[]
   if(seenMoves.size!==movements.length||holds.some(h=>h.referenceType===KIT_REFERENCE_TYPE&&seenKits.has(h.referenceId)&&!seenLines.has(h.id)))return fail('حواله یا رزرو اضافی کیت نیازمند بررسی است.');
   const outstanding=required-reserved-issued;
   if(outstanding<zero)return fail('پوشش مواد از نیاز بیشتر است.');
-  if(['DELIVERED','DISPATCHED'].includes(source.salesStatus)&&outstanding!==zero)return fail('سفارش ارسال یا تحویل‌شده دارای مانده مواد است؛ بررسی دستی لازم است.');
+  if(!stock&&['DELIVERED','DISPATCHED'].includes(source.salesStatus)&&outstanding!==zero)return fail('سفارش ارسال یا تحویل‌شده دارای مانده مواد است؛ بررسی دستی لازم است.');
   const current=compareNeeds([{...need,required:formatStockDecimal(outstanding)}],balances,holds)[0];
   return {required:source.required,reserved:formatStockDecimal(reserved),issued:formatStockDecimal(issued),outstanding:formatStockDecimal(outstanding),free:current.free,shortage:current.shortage,status:outstanding===zero?'COVERED' as const:current.shortage==='0'?'AWAITING_RESERVATION' as const:'SHORTAGE' as const,detail};
+}
+
+/** Existing purchase/shortage path: a positive initial shortage is still mandatory. */
+export function calculateSupplyProgress(source:SupplySource|StockSupplySource,orders:SupplyOrder[],balances:SupplyBalance[],holds:SupplyHold[],movements:SupplyMovement[]){
+  return reconcileSupplyProgress(source,orders,balances,holds,movements,false);
+}
+/** Advisory-only reconciliation for approved releases, including initially fully covered ones. */
+export function calculatePreventiveSupplyProgress(source:SupplySource|StockSupplySource,orders:SupplyOrder[],balances:SupplyBalance[],holds:SupplyHold[],movements:SupplyMovement[]){
+  return reconcileSupplyProgress(source,orders,balances,holds,movements,true);
 }

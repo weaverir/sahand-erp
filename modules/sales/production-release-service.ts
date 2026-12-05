@@ -5,6 +5,7 @@ import { prisma } from '@/libs/prisma';
 import type { Prisma } from '@/generated/prisma/client';
 import { checkPermission } from '@/modules/permissions/access-control';
 import { DeskError } from './order-policy';
+import { assertPreReleaseState } from './pre-release-assessment-policy';
 import { allocateFinishedStock, SALES_FINISHED_REFERENCE, aggregateKitNeeds, assertReleaseState, compareNeeds, planWholeKitCoverage, parseRelease, RELEASE_GRANT, RELEASE_LIMITS, RELEASE_VIEW } from './production-release-policy';
 import { prepareKitInTransaction, MaterialKitError } from '@/modules/warehouse/material-kit-service';
 import { KIT_MEASURED_UNIT_SET } from '@/modules/warehouse/material-kit-policy';
@@ -16,19 +17,20 @@ async function global(tx:Prisma.TransactionClient,actor:string,key:string){const
 async function requireAll(tx:Prisma.TransactionClient,actor:string,keys:readonly string[]){for(const key of keys)if(!await global(tx,actor,key))fail('مجوز سراسری لازم است.',403);}
 function day(date:Date|null){return date?.toISOString().slice(0,10)??null;}
 function tehranDay(now:Date){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);return ['year','month','day'].map(k=>parts.find(p=>p.type===k)?.value).join('-');}
-async function loadOrder(tx:Prisma.TransactionClient,actor:string,orderId:string,now:Date,allocateFinished=false){
-  const r=await tx.salesProductionReview.findUnique({where:{salesOrderId:orderId},select:{salesOrderId:true,stage:true,revision:true,createdByUserId:true,salesActorId:true,proposedStart:true,proposedDelivery:true,release:{select:{salesOrderId:true}},salesOrder:{select:{orderNumber:true,status:true,customer:{select:{isActive:true}},lines:{orderBy:{lineNumber:'asc'},take:11,select:{id:true,lineNumber:true,quantity:true,itemId:true,item:{select:{id:true,name:true,sku:true,itemType:true,baseUnit:true,isActive:true,productProfile:{select:{id:true}}}},workOrders:{select:{id:true},take:1},deliveryLines:{select:{id:true},take:1}}}}}}});
+async function loadOrder(tx:Prisma.TransactionClient,actor:string,orderId:string,now:Date,allocateFinished=false,advisoryStart?:string){
+  const r=await tx.salesProductionReview.findUnique({where:{salesOrderId:orderId},select:{salesOrderId:true,stage:true,revision:true,createdByUserId:true,salesActorId:true,proposedStart:true,proposedDelivery:true,release:{select:{salesOrderId:true}},salesOrder:{select:{orderNumber:true,status:true,requestedDeliveryDate:true,customer:{select:{isActive:true}},lines:{orderBy:{lineNumber:'asc'},take:11,select:{id:true,lineNumber:true,quantity:true,itemId:true,item:{select:{id:true,name:true,sku:true,itemType:true,baseUnit:true,isActive:true,productProfile:{select:{id:true}}}},workOrders:{select:{id:true},take:1},deliveryLines:{select:{id:true},take:1}}}}}}});
   if(!r)return fail('سفارش یافت نشد.',404);
-  const start=day(r.proposedStart),delivery=day(r.proposedDelivery);
-  assertReleaseState({stage:r.stage,revision:r.revision,status:r.salesOrder.status,createdByUserId:r.createdByUserId,salesActorId:r.salesActorId,released:!!r.release,start,delivery},actor,tehranDay(now));
+  const start=advisoryStart??day(r.proposedStart),delivery=advisoryStart===undefined?day(r.proposedDelivery):day(r.salesOrder.requestedDeliveryDate);
+  if(advisoryStart!==undefined)assertPreReleaseState({stage:r.stage,revision:r.revision,status:r.salesOrder.status,createdByUserId:r.createdByUserId,salesActorId:r.salesActorId,released:!!r.release,start:advisoryStart,requested:delivery},actor,tehranDay(now));
+  else assertReleaseState({stage:r.stage,revision:r.revision,status:r.salesOrder.status,createdByUserId:r.createdByUserId,salesActorId:r.salesActorId,released:!!r.release,start,delivery},actor,tehranDay(now));
   if(!start||!delivery)return fail('موعد پیشنهادی نامعتبر است.');
   if(!r.salesOrder.customer.isActive||r.salesOrder.lines.length<1||r.salesOrder.lines.length>10)return fail('مشتری یا ردیف‌های سفارش نامعتبر هستند.');
   if(new Set(r.salesOrder.lines.map(l=>l.itemId)).size!==r.salesOrder.lines.length)return fail('محصول تکراری در سفارش.');
   if(r.salesOrder.lines.some(l=>!l.item.isActive||l.item.itemType!=='FINISHED_GOOD'||l.item.baseUnit!=='PIECE'||(!allocateFinished&&!l.item.productProfile)||l.workOrders.length||(allocateFinished&&l.deliveryLines?.length)))return fail('محصول شمارشی فعال با پروفایل ساخت و بدون دستور تولید قبلی لازم است.');
   return {r,start,delivery};
 }
-async function makePlan(tx:Prisma.TransactionClient,actor:string,orderId:string,locationId:string,now:Date,allocateFinished=false){
-  const {r,start,delivery}=await loadOrder(tx,actor,orderId,now,allocateFinished);
+async function makePlan(tx:Prisma.TransactionClient,actor:string,orderId:string,locationId:string,now:Date,allocateFinished=false,advisoryStart?:string){
+  const {r,start,delivery}=await loadOrder(tx,actor,orderId,now,allocateFinished,advisoryStart);
   const location=await tx.stockLocation.findFirst({where:{id:locationId,isActive:true,warehouse:{isActive:true}},select:{id:true,name:true,code:true,warehouse:{select:{name:true}}}});
   if(!location)return fail('محل انبار فعال نیست.',404);
   const productIds=r.salesOrder.lines.map(l=>l.itemId);
@@ -108,8 +110,20 @@ async function makePlan(tx:Prisma.TransactionClient,actor:string,orderId:string,
   const availableReady=finished.length===0&&coverage.prepared<coverage.total;
   const availableMaterials=needs.map(n=>({...n,reserved:formatStockDecimal(parseStockDecimal(n.required)-parseStockDecimal(n.shortage))}));
   const warnings=[...(finished.length?['برای بعضی محصولات موجودی آماده وجود دارد؛ مسیر تخصیص محصول آماده هنوز تکمیل نشده است.']:[]),...(needs.some(n=>n.shortage!=='0')?['مواد این محل برای تمام کیت‌ها کافی نیست. مواد موجود قابل رزرو هستند؛ کیت ناقص تا تکمیل مواد قابل خروج نیست. درخواست تأمین کسری هنگام تأیید تولید ثبت می‌شود.']:[])];
-  const token=createHash('sha256').update(JSON.stringify({orderId,revision:r.revision,start,delivery,locationId,orders,needs,eligible,active,coverage,finishedPlan,finishedSnapshot})).digest('hex');
+  const token=advisoryStart!==undefined?'':createHash('sha256').update(JSON.stringify({orderId,revision:r.revision,start,delivery,locationId,orders,needs,eligible,active,coverage,finishedPlan,finishedSnapshot})).digest('hex');
   return {finishedPlan,products:r.salesOrder.lines.map(l=>{const o=orders.find(o=>o.lineId===l.id);return {lineId:l.id,sku:l.item.sku,name:l.item.name,quantity:l.quantity.toString(),toProduce:o?.quantity??'0',bomVersion:o?.bomVersion??null,routingVersion:o?.routingVersion??null,finishedStockExists:finishedIds.has(l.itemId)};}),orderId,revision:r.revision,start,delivery,location,orders,needs,plans:demand.plans,kitCount:demand.count,coverage,partialReady,availableReady,availableMaterials,token,warnings,ready:warnings.length===0,plannedStartAt,plannedEndAt};
+}
+/** No release token or execution identity is returned for the pre-proposal assessment. */
+export async function readPreReleasePlanInTransaction(tx:Prisma.TransactionClient,actor:string,q:{orderId:string;locationId:string|null;start:string},now:Date){
+  await requireAll(tx,actor,RELEASE_VIEW);
+  if(!q.locationId){
+    const {r,delivery}=await loadOrder(tx,actor,q.orderId,now,false,q.start);
+    const locations=await tx.stockLocation.findMany({where:{isActive:true,warehouse:{isActive:true}},select:{id:true,name:true,code:true,warehouse:{select:{name:true}}},orderBy:[{warehouseId:'asc'},{code:'asc'}],take:RELEASE_LIMITS.locations+1});
+    if(locations.length>RELEASE_LIMITS.locations)return fail('فهرست محل برداشت از سقف بررسی بیشتر است.');
+    return {kind:'options' as const,orderNumber:r.salesOrder.orderNumber,requested:delivery,locations};
+  }
+  const p=await makePlan(tx,actor,q.orderId,q.locationId,now,false,q.start);
+  return {kind:'assessment' as const,requested:p.delivery,start:p.start,location:p.location,orders:p.orders,plans:p.plans,needs:p.needs,kitCount:p.kitCount,warnings:p.warnings};
 }
 export async function readProductionRelease(actor:string,q:{orderId:string;locationId:string|null;allocateFinished?:boolean}){
   return prisma.$transaction(async tx=>{

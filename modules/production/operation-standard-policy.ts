@@ -13,13 +13,40 @@ export function parseRate(value: unknown): string {
   return printQuantity(valueScaled);
 }
 
+/** Capacity bounds are positive good-output rates in the same unit and productive hour. */
+export function parseCapacityRange(min: unknown, standard: unknown, max: unknown) {
+  const minGoodPerHour = parseRate(min);
+  const goodPerHour = parseRate(standard);
+  const maxGoodPerHour = parseRate(max);
+  // All rates have at most 4 decimals; compare fixed-point integers.
+  const scaled = (rate: string) => {
+    const [whole, fraction = ""] = rate.split(".");
+    return BigInt(whole) * SCALE + BigInt(fraction.padEnd(4, "0"));
+  };
+  if (scaled(minGoodPerHour) > scaled(goodPerHour) || scaled(goodPerHour) > scaled(maxGoodPerHour)) {
+    throw new Error("ترتیب ظرفیت باید حداقل ≤ استاندارد ≤ حداکثر باشد.");
+  }
+  return { minGoodPerHour, goodPerHour, maxGoodPerHour };
+}
+
+export function capacityBand(actual: number | null, min: string | null, max: string | null) {
+  if (actual === null || !Number.isFinite(actual) || actual < 0 || min === null || max === null) return null;
+  try {
+    const low = Number(parseRate(min)), high = Number(parseRate(max));
+    if (low > high) return null;
+    return actual < low ? "BELOW" : actual > high ? "ABOVE" : "WITHIN";
+  } catch { return null; }
+}
+
 export function parseStandardDraft(value: unknown) {
-  const obj = plainObject(value, ["machineId", "routingStepId", "outputUnit", "goodPerHour", "notes"]);
+  const obj = plainObject(value, ["machineId", "routingStepId", "outputUnit", "goodPerHour", "notes", "minGoodPerHour", "maxGoodPerHour"]);
   return {
     machineId: identifier(obj.machineId),
     routingStepId: identifier(obj.routingStepId),
     outputUnit: unit(obj.outputUnit),
     goodPerHour: parseRate(obj.goodPerHour),
+    ...(Object.hasOwn(obj, "minGoodPerHour") || Object.hasOwn(obj, "maxGoodPerHour")
+      ? parseCapacityRange(obj.minGoodPerHour, obj.goodPerHour, obj.maxGoodPerHour) : {}),
     notes: limitedText(obj.notes, 600) || null,
   };
 }

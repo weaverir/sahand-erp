@@ -20,21 +20,22 @@ export const stageMeta = {
 const format = new Intl.NumberFormat("fa-IR");
 
 /** Counts come from the already authorized, unfiltered review-stage groupBy. */
-export function OrderStageOverview({ stages, counts, active, href }: { stages: Stage[]; counts: {stage:Stage;count:number}[]; active:Stage|"ALL"; href:(stage:Stage|"ALL")=>string }) {
+export function OrderStageOverview({ stages, counts, active, href, compact = false }: { stages: Stage[]; counts: {stage:Stage;count:number}[]; active:Stage|"ALL"; href:(stage:Stage|"ALL")=>string; compact?:boolean }) {
   const values = stages.map(stage=>({stage, count:counts.find(c=>c.stage===stage)?.count??0, ...stageMeta[stage]}));
   const total = values.reduce((sum,v)=>sum+v.count,0);
-  return <section aria-label="نمای کلی مراحل بررسی" className="grid min-w-0 gap-3">
-    <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,164px),1fr))]">
-      {values.map(({stage,count,label,icon:Icon,tone})=><Link key={stage} href={href(stage)} aria-current={active===stage?"page":undefined} className={`${orderPanel} grid min-h-28 content-between gap-3 !p-3 transition-colors hover:border-[var(--ord-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ord-accent)] ${active===stage?"ring-2 ring-[var(--ord-accent)]":""}`}>
-        <div className="flex min-w-0 items-start justify-between gap-2"><span className="min-w-0 text-xs font-semibold leading-6 [overflow-wrap:anywhere]">{label}</span><span className={`grid size-9 shrink-0 place-items-center rounded-xl ${tone}`}><Icon size={17} aria-hidden="true"/></span></div>
-        <div className="flex items-end justify-between gap-2"><strong className="text-2xl font-black tabular-nums [overflow-wrap:anywhere]">{format.format(count)}</strong><ArrowLeft size={15} aria-hidden="true" className="shrink-0 text-[var(--ord-muted)]"/></div>
-      </Link>)}
-    </div>
-    <figure className={`${orderPanel} m-0 grid gap-3`} aria-label="توزیع تعداد سفارش‌ها بر اساس مرحله بررسی">
+  const distribution=<figure className={`${orderPanel} m-0 grid gap-3`} aria-label="توزیع تعداد سفارش‌ها بر اساس مرحله بررسی">
       <div className="flex flex-wrap items-center justify-between gap-3"><div className="flex min-w-0 items-center gap-3"><span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-800 group-data-[theme=dark]/theme:bg-blue-400/15 group-data-[theme=dark]/theme:text-blue-200"><BarChart3 size={20} aria-hidden="true"/></span><div><h2 className="text-sm font-bold">توزیع مراحل بررسی</h2><p className={orderMuted}>همه سفارش‌های قابل مشاهده، مستقل از جست‌وجو و صفحه جاری</p></div></div><Link href={href("ALL")} aria-current={active==="ALL"?"page":undefined} className={orderButton}><strong className="tabular-nums">{format.format(total)}</strong> کل سفارش‌ها <ArrowLeft size={16} aria-hidden="true"/></Link></div>
       {total===0?<p className={`${orderMuted} rounded-xl bg-[var(--ord-subtle)] p-3`}>هنوز سفارشی در مراحل قابل مشاهده ثبت نشده است.</p>:<div className="flex h-3 w-full overflow-hidden rounded-full bg-[var(--ord-subtle)]" aria-hidden="true">{values.filter(v=>v.count>0).map(v=><span key={v.stage} className="h-full min-w-0" style={{width:`${v.count/total*100}%`,backgroundColor:v.color}}/>)}</div>}
       <figcaption className="flex flex-wrap gap-x-5 gap-y-2">{values.map(v=><span key={v.stage} className="inline-flex items-center gap-2 text-xs text-[var(--ord-muted)]"><i aria-hidden="true" className="size-2.5 shrink-0 rounded-full" style={{backgroundColor:v.color}}/>{v.label}: <b className="tabular-nums text-[var(--ord-text)]">{format.format(v.count)}</b></span>)}</figcaption>
       <p className={orderMuted}>این نمودار مرحله بررسی ثبت‌شده را نشان می‌دهد، نه پیشرفت فیزیکی تولید یا وضعیت جاری ارسال و تحویل.</p>
-    </figure>
+    </figure>;
+  return <section aria-label="نمای کلی مراحل بررسی" className="grid min-w-0 gap-3">
+    <div className="grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,164px),1fr))]">
+      {values.map(({stage,count,label,icon:Icon,tone})=><Link key={stage} href={href(stage)} aria-current={active===stage?"page":undefined} className={`${orderPanel} grid ${compact?"min-h-20":"min-h-28"} content-between gap-3 !p-3 transition-colors hover:border-[var(--ord-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ord-accent)] ${active===stage?"ring-2 ring-[var(--ord-accent)]":""}`}>
+        <div className="flex min-w-0 items-start justify-between gap-2"><span className="min-w-0 text-xs font-semibold leading-6 [overflow-wrap:anywhere]">{label}</span><span className={`grid size-9 shrink-0 place-items-center rounded-xl ${tone}`}><Icon size={17} aria-hidden="true"/></span></div>
+        <div className="flex items-end justify-between gap-2"><strong className="text-2xl font-black tabular-nums [overflow-wrap:anywhere]">{format.format(count)}</strong><ArrowLeft size={15} aria-hidden="true" className="shrink-0 text-[var(--ord-muted)]"/></div>
+      </Link>)}
+    </div>
+    {compact?<details className="min-w-0"><summary className="cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold text-[var(--ord-muted)]">آمار و نمودار مراحل بررسی</summary>{distribution}</details>:distribution}
   </section>;
 }

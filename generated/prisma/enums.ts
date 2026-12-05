@@ -299,6 +299,15 @@ export const SalesOrderStatus = {
 export type SalesOrderStatus = (typeof SalesOrderStatus)[keyof typeof SalesOrderStatus]
 
 
+export const CustomerType = {
+  UNSPECIFIED: 'UNSPECIFIED',
+  INDIVIDUAL: 'INDIVIDUAL',
+  COMPANY: 'COMPANY'
+} as const
+
+export type CustomerType = (typeof CustomerType)[keyof typeof CustomerType]
+
+
 export const DeliveryStatus = {
   DRAFT: 'DRAFT',
   POSTED: 'POSTED',
@@ -306,6 +315,14 @@ export const DeliveryStatus = {
 } as const
 
 export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus]
+
+
+export const CommercialPartyKind = {
+  INDIVIDUAL: 'INDIVIDUAL',
+  COMPANY: 'COMPANY'
+} as const
+
+export type CommercialPartyKind = (typeof CommercialPartyKind)[keyof typeof CommercialPartyKind]
 
 
 export const DataScope = {
@@ -850,3 +867,96 @@ export const OfficeRecordKind = {
 } as const
 
 export type OfficeRecordKind = (typeof OfficeRecordKind)[keyof typeof OfficeRecordKind]
+
+
+export const CustomerCrmActivityType = {
+  CALL_IN: 'CALL_IN',
+  CALL_OUT: 'CALL_OUT',
+  MEETING: 'MEETING',
+  ONLINE_MEETING: 'ONLINE_MEETING',
+  MESSAGE: 'MESSAGE',
+  NEGOTIATION: 'NEGOTIATION',
+  OTHER: 'OTHER'
+} as const
+
+export type CustomerCrmActivityType = (typeof CustomerCrmActivityType)[keyof typeof CustomerCrmActivityType]
+
+
+export const CustomerCrmActivityOutcome = {
+  COMPLETED: 'COMPLETED',
+  FOLLOW_UP: 'FOLLOW_UP',
+  NO_RESPONSE: 'NO_RESPONSE',
+  NOT_INTERESTED: 'NOT_INTERESTED'
+} as const
+
+export type CustomerCrmActivityOutcome = (typeof CustomerCrmActivityOutcome)[keyof typeof CustomerCrmActivityOutcome]
+
+
+export const CustomerCrmFollowUpStatus = {
+  OPEN: 'OPEN',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type CustomerCrmFollowUpStatus = (typeof CustomerCrmFollowUpStatus)[keyof typeof CustomerCrmFollowUpStatus]
+
+
+export const CustomerCrmFollowUpEventAction = {
+  CREATE: 'CREATE',
+  RESCHEDULE: 'RESCHEDULE',
+  COMPLETE: 'COMPLETE',
+  CANCEL: 'CANCEL'
+} as const
+
+export type CustomerCrmFollowUpEventAction = (typeof CustomerCrmFollowUpEventAction)[keyof typeof CustomerCrmFollowUpEventAction]
+
+
+export const CustomerCrmOpportunityStage = {
+  LEAD: 'LEAD',
+  NEGOTIATION: 'NEGOTIATION',
+  QUOTED: 'QUOTED',
+  DECISION: 'DECISION',
+  WON: 'WON',
+  LOST: 'LOST'
+} as const
+
+export type CustomerCrmOpportunityStage = (typeof CustomerCrmOpportunityStage)[keyof typeof CustomerCrmOpportunityStage]
+
+
+export const ProductDefinitionRequestStatus = {
+  SUBMITTED: 'SUBMITTED',
+  IN_REVIEW: 'IN_REVIEW',
+  COMPLETED: 'COMPLETED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ProductDefinitionRequestStatus = (typeof ProductDefinitionRequestStatus)[keyof typeof ProductDefinitionRequestStatus]
+
+
+export const QuotationPaymentMethod = {
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  CHEQUE: 'CHEQUE'
+} as const
+
+export type QuotationPaymentMethod = (typeof QuotationPaymentMethod)[keyof typeof QuotationPaymentMethod]
+
+
+export const QuotationPaymentStatus = {
+  REGISTERED: 'REGISTERED',
+  CLEARED: 'CLEARED',
+  BOUNCED: 'BOUNCED',
+  VOIDED: 'VOIDED',
+  TRANSFERRED: 'TRANSFERRED',
+  TRANSFERRED_CLEARED: 'TRANSFERRED_CLEARED'
+} as const
+
+export type QuotationPaymentStatus = (typeof QuotationPaymentStatus)[keyof typeof QuotationPaymentStatus]
+
+
+export const StockProductionRequestStatus = {
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type StockProductionRequestStatus = (typeof StockProductionRequestStatus)[keyof typeof StockProductionRequestStatus]

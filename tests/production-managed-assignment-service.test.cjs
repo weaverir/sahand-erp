@@ -106,3 +106,18 @@ test('managed malformed baseline fails before writes',async()=>{const h=harness(
 
 test('managed holiday allocation requires exact approved mandatory HR exception and audits its ID',async()=>{const h=harness({holiday:true,noSchedule:true});const r=await h.service.allocateManaged({...key,mode:'MANUAL',operatorUserId:'operator01'},actor);assert.equal(r.operatorUserId,'operator01');assert.equal(h.audit[0].details.exceptionalShiftId,'exception01');});
 test('weekly holiday schedule never substitutes missing, optional, cancelled, short or leave-conflicting exceptional approval',async()=>{for(const patch of [{noException:true},{exception:{mandatory:false}},{exception:{status:'CANCELLED'}},{exception:{endsAt:new Date('2099-01-12T10:30:00Z')}},{leave:true}]){const h=harness({holiday:true,...patch});await assert.rejects(h.service.allocateManaged({...key,mode:'MANUAL',operatorUserId:'operator01'},actor));assert.equal(h.calls.length,0);}});
+
+test('reviewed APS registration writes exact operator with manual mode and audit group',async()=>{
+  const h=harness();h.tx.productionMachineAssignment.findFirst=async()=>null;
+  const s=await h.tx.productionShiftSession.findUnique();
+  const result=await h.service.registerReviewedApsResource(h.tx,actor,{...key,stepId:key.routingStepId,operatorId:'operator02',start:s.startsAt.toISOString(),end:s.endsAt.toISOString()},'batch01','review');
+  assert.equal(result.operatorUserId,'operator02');assert.equal(h.calls[0][1].data.allocationMode,'MANUAL');assert.equal(h.audit[0].details.source,'APS_RESOURCE_REVIEW');assert.equal(h.audit[0].details.batchId,'batch01');
+});
+test('reviewed APS registration rejects occupied stage, leave, revoked qualification and started session',async()=>{
+  for(const options of [{existing:true},{leave:true},{noQualification:true},{live:true}]){
+    const h=harness(options);h.tx.productionMachineAssignment.findFirst=async()=>options.existing?{id:'existing'}:null;
+    const s=await h.tx.productionShiftSession.findUnique();
+    await assert.rejects(h.service.registerReviewedApsResource(h.tx,actor,{...key,stepId:key.routingStepId,operatorId:'operator02',start:s.startsAt.toISOString(),end:s.endsAt.toISOString()},'batch01','review'));
+    assert.equal(h.calls.length,0);assert.equal(h.audit.length,0);
+  }
+});

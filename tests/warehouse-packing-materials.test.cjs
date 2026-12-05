@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),ts=require('typescript');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 function loader(mocks={}){const cache=new Map();function load(file){const absolute=path.resolve(root,file);if(cache.has(absolute))return cache.get(absolute).exports;const m={exports:{}};cache.set(absolute,m);const r=ts.transpileModule(fs.readFileSync(absolute,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX},reportDiagnostics:true});assert.deepEqual(r.diagnostics.filter(d=>d.category===1),[]);new Function('require','module','exports',r.outputText)(id=>{if(Object.hasOwn(mocks,id))return mocks[id];if(id.startsWith('node:'))return require(id);const base=path.resolve(path.dirname(absolute),id);return load(base.endsWith('.ts')?base:base+'.ts');},m,m.exports);return m.exports;}return load;}
-const {parseConfirmation,verifyObservedPackages,verifyCurrentAllocation,PACKING_CONFIRM}=loader()('modules/warehouse/packing-confirmation-policy.ts');
+loader()('modules/warehouse/packing-confirmation-policy.ts');
 const {parseMaterialCommand,parseReverseCommand,verifyMaterialStock,verifyConfirmedEvidence,PACKING_MATERIALS,PACKING_REVERSE}=loader()('modules/warehouse/packing-material-policy.ts');
 const {PACKING_VIEW}=loader()('modules/warehouse/packing-readiness-policy.ts');
 const {PACKING_MANIFEST_VIEW}=loader()('modules/warehouse/packing-manifest-policy.ts');

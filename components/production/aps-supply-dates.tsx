@@ -1,0 +1,13 @@
+import type {readApsSupplyForecasts} from '@/modules/warehouse/supply-forecast-service';
+const number=new Intl.NumberFormat('fa-IR');
+const day=(v:string)=>new Intl.DateTimeFormat('fa-IR',{timeZone:'UTC',dateStyle:'short'}).format(new Date(v+'T00:00:00Z'));
+export default function ApsSupplyDates({data}:{data:Awaited<ReturnType<typeof readApsSupplyForecasts>>}){
+  const known=data.rows.filter(r=>r.days!==null),late=known.filter(r=>r.days!>0).length,unknown=data.rows.length-known.length;
+  const extent=Math.max(1,...known.map(r=>Math.abs(r.days!)));
+  return <section className="space-y-3 rounded-2xl border border-[var(--prd-border)] bg-[var(--prd-panel)] p-4">
+    <h2 className="font-bold">تقویم تأمین مواد مرتبط با برنامه تولید</h2><p className="text-xs leading-6 opacity-75">تاریخ نیاز اولیه در برابر آخرین تخمین مدیرعامل. این نمودار اسناد اولیه را نشان می‌دهد؛ کسری جاری، تخصیص مواد، آمادگی نهایی سفارش و تاریخ پایان تولید در این نما احراز نشده‌اند.</p>
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{([['تاریخ ثبت‌شده',known.length],['پس از تاریخ نیاز اولیه',late],['نامشخص یا نامعتبر',unknown]] as const).map(([label,n])=><div key={label} className="rounded-lg bg-slate-500/10 p-3"><p className="text-xs opacity-70">{label}</p><p className="text-xl font-bold">{number.format(n)}</p></div>)}</div>
+    {data.rows.map(r=><article key={r.id} className="space-y-1 rounded-lg border border-[var(--prd-border)] p-3"><div className="flex flex-wrap justify-between gap-2 text-sm"><strong>{r.name} <span dir="ltr">{r.sku}</span></strong><span>فروش {r.orderNumber}</span></div><p className="text-xs opacity-75">دستورهای مرتبط با سفارش فروش: {r.workOrders.join('، ')}</p><div className="flex flex-wrap justify-between gap-2 text-sm"><span>نیاز اولیه: {day(r.requiredBy)}</span><span>تخمین: {r.eta?day(r.eta):r.invalid?'سابقه نامعتبر':'نامشخص'}</span></div>{r.days!==null&&<><div dir="ltr" className="relative h-3 rounded bg-slate-500/15"><div className="absolute inset-y-0 left-1/2 w-px bg-slate-500"/><div className={`absolute h-3 rounded ${r.days>0?'bg-amber-600':'bg-teal-600'}`} style={{left:`${r.days<0?50-Math.abs(r.days)/extent*50:50}%`,width:`${Math.abs(r.days)/extent*50}%`}}/></div><p className="text-xs">{r.days===0?'در روز نیاز اولیه':`${number.format(Math.abs(r.days))} روز ${r.days>0?'پس از':'پیش از'} نیاز اولیه`}</p></>}</article>)}
+    {!data.rows.length&&<p className="text-sm opacity-75">سند اولیه کسری مرتبط در دامنه بررسی یافت نشد؛ این پیام تأیید آمادگی مواد نیست.</p>}{data.limited&&<p className="text-xs text-amber-600">فقط ۳۰ سند اول به ترتیب تاریخ نیاز نمایش داده می‌شود.</p>}
+  </section>;
+}

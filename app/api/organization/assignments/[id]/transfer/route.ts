@@ -3,7 +3,6 @@ import { assertEmployeeShiftCompatibility, OrganizationShiftConflictError, asser
 import { runShiftWrite } from "@/modules/shifts/shift-write-transaction";
 
 import { NextRequest } from "next/server";
-import { prisma } from "@/libs/prisma";
 import { Prisma } from "@/generated/prisma/client";
 import {
   successResponse,

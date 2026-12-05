@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, ClipboardCheck, PackagePlus, RefreshCw, AlertTriangle } from "lucide-react";
+import { filterReceipts, type ReceiptFilter } from "@/modules/warehouse/warehouse-workspace-view";
 import SupplierEditor, { type SupplierRecord } from "@/components/warehouse/supplier-editor";
 
 type Reference = {
@@ -41,6 +42,9 @@ export default function ReceiptClient({canCreate,canApprove,canAccessOrders,acto
   const [lines,setLines]=useState<FormLine[]>([emptyLine()]);
   const [orderId,setOrderId]=useState(initialOrderId);
   const [order,setOrder]=useState<OrderProgress|null>(null);
+  const [receiptQuery,setReceiptQuery]=useState("");
+  const [receiptFilter,setReceiptFilter]=useState<ReceiptFilter>("ALL");
+  const visibleReceipts=filterReceipts(receipts,receiptFilter,receiptQuery);
   const [selectedPost,setSelectedPost]=useState<string|null>(null);
   const load=useCallback(async()=>{
     const [ref,list]=await Promise.all([
@@ -139,12 +143,13 @@ export default function ReceiptClient({canCreate,canApprove,canAccessOrders,acto
     <header className="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-sm group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:bg-[#151b37]/80">
       <Link href="/warehouse" className="mb-3 inline-flex items-center gap-2 text-xs text-blue-600"><ArrowRight size={15}/> بازگشت به انبار</Link>
       <h1 className="flex items-center gap-2 text-xl font-black text-slate-900 group-data-[theme=dark]/theme:text-white"><PackagePlus/> رسید ورود کالا از تأمین‌کننده</h1>
-      <p className="mt-2 text-sm leading-7 text-slate-600 group-data-[theme=dark]/theme:text-slate-300">رسید ابتدا پیش‌نویس می‌شود و فقط با تأیید مجاز، موجودی قرنطینه افزایش می‌یابد. اطلاعات فروش و سپیدار در این مرحله تغییر نمی‌کنند.</p>
+      <p className="mt-2 text-sm leading-7 text-slate-600 group-data-[theme=dark]/theme:text-slate-300">رسید ابتدا پیش‌نویس می‌شود و فقط با تأیید مجاز، موجودی قرنطینه افزایش می‌یابد. ثبت قطعی رسید به معنی تأیید کیفیت یا موجودی آزاد نیست.</p>
     </header>
+    <ol aria-label="مراحل دریافت کالا" className="grid gap-2 sm:grid-cols-3">{["۱. ثبت پیش‌نویس (بدون تغییر موجودی)","۲. تأیید رسید (ورود به قرنطینه)","۳. کنترل کیفیت و در صورت نیاز اندازه‌گیری"].map(step=><li key={step} className="rounded-xl border border-slate-400/25 p-3 text-sm font-medium">{step}</li>)}</ol>
     {error&&<div role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800">{error}</div>}
     {message&&<div role="status" className="rounded-xl border border-green-300 bg-green-50 p-3 text-sm text-green-800">{message}</div>}
-    <section className="rounded-3xl border border-slate-200 bg-white/80 p-5 shadow-sm group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:bg-[#151b37]/80">
-      <h2 className="mb-4 text-base font-bold text-slate-900 group-data-[theme=dark]/theme:text-white">ثبت پیش‌نویس رسید</h2>
+    <details open={!!initialOrderId} className="rounded-3xl border border-slate-200 bg-white/80 p-5 shadow-sm group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:bg-[#151b37]/80">
+      <summary className="cursor-pointer text-base font-bold">ثبت پیش‌نویس رسید</summary><div className="mt-4">
       {!canCreate?<p className="text-sm text-amber-700">مجوز `warehouse.goods_receipt.create` برای ثبت رسید لازم است.</p>:null}
       <form onSubmit={saveDraft} className="space-y-4">
         {canCreate&&canAccessOrders&&<div className="rounded-xl border border-slate-400/30 p-3 space-y-2">
@@ -170,12 +175,14 @@ export default function ReceiptClient({canCreate,canApprove,canAccessOrders,acto
         </div>)}
         <label className="block"><span className={labelClass}>توضیحات</span><textarea className={inputClass} rows={2} value={notes} onChange={e=>setNotes(e.target.value)} maxLength={500} disabled={!canCreate||busy}/></label>
         <div className="flex flex-wrap gap-2"><button type="button" className="rounded-xl border border-blue-300 px-4 py-2 text-sm text-blue-700 disabled:opacity-50" onClick={()=>setLines(current=>current.length<30?[...current,{...emptyLine(),itemId:order?.itemId??""}]:current)} disabled={!canCreate||busy||lines.length>=30}>+ افزودن ردیف</button><button type="submit" className="rounded-xl bg-blue-600 px-5 py-2 text-sm font-semibold text-white disabled:opacity-50" disabled={!canCreate||busy||!references||!!(orderId.trim()&&!order)}>{busy?"در حال ثبت...":"ثبت پیش‌نویس رسید"}</button></div>
-      </form>
-    </section>
+      </form></div>
+    </details>
     <section className="rounded-3xl border border-slate-200 bg-white/80 p-5 shadow-sm group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:bg-[#151b37]/80">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><h2 className="text-base font-bold text-slate-900 group-data-[theme=dark]/theme:text-white">آخرین رسیدها</h2><button type="button" className="inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs" onClick={()=>void load().catch(e=>setError(e instanceof Error?e.message:"بروزرسانی ناموفق بود."))}><RefreshCw size={14}/> تازه‌سازی</button></div>
       {!canApprove&&<p className="mb-3 text-xs text-amber-700">تأیید قطعی به مجوز `warehouse.goods_receipt.approve` با دامنه سراسری نیاز دارد. مدیر سیستم نیز بدون این مجوز تجاری اجازه تأیید ندارد.</p>}
-      <div className="space-y-3">{receipts.length===0?<p className="text-sm text-slate-500">رسیدی برای نمایش وجود ندارد.</p>:receipts.map(receipt=><article key={receipt.id} className="rounded-xl border border-slate-200/80 p-3 group-data-[theme=dark]/theme:border-white/10">
+      <div className="mb-4 grid gap-2 sm:grid-cols-2"><label className="text-xs font-medium">جست‌وجوی رسید، بچ یا کالا<input className={inputClass} value={receiptQuery} onChange={e=>setReceiptQuery(e.target.value)} placeholder="نام کالا یا شماره رسید"/></label><label className="text-xs font-medium">وضعیت رسید<select className={inputClass} value={receiptFilter} onChange={e=>setReceiptFilter(e.target.value as ReceiptFilter)}><option value="ALL">همه</option><option value="DRAFT">منتظر ثبت قطعی</option><option value="POSTED">ثبت قطعی</option><option value="CANCELLED">لغوشده</option></select></label></div>
+      <p className="mb-3 text-xs opacity-70">{visibleReceipts.length} از {receipts.length} رسید دریافت‌شده؛ جست‌وجو در همین فهرست است.</p>
+      <div className="space-y-3">{visibleReceipts.length===0?<p className="text-sm text-slate-500">رسیدی مطابق فیلتر فعلی وجود ندارد.</p>:visibleReceipts.map(receipt=><article key={receipt.id} className="rounded-xl border border-slate-200/80 p-3 group-data-[theme=dark]/theme:border-white/10">
         <div className="flex flex-wrap items-center justify-between gap-3"><div><strong className="text-sm">{receipt.receiptNumber}</strong><span className="mr-2 text-xs text-slate-500">{receipt.supplier.name} · {receipt.status==="POSTED"?"ثبت نهایی (ورود به قرنطینه)":receipt.status==="CANCELLED"?"لغوشده":"پیش‌نویس"}</span></div>{receipt.status==="DRAFT"&&<button type="button" disabled={!canApprove||busy||!!(receipt.purchaseOrderRequestId&&(!canAccessOrders||receipt.purchaseReceiptCreatedByUserId===actor))} onClick={()=>void post(receipt.id)} className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-3 py-2 text-xs font-semibold text-white disabled:opacity-40"><ClipboardCheck size={14}/>{busy&&selectedPost===receipt.id?"در حال تأیید...":"تأیید و ثبت نهایی"}</button>}</div>
         {receipt.purchaseOrderRequestId&&<div className="mt-2 flex flex-wrap gap-2 items-center text-xs"><span>سفارش خرید: <span dir="ltr">{receipt.purchaseOrderRequestId}</span></span>{canAccessOrders&&<Link className="underline" href={`/warehouse/purchase-orders?requestId=${encodeURIComponent(receipt.purchaseOrderRequestId)}`}>جزئیات سفارش</Link>}{receipt.status==="DRAFT"&&canAccessOrders&&(canApprove||(canCreate&&receipt.purchaseReceiptCreatedByUserId===actor))&&<button type="button" disabled={busy} className="text-red-600 underline" onClick={()=>void cancel(receipt.id)}>لغو پیش‌نویس</button>}</div>}
         <ul className="mt-2 space-y-1 text-xs text-slate-600 group-data-[theme=dark]/theme:text-slate-300">{receipt.lines.map(line=><li key={line.id}>• {line.item.sku} — {line.quantity} {line.item.baseUnit} — بچ {line.batch?.batchNumber??"—"}</li>)}</ul>

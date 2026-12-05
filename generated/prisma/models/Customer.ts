@@ -39,6 +39,9 @@ export type CustomerMinAggregateOutputType = {
   code: string | null
   name: string | null
   nationalId: string | null
+  partyKind: $Enums.CommercialPartyKind | null
+  economicCode: string | null
+  registrationNumber: string | null
   phone: string | null
   mobile: string | null
   email: string | null
@@ -56,6 +59,9 @@ export type CustomerMaxAggregateOutputType = {
   code: string | null
   name: string | null
   nationalId: string | null
+  partyKind: $Enums.CommercialPartyKind | null
+  economicCode: string | null
+  registrationNumber: string | null
   phone: string | null
   mobile: string | null
   email: string | null
@@ -73,6 +79,9 @@ export type CustomerCountAggregateOutputType = {
   code: number
   name: number
   nationalId: number
+  partyKind: number
+  economicCode: number
+  registrationNumber: number
   phone: number
   mobile: number
   email: number
@@ -100,6 +109,9 @@ export type CustomerMinAggregateInputType = {
   code?: true
   name?: true
   nationalId?: true
+  partyKind?: true
+  economicCode?: true
+  registrationNumber?: true
   phone?: true
   mobile?: true
   email?: true
@@ -117,6 +129,9 @@ export type CustomerMaxAggregateInputType = {
   code?: true
   name?: true
   nationalId?: true
+  partyKind?: true
+  economicCode?: true
+  registrationNumber?: true
   phone?: true
   mobile?: true
   email?: true
@@ -134,6 +149,9 @@ export type CustomerCountAggregateInputType = {
   code?: true
   name?: true
   nationalId?: true
+  partyKind?: true
+  economicCode?: true
+  registrationNumber?: true
   phone?: true
   mobile?: true
   email?: true
@@ -238,6 +256,9 @@ export type CustomerGroupByOutputType = {
   code: string
   name: string
   nationalId: string | null
+  partyKind: $Enums.CommercialPartyKind | null
+  economicCode: string | null
+  registrationNumber: string | null
   phone: string | null
   mobile: string | null
   email: string | null
@@ -278,6 +299,9 @@ export type CustomerWhereInput = {
   code?: Prisma.StringFilter<"Customer"> | string
   name?: Prisma.StringFilter<"Customer"> | string
   nationalId?: Prisma.StringNullableFilter<"Customer"> | string | null
+  partyKind?: Prisma.EnumCommercialPartyKindNullableFilter<"Customer"> | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.StringNullableFilter<"Customer"> | string | null
+  registrationNumber?: Prisma.StringNullableFilter<"Customer"> | string | null
   phone?: Prisma.StringNullableFilter<"Customer"> | string | null
   mobile?: Prisma.StringNullableFilter<"Customer"> | string | null
   email?: Prisma.StringNullableFilter<"Customer"> | string | null
@@ -288,7 +312,11 @@ export type CustomerWhereInput = {
   isActive?: Prisma.BoolFilter<"Customer"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityListRelationFilter
+  crmActivities?: Prisma.CustomerCrmActivityListRelationFilter
+  crmFollowUps?: Prisma.CustomerCrmFollowUpListRelationFilter
   crmAssignment?: Prisma.XOR<Prisma.CustomerCrmAssignmentNullableScalarRelationFilter, Prisma.CustomerCrmAssignmentWhereInput> | null
+  crmClassification?: Prisma.XOR<Prisma.CustomerCrmClassificationNullableScalarRelationFilter, Prisma.CustomerCrmClassificationWhereInput> | null
   quotations?: Prisma.QuotationListRelationFilter
   salesOrders?: Prisma.SalesOrderListRelationFilter
 }
@@ -298,6 +326,9 @@ export type CustomerOrderByWithRelationInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   nationalId?: Prisma.SortOrderInput | Prisma.SortOrder
+  partyKind?: Prisma.SortOrderInput | Prisma.SortOrder
+  economicCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  registrationNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   mobile?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -308,7 +339,11 @@ export type CustomerOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  crmOpportunities?: Prisma.CustomerCrmOpportunityOrderByRelationAggregateInput
+  crmActivities?: Prisma.CustomerCrmActivityOrderByRelationAggregateInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpOrderByRelationAggregateInput
   crmAssignment?: Prisma.CustomerCrmAssignmentOrderByWithRelationInput
+  crmClassification?: Prisma.CustomerCrmClassificationOrderByWithRelationInput
   quotations?: Prisma.QuotationOrderByRelationAggregateInput
   salesOrders?: Prisma.SalesOrderOrderByRelationAggregateInput
 }
@@ -321,6 +356,9 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.CustomerWhereInput | Prisma.CustomerWhereInput[]
   name?: Prisma.StringFilter<"Customer"> | string
   nationalId?: Prisma.StringNullableFilter<"Customer"> | string | null
+  partyKind?: Prisma.EnumCommercialPartyKindNullableFilter<"Customer"> | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.StringNullableFilter<"Customer"> | string | null
+  registrationNumber?: Prisma.StringNullableFilter<"Customer"> | string | null
   phone?: Prisma.StringNullableFilter<"Customer"> | string | null
   mobile?: Prisma.StringNullableFilter<"Customer"> | string | null
   email?: Prisma.StringNullableFilter<"Customer"> | string | null
@@ -331,7 +369,11 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"Customer"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityListRelationFilter
+  crmActivities?: Prisma.CustomerCrmActivityListRelationFilter
+  crmFollowUps?: Prisma.CustomerCrmFollowUpListRelationFilter
   crmAssignment?: Prisma.XOR<Prisma.CustomerCrmAssignmentNullableScalarRelationFilter, Prisma.CustomerCrmAssignmentWhereInput> | null
+  crmClassification?: Prisma.XOR<Prisma.CustomerCrmClassificationNullableScalarRelationFilter, Prisma.CustomerCrmClassificationWhereInput> | null
   quotations?: Prisma.QuotationListRelationFilter
   salesOrders?: Prisma.SalesOrderListRelationFilter
 }, "id" | "code">
@@ -341,6 +383,9 @@ export type CustomerOrderByWithAggregationInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   nationalId?: Prisma.SortOrderInput | Prisma.SortOrder
+  partyKind?: Prisma.SortOrderInput | Prisma.SortOrder
+  economicCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  registrationNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   mobile?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -366,6 +411,9 @@ export type CustomerScalarWhereWithAggregatesInput = {
   code?: Prisma.StringWithAggregatesFilter<"Customer"> | string
   name?: Prisma.StringWithAggregatesFilter<"Customer"> | string
   nationalId?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
+  partyKind?: Prisma.EnumCommercialPartyKindNullableWithAggregatesFilter<"Customer"> | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
+  registrationNumber?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   mobile?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
@@ -383,6 +431,9 @@ export type CustomerCreateInput = {
   code: string
   name: string
   nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
   phone?: string | null
   mobile?: string | null
   email?: string | null
@@ -393,7 +444,11 @@ export type CustomerCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityCreateNestedManyWithoutCustomerInput
+  crmActivities?: Prisma.CustomerCrmActivityCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpCreateNestedManyWithoutCustomerInput
   crmAssignment?: Prisma.CustomerCrmAssignmentCreateNestedOneWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationCreateNestedOneWithoutCustomerInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
 }
@@ -403,6 +458,9 @@ export type CustomerUncheckedCreateInput = {
   code: string
   name: string
   nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
   phone?: string | null
   mobile?: string | null
   email?: string | null
@@ -413,7 +471,11 @@ export type CustomerUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedManyWithoutCustomerInput
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedCreateNestedManyWithoutCustomerInput
   crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedOneWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedCreateNestedOneWithoutCustomerInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
 }
@@ -423,6 +485,9 @@ export type CustomerUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -433,7 +498,11 @@ export type CustomerUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUpdateManyWithoutCustomerNestedInput
+  crmActivities?: Prisma.CustomerCrmActivityUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUpdateManyWithoutCustomerNestedInput
   crmAssignment?: Prisma.CustomerCrmAssignmentUpdateOneWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUpdateOneWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
 }
@@ -443,6 +512,9 @@ export type CustomerUncheckedUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -453,7 +525,11 @@ export type CustomerUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedUpdateManyWithoutCustomerNestedInput
   crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedUpdateOneWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedUpdateOneWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
 }
@@ -463,6 +539,9 @@ export type CustomerCreateManyInput = {
   code: string
   name: string
   nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
   phone?: string | null
   mobile?: string | null
   email?: string | null
@@ -480,6 +559,9 @@ export type CustomerUpdateManyMutationInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -497,6 +579,9 @@ export type CustomerUncheckedUpdateManyInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -514,6 +599,9 @@ export type CustomerCountOrderByAggregateInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   nationalId?: Prisma.SortOrder
+  partyKind?: Prisma.SortOrder
+  economicCode?: Prisma.SortOrder
+  registrationNumber?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   mobile?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -535,6 +623,9 @@ export type CustomerMaxOrderByAggregateInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   nationalId?: Prisma.SortOrder
+  partyKind?: Prisma.SortOrder
+  economicCode?: Prisma.SortOrder
+  registrationNumber?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   mobile?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -552,6 +643,9 @@ export type CustomerMinOrderByAggregateInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   nationalId?: Prisma.SortOrder
+  partyKind?: Prisma.SortOrder
+  economicCode?: Prisma.SortOrder
+  registrationNumber?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   mobile?: Prisma.SortOrder
   email?: Prisma.SortOrder
@@ -571,6 +665,10 @@ export type CustomerSumOrderByAggregateInput = {
 export type CustomerScalarRelationFilter = {
   is?: Prisma.CustomerWhereInput
   isNot?: Prisma.CustomerWhereInput
+}
+
+export type NullableEnumCommercialPartyKindFieldUpdateOperationsInput = {
+  set?: $Enums.CommercialPartyKind | null
 }
 
 export type CustomerCreateNestedOneWithoutQuotationsInput = {
@@ -615,11 +713,70 @@ export type CustomerUpdateOneRequiredWithoutCrmAssignmentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutCrmAssignmentInput, Prisma.CustomerUpdateWithoutCrmAssignmentInput>, Prisma.CustomerUncheckedUpdateWithoutCrmAssignmentInput>
 }
 
+export type CustomerCreateNestedOneWithoutCrmClassificationInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCrmClassificationInput, Prisma.CustomerUncheckedCreateWithoutCrmClassificationInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCrmClassificationInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutCrmClassificationNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCrmClassificationInput, Prisma.CustomerUncheckedCreateWithoutCrmClassificationInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCrmClassificationInput
+  upsert?: Prisma.CustomerUpsertWithoutCrmClassificationInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutCrmClassificationInput, Prisma.CustomerUpdateWithoutCrmClassificationInput>, Prisma.CustomerUncheckedUpdateWithoutCrmClassificationInput>
+}
+
+export type CustomerCreateNestedOneWithoutCrmActivitiesInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCrmActivitiesInput, Prisma.CustomerUncheckedCreateWithoutCrmActivitiesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCrmActivitiesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutCrmActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCrmActivitiesInput, Prisma.CustomerUncheckedCreateWithoutCrmActivitiesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCrmActivitiesInput
+  upsert?: Prisma.CustomerUpsertWithoutCrmActivitiesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutCrmActivitiesInput, Prisma.CustomerUpdateWithoutCrmActivitiesInput>, Prisma.CustomerUncheckedUpdateWithoutCrmActivitiesInput>
+}
+
+export type CustomerCreateNestedOneWithoutCrmFollowUpsInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCrmFollowUpsInput, Prisma.CustomerUncheckedCreateWithoutCrmFollowUpsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCrmFollowUpsInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutCrmFollowUpsNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCrmFollowUpsInput, Prisma.CustomerUncheckedCreateWithoutCrmFollowUpsInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCrmFollowUpsInput
+  upsert?: Prisma.CustomerUpsertWithoutCrmFollowUpsInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutCrmFollowUpsInput, Prisma.CustomerUpdateWithoutCrmFollowUpsInput>, Prisma.CustomerUncheckedUpdateWithoutCrmFollowUpsInput>
+}
+
+export type CustomerCreateNestedOneWithoutCrmOpportunitiesInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCrmOpportunitiesInput, Prisma.CustomerUncheckedCreateWithoutCrmOpportunitiesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCrmOpportunitiesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutCrmOpportunitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutCrmOpportunitiesInput, Prisma.CustomerUncheckedCreateWithoutCrmOpportunitiesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutCrmOpportunitiesInput
+  upsert?: Prisma.CustomerUpsertWithoutCrmOpportunitiesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutCrmOpportunitiesInput, Prisma.CustomerUpdateWithoutCrmOpportunitiesInput>, Prisma.CustomerUncheckedUpdateWithoutCrmOpportunitiesInput>
+}
+
 export type CustomerCreateWithoutQuotationsInput = {
   id?: string
   code: string
   name: string
   nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
   phone?: string | null
   mobile?: string | null
   email?: string | null
@@ -630,7 +787,11 @@ export type CustomerCreateWithoutQuotationsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityCreateNestedManyWithoutCustomerInput
+  crmActivities?: Prisma.CustomerCrmActivityCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpCreateNestedManyWithoutCustomerInput
   crmAssignment?: Prisma.CustomerCrmAssignmentCreateNestedOneWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationCreateNestedOneWithoutCustomerInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
 }
 
@@ -639,6 +800,9 @@ export type CustomerUncheckedCreateWithoutQuotationsInput = {
   code: string
   name: string
   nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
   phone?: string | null
   mobile?: string | null
   email?: string | null
@@ -649,7 +813,11 @@ export type CustomerUncheckedCreateWithoutQuotationsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedManyWithoutCustomerInput
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedCreateNestedManyWithoutCustomerInput
   crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedOneWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedCreateNestedOneWithoutCustomerInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
 }
 
@@ -674,6 +842,9 @@ export type CustomerUpdateWithoutQuotationsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -684,7 +855,11 @@ export type CustomerUpdateWithoutQuotationsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUpdateManyWithoutCustomerNestedInput
+  crmActivities?: Prisma.CustomerCrmActivityUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUpdateManyWithoutCustomerNestedInput
   crmAssignment?: Prisma.CustomerCrmAssignmentUpdateOneWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUpdateOneWithoutCustomerNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
 }
 
@@ -693,6 +868,9 @@ export type CustomerUncheckedUpdateWithoutQuotationsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -703,7 +881,11 @@ export type CustomerUncheckedUpdateWithoutQuotationsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedUpdateManyWithoutCustomerNestedInput
   crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedUpdateOneWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedUpdateOneWithoutCustomerNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
@@ -712,6 +894,9 @@ export type CustomerCreateWithoutSalesOrdersInput = {
   code: string
   name: string
   nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
   phone?: string | null
   mobile?: string | null
   email?: string | null
@@ -722,7 +907,11 @@ export type CustomerCreateWithoutSalesOrdersInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityCreateNestedManyWithoutCustomerInput
+  crmActivities?: Prisma.CustomerCrmActivityCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpCreateNestedManyWithoutCustomerInput
   crmAssignment?: Prisma.CustomerCrmAssignmentCreateNestedOneWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationCreateNestedOneWithoutCustomerInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
 }
 
@@ -731,6 +920,9 @@ export type CustomerUncheckedCreateWithoutSalesOrdersInput = {
   code: string
   name: string
   nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
   phone?: string | null
   mobile?: string | null
   email?: string | null
@@ -741,7 +933,11 @@ export type CustomerUncheckedCreateWithoutSalesOrdersInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedManyWithoutCustomerInput
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedCreateNestedManyWithoutCustomerInput
   crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedOneWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedCreateNestedOneWithoutCustomerInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
 }
 
@@ -766,6 +962,9 @@ export type CustomerUpdateWithoutSalesOrdersInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -776,7 +975,11 @@ export type CustomerUpdateWithoutSalesOrdersInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUpdateManyWithoutCustomerNestedInput
+  crmActivities?: Prisma.CustomerCrmActivityUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUpdateManyWithoutCustomerNestedInput
   crmAssignment?: Prisma.CustomerCrmAssignmentUpdateOneWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUpdateOneWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
 }
 
@@ -785,6 +988,9 @@ export type CustomerUncheckedUpdateWithoutSalesOrdersInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -795,7 +1001,11 @@ export type CustomerUncheckedUpdateWithoutSalesOrdersInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedUpdateManyWithoutCustomerNestedInput
   crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedUpdateOneWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedUpdateOneWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
@@ -804,6 +1014,9 @@ export type CustomerCreateWithoutCrmAssignmentInput = {
   code: string
   name: string
   nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
   phone?: string | null
   mobile?: string | null
   email?: string | null
@@ -814,6 +1027,10 @@ export type CustomerCreateWithoutCrmAssignmentInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityCreateNestedManyWithoutCustomerInput
+  crmActivities?: Prisma.CustomerCrmActivityCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpCreateNestedManyWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationCreateNestedOneWithoutCustomerInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
   salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
 }
@@ -823,6 +1040,9 @@ export type CustomerUncheckedCreateWithoutCrmAssignmentInput = {
   code: string
   name: string
   nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
   phone?: string | null
   mobile?: string | null
   email?: string | null
@@ -833,6 +1053,10 @@ export type CustomerUncheckedCreateWithoutCrmAssignmentInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedManyWithoutCustomerInput
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedCreateNestedManyWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedCreateNestedOneWithoutCustomerInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
   salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
 }
@@ -858,6 +1082,9 @@ export type CustomerUpdateWithoutCrmAssignmentInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -868,6 +1095,10 @@ export type CustomerUpdateWithoutCrmAssignmentInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUpdateManyWithoutCustomerNestedInput
+  crmActivities?: Prisma.CustomerCrmActivityUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUpdateManyWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUpdateOneWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
   salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
 }
@@ -877,6 +1108,9 @@ export type CustomerUncheckedUpdateWithoutCrmAssignmentInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -887,6 +1121,490 @@ export type CustomerUncheckedUpdateWithoutCrmAssignmentInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedUpdateManyWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedUpdateOneWithoutCustomerNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutCrmClassificationInput = {
+  id?: string
+  code: string
+  name: string
+  nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
+  phone?: string | null
+  mobile?: string | null
+  email?: string | null
+  address?: string | null
+  postalCode?: string | null
+  description?: string | null
+  paymentTermsDays?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityCreateNestedManyWithoutCustomerInput
+  crmActivities?: Prisma.CustomerCrmActivityCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpCreateNestedManyWithoutCustomerInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentCreateNestedOneWithoutCustomerInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutCrmClassificationInput = {
+  id?: string
+  code: string
+  name: string
+  nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
+  phone?: string | null
+  mobile?: string | null
+  email?: string | null
+  address?: string | null
+  postalCode?: string | null
+  description?: string | null
+  paymentTermsDays?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedManyWithoutCustomerInput
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedCreateNestedManyWithoutCustomerInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedOneWithoutCustomerInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutCrmClassificationInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCrmClassificationInput, Prisma.CustomerUncheckedCreateWithoutCrmClassificationInput>
+}
+
+export type CustomerUpsertWithoutCrmClassificationInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutCrmClassificationInput, Prisma.CustomerUncheckedUpdateWithoutCrmClassificationInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCrmClassificationInput, Prisma.CustomerUncheckedCreateWithoutCrmClassificationInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutCrmClassificationInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutCrmClassificationInput, Prisma.CustomerUncheckedUpdateWithoutCrmClassificationInput>
+}
+
+export type CustomerUpdateWithoutCrmClassificationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUpdateManyWithoutCustomerNestedInput
+  crmActivities?: Prisma.CustomerCrmActivityUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUpdateManyWithoutCustomerNestedInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentUpdateOneWithoutCustomerNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutCrmClassificationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedUpdateManyWithoutCustomerNestedInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedUpdateOneWithoutCustomerNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutCrmActivitiesInput = {
+  id?: string
+  code: string
+  name: string
+  nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
+  phone?: string | null
+  mobile?: string | null
+  email?: string | null
+  address?: string | null
+  postalCode?: string | null
+  description?: string | null
+  paymentTermsDays?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpCreateNestedManyWithoutCustomerInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentCreateNestedOneWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationCreateNestedOneWithoutCustomerInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutCrmActivitiesInput = {
+  id?: string
+  code: string
+  name: string
+  nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
+  phone?: string | null
+  mobile?: string | null
+  email?: string | null
+  address?: string | null
+  postalCode?: string | null
+  description?: string | null
+  paymentTermsDays?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedCreateNestedManyWithoutCustomerInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedOneWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedCreateNestedOneWithoutCustomerInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutCrmActivitiesInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCrmActivitiesInput, Prisma.CustomerUncheckedCreateWithoutCrmActivitiesInput>
+}
+
+export type CustomerUpsertWithoutCrmActivitiesInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutCrmActivitiesInput, Prisma.CustomerUncheckedUpdateWithoutCrmActivitiesInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCrmActivitiesInput, Prisma.CustomerUncheckedCreateWithoutCrmActivitiesInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutCrmActivitiesInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutCrmActivitiesInput, Prisma.CustomerUncheckedUpdateWithoutCrmActivitiesInput>
+}
+
+export type CustomerUpdateWithoutCrmActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUpdateManyWithoutCustomerNestedInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentUpdateOneWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUpdateOneWithoutCustomerNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutCrmActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedUpdateManyWithoutCustomerNestedInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedUpdateOneWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedUpdateOneWithoutCustomerNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutCrmFollowUpsInput = {
+  id?: string
+  code: string
+  name: string
+  nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
+  phone?: string | null
+  mobile?: string | null
+  email?: string | null
+  address?: string | null
+  postalCode?: string | null
+  description?: string | null
+  paymentTermsDays?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityCreateNestedManyWithoutCustomerInput
+  crmActivities?: Prisma.CustomerCrmActivityCreateNestedManyWithoutCustomerInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentCreateNestedOneWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationCreateNestedOneWithoutCustomerInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutCrmFollowUpsInput = {
+  id?: string
+  code: string
+  name: string
+  nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
+  phone?: string | null
+  mobile?: string | null
+  email?: string | null
+  address?: string | null
+  postalCode?: string | null
+  description?: string | null
+  paymentTermsDays?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedManyWithoutCustomerInput
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedCreateNestedManyWithoutCustomerInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedOneWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedCreateNestedOneWithoutCustomerInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutCrmFollowUpsInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCrmFollowUpsInput, Prisma.CustomerUncheckedCreateWithoutCrmFollowUpsInput>
+}
+
+export type CustomerUpsertWithoutCrmFollowUpsInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutCrmFollowUpsInput, Prisma.CustomerUncheckedUpdateWithoutCrmFollowUpsInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCrmFollowUpsInput, Prisma.CustomerUncheckedCreateWithoutCrmFollowUpsInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutCrmFollowUpsInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutCrmFollowUpsInput, Prisma.CustomerUncheckedUpdateWithoutCrmFollowUpsInput>
+}
+
+export type CustomerUpdateWithoutCrmFollowUpsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUpdateManyWithoutCustomerNestedInput
+  crmActivities?: Prisma.CustomerCrmActivityUpdateManyWithoutCustomerNestedInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentUpdateOneWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUpdateOneWithoutCustomerNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutCrmFollowUpsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunities?: Prisma.CustomerCrmOpportunityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedUpdateOneWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedUpdateOneWithoutCustomerNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
+  salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutCrmOpportunitiesInput = {
+  id?: string
+  code: string
+  name: string
+  nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
+  phone?: string | null
+  mobile?: string | null
+  email?: string | null
+  address?: string | null
+  postalCode?: string | null
+  description?: string | null
+  paymentTermsDays?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  crmActivities?: Prisma.CustomerCrmActivityCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpCreateNestedManyWithoutCustomerInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentCreateNestedOneWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationCreateNestedOneWithoutCustomerInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
+  salesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutCrmOpportunitiesInput = {
+  id?: string
+  code: string
+  name: string
+  nationalId?: string | null
+  partyKind?: $Enums.CommercialPartyKind | null
+  economicCode?: string | null
+  registrationNumber?: string | null
+  phone?: string | null
+  mobile?: string | null
+  email?: string | null
+  address?: string | null
+  postalCode?: string | null
+  description?: string | null
+  paymentTermsDays?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedCreateNestedManyWithoutCustomerInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedCreateNestedManyWithoutCustomerInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedCreateNestedOneWithoutCustomerInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedCreateNestedOneWithoutCustomerInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
+  salesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutCrmOpportunitiesInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCrmOpportunitiesInput, Prisma.CustomerUncheckedCreateWithoutCrmOpportunitiesInput>
+}
+
+export type CustomerUpsertWithoutCrmOpportunitiesInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutCrmOpportunitiesInput, Prisma.CustomerUncheckedUpdateWithoutCrmOpportunitiesInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutCrmOpportunitiesInput, Prisma.CustomerUncheckedCreateWithoutCrmOpportunitiesInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutCrmOpportunitiesInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutCrmOpportunitiesInput, Prisma.CustomerUncheckedUpdateWithoutCrmOpportunitiesInput>
+}
+
+export type CustomerUpdateWithoutCrmOpportunitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmActivities?: Prisma.CustomerCrmActivityUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUpdateManyWithoutCustomerNestedInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentUpdateOneWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUpdateOneWithoutCustomerNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
+  salesOrders?: Prisma.SalesOrderUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutCrmOpportunitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  nationalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  partyKind?: Prisma.NullableEnumCommercialPartyKindFieldUpdateOperationsInput | $Enums.CommercialPartyKind | null
+  economicCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  registrationNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mobile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmActivities?: Prisma.CustomerCrmActivityUncheckedUpdateManyWithoutCustomerNestedInput
+  crmFollowUps?: Prisma.CustomerCrmFollowUpUncheckedUpdateManyWithoutCustomerNestedInput
+  crmAssignment?: Prisma.CustomerCrmAssignmentUncheckedUpdateOneWithoutCustomerNestedInput
+  crmClassification?: Prisma.CustomerCrmClassificationUncheckedUpdateOneWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
   salesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCustomerNestedInput
 }
@@ -897,11 +1615,17 @@ export type CustomerUncheckedUpdateWithoutCrmAssignmentInput = {
  */
 
 export type CustomerCountOutputType = {
+  crmOpportunities: number
+  crmActivities: number
+  crmFollowUps: number
   quotations: number
   salesOrders: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  crmOpportunities?: boolean | CustomerCountOutputTypeCountCrmOpportunitiesArgs
+  crmActivities?: boolean | CustomerCountOutputTypeCountCrmActivitiesArgs
+  crmFollowUps?: boolean | CustomerCountOutputTypeCountCrmFollowUpsArgs
   quotations?: boolean | CustomerCountOutputTypeCountQuotationsArgs
   salesOrders?: boolean | CustomerCountOutputTypeCountSalesOrdersArgs
 }
@@ -914,6 +1638,27 @@ export type CustomerCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
    * Select specific fields to fetch from the CustomerCountOutputType
    */
   select?: Prisma.CustomerCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountCrmOpportunitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerCrmOpportunityWhereInput
+}
+
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountCrmActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerCrmActivityWhereInput
+}
+
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountCrmFollowUpsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CustomerCrmFollowUpWhereInput
 }
 
 /**
@@ -936,6 +1681,9 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   code?: boolean
   name?: boolean
   nationalId?: boolean
+  partyKind?: boolean
+  economicCode?: boolean
+  registrationNumber?: boolean
   phone?: boolean
   mobile?: boolean
   email?: boolean
@@ -946,7 +1694,11 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  crmOpportunities?: boolean | Prisma.Customer$crmOpportunitiesArgs<ExtArgs>
+  crmActivities?: boolean | Prisma.Customer$crmActivitiesArgs<ExtArgs>
+  crmFollowUps?: boolean | Prisma.Customer$crmFollowUpsArgs<ExtArgs>
   crmAssignment?: boolean | Prisma.Customer$crmAssignmentArgs<ExtArgs>
+  crmClassification?: boolean | Prisma.Customer$crmClassificationArgs<ExtArgs>
   quotations?: boolean | Prisma.Customer$quotationsArgs<ExtArgs>
   salesOrders?: boolean | Prisma.Customer$salesOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
@@ -957,6 +1709,9 @@ export type CustomerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   code?: boolean
   name?: boolean
   nationalId?: boolean
+  partyKind?: boolean
+  economicCode?: boolean
+  registrationNumber?: boolean
   phone?: boolean
   mobile?: boolean
   email?: boolean
@@ -974,6 +1729,9 @@ export type CustomerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   code?: boolean
   name?: boolean
   nationalId?: boolean
+  partyKind?: boolean
+  economicCode?: boolean
+  registrationNumber?: boolean
   phone?: boolean
   mobile?: boolean
   email?: boolean
@@ -991,6 +1749,9 @@ export type CustomerSelectScalar = {
   code?: boolean
   name?: boolean
   nationalId?: boolean
+  partyKind?: boolean
+  economicCode?: boolean
+  registrationNumber?: boolean
   phone?: boolean
   mobile?: boolean
   email?: boolean
@@ -1003,9 +1764,13 @@ export type CustomerSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "nationalId" | "phone" | "mobile" | "email" | "address" | "postalCode" | "description" | "paymentTermsDays" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
+export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "nationalId" | "partyKind" | "economicCode" | "registrationNumber" | "phone" | "mobile" | "email" | "address" | "postalCode" | "description" | "paymentTermsDays" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
 export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  crmOpportunities?: boolean | Prisma.Customer$crmOpportunitiesArgs<ExtArgs>
+  crmActivities?: boolean | Prisma.Customer$crmActivitiesArgs<ExtArgs>
+  crmFollowUps?: boolean | Prisma.Customer$crmFollowUpsArgs<ExtArgs>
   crmAssignment?: boolean | Prisma.Customer$crmAssignmentArgs<ExtArgs>
+  crmClassification?: boolean | Prisma.Customer$crmClassificationArgs<ExtArgs>
   quotations?: boolean | Prisma.Customer$quotationsArgs<ExtArgs>
   salesOrders?: boolean | Prisma.Customer$salesOrdersArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
@@ -1016,7 +1781,11 @@ export type CustomerIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Customer"
   objects: {
+    crmOpportunities: Prisma.$CustomerCrmOpportunityPayload<ExtArgs>[]
+    crmActivities: Prisma.$CustomerCrmActivityPayload<ExtArgs>[]
+    crmFollowUps: Prisma.$CustomerCrmFollowUpPayload<ExtArgs>[]
     crmAssignment: Prisma.$CustomerCrmAssignmentPayload<ExtArgs> | null
+    crmClassification: Prisma.$CustomerCrmClassificationPayload<ExtArgs> | null
     quotations: Prisma.$QuotationPayload<ExtArgs>[]
     salesOrders: Prisma.$SalesOrderPayload<ExtArgs>[]
   }
@@ -1025,6 +1794,9 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     code: string
     name: string
     nationalId: string | null
+    partyKind: $Enums.CommercialPartyKind | null
+    economicCode: string | null
+    registrationNumber: string | null
     phone: string | null
     mobile: string | null
     email: string | null
@@ -1429,7 +2201,11 @@ readonly fields: CustomerFieldRefs;
  */
 export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  crmOpportunities<T extends Prisma.Customer$crmOpportunitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$crmOpportunitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerCrmOpportunityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  crmActivities<T extends Prisma.Customer$crmActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$crmActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerCrmActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  crmFollowUps<T extends Prisma.Customer$crmFollowUpsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$crmFollowUpsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerCrmFollowUpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   crmAssignment<T extends Prisma.Customer$crmAssignmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$crmAssignmentArgs<ExtArgs>>): Prisma.Prisma__CustomerCrmAssignmentClient<runtime.Types.Result.GetResult<Prisma.$CustomerCrmAssignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  crmClassification<T extends Prisma.Customer$crmClassificationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$crmClassificationArgs<ExtArgs>>): Prisma.Prisma__CustomerCrmClassificationClient<runtime.Types.Result.GetResult<Prisma.$CustomerCrmClassificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   quotations<T extends Prisma.Customer$quotationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$quotationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuotationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salesOrders<T extends Prisma.Customer$salesOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$salesOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1465,6 +2241,9 @@ export interface CustomerFieldRefs {
   readonly code: Prisma.FieldRef<"Customer", 'String'>
   readonly name: Prisma.FieldRef<"Customer", 'String'>
   readonly nationalId: Prisma.FieldRef<"Customer", 'String'>
+  readonly partyKind: Prisma.FieldRef<"Customer", 'CommercialPartyKind'>
+  readonly economicCode: Prisma.FieldRef<"Customer", 'String'>
+  readonly registrationNumber: Prisma.FieldRef<"Customer", 'String'>
   readonly phone: Prisma.FieldRef<"Customer", 'String'>
   readonly mobile: Prisma.FieldRef<"Customer", 'String'>
   readonly email: Prisma.FieldRef<"Customer", 'String'>
@@ -1863,6 +2642,78 @@ export type CustomerDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * Customer.crmOpportunities
+ */
+export type Customer$crmOpportunitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerCrmOpportunity
+   */
+  select?: Prisma.CustomerCrmOpportunitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerCrmOpportunity
+   */
+  omit?: Prisma.CustomerCrmOpportunityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerCrmOpportunityInclude<ExtArgs> | null
+  where?: Prisma.CustomerCrmOpportunityWhereInput
+  orderBy?: Prisma.CustomerCrmOpportunityOrderByWithRelationInput | Prisma.CustomerCrmOpportunityOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerCrmOpportunityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerCrmOpportunityScalarFieldEnum | Prisma.CustomerCrmOpportunityScalarFieldEnum[]
+}
+
+/**
+ * Customer.crmActivities
+ */
+export type Customer$crmActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerCrmActivity
+   */
+  select?: Prisma.CustomerCrmActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerCrmActivity
+   */
+  omit?: Prisma.CustomerCrmActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerCrmActivityInclude<ExtArgs> | null
+  where?: Prisma.CustomerCrmActivityWhereInput
+  orderBy?: Prisma.CustomerCrmActivityOrderByWithRelationInput | Prisma.CustomerCrmActivityOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerCrmActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerCrmActivityScalarFieldEnum | Prisma.CustomerCrmActivityScalarFieldEnum[]
+}
+
+/**
+ * Customer.crmFollowUps
+ */
+export type Customer$crmFollowUpsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerCrmFollowUp
+   */
+  select?: Prisma.CustomerCrmFollowUpSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerCrmFollowUp
+   */
+  omit?: Prisma.CustomerCrmFollowUpOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerCrmFollowUpInclude<ExtArgs> | null
+  where?: Prisma.CustomerCrmFollowUpWhereInput
+  orderBy?: Prisma.CustomerCrmFollowUpOrderByWithRelationInput | Prisma.CustomerCrmFollowUpOrderByWithRelationInput[]
+  cursor?: Prisma.CustomerCrmFollowUpWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CustomerCrmFollowUpScalarFieldEnum | Prisma.CustomerCrmFollowUpScalarFieldEnum[]
+}
+
+/**
  * Customer.crmAssignment
  */
 export type Customer$crmAssignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1879,6 +2730,25 @@ export type Customer$crmAssignmentArgs<ExtArgs extends runtime.Types.Extensions.
    */
   include?: Prisma.CustomerCrmAssignmentInclude<ExtArgs> | null
   where?: Prisma.CustomerCrmAssignmentWhereInput
+}
+
+/**
+ * Customer.crmClassification
+ */
+export type Customer$crmClassificationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerCrmClassification
+   */
+  select?: Prisma.CustomerCrmClassificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerCrmClassification
+   */
+  omit?: Prisma.CustomerCrmClassificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerCrmClassificationInclude<ExtArgs> | null
+  where?: Prisma.CustomerCrmClassificationWhereInput
 }
 
 /**

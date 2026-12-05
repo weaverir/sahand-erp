@@ -69,7 +69,7 @@ test('legacy entry cannot bypass managed rules; offer, accept and peer review re
   const service=read('modules/production/execution-service.ts');
   assert.match(service,/if \(machine\.managedAssignments\) fail/);
   assert.match(service,/await guardManaged\(tx, input\.assignmentId, step\.id\);\s*const approved = await guardApsCustody\(tx, [^\n]+\);\s*const handoff = await tx\.productionStationHandoff\.create/);
-  assert.match(service,/await guardManaged\(tx, handoff\.assignmentId, handoff\.routingStepId\);\s*const acceptedAt = new Date\(\);\s*const approved = await guardApsCustody\(tx, [^\n]+\);\s*const changed/);
+  assert.match(service,/await guardManaged\(tx, handoff\.assignmentId, handoff\.routingStepId\);\s*const acceptedAt = new Date\(\);\s*if \(!handoff\.assignment\.operator\.isActive \|\| handoff\.assignment\.operator\.accessLevel !== "ERP" \|\| handoff\.assignment\.session\.startsAt > acceptedAt \|\| handoff\.assignment\.session\.endsAt <= acceptedAt\) fail\([^\n]+, 403\);\s*const approved = await guardApsCustody\(tx, [^\n]+\);\s*const changed/);
   assert.match(service,/await guardManaged\(tx, assignmentId, next\.id\)/);
 });
 test('new API has independent global rights, origin checks and no build-runtime override',()=>{

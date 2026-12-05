@@ -42,7 +42,7 @@ test('all new module landing pages guard their routes', () => {
       assert.match(source, /href="\/sales\/orders"/);
       assert.match(source, /href="\/sales\/orders\/changes"/);
     } else {
-      assert.ok(source.includes(section === 'production' ? 'ProductionWorkspace' : 'ErpSectionHome'));
+      assert.ok(source.includes(['production','warehouse'].includes(section) ? 'ProductionWorkspace' : 'ErpSectionHome'));
     }
   }
 });

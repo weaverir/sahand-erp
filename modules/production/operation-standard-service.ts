@@ -2,7 +2,7 @@ import "server-only";
 import { prisma } from "@/libs/prisma";
 import type { Prisma } from "@/generated/prisma/client";
 import { identifier, type Unit } from "./execution-policy";
-import { asOfStandard, evaluateStationStandard, parseStandardDraft } from "./operation-standard-policy";
+import { asOfStandard, capacityBand, evaluateStationStandard, parseStandardDraft } from "./operation-standard-policy";
 
 export class OperationStandardError extends Error {
   constructor(message: string, public readonly statusCode = 409) { super(message); this.name = "OperationStandardError"; }
@@ -27,21 +27,23 @@ export async function createOperationStandard(raw: unknown, actor: string) {
   let input: ReturnType<typeof parseStandardDraft>;
   try { input = parseStandardDraft(raw); }
   catch (error) { fail(error instanceof Error ? error.message : "درخواست نامعتبر است.", 400); }
+  if (!input.minGoodPerHour || !input.maxGoodPerHour) fail("حداقل و حداکثر ظرفیت برای پیش‌نویس جدید الزامی است.", 400);
   return serializable(async tx => {
     const [machine, step, latest] = await Promise.all([
       tx.productionMachine.findUnique({ where: { id: input.machineId }, select: { id: true, code: true, workCenterCode: true, status: true } }),
-      tx.routingStep.findUnique({ where: { id: input.routingStepId }, select: { id: true, workCenterCode: true, operationCode: true, routingVersion: { select: { status: true } } } }),
+      tx.routingStep.findUnique({ where: { id: input.routingStepId }, select: { id: true, workCenterCode: true, operationCode: true, outputUnit: true, routingVersion: { select: { status: true } } } }),
       tx.productionOperationStandard.findFirst({ where: { machineId: input.machineId, routingStepId: input.routingStepId }, orderBy: { version: "desc" }, select: { version: true } }),
     ]);
     if (!machine || machine.status !== "ACTIVE") fail("دستگاه فعال و معتبر انتخاب نشده است.");
     if (!step || step.routingVersion.status !== "APPROVED" || (step.workCenterCode !== null && step.workCenterCode !== machine.workCenterCode)) fail("عملیات با مرکز کاری دستگاه مطابقت ندارد.");
+    if (step.outputUnit !== input.outputUnit) fail("واحد نرخ باید با واحد خروجی مصوب عملیات یکسان باشد.");
     if (latest && latest.version >= 100000) fail("نسخه‌های این استاندارد به سقف رسیده‌اند.");
     const created = await tx.productionOperationStandard.create({ data: {
       ...input, version: (latest?.version ?? 0) + 1, createdByUserId: actor,
     }, select: { id: true, version: true, status: true } });
     await tx.auditLog.create({ data: { actorUserId: actor, action: "PRODUCTION_STANDARD_DRAFTED",
       entityType: "ProductionOperationStandard", entityId: created.id,
-      details: { machineId: input.machineId, routingStepId: input.routingStepId, version: created.version, rate: input.goodPerHour, unit: input.outputUnit } } });
+      details: { machineId: input.machineId, routingStepId: input.routingStepId, version: created.version, rate: input.goodPerHour, minGoodPerHour: input.minGoodPerHour!, maxGoodPerHour: input.maxGoodPerHour!, unit: input.outputUnit } } });
     return created;
   });
 }
@@ -89,11 +91,11 @@ export async function getOperationStandardOverview(days = 30) {
       select: { id: true, code: true, name: true, workCenterCode: true } }),
     prisma.routingStep.findMany({ where: { routingVersion: { status: "APPROVED" } }, orderBy: [{ operationCode: "asc" }, { sequence: "asc" }], take: 400,
       select: { id: true, operationCode: true, operationName: true, workCenterCode: true,
-        routingVersion: { select: { versionNumber: true } } } }),
+        outputUnit: true, routingVersion: { select: { versionNumber: true, productProfile: { select: { item: { select: { sku: true, name: true } } } } } } } }),
     prisma.productionOperationStandard.findMany({ orderBy: [{ createdAt: "desc" }, { id: "desc" }], take: 400,
       select: { id: true, machineId: true, routingStepId: true, version: true, status: true, outputUnit: true,
-        goodPerHour: true, notes: true, createdByUserId: true, approvedByUserId: true, activatedAt: true, createdAt: true,
-        machine: { select: { name: true, code: true } }, routingStep: { select: { operationName: true, operationCode: true } } } }),
+        goodPerHour: true, minGoodPerHour: true, maxGoodPerHour: true, notes: true, createdByUserId: true, approvedByUserId: true, activatedAt: true, createdAt: true,
+        machine: { select: { name: true, code: true } }, routingStep: { select: { operationName: true, operationCode: true, routingVersion: { select: { productProfile: { select: { item: { select: { sku: true, name: true } } } } } } } } } }),
     prisma.productionStationHandoff.findMany({ where: { status: "VERIFIED", materialReports: { some: { status: "VERIFIED" } }, verifiedAt: { gte: since } },
       orderBy: [{ verifiedAt: "desc" }, { id: "desc" }], take: 150,
       select: { id: true, acceptedAt: true, submittedAt: true, verifiedAt: true, status: true, outputUnit: true,
@@ -115,7 +117,7 @@ export async function getOperationStandardOverview(days = 30) {
     where: { OR: uniquePairs, status: { in: ["ACTIVE", "RETIRED"] }, activatedAt: { not: null } },
     orderBy: [{ activatedAt: "desc" }, { id: "desc" }], take: 2001,
     select: { id: true, machineId: true, routingStepId: true, version: true, status: true,
-      outputUnit: true, goodPerHour: true, activatedAt: true },
+      outputUnit: true, goodPerHour: true, minGoodPerHour: true, maxGoodPerHour: true, activatedAt: true },
   }) : [];
   const historyIsTruncated = standardHistory.length > 2000;
   const observations = handoffs.map(h => {
@@ -126,12 +128,14 @@ export async function getOperationStandardOverview(days = 30) {
       goodQuantity: h.goodQuantity?.toString() ?? null, scrapQuantity: h.rejectedQuantity?.toString() ?? null,
       outputUnit: h.outputUnit as Unit, downtimes: h.assignment.downtimes,
       standard: standard ? { activatedAt: standard.activatedAt!, goodPerHour: standard.goodPerHour.toString(), outputUnit: standard.outputUnit as Unit } : null });
-    return { id: h.id, orderNumber: h.kit.workOrder.orderNumber, kitSequence: h.kit.sequence,
+    const minGoodPerHour = standard?.minGoodPerHour?.toString() ?? null;
+    const maxGoodPerHour = standard?.maxGoodPerHour?.toString() ?? null;
+    return { minGoodPerHour, maxGoodPerHour, capacityBand: capacityBand(calculated.actualGoodPerHour, minGoodPerHour, maxGoodPerHour), id: h.id, orderNumber: h.kit.workOrder.orderNumber, kitSequence: h.kit.sequence,
       machineName: h.assignment.machine.name, machineCode: h.assignment.machine.code, operatorName: h.assignment.operator.fullName,
       operationName: h.routingStep.operationName, verifiedAt: h.verifiedAt?.toISOString() ?? null,
       outputUnit: h.outputUnit, standardId: standard?.id ?? null, standardVersion: standard?.version ?? null, ...calculated };
   });
-  return { days, machines, steps, standards: standardList.map(s => ({ ...s, goodPerHour: s.goodPerHour.toString() })),
+  return { days, machines, steps, standards: standardList.map(s => ({ ...s, goodPerHour: s.goodPerHour.toString(), minGoodPerHour: s.minGoodPerHour?.toString() ?? null, maxGoodPerHour: s.maxGoodPerHour?.toString() ?? null })),
     observations, limits: { machines: machines.length === 200, steps: steps.length === 400,
       standards: standardList.length === 400, observations: handoffs.length === 150, historicalStandards: historyIsTruncated },
     note: "گزارش عملیاتی و توصیفی است؛ معیار انضباطی، حقوق، رتبه‌بندی یا پاداش نیست." };

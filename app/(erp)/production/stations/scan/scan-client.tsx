@@ -1,9 +1,11 @@
 "use client";
 
 import { productionTheme } from "@/components/production/production-ui";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import type { projectTransferCustody } from "@/modules/production/transfer-custody-policy";
+import { packGuide, operatorUnit } from "@/modules/production/operator-workspace-view";
 import { ArrowRight, CheckCircle2, ScanQrCode } from "lucide-react";
 
 type Station = {
@@ -21,12 +23,13 @@ type Scan = {
   assignments: { id: string; machine: { name: string; code: string }; operator: { fullName: string } }[];
   nextInput: { quantity: string | null; unit: string } | null;
   blockedReason: string | null; completed: boolean;
+  custody?: ReturnType<typeof projectTransferCustody> | null;
   quality?: {state: "RELEASED" | "HELD" | "PENDING" | "OPTIONAL"; goodQuantity: string | null; rejectedQuantity: string | null} | null;
 };
 type Envelope<T> = { success: boolean; data: T; error?: string };
 const units = ["PIECE", "METER", "KILOGRAM", "GRAM", "LITER", "BOX", "ROLL", "SET"];
 const control = "w-full min-w-0 max-w-full rounded-xl border border-[var(--prd-border)] bg-[var(--prd-soft)] px-3 py-2.5 text-sm text-[var(--prd-text)] focus-visible:outline-2 focus-visible:outline-[var(--prd-accent)] disabled:opacity-50";
-const btn = "rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50 min-h-11 max-w-full font-semibold transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500";
+const btn = "w-full sm:w-auto rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50 min-h-11 max-w-full font-semibold transition-colors hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500";
 
 async function api<T>(path: string, body?: object): Promise<T> {
   const response = await fetch(path, {
@@ -54,10 +57,15 @@ export default function StationScanClient() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const [loading, setLoading] = useState(false);
+  const requestId = useRef(0);
   const load = useCallback(async (value: string) => {
     if (!value.trim()) return;
+    const id = ++requestId.current;
+    setLoading(true); setScan(null); setError("");
     try {
       const data = await api<Scan>(`/api/production/execution/scan?code=${encodeURIComponent(value.trim())}`);
+      if (id !== requestId.current) return;
       setScan(data);
       setCode(data.qrCode);
       setGood(data.peerAssignmentId && !data.isSupervisor ? "" : data.current?.goodQuantity ?? "");
@@ -69,14 +77,15 @@ export default function StationScanClient() {
       setFirstUnit(data.nextStep?.inputUnit ?? "");
       setError("");
     } catch (e) {
+      if (id !== requestId.current) return;
       setScan(null);
       setError(e instanceof Error ? e.message : "QR معتبر نیست.");
-    }
+    } finally { if (id === requestId.current) setLoading(false); }
   }, []);
   useEffect(() => { void Promise.resolve().then(() => load(initial)); }, [initial, load]);
 
   async function submit(action: "accept" | "submit" | "verify" | "advance" | "peer-verify") {
-    if (!scan) return;
+    if (!scan || busy || loading) return;
     setBusy(true); setError(""); setMessage("");
     try {
       if (action === "advance") {
@@ -104,30 +113,54 @@ export default function StationScanClient() {
   }
 
   const current = scan?.current;
+  const guide = scan ? packGuide(scan) : null;
   const qcBlocked = scan?.quality?.state === "PENDING" || scan?.quality?.state === "HELD";
   const reviewerHasChanged = Boolean(current && (good !== (current.goodQuantity ?? "") || reject !== (current.rejectedQuantity ?? "0")));
   return <main dir="rtl" className={`${productionTheme} [overflow-wrap:anywhere]`}>
     <header className="min-w-0 overflow-hidden rounded-2xl bg-linear-to-br from-[#183e79] via-[#2457a0] to-[#127d86] p-5 text-white shadow-sm sm:p-6 group-data-[theme=dark]/theme:from-[#172d54] group-data-[theme=dark]/theme:via-[#233e65] group-data-[theme=dark]/theme:to-[#164b50]">
-      <Link href="/production/stations" className="inline-flex items-center gap-2 text-xs text-blue-100"><ArrowRight size={16}/> ایستگاه‌های تولید</Link>
-      <h1 className="mt-3 flex items-center gap-2 text-xl font-black leading-tight [overflow-wrap:anywhere]"><ScanQrCode size={22}/> اسکن QR ثابت پک</h1>
-      <p className="mt-2 text-sm text-blue-100">از تحویل انبار تا آخرین ایستگاه از یک QR استفاده می‌شود. فقط حساب‌های مجاز می‌توانند تحویل یا خروجی را ثبت و تأیید کنند. برای دستور دارای نسخه مصوب APS، مقصد و زمان پذیرش باید مطابق برنامه باشد؛ ثبت خروجی عملیات آغازشده از این کنترل مستثنا است.</p>
+      <Link href="/production/stations" className="inline-flex items-center gap-2 text-xs text-blue-100"><ArrowRight size={16}/> میز کار ایستگاه‌ها</Link>
+      <h1 className="mt-3 flex items-center gap-2 text-xl font-black leading-tight [overflow-wrap:anywhere]"><ScanQrCode size={22}/> کار با پک تولید</h1>
+      <p className="mt-2 text-sm text-blue-100">QR روی پک را با دوربین گوشی باز کن یا کد آن را اینجا وارد کن.</p>
+      <details className="mt-3 text-xs leading-6 text-blue-100"><summary className="cursor-pointer font-bold">قواعد انتقال و برنامه مصوب</summary><p>از تحویل انبار تا آخرین ایستگاه از یک QR استفاده می‌شود. فقط حساب‌های مجاز می‌توانند تحویل یا خروجی را ثبت و تأیید کنند. برای دستور دارای نسخه مصوب APS، مقصد و زمان پذیرش باید مطابق برنامه باشد؛ ثبت خروجی عملیات آغازشده از این کنترل مستثنا است.</p></details>
     </header>
-    <section className="space-y-3 p-5 min-w-0 rounded-2xl border border-[var(--prd-border)] bg-[var(--prd-panel)] shadow-sm">
+    <section className="space-y-3 p-3 sm:p-5 min-w-0 rounded-2xl border border-[var(--prd-border)] bg-[var(--prd-panel)] shadow-sm">
       <label className="block text-xs min-w-0 max-w-full" htmlFor="pack-qr">کد پک (KIT)</label>
-      <div className="flex flex-wrap gap-2 min-w-0">
-        <input id="pack-qr" className={`${control} min-w-0 flex-1`} value={code} onChange={e => { setCode(e.target.value); setScan(null); setMessage(""); }} />
-        <button type="button" disabled={busy || !code} onClick={() => void load(code)} className={btn}>بررسی پک</button>
-      </div>
+      <form className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] min-w-0" onSubmit={e=>{e.preventDefault();if(!busy&&!loading) {setMessage("");void load(code);}}}>
+        <input id="pack-qr" dir="ltr" autoComplete="off" spellCheck={false} disabled={busy || loading} placeholder="KIT-..." className={`${control} min-w-0 flex-1`} value={code} onChange={e => { setCode(e.target.value); setScan(null); setMessage(""); }} />
+        <button type="submit" disabled={busy || loading || !code.trim()} className={btn}>{loading ? "در حال بررسی…" : "بررسی پک"}</button>
+      </form>
       {error && <p role="alert" className="text-sm text-red-600 group-data-[theme=dark]/theme:text-red-300">{error}</p>}
       {message && <p role="status" className="flex items-center gap-2 text-sm text-emerald-700 group-data-[theme=dark]/theme:text-emerald-300"><CheckCircle2 size={16}/>{message}</p>}
     </section>
-    {scan && <section className="space-y-4 p-5 min-w-0 rounded-2xl border border-[var(--prd-border)] bg-[var(--prd-panel)] shadow-sm">
+    {scan && <section className="space-y-4 p-3 sm:p-5 min-w-0 rounded-2xl border border-[var(--prd-border)] bg-[var(--prd-panel)] shadow-sm">
+      {guide && <div role="status" className={`rounded-xl border p-4 ${guide.tone === "wait" ? "border-amber-300 bg-amber-50 text-amber-900 group-data-[theme=dark]/theme:bg-amber-950/40 group-data-[theme=dark]/theme:text-amber-200" : "border-[var(--prd-border)] bg-[var(--prd-soft)]"}`}><p className="text-xs font-semibold">اقدام بعدی</p><h2 className="mt-1 text-lg font-black">{guide.title}</h2><p className="mt-1 text-sm leading-6">{guide.detail}</p></div>}
       <h2 className="font-bold leading-7 [overflow-wrap:anywhere]">سفارش {scan.orderNumber} — پک {scan.sequence} (هدف: {scan.targetFinishedPieces} محصول)</h2>
-      <p className="break-all text-xs text-[var(--prd-muted)]">QR ثابت: {scan.qrCode}</p>
+      <details className="text-xs text-[var(--prd-muted)]"><summary className="cursor-pointer">شناسه ثابت پک</summary><code dir="ltr" className="block break-all py-2">{scan.qrCode}</code></details>
+      {scan.custody ? <section className="space-y-3 rounded-xl border border-[var(--prd-border)] p-3 min-w-0">
+        <h3 className="font-bold">مسئولیت ثبت‌شده پک و مواد</h3>
+        <div className="grid gap-2 sm:grid-cols-2 text-sm">
+          <div className="rounded-lg bg-[var(--prd-soft)] p-3"><p className="text-xs text-[var(--prd-muted)]">آخرین تحویل‌گیرنده ثبت‌شده در خط</p><p className="mt-1 font-bold">{scan.custody.holder}</p></div>
+          {scan.custody.pending && <div className="rounded-lg bg-[var(--prd-soft)] p-3"><p className="text-xs text-[var(--prd-muted)]">مقصد در انتظار تأیید دریافت</p><p className="mt-1 font-bold">{scan.custody.pending}</p></div>}
+        </div>
+        <p className="text-xs text-[var(--prd-muted)]">زمان آخرین دریافت ثبت‌شده: <time dateTime={scan.custody.confirmedAt}>{new Date(scan.custody.confirmedAt).toLocaleString("fa-IR", { timeZone: "Asia/Tehran" })}</time></p>
+        <p className="text-xs leading-6 text-[var(--prd-muted)]">تا تأیید دریافت مقصد، مسئولیت انتقال به تحویل‌گیرنده قبلی تعلق دارد. این اطلاعات آخرین ثبت سیستم است، نه موقعیت فیزیکی لحظه‌ای.</p>
+        <p className="text-sm font-bold">مانده طبق {scan.custody.verifiedStages ? `${scan.custody.verifiedStages} گزارش تأییدشده مواد` : "تحویل اولیه انبار"}</p>
+        <p className="text-xs leading-6 text-[var(--prd-muted)]">مانده محاسباتی در زمان آخرین تأیید، نه شمارش زنده یا موجودی آزاد انبار. مصرف ثبت‌نشده یا برگشت فیزیکی را شامل نمی‌شود.</p>
+        <p className="text-xs text-[var(--prd-muted)]">زمان آخرین شواهد مواد: <time dateTime={scan.custody.materialAt}>{new Date(scan.custody.materialAt).toLocaleString("fa-IR", { timeZone: "Asia/Tehran" })}</time></p>
+        {scan.custody.returnState && <p className="text-sm font-medium">آخرین سند برگشت مواد: {scan.custody.returnState === "RECEIVED" ? "دریافت‌شده در انبار" : scan.custody.returnState === "REQUESTED" ? "در انتظار دریافت انبار" : "ردشده"}؛ اعداد زیر سابقه قبل از برگشت هستند.</p>}
+        {scan.custody.receiptState && <p className="text-sm font-medium">آخرین رسید محصول: {({REQUESTED:"درخواست‌شده",REJECTED:"ردشده",RECEIVED:"دریافت‌شده",APPROVED:"تأیید کیفیت",BLOCKED:"مسدود"} as Record<string,string>)[scan.custody.receiptState] ?? "نامشخص"}</p>}
+        <div className="grid gap-2 sm:grid-cols-2">
+          {scan.custody.lines.map(line => <div key={line.id} className="rounded-lg border border-[var(--prd-border)] p-3 text-sm min-w-0">
+            <p className="font-bold">{line.name}</p><p className="text-xs text-[var(--prd-muted)]">{line.sku} / بچ {line.batch}</p>
+            <p className="mt-2">تحویل اولیه: {line.allocated} {operatorUnit(line.unit)}</p>
+            <p className="font-semibold">مانده تأییدشده: {line.remaining} {operatorUnit(line.unit)}</p>
+          </div>)}
+        </div>
+      </section> : <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800 group-data-[theme=dark]/theme:bg-amber-950/40 group-data-[theme=dark]/theme:text-amber-300">تطبیق تاریخچه تحویل و مانده مواد ممکن نشد؛ مقدار نامعتبر نمایش داده نمی‌شود. مسئول شیفت باید شواهد را بررسی کند.</p>}
       {current ? <div className="space-y-3 rounded-xl border p-3 border-[var(--prd-border)] min-w-0">
         <h3 className="font-bold">ایستگاه {current.sequence}: {current.routingStep.operationName}</h3>
-        <p className="text-sm">دستگاه: {current.assignment.machine.name} — ورودی: {current.inputQuantity} {current.inputUnit}</p>
-        <p className="text-sm">وضعیت: <strong>{current.status}</strong></p>
+        <p className="text-sm">دستگاه: {current.assignment.machine.name} — ورودی: {current.inputQuantity} {operatorUnit(current.inputUnit)}</p>
+        <p className="rounded-xl border border-[var(--prd-border)] bg-[var(--prd-soft)] p-3 text-sm">وضعیت: <strong>{current.status === "OFFERED" ? "منتظر تأیید دریافت" : current.status === "ACCEPTED" ? "در اختیار اپراتور؛ آماده ثبت خروجی" : current.status === "SUBMITTED" ? "خروجی ثبت شده؛ منتظر بررسی" : current.status === "VERIFIED" ? "خروجی تأییدشده" : current.status}</strong></p>
         {current.status === "SUBMITTED" && scan.quality && <div className="space-y-1 rounded-lg border p-3 text-sm border-[var(--prd-border)] min-w-0">
           <p>{scan.quality.state === "PENDING" ? "در انتظار بازرسی مستقل کیفیت" : scan.quality.state === "HELD" ? "پک در توقف کنترل کیفیت؛ بازرسی مجدد لازم است." : scan.quality.state === "RELEASED" ? `بازرسی قبول شده: ${scan.quality.goodQuantity} سالم / ${scan.quality.rejectedQuantity} ضایعات. تأیید مقدار همچنان لازم است.` : "بازرسی اختیاری است؛ اگر انجام شود، نتیجه مردود مانع تأیید خواهد شد."}</p>
         </div>}
@@ -137,27 +170,27 @@ export default function StationScanClient() {
         {scan.isOperator && current.status === "ACCEPTED" && <div className="space-y-3 min-w-0">
           <h4 className="font-bold">ثبت خروجی توسط اپراتور</h4>
           <div className="grid gap-3 md:grid-cols-2 min-w-0">
-            <label className="space-y-1 text-xs min-w-0 max-w-full">خروجی سالم ({current.outputUnit})<input className={control} value={good} onChange={e => setGood(e.target.value)}/></label>
-            <label className="space-y-1 text-xs min-w-0 max-w-full">ضایعات ({current.outputUnit})<input className={control} value={reject} onChange={e => setReject(e.target.value)}/></label>
+            <label className="space-y-1 text-xs min-w-0 max-w-full">خروجی سالم ({operatorUnit(current.outputUnit)})<input className={control} inputMode="decimal" disabled={busy} value={good} onChange={e => setGood(e.target.value)}/></label>
+            <label className="space-y-1 text-xs min-w-0 max-w-full">ضایعات ({operatorUnit(current.outputUnit)})<input className={control} inputMode="decimal" disabled={busy} value={reject} onChange={e => setReject(e.target.value)}/></label>
           </div>
-          <textarea className={control} placeholder="توضیحات خروجی" value={note} onChange={e => setNote(e.target.value)}/>
+          <textarea className={control} placeholder="توضیحات خروجی" disabled={busy} value={note} onChange={e => setNote(e.target.value)}/>
           <button disabled={busy || !good} className={btn} onClick={() => void submit("submit")}>ثبت اتمام کار</button>
         </div>}
         {scan.peerAssignmentId && !scan.isSupervisor && current.status === "SUBMITTED" && <div className="space-y-3 min-w-0">
           <h4 className="font-bold">کنترل خروجی توسط اپراتور ایستگاه بعدی</h4>
           <p className="text-xs text-[var(--prd-muted)]">مقادیر را مستقل شمارش کن. در صورت مغایرت، مسئول شیفت باید بررسی کند. این تأیید هنوز به معنی دریافت پک نیست.</p>
-          <label className="block text-xs min-w-0 max-w-full">شمارش سالم ({current.outputUnit})<input className={control} value={good} onChange={e => setGood(e.target.value)}/></label>
-          <label className="block text-xs min-w-0 max-w-full">شمارش ضایعات ({current.outputUnit})<input className={control} value={reject} onChange={e => setReject(e.target.value)}/></label>
+          <label className="block text-xs min-w-0 max-w-full">شمارش سالم ({operatorUnit(current.outputUnit)})<input className={control} inputMode="decimal" disabled={busy} value={good} onChange={e => setGood(e.target.value)}/></label>
+          <label className="block text-xs min-w-0 max-w-full">شمارش ضایعات ({operatorUnit(current.outputUnit)})<input className={control} inputMode="decimal" disabled={busy} value={reject} onChange={e => setReject(e.target.value)}/></label>
           <button disabled={busy || qcBlocked || !good.trim() || !reject.trim()} className={btn} onClick={() => void submit("peer-verify")}>تأیید مستقل شمارش</button>
         </div>}
         {scan.isSupervisor && current.status === "SUBMITTED" && <div className="space-y-3 min-w-0">
           <h4 className="font-bold">کنترل فیزیکی خروجی توسط مسئول شیفت</h4>
           <p className="text-xs text-[var(--prd-muted)]">مقادیر را بررسی کن. در صورت اختلاف اصلاح کن و علت را ثبت کن؛ مقدار اولیه در سابقه حسابرسی حفظ می‌شود.</p>
           <div className="grid gap-3 md:grid-cols-2 min-w-0">
-            <label className="space-y-1 text-xs min-w-0 max-w-full">خروجی سالم نهایی ({current.outputUnit})<input className={control} value={good} onChange={e => setGood(e.target.value)}/></label>
-            <label className="space-y-1 text-xs min-w-0 max-w-full">ضایعات نهایی ({current.outputUnit})<input className={control} value={reject} onChange={e => setReject(e.target.value)}/></label>
+            <label className="space-y-1 text-xs min-w-0 max-w-full">خروجی سالم نهایی ({operatorUnit(current.outputUnit)})<input className={control} inputMode="decimal" disabled={busy} value={good} onChange={e => setGood(e.target.value)}/></label>
+            <label className="space-y-1 text-xs min-w-0 max-w-full">ضایعات نهایی ({operatorUnit(current.outputUnit)})<input className={control} inputMode="decimal" disabled={busy} value={reject} onChange={e => setReject(e.target.value)}/></label>
           </div>
-          <textarea className={control} placeholder={reviewerHasChanged ? "علت اصلاح (الزامی)" : "یادداشت تأیید"} value={note} onChange={e => setNote(e.target.value)}/>
+          <textarea className={control} placeholder={reviewerHasChanged ? "علت اصلاح (الزامی)" : "یادداشت تأیید"} disabled={busy} value={note} onChange={e => setNote(e.target.value)}/>
           <button disabled={busy || qcBlocked || !good || (reviewerHasChanged && !note.trim())} className="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50 min-h-10 max-w-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--prd-accent)]" onClick={() => void submit("verify")}>تأیید خروجی کنترل‌شده</button>
         </div>}
         {scan.isOperator && current.status === "SUBMITTED" && <p className="text-sm text-[var(--prd-muted)]">{current.routingStep.operatorReview && !current.routingStep.requiresQC ? "اپراتور مقصد باید خروجی را با QR کنترل کند یا مسئول شیفت در صورت مغایرت آن را بررسی کند." : "تأیید خروجی توسط مسئول شیفت لازم است."} پس از آن گزارش مصرف مواد باید تأیید شود.</p>}
@@ -168,19 +201,19 @@ export default function StationScanClient() {
         <h3 className="font-bold">مرحله بعدی طبق مسیر تأییدشده: {scan.nextStep.sequence} — {scan.nextStep.operationName}</h3>
         <p className="text-xs text-[var(--prd-muted)]">تحویل اول با مسئول دریافت انبار است؛ انتقال‌های بعدی با اپراتور مبدأ و دریافت با اپراتور مقصد انجام می‌شود. هیچ QR جدیدی صادر نمی‌شود.</p>
         <label className="block space-y-1 text-xs min-w-0 max-w-full">دستگاه و اپراتور
-          <select className={control} value={assignmentId} onChange={e => setAssignmentId(e.target.value)}>
+          <select className={control} disabled={busy} value={assignmentId} onChange={e => setAssignmentId(e.target.value)}>
             <option value="">انتخاب دستگاه و اپراتور</option>
             {scan.assignments.map(a => <option key={a.id} value={a.id}>{a.machine.name} — {a.operator.fullName}</option>)}
           </select>
         </label>
-        {scan.nextInput ? <p className="text-sm">ورودی انتقالی تأییدشده: {scan.nextInput.quantity} {scan.nextInput.unit}</p> :
+        {scan.nextInput ? <p className="text-sm">ورودی انتقالی تأییدشده: {scan.nextInput.quantity} {operatorUnit(scan.nextInput.unit)}</p> :
           <div className="grid gap-3 md:grid-cols-2 min-w-0">
-            <label className="space-y-1 text-xs min-w-0 max-w-full">مقدار ورودی اولین ایستگاه<input className={control} value={firstQuantity} onChange={e => setFirstQuantity(e.target.value)}/></label>
-            <label className="space-y-1 text-xs min-w-0 max-w-full">واحد ورودی<select className={control} value={scan.nextStep.inputUnit ?? firstUnit} disabled={Boolean(scan.nextStep.inputUnit)} onChange={e => setFirstUnit(e.target.value)}><option value="">انتخاب واحد</option>{units.map(u => <option key={u}>{u}</option>)}</select></label>
+            <label className="space-y-1 text-xs min-w-0 max-w-full">مقدار ورودی اولین ایستگاه<input className={control} inputMode="decimal" disabled={busy} value={firstQuantity} onChange={e => setFirstQuantity(e.target.value)}/></label>
+            <label className="space-y-1 text-xs min-w-0 max-w-full">واحد ورودی<select className={control} value={scan.nextStep.inputUnit ?? firstUnit} disabled={busy || Boolean(scan.nextStep.inputUnit)} onChange={e => setFirstUnit(e.target.value)}><option value="">انتخاب واحد</option>{units.map(u => <option key={u} value={u}>{operatorUnit(u)}</option>)}</select></label>
           </div>}
         <label className="block space-y-1 text-xs min-w-0 max-w-full">واحد خروجی عملیات بعدی
-          <select className={control} value={scan.nextStep.outputUnit ?? outputUnit} disabled={Boolean(scan.nextStep.outputUnit)} onChange={e => setOutputUnit(e.target.value)}>
-            <option value="">انتخاب و تأیید واحد خروجی</option>{units.map(u => <option key={u}>{u}</option>)}
+          <select className={control} value={scan.nextStep.outputUnit ?? outputUnit} disabled={busy || Boolean(scan.nextStep.outputUnit)} onChange={e => setOutputUnit(e.target.value)}>
+            <option value="">انتخاب و تأیید واحد خروجی</option>{units.map(u => <option key={u} value={u}>{operatorUnit(u)}</option>)}
           </select>
         </label>
         <p className="text-xs text-amber-700 group-data-[theme=dark]/theme:text-amber-300">{scan.nextStep.inputUnit && scan.nextStep.outputUnit

@@ -27,7 +27,7 @@ function item(category:NotificationCategory, identity:readonly (string|number)[]
 async function gather(tx:Prisma.TransactionClient,actor:string,now:Date){
   const user=await tx.user.findFirst({where:{id:actor,isActive:true,accessLevel:'ERP'},select:{id:true}});
   if(!user)throw new NotificationError('حساب فعال ERP لازم است.',403);
-  const registered=await tx.permission.findMany({where:{key:{in:Object.values(NOTIFICATION_PERMISSIONS)},module:{isActive:true}},select:{key:true}});
+  const registered=await tx.permission.findMany({where:{key:{in:[...new Set([...Object.values(NOTIFICATION_PERMISSIONS),'production.aps.view','production.aps.approve'])]},module:{isActive:true}},select:{key:true}});
   const keys=new Set(registered.map(p=>p.key));
   const enabled:NotificationCategory[]=[];
   const items:UnreadItem[]=[];
@@ -42,7 +42,7 @@ async function gather(tx:Prisma.TransactionClient,actor:string,now:Date){
     const allowed=!!p&&p.allowed&&!p.isSystemAdmin&&p.activeAssignmentId===assignmentId&&p.scopes.includes('ALL');
     workflowGrants.set(key,allowed);return allowed;
   }
-  for(const category of Object.keys(NOTIFICATION_PERMISSIONS) as NotificationCategory[]){const key=NOTIFICATION_PERMISSIONS[category];if(category==='oversight')continue;if(keys.has(key)&&await grant(key,['sales','production','warehouse'].includes(category)))enabled.push(category);}
+  for(const category of Object.keys(NOTIFICATION_PERMISSIONS) as NotificationCategory[]){const key=NOTIFICATION_PERMISSIONS[category];if(category==='oversight'||category==='supply'||category==='planning'||category==='cheques')continue;if(keys.has(key)&&await grant(key,['sales','production','warehouse'].includes(category)))enabled.push(category);}
   // Oversight is opt-in, independent of personal correspondence and recovery.
   // Both grants must belong to the same active primary assignment.
   if(keys.has(NOTIFICATION_PERMISSIONS.oversight)){
@@ -140,6 +140,14 @@ async function gather(tx:Prisma.TransactionClient,actor:string,now:Date){
     const rows=await tx.salesProductionReview.findMany({where:{stage:'PRODUCTION_PENDING',createdByUserId:{not:actor},OR:[{salesActorId:null},{salesActorId:{not:actor}}],salesOrder:{status:'CONFIRMED'}},select:{salesOrderId:true,revision:true,createdAt:true,salesAt:true,salesOrder:{select:{orderNumber:true}}},orderBy:[{createdAt:'desc'},{salesOrderId:'asc'}],take:FEED_LIMIT+1});
     for(const r of cap(rows))items.push(item('production',[r.salesOrderId,r.revision],caption('سفارش در انتظار بررسی تولید است',r.salesOrder.orderNumber),r.salesAt??r.createdAt));
   }
+  if(enabled.includes('production')&&keys.has('production.aps.view')&&keys.has('production.aps.approve')&&await grant('production.work_order.view',true)&&await grant('production.aps.view',true)&&await grant('production.aps.approve',true)){
+    enabled.push('planning');
+    try{
+      const {readPlanningAlerts}=await import('@/modules/production/aps-deviation-service');
+      const alerts=await readPlanningAlerts(tx,actor,now);
+      for(const r of cap(alerts))items.push(item('planning',['aps-deviation-v1',...r.identity],r.title.slice(0,240),r.at,r.urgent,r.overdue));
+    }catch{limited=true;}
+  }
   if(enabled.includes('warehouse')){
     let allowed=await grant(PURCHASE_APPROVE,true);for(const p of PURCHASE_BASE)if(!await grant(p,true))allowed=false;
     if(allowed){
@@ -147,7 +155,31 @@ async function gather(tx:Prisma.TransactionClient,actor:string,now:Date){
       for(const r of cap(rows))items.push(item('warehouse',[r.id,r.revision],caption('درخواست خرید در انتظار بررسی است',r.itemSku),r.createdAt));
     }
   }
-  return {items:orderNotifications(items),limited,enabled};
+  if(enabled.includes('warehouse')){
+    try{
+      const ctx=await getLeaveReviewerContext(tx,actor,now);
+      if(ctx?.roleKeys.has('ceo')){
+        const {preventiveSupplyAlerts}=await import('@/modules/warehouse/preventive-mrp-service');
+        const scan=await preventiveSupplyAlerts(tx,actor,now);
+        if(scan.allowed){enabled.push('supply');limited=limited||scan.limited;
+          for(const r of scan.alerts)items.push(item('supply',['preventive-v2',...r.identity],r.title.slice(0,240),r.at,r.urgent,r.overdue));
+        }
+      }
+    }catch{limited=true;}
+  }
+  if(keys.has(NOTIFICATION_PERMISSIONS.cheques)&&await grant(NOTIFICATION_PERMISSIONS.cheques,true)&&await grant('accounting.sales_settlement.view',true)&&await grant('accounting.cheque.view',true)){
+    enabled.push('cheques');
+    try{
+      const {tehranToday,chequeDueStage}=await import('@/modules/accounting/quotation-settlement-policy');
+      const today=tehranToday(now),until=new Date(Date.parse(today)+7*86400000);
+      const rows=await tx.quotationPaymentEntry.findMany({where:{method:'CHEQUE',status:{in:['REGISTERED','TRANSFERRED']},dueDate:{lte:until}},select:{id:true,status:true,dueDate:true},orderBy:[{dueDate:'asc'},{id:'asc'}],take:FEED_LIMIT+1});
+      const labels={OVERDUE:'چک سررسید گذشته و تعیین تکلیف نشده',TODAY:'سررسید چک امروز است',ONE:'سررسید چک فرداست',THREE:'سررسید چک تا سه روز آینده',SEVEN:'سررسید چک تا هفت روز آینده'};
+      for(const r of cap(rows)){if(!r.dueDate){limited=true;continue;}const stage=chequeDueStage(r.dueDate.toISOString().slice(0,10),today);if(stage)items.push(item('cheques',[r.id,r.status,stage,r.dueDate.toISOString()],`${labels[stage]}${r.status==='TRANSFERRED'?' (واگذارشده)':''}`,r.dueDate,stage!=='SEVEN',stage==='OVERDUE'));}
+    }catch{limited=true;}
+  }
+  // Match the client bound even when several independent sources are saturated.
+  const ordered=orderNotifications(items);if(ordered.length>560)limited=true;
+  return {items:ordered.slice(0,560),limited,enabled};
 }
 export async function readNotifications(actor:string):Promise<NotificationSnapshot>{
   return prisma.$transaction(async tx=>{

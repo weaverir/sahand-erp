@@ -1,0 +1,82 @@
+{
+  "package": "Sahand ERP Sales Phase 1A - Read-only Finished Goods Catalog",
+  "date": "2026-12-03",
+  "baseline_migrations": 97,
+  "database_changes": false,
+  "prisma_schema_changes": false,
+  "seed_changes": false,
+  "new_permissions": [],
+  "required_global_permissions": [
+    "sales.sales_order.view",
+    "items.items.view",
+    "production.work_order.view"
+  ],
+  "test_summary": {
+    "existing_crm_and_navigation": 146,
+    "new_phase_tests": 9,
+    "total_passed": 155,
+    "failed": 0
+  },
+  "files": [
+    {
+      "path": "README-PHASE1A-FA.md",
+      "size_bytes": 6450,
+      "sha256": "d8f67ba6d1d5336c22d96c3b1d411d5f232f8617bc6db1ac4f22187add9c55b7",
+      "operation": "new"
+    },
+    {
+      "path": "PHASE-0-ARCHITECTURE-REVIEW-FA.md",
+      "size_bytes": 7051,
+      "sha256": "e6e84e6701203028e3a55b27d42836ab0fcf1b3bab6f0cf840be1014f2b15311",
+      "operation": "new"
+    },
+    {
+      "path": "HANDOVER-PHASE1A-FA.md",
+      "size_bytes": 3752,
+      "sha256": "fda56063c26e1da0396ba7414bed931335071090d2486b7776d2c46e10e22de6",
+      "operation": "new"
+    },
+    {
+      "path": "app/(erp)/sales/catalog/page.tsx",
+      "size_bytes": 2079,
+      "sha256": "862a01da1c2ab837504a3ea7429d28538a91ff480424d6f6a2ce197441795870",
+      "operation": "new"
+    },
+    {
+      "path": "app/(erp)/sales/page.tsx",
+      "size_bytes": 5991,
+      "sha256": "b06b9c376dbf475c8646b77786a56d82c1a38d7621288b7761112502c1357738",
+      "operation": "replace"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "size_bytes": 53968,
+      "sha256": "f8213145428264b3b85a24673f714f985beaf26fda18c09b1941b4deee4824c6",
+      "operation": "replace"
+    },
+    {
+      "path": "components/sales/product-catalog-workspace.tsx",
+      "size_bytes": 15964,
+      "sha256": "dc1eb90cf9d6b0240a8a1acb45ea12425a6e787256d80efe5ddf5aeceaa79627",
+      "operation": "new"
+    },
+    {
+      "path": "modules/sales/product-catalog-policy.ts",
+      "size_bytes": 3206,
+      "sha256": "db0fd79dabdd594b4e8ba12eaacf3f9a803b60e9ed84856d6d6e31e67190d65c",
+      "operation": "new"
+    },
+    {
+      "path": "modules/sales/product-catalog-service.ts",
+      "size_bytes": 7413,
+      "sha256": "651542083daa014f26c0b663121f2d8982047fe04c61daf89124bf858f2cc5e3",
+      "operation": "new"
+    },
+    {
+      "path": "tests/sales-product-catalog.test.cjs",
+      "size_bytes": 11455,
+      "sha256": "0c9ee3eea614281372706a0250b22122980e538d7ce5a6d85ab28e8a9b28c763",
+      "operation": "new"
+    }
+  ]
+}

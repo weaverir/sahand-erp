@@ -411,6 +411,7 @@ export const ModelName = {
   MaterialConsumption: 'MaterialConsumption',
   ProductionOutput: 'ProductionOutput',
   QCInspection: 'QCInspection',
+  AccountingCompanyProfile: 'AccountingCompanyProfile',
   Customer: 'Customer',
   Quotation: 'Quotation',
   QuotationLine: 'QuotationLine',
@@ -521,9 +522,24 @@ export const ModelName = {
   CorrespondenceDestinationRule: 'CorrespondenceDestinationRule',
   CustomerCrmAssignment: 'CustomerCrmAssignment',
   CustomerCrmShare: 'CustomerCrmShare',
+  CustomerCrmClassification: 'CustomerCrmClassification',
+  CustomerCrmCategory: 'CustomerCrmCategory',
+  CustomerCrmTag: 'CustomerCrmTag',
+  CustomerCrmTagAssignment: 'CustomerCrmTagAssignment',
   CorrespondenceWorkflowTemplate: 'CorrespondenceWorkflowTemplate',
   CorrespondenceWorkflowVersion: 'CorrespondenceWorkflowVersion',
-  ExceptionalShift: 'ExceptionalShift'
+  ExceptionalShift: 'ExceptionalShift',
+  CustomerCrmActivity: 'CustomerCrmActivity',
+  CustomerCrmFollowUp: 'CustomerCrmFollowUp',
+  CustomerCrmFollowUpEvent: 'CustomerCrmFollowUpEvent',
+  CustomerCrmOpportunity: 'CustomerCrmOpportunity',
+  ProductDefinitionRequest: 'ProductDefinitionRequest',
+  QuotationFinancialCase: 'QuotationFinancialCase',
+  QuotationPaymentEntry: 'QuotationPaymentEntry',
+  QuotationChequeImage: 'QuotationChequeImage',
+  SalesFinalInvoice: 'SalesFinalInvoice',
+  StockProductionRequest: 'StockProductionRequest',
+  WarehouseIssueSlip: 'WarehouseIssueSlip'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -539,7 +555,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "item" | "supplier" | "warehouse" | "stockLocation" | "batch" | "stockBalance" | "stockMovement" | "stockReservation" | "goodsReceipt" | "goodsReceiptLine" | "productProfile" | "bomVersion" | "bomLine" | "routingVersion" | "routingStep" | "workOrder" | "productionRun" | "productionOperation" | "materialConsumption" | "productionOutput" | "qCInspection" | "customer" | "quotation" | "quotationLine" | "salesOrder" | "salesOrderLine" | "delivery" | "deliveryLine" | "user" | "role" | "module" | "permission" | "userRole" | "userPermission" | "rolePermission" | "userSession" | "auditLog" | "candidateApplication" | "candidateEducation" | "candidateWorkExperience" | "candidateSkill" | "candidateReference" | "candidateEmergencyContact" | "candidateSensitiveInfo" | "candidateFamilyMember" | "candidateDocument" | "applicationApproval" | "organizationLocation" | "organizationUnit" | "organizationPosition" | "employeeAssignment" | "employeeAssignmentRole" | "employeeAssignmentPermission" | "organizationRelationship" | "organizationAssignmentHistory" | "organizationAuditLog" | "workShift" | "workShiftDay" | "shiftAssignment" | "holidayCalendar" | "holidayCalendarDay" | "employeeProfile" | "attendanceRecord" | "attendanceEvent" | "attendanceVerification" | "attendanceAdjustment" | "attendanceChallenge" | "faceIdentityProfile" | "employeeShiftSchedule" | "employeeShiftScheduleSegment" | "employeeShiftScheduleRevision" | "correspondenceLetter" | "correspondenceHistory" | "correspondenceReferral" | "correspondenceMonthlyQuota" | "attendanceMonthlyPeriod" | "scheduledOvertimeDecision" | "specialOvertimeDecision" | "monthlyWorkReviewSnapshot" | "monthlyWorkSummary" | "leaveRequest" | "leaveApprovalStep" | "leaveLedgerEntry" | "leaveOpeningBalance" | "stockMeasurement" | "materialIssueKit" | "materialIssueKitLine" | "productionMachine" | "productionOperationStandard" | "productionShiftSession" | "productionMachineAssignment" | "productionMachineDowntime" | "productionStationHandoff" | "productionMaterialReport" | "productionMaterialReportLine" | "productionMaterialReturn" | "productionMaterialReturnLine" | "productionScrapCase" | "productionOperatorCapacity" | "productionOperatorQualification" | "productionQualityPlan" | "productionQualityInspection" | "productionFinishedReceipt" | "productionMaintenanceTicket" | "productionMaintenanceEvent" | "productionDeviceTelemetry" | "warehousePurchaseRequest" | "warehousePurchaseOrder" | "warehouseStockCount" | "salesProductionReview" | "salesProductionRelease" | "productionSupplyRequest" | "productionApsBaseline" | "apsTimelineRead" | "crmOrderIntake" | "productionDailyTarget" | "productionUpstreamImpact" | "warehousePackingManifest" | "warehousePackingPackage" | "warehousePackingConfirmation" | "warehousePackingMaterialPosting" | "warehouseOrderDispatch" | "officeTask" | "officeTaskEvent" | "officeRecordLink" | "notificationReceipt" | "notificationOutboxState" | "notificationOutbox" | "correspondenceDestinationRule" | "customerCrmAssignment" | "customerCrmShare" | "correspondenceWorkflowTemplate" | "correspondenceWorkflowVersion" | "exceptionalShift"
+    modelProps: "item" | "supplier" | "warehouse" | "stockLocation" | "batch" | "stockBalance" | "stockMovement" | "stockReservation" | "goodsReceipt" | "goodsReceiptLine" | "productProfile" | "bomVersion" | "bomLine" | "routingVersion" | "routingStep" | "workOrder" | "productionRun" | "productionOperation" | "materialConsumption" | "productionOutput" | "qCInspection" | "accountingCompanyProfile" | "customer" | "quotation" | "quotationLine" | "salesOrder" | "salesOrderLine" | "delivery" | "deliveryLine" | "user" | "role" | "module" | "permission" | "userRole" | "userPermission" | "rolePermission" | "userSession" | "auditLog" | "candidateApplication" | "candidateEducation" | "candidateWorkExperience" | "candidateSkill" | "candidateReference" | "candidateEmergencyContact" | "candidateSensitiveInfo" | "candidateFamilyMember" | "candidateDocument" | "applicationApproval" | "organizationLocation" | "organizationUnit" | "organizationPosition" | "employeeAssignment" | "employeeAssignmentRole" | "employeeAssignmentPermission" | "organizationRelationship" | "organizationAssignmentHistory" | "organizationAuditLog" | "workShift" | "workShiftDay" | "shiftAssignment" | "holidayCalendar" | "holidayCalendarDay" | "employeeProfile" | "attendanceRecord" | "attendanceEvent" | "attendanceVerification" | "attendanceAdjustment" | "attendanceChallenge" | "faceIdentityProfile" | "employeeShiftSchedule" | "employeeShiftScheduleSegment" | "employeeShiftScheduleRevision" | "correspondenceLetter" | "correspondenceHistory" | "correspondenceReferral" | "correspondenceMonthlyQuota" | "attendanceMonthlyPeriod" | "scheduledOvertimeDecision" | "specialOvertimeDecision" | "monthlyWorkReviewSnapshot" | "monthlyWorkSummary" | "leaveRequest" | "leaveApprovalStep" | "leaveLedgerEntry" | "leaveOpeningBalance" | "stockMeasurement" | "materialIssueKit" | "materialIssueKitLine" | "productionMachine" | "productionOperationStandard" | "productionShiftSession" | "productionMachineAssignment" | "productionMachineDowntime" | "productionStationHandoff" | "productionMaterialReport" | "productionMaterialReportLine" | "productionMaterialReturn" | "productionMaterialReturnLine" | "productionScrapCase" | "productionOperatorCapacity" | "productionOperatorQualification" | "productionQualityPlan" | "productionQualityInspection" | "productionFinishedReceipt" | "productionMaintenanceTicket" | "productionMaintenanceEvent" | "productionDeviceTelemetry" | "warehousePurchaseRequest" | "warehousePurchaseOrder" | "warehouseStockCount" | "salesProductionReview" | "salesProductionRelease" | "productionSupplyRequest" | "productionApsBaseline" | "apsTimelineRead" | "crmOrderIntake" | "productionDailyTarget" | "productionUpstreamImpact" | "warehousePackingManifest" | "warehousePackingPackage" | "warehousePackingConfirmation" | "warehousePackingMaterialPosting" | "warehouseOrderDispatch" | "officeTask" | "officeTaskEvent" | "officeRecordLink" | "notificationReceipt" | "notificationOutboxState" | "notificationOutbox" | "correspondenceDestinationRule" | "customerCrmAssignment" | "customerCrmShare" | "customerCrmClassification" | "customerCrmCategory" | "customerCrmTag" | "customerCrmTagAssignment" | "correspondenceWorkflowTemplate" | "correspondenceWorkflowVersion" | "exceptionalShift" | "customerCrmActivity" | "customerCrmFollowUp" | "customerCrmFollowUpEvent" | "customerCrmOpportunity" | "productDefinitionRequest" | "quotationFinancialCase" | "quotationPaymentEntry" | "quotationChequeImage" | "salesFinalInvoice" | "stockProductionRequest" | "warehouseIssueSlip"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2094,6 +2110,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.QCInspectionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.QCInspectionCountAggregateOutputType> | number
+        }
+      }
+    }
+    AccountingCompanyProfile: {
+      payload: Prisma.$AccountingCompanyProfilePayload<ExtArgs>
+      fields: Prisma.AccountingCompanyProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AccountingCompanyProfileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountingCompanyProfilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AccountingCompanyProfileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountingCompanyProfilePayload>
+        }
+        findFirst: {
+          args: Prisma.AccountingCompanyProfileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountingCompanyProfilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AccountingCompanyProfileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountingCompanyProfilePayload>
+        }
+        findMany: {
+          args: Prisma.AccountingCompanyProfileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountingCompanyProfilePayload>[]
+        }
+        create: {
+          args: Prisma.AccountingCompanyProfileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountingCompanyProfilePayload>
+        }
+        createMany: {
+          args: Prisma.AccountingCompanyProfileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AccountingCompanyProfileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountingCompanyProfilePayload>[]
+        }
+        delete: {
+          args: Prisma.AccountingCompanyProfileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountingCompanyProfilePayload>
+        }
+        update: {
+          args: Prisma.AccountingCompanyProfileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountingCompanyProfilePayload>
+        }
+        deleteMany: {
+          args: Prisma.AccountingCompanyProfileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AccountingCompanyProfileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AccountingCompanyProfileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountingCompanyProfilePayload>[]
+        }
+        upsert: {
+          args: Prisma.AccountingCompanyProfileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AccountingCompanyProfilePayload>
+        }
+        aggregate: {
+          args: Prisma.AccountingCompanyProfileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAccountingCompanyProfile>
+        }
+        groupBy: {
+          args: Prisma.AccountingCompanyProfileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountingCompanyProfileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AccountingCompanyProfileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AccountingCompanyProfileCountAggregateOutputType> | number
         }
       }
     }
@@ -10237,6 +10327,302 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CustomerCrmClassification: {
+      payload: Prisma.$CustomerCrmClassificationPayload<ExtArgs>
+      fields: Prisma.CustomerCrmClassificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerCrmClassificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmClassificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerCrmClassificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmClassificationPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerCrmClassificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmClassificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerCrmClassificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmClassificationPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerCrmClassificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmClassificationPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerCrmClassificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmClassificationPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerCrmClassificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerCrmClassificationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmClassificationPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerCrmClassificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmClassificationPayload>
+        }
+        update: {
+          args: Prisma.CustomerCrmClassificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmClassificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerCrmClassificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerCrmClassificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerCrmClassificationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmClassificationPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerCrmClassificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmClassificationPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerCrmClassificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerCrmClassification>
+        }
+        groupBy: {
+          args: Prisma.CustomerCrmClassificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmClassificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerCrmClassificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmClassificationCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerCrmCategory: {
+      payload: Prisma.$CustomerCrmCategoryPayload<ExtArgs>
+      fields: Prisma.CustomerCrmCategoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerCrmCategoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmCategoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerCrmCategoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmCategoryPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerCrmCategoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmCategoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerCrmCategoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmCategoryPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerCrmCategoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmCategoryPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerCrmCategoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmCategoryPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerCrmCategoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerCrmCategoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmCategoryPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerCrmCategoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmCategoryPayload>
+        }
+        update: {
+          args: Prisma.CustomerCrmCategoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmCategoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerCrmCategoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerCrmCategoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerCrmCategoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmCategoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerCrmCategoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmCategoryPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerCrmCategoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerCrmCategory>
+        }
+        groupBy: {
+          args: Prisma.CustomerCrmCategoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmCategoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerCrmCategoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmCategoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerCrmTag: {
+      payload: Prisma.$CustomerCrmTagPayload<ExtArgs>
+      fields: Prisma.CustomerCrmTagFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerCrmTagFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerCrmTagFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerCrmTagFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerCrmTagFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerCrmTagFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerCrmTagCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerCrmTagCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerCrmTagCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerCrmTagDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagPayload>
+        }
+        update: {
+          args: Prisma.CustomerCrmTagUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerCrmTagDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerCrmTagUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerCrmTagUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerCrmTagUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerCrmTagAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerCrmTag>
+        }
+        groupBy: {
+          args: Prisma.CustomerCrmTagGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmTagGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerCrmTagCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmTagCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerCrmTagAssignment: {
+      payload: Prisma.$CustomerCrmTagAssignmentPayload<ExtArgs>
+      fields: Prisma.CustomerCrmTagAssignmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerCrmTagAssignmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagAssignmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerCrmTagAssignmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagAssignmentPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerCrmTagAssignmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagAssignmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerCrmTagAssignmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagAssignmentPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerCrmTagAssignmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagAssignmentPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerCrmTagAssignmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagAssignmentPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerCrmTagAssignmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerCrmTagAssignmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagAssignmentPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerCrmTagAssignmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagAssignmentPayload>
+        }
+        update: {
+          args: Prisma.CustomerCrmTagAssignmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagAssignmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerCrmTagAssignmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerCrmTagAssignmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerCrmTagAssignmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagAssignmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerCrmTagAssignmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmTagAssignmentPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerCrmTagAssignmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerCrmTagAssignment>
+        }
+        groupBy: {
+          args: Prisma.CustomerCrmTagAssignmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmTagAssignmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerCrmTagAssignmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmTagAssignmentCountAggregateOutputType> | number
+        }
+      }
+    }
     CorrespondenceWorkflowTemplate: {
       payload: Prisma.$CorrespondenceWorkflowTemplatePayload<ExtArgs>
       fields: Prisma.CorrespondenceWorkflowTemplateFieldRefs
@@ -10456,6 +10842,820 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ExceptionalShiftCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ExceptionalShiftCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerCrmActivity: {
+      payload: Prisma.$CustomerCrmActivityPayload<ExtArgs>
+      fields: Prisma.CustomerCrmActivityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerCrmActivityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmActivityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerCrmActivityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmActivityPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerCrmActivityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmActivityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerCrmActivityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmActivityPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerCrmActivityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmActivityPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerCrmActivityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmActivityPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerCrmActivityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerCrmActivityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmActivityPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerCrmActivityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmActivityPayload>
+        }
+        update: {
+          args: Prisma.CustomerCrmActivityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmActivityPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerCrmActivityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerCrmActivityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerCrmActivityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmActivityPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerCrmActivityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmActivityPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerCrmActivityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerCrmActivity>
+        }
+        groupBy: {
+          args: Prisma.CustomerCrmActivityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmActivityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerCrmActivityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmActivityCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerCrmFollowUp: {
+      payload: Prisma.$CustomerCrmFollowUpPayload<ExtArgs>
+      fields: Prisma.CustomerCrmFollowUpFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerCrmFollowUpFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerCrmFollowUpFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerCrmFollowUpFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerCrmFollowUpFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerCrmFollowUpFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerCrmFollowUpCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerCrmFollowUpCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerCrmFollowUpCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerCrmFollowUpDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpPayload>
+        }
+        update: {
+          args: Prisma.CustomerCrmFollowUpUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerCrmFollowUpDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerCrmFollowUpUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerCrmFollowUpUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerCrmFollowUpUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerCrmFollowUpAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerCrmFollowUp>
+        }
+        groupBy: {
+          args: Prisma.CustomerCrmFollowUpGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmFollowUpGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerCrmFollowUpCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmFollowUpCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerCrmFollowUpEvent: {
+      payload: Prisma.$CustomerCrmFollowUpEventPayload<ExtArgs>
+      fields: Prisma.CustomerCrmFollowUpEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerCrmFollowUpEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerCrmFollowUpEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpEventPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerCrmFollowUpEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerCrmFollowUpEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpEventPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerCrmFollowUpEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpEventPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerCrmFollowUpEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpEventPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerCrmFollowUpEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerCrmFollowUpEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpEventPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerCrmFollowUpEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpEventPayload>
+        }
+        update: {
+          args: Prisma.CustomerCrmFollowUpEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerCrmFollowUpEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerCrmFollowUpEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerCrmFollowUpEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerCrmFollowUpEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmFollowUpEventPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerCrmFollowUpEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerCrmFollowUpEvent>
+        }
+        groupBy: {
+          args: Prisma.CustomerCrmFollowUpEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmFollowUpEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerCrmFollowUpEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmFollowUpEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerCrmOpportunity: {
+      payload: Prisma.$CustomerCrmOpportunityPayload<ExtArgs>
+      fields: Prisma.CustomerCrmOpportunityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerCrmOpportunityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmOpportunityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerCrmOpportunityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmOpportunityPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerCrmOpportunityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmOpportunityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerCrmOpportunityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmOpportunityPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerCrmOpportunityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmOpportunityPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerCrmOpportunityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmOpportunityPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerCrmOpportunityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerCrmOpportunityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmOpportunityPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerCrmOpportunityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmOpportunityPayload>
+        }
+        update: {
+          args: Prisma.CustomerCrmOpportunityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmOpportunityPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerCrmOpportunityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerCrmOpportunityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerCrmOpportunityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmOpportunityPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerCrmOpportunityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerCrmOpportunityPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerCrmOpportunityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerCrmOpportunity>
+        }
+        groupBy: {
+          args: Prisma.CustomerCrmOpportunityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmOpportunityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerCrmOpportunityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerCrmOpportunityCountAggregateOutputType> | number
+        }
+      }
+    }
+    ProductDefinitionRequest: {
+      payload: Prisma.$ProductDefinitionRequestPayload<ExtArgs>
+      fields: Prisma.ProductDefinitionRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ProductDefinitionRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductDefinitionRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ProductDefinitionRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductDefinitionRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.ProductDefinitionRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductDefinitionRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ProductDefinitionRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductDefinitionRequestPayload>
+        }
+        findMany: {
+          args: Prisma.ProductDefinitionRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductDefinitionRequestPayload>[]
+        }
+        create: {
+          args: Prisma.ProductDefinitionRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductDefinitionRequestPayload>
+        }
+        createMany: {
+          args: Prisma.ProductDefinitionRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ProductDefinitionRequestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductDefinitionRequestPayload>[]
+        }
+        delete: {
+          args: Prisma.ProductDefinitionRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductDefinitionRequestPayload>
+        }
+        update: {
+          args: Prisma.ProductDefinitionRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductDefinitionRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.ProductDefinitionRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ProductDefinitionRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ProductDefinitionRequestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductDefinitionRequestPayload>[]
+        }
+        upsert: {
+          args: Prisma.ProductDefinitionRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProductDefinitionRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.ProductDefinitionRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateProductDefinitionRequest>
+        }
+        groupBy: {
+          args: Prisma.ProductDefinitionRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductDefinitionRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ProductDefinitionRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ProductDefinitionRequestCountAggregateOutputType> | number
+        }
+      }
+    }
+    QuotationFinancialCase: {
+      payload: Prisma.$QuotationFinancialCasePayload<ExtArgs>
+      fields: Prisma.QuotationFinancialCaseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QuotationFinancialCaseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationFinancialCasePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QuotationFinancialCaseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationFinancialCasePayload>
+        }
+        findFirst: {
+          args: Prisma.QuotationFinancialCaseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationFinancialCasePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QuotationFinancialCaseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationFinancialCasePayload>
+        }
+        findMany: {
+          args: Prisma.QuotationFinancialCaseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationFinancialCasePayload>[]
+        }
+        create: {
+          args: Prisma.QuotationFinancialCaseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationFinancialCasePayload>
+        }
+        createMany: {
+          args: Prisma.QuotationFinancialCaseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.QuotationFinancialCaseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationFinancialCasePayload>[]
+        }
+        delete: {
+          args: Prisma.QuotationFinancialCaseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationFinancialCasePayload>
+        }
+        update: {
+          args: Prisma.QuotationFinancialCaseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationFinancialCasePayload>
+        }
+        deleteMany: {
+          args: Prisma.QuotationFinancialCaseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QuotationFinancialCaseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.QuotationFinancialCaseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationFinancialCasePayload>[]
+        }
+        upsert: {
+          args: Prisma.QuotationFinancialCaseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationFinancialCasePayload>
+        }
+        aggregate: {
+          args: Prisma.QuotationFinancialCaseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuotationFinancialCase>
+        }
+        groupBy: {
+          args: Prisma.QuotationFinancialCaseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuotationFinancialCaseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QuotationFinancialCaseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuotationFinancialCaseCountAggregateOutputType> | number
+        }
+      }
+    }
+    QuotationPaymentEntry: {
+      payload: Prisma.$QuotationPaymentEntryPayload<ExtArgs>
+      fields: Prisma.QuotationPaymentEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QuotationPaymentEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationPaymentEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QuotationPaymentEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationPaymentEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.QuotationPaymentEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationPaymentEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QuotationPaymentEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationPaymentEntryPayload>
+        }
+        findMany: {
+          args: Prisma.QuotationPaymentEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationPaymentEntryPayload>[]
+        }
+        create: {
+          args: Prisma.QuotationPaymentEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationPaymentEntryPayload>
+        }
+        createMany: {
+          args: Prisma.QuotationPaymentEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.QuotationPaymentEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationPaymentEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.QuotationPaymentEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationPaymentEntryPayload>
+        }
+        update: {
+          args: Prisma.QuotationPaymentEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationPaymentEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.QuotationPaymentEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QuotationPaymentEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.QuotationPaymentEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationPaymentEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.QuotationPaymentEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationPaymentEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.QuotationPaymentEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuotationPaymentEntry>
+        }
+        groupBy: {
+          args: Prisma.QuotationPaymentEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuotationPaymentEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QuotationPaymentEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuotationPaymentEntryCountAggregateOutputType> | number
+        }
+      }
+    }
+    QuotationChequeImage: {
+      payload: Prisma.$QuotationChequeImagePayload<ExtArgs>
+      fields: Prisma.QuotationChequeImageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QuotationChequeImageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationChequeImagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QuotationChequeImageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationChequeImagePayload>
+        }
+        findFirst: {
+          args: Prisma.QuotationChequeImageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationChequeImagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QuotationChequeImageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationChequeImagePayload>
+        }
+        findMany: {
+          args: Prisma.QuotationChequeImageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationChequeImagePayload>[]
+        }
+        create: {
+          args: Prisma.QuotationChequeImageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationChequeImagePayload>
+        }
+        createMany: {
+          args: Prisma.QuotationChequeImageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.QuotationChequeImageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationChequeImagePayload>[]
+        }
+        delete: {
+          args: Prisma.QuotationChequeImageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationChequeImagePayload>
+        }
+        update: {
+          args: Prisma.QuotationChequeImageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationChequeImagePayload>
+        }
+        deleteMany: {
+          args: Prisma.QuotationChequeImageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QuotationChequeImageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.QuotationChequeImageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationChequeImagePayload>[]
+        }
+        upsert: {
+          args: Prisma.QuotationChequeImageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuotationChequeImagePayload>
+        }
+        aggregate: {
+          args: Prisma.QuotationChequeImageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuotationChequeImage>
+        }
+        groupBy: {
+          args: Prisma.QuotationChequeImageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuotationChequeImageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QuotationChequeImageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuotationChequeImageCountAggregateOutputType> | number
+        }
+      }
+    }
+    SalesFinalInvoice: {
+      payload: Prisma.$SalesFinalInvoicePayload<ExtArgs>
+      fields: Prisma.SalesFinalInvoiceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SalesFinalInvoiceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesFinalInvoicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SalesFinalInvoiceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesFinalInvoicePayload>
+        }
+        findFirst: {
+          args: Prisma.SalesFinalInvoiceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesFinalInvoicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SalesFinalInvoiceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesFinalInvoicePayload>
+        }
+        findMany: {
+          args: Prisma.SalesFinalInvoiceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesFinalInvoicePayload>[]
+        }
+        create: {
+          args: Prisma.SalesFinalInvoiceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesFinalInvoicePayload>
+        }
+        createMany: {
+          args: Prisma.SalesFinalInvoiceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SalesFinalInvoiceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesFinalInvoicePayload>[]
+        }
+        delete: {
+          args: Prisma.SalesFinalInvoiceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesFinalInvoicePayload>
+        }
+        update: {
+          args: Prisma.SalesFinalInvoiceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesFinalInvoicePayload>
+        }
+        deleteMany: {
+          args: Prisma.SalesFinalInvoiceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SalesFinalInvoiceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SalesFinalInvoiceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesFinalInvoicePayload>[]
+        }
+        upsert: {
+          args: Prisma.SalesFinalInvoiceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SalesFinalInvoicePayload>
+        }
+        aggregate: {
+          args: Prisma.SalesFinalInvoiceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSalesFinalInvoice>
+        }
+        groupBy: {
+          args: Prisma.SalesFinalInvoiceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesFinalInvoiceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SalesFinalInvoiceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SalesFinalInvoiceCountAggregateOutputType> | number
+        }
+      }
+    }
+    StockProductionRequest: {
+      payload: Prisma.$StockProductionRequestPayload<ExtArgs>
+      fields: Prisma.StockProductionRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StockProductionRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockProductionRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StockProductionRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockProductionRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.StockProductionRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockProductionRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StockProductionRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockProductionRequestPayload>
+        }
+        findMany: {
+          args: Prisma.StockProductionRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockProductionRequestPayload>[]
+        }
+        create: {
+          args: Prisma.StockProductionRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockProductionRequestPayload>
+        }
+        createMany: {
+          args: Prisma.StockProductionRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StockProductionRequestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockProductionRequestPayload>[]
+        }
+        delete: {
+          args: Prisma.StockProductionRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockProductionRequestPayload>
+        }
+        update: {
+          args: Prisma.StockProductionRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockProductionRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.StockProductionRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StockProductionRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StockProductionRequestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockProductionRequestPayload>[]
+        }
+        upsert: {
+          args: Prisma.StockProductionRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StockProductionRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.StockProductionRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStockProductionRequest>
+        }
+        groupBy: {
+          args: Prisma.StockProductionRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockProductionRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StockProductionRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StockProductionRequestCountAggregateOutputType> | number
+        }
+      }
+    }
+    WarehouseIssueSlip: {
+      payload: Prisma.$WarehouseIssueSlipPayload<ExtArgs>
+      fields: Prisma.WarehouseIssueSlipFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WarehouseIssueSlipFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WarehouseIssueSlipPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WarehouseIssueSlipFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WarehouseIssueSlipPayload>
+        }
+        findFirst: {
+          args: Prisma.WarehouseIssueSlipFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WarehouseIssueSlipPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WarehouseIssueSlipFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WarehouseIssueSlipPayload>
+        }
+        findMany: {
+          args: Prisma.WarehouseIssueSlipFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WarehouseIssueSlipPayload>[]
+        }
+        create: {
+          args: Prisma.WarehouseIssueSlipCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WarehouseIssueSlipPayload>
+        }
+        createMany: {
+          args: Prisma.WarehouseIssueSlipCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WarehouseIssueSlipCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WarehouseIssueSlipPayload>[]
+        }
+        delete: {
+          args: Prisma.WarehouseIssueSlipDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WarehouseIssueSlipPayload>
+        }
+        update: {
+          args: Prisma.WarehouseIssueSlipUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WarehouseIssueSlipPayload>
+        }
+        deleteMany: {
+          args: Prisma.WarehouseIssueSlipDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WarehouseIssueSlipUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WarehouseIssueSlipUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WarehouseIssueSlipPayload>[]
+        }
+        upsert: {
+          args: Prisma.WarehouseIssueSlipUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WarehouseIssueSlipPayload>
+        }
+        aggregate: {
+          args: Prisma.WarehouseIssueSlipAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWarehouseIssueSlip>
+        }
+        groupBy: {
+          args: Prisma.WarehouseIssueSlipGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WarehouseIssueSlipGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WarehouseIssueSlipCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WarehouseIssueSlipCountAggregateOutputType> | number
         }
       }
     }
@@ -10745,6 +11945,7 @@ export const WorkOrderScalarFieldEnum = {
   bomVersionId: 'bomVersionId',
   routingVersionId: 'routingVersionId',
   salesOrderLineId: 'salesOrderLineId',
+  stockProductionRequestId: 'stockProductionRequestId',
   plannedQuantity: 'plannedQuantity',
   status: 'status',
   plannedStartAt: 'plannedStartAt',
@@ -10851,11 +12052,29 @@ export const QCInspectionScalarFieldEnum = {
 export type QCInspectionScalarFieldEnum = (typeof QCInspectionScalarFieldEnum)[keyof typeof QCInspectionScalarFieldEnum]
 
 
+export const AccountingCompanyProfileScalarFieldEnum = {
+  id: 'id',
+  nationalId: 'nationalId',
+  economicCode: 'economicCode',
+  registrationNumber: 'registrationNumber',
+  phone: 'phone',
+  address: 'address',
+  postalCode: 'postalCode',
+  version: 'version',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AccountingCompanyProfileScalarFieldEnum = (typeof AccountingCompanyProfileScalarFieldEnum)[keyof typeof AccountingCompanyProfileScalarFieldEnum]
+
+
 export const CustomerScalarFieldEnum = {
   id: 'id',
   code: 'code',
   name: 'name',
   nationalId: 'nationalId',
+  partyKind: 'partyKind',
+  economicCode: 'economicCode',
+  registrationNumber: 'registrationNumber',
   phone: 'phone',
   mobile: 'mobile',
   email: 'email',
@@ -10880,6 +12099,8 @@ export const QuotationScalarFieldEnum = {
   validUntil: 'validUntil',
   currencyCode: 'currencyCode',
   notes: 'notes',
+  vatRatePercent: 'vatRatePercent',
+  pricingSnapshot: 'pricingSnapshot',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -10895,7 +12116,8 @@ export const QuotationLineScalarFieldEnum = {
   description: 'description',
   quantity: 'quantity',
   unitPrice: 'unitPrice',
-  discountPercent: 'discountPercent'
+  discountPercent: 'discountPercent',
+  discountAmount: 'discountAmount'
 } as const
 
 export type QuotationLineScalarFieldEnum = (typeof QuotationLineScalarFieldEnum)[keyof typeof QuotationLineScalarFieldEnum]
@@ -12051,6 +13273,8 @@ export const ProductionOperationStandardScalarFieldEnum = {
   status: 'status',
   outputUnit: 'outputUnit',
   goodPerHour: 'goodPerHour',
+  minGoodPerHour: 'minGoodPerHour',
+  maxGoodPerHour: 'maxGoodPerHour',
   notes: 'notes',
   createdByUserId: 'createdByUserId',
   approvedByUserId: 'approvedByUserId',
@@ -12448,6 +13672,7 @@ export type SalesProductionReleaseScalarFieldEnum = (typeof SalesProductionRelea
 export const ProductionSupplyRequestScalarFieldEnum = {
   id: 'id',
   salesOrderId: 'salesOrderId',
+  stockWorkOrderId: 'stockWorkOrderId',
   itemId: 'itemId',
   locationId: 'locationId',
   itemSku: 'itemSku',
@@ -12735,6 +13960,55 @@ export const CustomerCrmShareScalarFieldEnum = {
 export type CustomerCrmShareScalarFieldEnum = (typeof CustomerCrmShareScalarFieldEnum)[keyof typeof CustomerCrmShareScalarFieldEnum]
 
 
+export const CustomerCrmClassificationScalarFieldEnum = {
+  customerId: 'customerId',
+  customerType: 'customerType',
+  categoryId: 'categoryId',
+  revision: 'revision',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerCrmClassificationScalarFieldEnum = (typeof CustomerCrmClassificationScalarFieldEnum)[keyof typeof CustomerCrmClassificationScalarFieldEnum]
+
+
+export const CustomerCrmCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  description: 'description',
+  colorKey: 'colorKey',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerCrmCategoryScalarFieldEnum = (typeof CustomerCrmCategoryScalarFieldEnum)[keyof typeof CustomerCrmCategoryScalarFieldEnum]
+
+
+export const CustomerCrmTagScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  description: 'description',
+  colorKey: 'colorKey',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerCrmTagScalarFieldEnum = (typeof CustomerCrmTagScalarFieldEnum)[keyof typeof CustomerCrmTagScalarFieldEnum]
+
+
+export const CustomerCrmTagAssignmentScalarFieldEnum = {
+  customerId: 'customerId',
+  tagId: 'tagId',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerCrmTagAssignmentScalarFieldEnum = (typeof CustomerCrmTagAssignmentScalarFieldEnum)[keyof typeof CustomerCrmTagAssignmentScalarFieldEnum]
+
+
 export const CorrespondenceWorkflowTemplateScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -12786,6 +14060,209 @@ export const ExceptionalShiftScalarFieldEnum = {
 } as const
 
 export type ExceptionalShiftScalarFieldEnum = (typeof ExceptionalShiftScalarFieldEnum)[keyof typeof ExceptionalShiftScalarFieldEnum]
+
+
+export const CustomerCrmActivityScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  createdById: 'createdById',
+  requestId: 'requestId',
+  type: 'type',
+  outcome: 'outcome',
+  subject: 'subject',
+  notes: 'notes',
+  occurredAt: 'occurredAt',
+  followUpOn: 'followUpOn',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerCrmActivityScalarFieldEnum = (typeof CustomerCrmActivityScalarFieldEnum)[keyof typeof CustomerCrmActivityScalarFieldEnum]
+
+
+export const CustomerCrmFollowUpScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  activityId: 'activityId',
+  requestId: 'requestId',
+  assignedToId: 'assignedToId',
+  createdById: 'createdById',
+  completedById: 'completedById',
+  title: 'title',
+  notes: 'notes',
+  dueOn: 'dueOn',
+  status: 'status',
+  version: 'version',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerCrmFollowUpScalarFieldEnum = (typeof CustomerCrmFollowUpScalarFieldEnum)[keyof typeof CustomerCrmFollowUpScalarFieldEnum]
+
+
+export const CustomerCrmFollowUpEventScalarFieldEnum = {
+  id: 'id',
+  followUpId: 'followUpId',
+  actorUserId: 'actorUserId',
+  action: 'action',
+  fromDueOn: 'fromDueOn',
+  toDueOn: 'toDueOn',
+  note: 'note',
+  version: 'version',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerCrmFollowUpEventScalarFieldEnum = (typeof CustomerCrmFollowUpEventScalarFieldEnum)[keyof typeof CustomerCrmFollowUpEventScalarFieldEnum]
+
+
+export const CustomerCrmOpportunityScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  createdById: 'createdById',
+  title: 'title',
+  notes: 'notes',
+  estimatedAmount: 'estimatedAmount',
+  probability: 'probability',
+  expectedOn: 'expectedOn',
+  stage: 'stage',
+  closureReason: 'closureReason',
+  closedAt: 'closedAt',
+  salesOrderId: 'salesOrderId',
+  version: 'version',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerCrmOpportunityScalarFieldEnum = (typeof CustomerCrmOpportunityScalarFieldEnum)[keyof typeof CustomerCrmOpportunityScalarFieldEnum]
+
+
+export const ProductDefinitionRequestScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  specification: 'specification',
+  targetItemId: 'targetItemId',
+  targetSku: 'targetSku',
+  resolvedItemId: 'resolvedItemId',
+  status: 'status',
+  createdById: 'createdById',
+  reviewedById: 'reviewedById',
+  reviewNote: 'reviewNote',
+  reviewedAt: 'reviewedAt',
+  version: 'version',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductDefinitionRequestScalarFieldEnum = (typeof ProductDefinitionRequestScalarFieldEnum)[keyof typeof ProductDefinitionRequestScalarFieldEnum]
+
+
+export const QuotationFinancialCaseScalarFieldEnum = {
+  quotationId: 'quotationId',
+  quotationRevision: 'quotationRevision',
+  documentDigest: 'documentDigest',
+  totalAmount: 'totalAmount',
+  version: 'version',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  decisionCount: 'decisionCount',
+  approvedAt: 'approvedAt',
+  approvedById: 'approvedById',
+  approvalNote: 'approvalNote'
+} as const
+
+export type QuotationFinancialCaseScalarFieldEnum = (typeof QuotationFinancialCaseScalarFieldEnum)[keyof typeof QuotationFinancialCaseScalarFieldEnum]
+
+
+export const QuotationPaymentEntryScalarFieldEnum = {
+  id: 'id',
+  quotationId: 'quotationId',
+  method: 'method',
+  amount: 'amount',
+  bank: 'bank',
+  reference: 'reference',
+  branch: 'branch',
+  receivedDate: 'receivedDate',
+  dueDate: 'dueDate',
+  note: 'note',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  status: 'status',
+  sayadId: 'sayadId',
+  issuerName: 'issuerName',
+  transferredTo: 'transferredTo',
+  transferredAt: 'transferredAt'
+} as const
+
+export type QuotationPaymentEntryScalarFieldEnum = (typeof QuotationPaymentEntryScalarFieldEnum)[keyof typeof QuotationPaymentEntryScalarFieldEnum]
+
+
+export const QuotationChequeImageScalarFieldEnum = {
+  paymentId: 'paymentId',
+  side: 'side',
+  mime: 'mime',
+  content: 'content',
+  digest: 'digest',
+  createdAt: 'createdAt',
+  createdById: 'createdById'
+} as const
+
+export type QuotationChequeImageScalarFieldEnum = (typeof QuotationChequeImageScalarFieldEnum)[keyof typeof QuotationChequeImageScalarFieldEnum]
+
+
+export const SalesFinalInvoiceScalarFieldEnum = {
+  quotationId: 'quotationId',
+  invoiceNumber: 'invoiceNumber',
+  quotationRevision: 'quotationRevision',
+  documentDigest: 'documentDigest',
+  snapshotJson: 'snapshotJson',
+  totalAmount: 'totalAmount',
+  settlementVersion: 'settlementVersion',
+  financialApprovedAt: 'financialApprovedAt',
+  issuedAt: 'issuedAt',
+  issuedById: 'issuedById'
+} as const
+
+export type SalesFinalInvoiceScalarFieldEnum = (typeof SalesFinalInvoiceScalarFieldEnum)[keyof typeof SalesFinalInvoiceScalarFieldEnum]
+
+
+export const StockProductionRequestScalarFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  sku: 'sku',
+  productName: 'productName',
+  quantity: 'quantity',
+  requestedDate: 'requestedDate',
+  reason: 'reason',
+  status: 'status',
+  version: 'version',
+  createdById: 'createdById',
+  reviewedById: 'reviewedById',
+  reviewNote: 'reviewNote',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockProductionRequestScalarFieldEnum = (typeof StockProductionRequestScalarFieldEnum)[keyof typeof StockProductionRequestScalarFieldEnum]
+
+
+export const WarehouseIssueSlipScalarFieldEnum = {
+  id: 'id',
+  status: 'status',
+  revision: 'revision',
+  recipient: 'recipient',
+  reason: 'reason',
+  commandJson: 'commandJson',
+  snapshotJson: 'snapshotJson',
+  createdByUserId: 'createdByUserId',
+  decidedByUserId: 'decidedByUserId',
+  decisionNote: 'decisionNote',
+  decidedAt: 'decidedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type WarehouseIssueSlipScalarFieldEnum = (typeof WarehouseIssueSlipScalarFieldEnum)[keyof typeof WarehouseIssueSlipScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -13084,6 +14561,20 @@ export type EnumQCResultFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
  * Reference to a field of type 'QCResult[]'
  */
 export type ListEnumQCResultFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QCResult[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CommercialPartyKind'
+ */
+export type EnumCommercialPartyKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommercialPartyKind'>
+    
+
+
+/**
+ * Reference to a field of type 'CommercialPartyKind[]'
+ */
+export type ListEnumCommercialPartyKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CommercialPartyKind[]'>
     
 
 
@@ -14096,6 +15587,146 @@ export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
+ * Reference to a field of type 'CustomerType'
+ */
+export type EnumCustomerTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerType'>
+    
+
+
+/**
+ * Reference to a field of type 'CustomerType[]'
+ */
+export type ListEnumCustomerTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CustomerCrmActivityType'
+ */
+export type EnumCustomerCrmActivityTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerCrmActivityType'>
+    
+
+
+/**
+ * Reference to a field of type 'CustomerCrmActivityType[]'
+ */
+export type ListEnumCustomerCrmActivityTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerCrmActivityType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CustomerCrmActivityOutcome'
+ */
+export type EnumCustomerCrmActivityOutcomeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerCrmActivityOutcome'>
+    
+
+
+/**
+ * Reference to a field of type 'CustomerCrmActivityOutcome[]'
+ */
+export type ListEnumCustomerCrmActivityOutcomeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerCrmActivityOutcome[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CustomerCrmFollowUpStatus'
+ */
+export type EnumCustomerCrmFollowUpStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerCrmFollowUpStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'CustomerCrmFollowUpStatus[]'
+ */
+export type ListEnumCustomerCrmFollowUpStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerCrmFollowUpStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CustomerCrmFollowUpEventAction'
+ */
+export type EnumCustomerCrmFollowUpEventActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerCrmFollowUpEventAction'>
+    
+
+
+/**
+ * Reference to a field of type 'CustomerCrmFollowUpEventAction[]'
+ */
+export type ListEnumCustomerCrmFollowUpEventActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerCrmFollowUpEventAction[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CustomerCrmOpportunityStage'
+ */
+export type EnumCustomerCrmOpportunityStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerCrmOpportunityStage'>
+    
+
+
+/**
+ * Reference to a field of type 'CustomerCrmOpportunityStage[]'
+ */
+export type ListEnumCustomerCrmOpportunityStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerCrmOpportunityStage[]'>
+    
+
+
+/**
+ * Reference to a field of type 'ProductDefinitionRequestStatus'
+ */
+export type EnumProductDefinitionRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductDefinitionRequestStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'ProductDefinitionRequestStatus[]'
+ */
+export type ListEnumProductDefinitionRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProductDefinitionRequestStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'QuotationPaymentMethod'
+ */
+export type EnumQuotationPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QuotationPaymentMethod'>
+    
+
+
+/**
+ * Reference to a field of type 'QuotationPaymentMethod[]'
+ */
+export type ListEnumQuotationPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QuotationPaymentMethod[]'>
+    
+
+
+/**
+ * Reference to a field of type 'QuotationPaymentStatus'
+ */
+export type EnumQuotationPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QuotationPaymentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'QuotationPaymentStatus[]'
+ */
+export type ListEnumQuotationPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QuotationPaymentStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StockProductionRequestStatus'
+ */
+export type EnumStockProductionRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockProductionRequestStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'StockProductionRequestStatus[]'
+ */
+export type ListEnumStockProductionRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockProductionRequestStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -14216,6 +15847,7 @@ export type GlobalOmitConfig = {
   materialConsumption?: Prisma.MaterialConsumptionOmit
   productionOutput?: Prisma.ProductionOutputOmit
   qCInspection?: Prisma.QCInspectionOmit
+  accountingCompanyProfile?: Prisma.AccountingCompanyProfileOmit
   customer?: Prisma.CustomerOmit
   quotation?: Prisma.QuotationOmit
   quotationLine?: Prisma.QuotationLineOmit
@@ -14326,9 +15958,24 @@ export type GlobalOmitConfig = {
   correspondenceDestinationRule?: Prisma.CorrespondenceDestinationRuleOmit
   customerCrmAssignment?: Prisma.CustomerCrmAssignmentOmit
   customerCrmShare?: Prisma.CustomerCrmShareOmit
+  customerCrmClassification?: Prisma.CustomerCrmClassificationOmit
+  customerCrmCategory?: Prisma.CustomerCrmCategoryOmit
+  customerCrmTag?: Prisma.CustomerCrmTagOmit
+  customerCrmTagAssignment?: Prisma.CustomerCrmTagAssignmentOmit
   correspondenceWorkflowTemplate?: Prisma.CorrespondenceWorkflowTemplateOmit
   correspondenceWorkflowVersion?: Prisma.CorrespondenceWorkflowVersionOmit
   exceptionalShift?: Prisma.ExceptionalShiftOmit
+  customerCrmActivity?: Prisma.CustomerCrmActivityOmit
+  customerCrmFollowUp?: Prisma.CustomerCrmFollowUpOmit
+  customerCrmFollowUpEvent?: Prisma.CustomerCrmFollowUpEventOmit
+  customerCrmOpportunity?: Prisma.CustomerCrmOpportunityOmit
+  productDefinitionRequest?: Prisma.ProductDefinitionRequestOmit
+  quotationFinancialCase?: Prisma.QuotationFinancialCaseOmit
+  quotationPaymentEntry?: Prisma.QuotationPaymentEntryOmit
+  quotationChequeImage?: Prisma.QuotationChequeImageOmit
+  salesFinalInvoice?: Prisma.SalesFinalInvoiceOmit
+  stockProductionRequest?: Prisma.StockProductionRequestOmit
+  warehouseIssueSlip?: Prisma.WarehouseIssueSlipOmit
 }
 
 /* Types for Logging */

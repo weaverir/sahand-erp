@@ -7,7 +7,6 @@ import { findRecurringShiftConflict, type RecurringAssignment } from "../modules
 import { findRecurringVsWeeklyConflict } from "../modules/shifts/recurring-vs-weekly";
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
-const DAY = 86_400_000;
 type Issue = { kind: string; employeeUserId: string; firstId: string; secondId: string; workDate: string; overlapMinutes: number };
 
 async function main(): Promise<void> {

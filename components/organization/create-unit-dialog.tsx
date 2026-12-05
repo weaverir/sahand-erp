@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import {
   Plus, X, LoaderCircle, Building2, MapPin, GitBranch,
-  AlignRight, Hash, ListOrdered, CheckCircle2, Info,
+  Hash, ListOrdered, CheckCircle2, Info,
 } from "lucide-react";
 
 type UnitOption = { id: string; name: string; code?: string };

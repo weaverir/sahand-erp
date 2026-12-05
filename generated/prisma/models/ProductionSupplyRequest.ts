@@ -41,6 +41,7 @@ export type ProductionSupplyRequestSumAggregateOutputType = {
 export type ProductionSupplyRequestMinAggregateOutputType = {
   id: string | null
   salesOrderId: string | null
+  stockWorkOrderId: string | null
   itemId: string | null
   locationId: string | null
   itemSku: string | null
@@ -56,6 +57,7 @@ export type ProductionSupplyRequestMinAggregateOutputType = {
 export type ProductionSupplyRequestMaxAggregateOutputType = {
   id: string | null
   salesOrderId: string | null
+  stockWorkOrderId: string | null
   itemId: string | null
   locationId: string | null
   itemSku: string | null
@@ -71,6 +73,7 @@ export type ProductionSupplyRequestMaxAggregateOutputType = {
 export type ProductionSupplyRequestCountAggregateOutputType = {
   id: number
   salesOrderId: number
+  stockWorkOrderId: number
   itemId: number
   locationId: number
   itemSku: number
@@ -100,6 +103,7 @@ export type ProductionSupplyRequestSumAggregateInputType = {
 export type ProductionSupplyRequestMinAggregateInputType = {
   id?: true
   salesOrderId?: true
+  stockWorkOrderId?: true
   itemId?: true
   locationId?: true
   itemSku?: true
@@ -115,6 +119,7 @@ export type ProductionSupplyRequestMinAggregateInputType = {
 export type ProductionSupplyRequestMaxAggregateInputType = {
   id?: true
   salesOrderId?: true
+  stockWorkOrderId?: true
   itemId?: true
   locationId?: true
   itemSku?: true
@@ -130,6 +135,7 @@ export type ProductionSupplyRequestMaxAggregateInputType = {
 export type ProductionSupplyRequestCountAggregateInputType = {
   id?: true
   salesOrderId?: true
+  stockWorkOrderId?: true
   itemId?: true
   locationId?: true
   itemSku?: true
@@ -231,7 +237,8 @@ export type ProductionSupplyRequestGroupByArgs<ExtArgs extends runtime.Types.Ext
 
 export type ProductionSupplyRequestGroupByOutputType = {
   id: string
-  salesOrderId: string
+  salesOrderId: string | null
+  stockWorkOrderId: string | null
   itemId: string
   locationId: string
   itemSku: string
@@ -269,7 +276,8 @@ export type ProductionSupplyRequestWhereInput = {
   OR?: Prisma.ProductionSupplyRequestWhereInput[]
   NOT?: Prisma.ProductionSupplyRequestWhereInput | Prisma.ProductionSupplyRequestWhereInput[]
   id?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
-  salesOrderId?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
+  salesOrderId?: Prisma.StringNullableFilter<"ProductionSupplyRequest"> | string | null
+  stockWorkOrderId?: Prisma.StringNullableFilter<"ProductionSupplyRequest"> | string | null
   itemId?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
   locationId?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
   itemSku?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
@@ -281,14 +289,16 @@ export type ProductionSupplyRequestWhereInput = {
   requiredBy?: Prisma.DateTimeFilter<"ProductionSupplyRequest"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ProductionSupplyRequest"> | Date | string
   purchaseRequests?: Prisma.WarehousePurchaseRequestListRelationFilter
-  release?: Prisma.XOR<Prisma.SalesProductionReleaseScalarRelationFilter, Prisma.SalesProductionReleaseWhereInput>
+  release?: Prisma.XOR<Prisma.SalesProductionReleaseNullableScalarRelationFilter, Prisma.SalesProductionReleaseWhereInput> | null
+  stockWorkOrder?: Prisma.XOR<Prisma.WorkOrderNullableScalarRelationFilter, Prisma.WorkOrderWhereInput> | null
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   location?: Prisma.XOR<Prisma.StockLocationScalarRelationFilter, Prisma.StockLocationWhereInput>
 }
 
 export type ProductionSupplyRequestOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  salesOrderId?: Prisma.SortOrder
+  salesOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stockWorkOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
   itemId?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   itemSku?: Prisma.SortOrder
@@ -301,6 +311,7 @@ export type ProductionSupplyRequestOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   purchaseRequests?: Prisma.WarehousePurchaseRequestOrderByRelationAggregateInput
   release?: Prisma.SalesProductionReleaseOrderByWithRelationInput
+  stockWorkOrder?: Prisma.WorkOrderOrderByWithRelationInput
   item?: Prisma.ItemOrderByWithRelationInput
   location?: Prisma.StockLocationOrderByWithRelationInput
 }
@@ -308,10 +319,12 @@ export type ProductionSupplyRequestOrderByWithRelationInput = {
 export type ProductionSupplyRequestWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   salesOrderId_itemId?: Prisma.ProductionSupplyRequestSalesOrderIdItemIdCompoundUniqueInput
+  stockWorkOrderId_itemId?: Prisma.ProductionSupplyRequestStockWorkOrderIdItemIdCompoundUniqueInput
   AND?: Prisma.ProductionSupplyRequestWhereInput | Prisma.ProductionSupplyRequestWhereInput[]
   OR?: Prisma.ProductionSupplyRequestWhereInput[]
   NOT?: Prisma.ProductionSupplyRequestWhereInput | Prisma.ProductionSupplyRequestWhereInput[]
-  salesOrderId?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
+  salesOrderId?: Prisma.StringNullableFilter<"ProductionSupplyRequest"> | string | null
+  stockWorkOrderId?: Prisma.StringNullableFilter<"ProductionSupplyRequest"> | string | null
   itemId?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
   locationId?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
   itemSku?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
@@ -323,14 +336,16 @@ export type ProductionSupplyRequestWhereUniqueInput = Prisma.AtLeast<{
   requiredBy?: Prisma.DateTimeFilter<"ProductionSupplyRequest"> | Date | string
   createdAt?: Prisma.DateTimeFilter<"ProductionSupplyRequest"> | Date | string
   purchaseRequests?: Prisma.WarehousePurchaseRequestListRelationFilter
-  release?: Prisma.XOR<Prisma.SalesProductionReleaseScalarRelationFilter, Prisma.SalesProductionReleaseWhereInput>
+  release?: Prisma.XOR<Prisma.SalesProductionReleaseNullableScalarRelationFilter, Prisma.SalesProductionReleaseWhereInput> | null
+  stockWorkOrder?: Prisma.XOR<Prisma.WorkOrderNullableScalarRelationFilter, Prisma.WorkOrderWhereInput> | null
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
   location?: Prisma.XOR<Prisma.StockLocationScalarRelationFilter, Prisma.StockLocationWhereInput>
-}, "id" | "salesOrderId_itemId">
+}, "id" | "salesOrderId_itemId" | "stockWorkOrderId_itemId">
 
 export type ProductionSupplyRequestOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  salesOrderId?: Prisma.SortOrder
+  salesOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
+  stockWorkOrderId?: Prisma.SortOrderInput | Prisma.SortOrder
   itemId?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   itemSku?: Prisma.SortOrder
@@ -353,7 +368,8 @@ export type ProductionSupplyRequestScalarWhereWithAggregatesInput = {
   OR?: Prisma.ProductionSupplyRequestScalarWhereWithAggregatesInput[]
   NOT?: Prisma.ProductionSupplyRequestScalarWhereWithAggregatesInput | Prisma.ProductionSupplyRequestScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"ProductionSupplyRequest"> | string
-  salesOrderId?: Prisma.StringWithAggregatesFilter<"ProductionSupplyRequest"> | string
+  salesOrderId?: Prisma.StringNullableWithAggregatesFilter<"ProductionSupplyRequest"> | string | null
+  stockWorkOrderId?: Prisma.StringNullableWithAggregatesFilter<"ProductionSupplyRequest"> | string | null
   itemId?: Prisma.StringWithAggregatesFilter<"ProductionSupplyRequest"> | string
   locationId?: Prisma.StringWithAggregatesFilter<"ProductionSupplyRequest"> | string
   itemSku?: Prisma.StringWithAggregatesFilter<"ProductionSupplyRequest"> | string
@@ -377,14 +393,16 @@ export type ProductionSupplyRequestCreateInput = {
   requiredBy: Date | string
   createdAt?: Date | string
   purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutProductionSupplyRequestInput
-  release: Prisma.SalesProductionReleaseCreateNestedOneWithoutSupplyRequestsInput
+  release?: Prisma.SalesProductionReleaseCreateNestedOneWithoutSupplyRequestsInput
+  stockWorkOrder?: Prisma.WorkOrderCreateNestedOneWithoutStockSupplyRequestsInput
   item: Prisma.ItemCreateNestedOneWithoutProductionSupplyRequestsInput
   location: Prisma.StockLocationCreateNestedOneWithoutProductionSupplyRequestsInput
 }
 
 export type ProductionSupplyRequestUncheckedCreateInput = {
   id?: string
-  salesOrderId: string
+  salesOrderId?: string | null
+  stockWorkOrderId?: string | null
   itemId: string
   locationId: string
   itemSku: string
@@ -409,14 +427,16 @@ export type ProductionSupplyRequestUpdateInput = {
   requiredBy?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutProductionSupplyRequestNestedInput
-  release?: Prisma.SalesProductionReleaseUpdateOneRequiredWithoutSupplyRequestsNestedInput
+  release?: Prisma.SalesProductionReleaseUpdateOneWithoutSupplyRequestsNestedInput
+  stockWorkOrder?: Prisma.WorkOrderUpdateOneWithoutStockSupplyRequestsNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutProductionSupplyRequestsNestedInput
   location?: Prisma.StockLocationUpdateOneRequiredWithoutProductionSupplyRequestsNestedInput
 }
 
 export type ProductionSupplyRequestUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockWorkOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   itemSku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -432,7 +452,8 @@ export type ProductionSupplyRequestUncheckedUpdateInput = {
 
 export type ProductionSupplyRequestCreateManyInput = {
   id?: string
-  salesOrderId: string
+  salesOrderId?: string | null
+  stockWorkOrderId?: string | null
   itemId: string
   locationId: string
   itemSku: string
@@ -459,7 +480,8 @@ export type ProductionSupplyRequestUpdateManyMutationInput = {
 
 export type ProductionSupplyRequestUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockWorkOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   itemSku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -492,9 +514,15 @@ export type ProductionSupplyRequestSalesOrderIdItemIdCompoundUniqueInput = {
   itemId: string
 }
 
+export type ProductionSupplyRequestStockWorkOrderIdItemIdCompoundUniqueInput = {
+  stockWorkOrderId: string
+  itemId: string
+}
+
 export type ProductionSupplyRequestCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   salesOrderId?: Prisma.SortOrder
+  stockWorkOrderId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   itemSku?: Prisma.SortOrder
@@ -516,6 +544,7 @@ export type ProductionSupplyRequestAvgOrderByAggregateInput = {
 export type ProductionSupplyRequestMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   salesOrderId?: Prisma.SortOrder
+  stockWorkOrderId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   itemSku?: Prisma.SortOrder
@@ -531,6 +560,7 @@ export type ProductionSupplyRequestMaxOrderByAggregateInput = {
 export type ProductionSupplyRequestMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   salesOrderId?: Prisma.SortOrder
+  stockWorkOrderId?: Prisma.SortOrder
   itemId?: Prisma.SortOrder
   locationId?: Prisma.SortOrder
   itemSku?: Prisma.SortOrder
@@ -633,6 +663,48 @@ export type ProductionSupplyRequestUncheckedUpdateManyWithoutLocationNestedInput
   deleteMany?: Prisma.ProductionSupplyRequestScalarWhereInput | Prisma.ProductionSupplyRequestScalarWhereInput[]
 }
 
+export type ProductionSupplyRequestCreateNestedManyWithoutStockWorkOrderInput = {
+  create?: Prisma.XOR<Prisma.ProductionSupplyRequestCreateWithoutStockWorkOrderInput, Prisma.ProductionSupplyRequestUncheckedCreateWithoutStockWorkOrderInput> | Prisma.ProductionSupplyRequestCreateWithoutStockWorkOrderInput[] | Prisma.ProductionSupplyRequestUncheckedCreateWithoutStockWorkOrderInput[]
+  connectOrCreate?: Prisma.ProductionSupplyRequestCreateOrConnectWithoutStockWorkOrderInput | Prisma.ProductionSupplyRequestCreateOrConnectWithoutStockWorkOrderInput[]
+  createMany?: Prisma.ProductionSupplyRequestCreateManyStockWorkOrderInputEnvelope
+  connect?: Prisma.ProductionSupplyRequestWhereUniqueInput | Prisma.ProductionSupplyRequestWhereUniqueInput[]
+}
+
+export type ProductionSupplyRequestUncheckedCreateNestedManyWithoutStockWorkOrderInput = {
+  create?: Prisma.XOR<Prisma.ProductionSupplyRequestCreateWithoutStockWorkOrderInput, Prisma.ProductionSupplyRequestUncheckedCreateWithoutStockWorkOrderInput> | Prisma.ProductionSupplyRequestCreateWithoutStockWorkOrderInput[] | Prisma.ProductionSupplyRequestUncheckedCreateWithoutStockWorkOrderInput[]
+  connectOrCreate?: Prisma.ProductionSupplyRequestCreateOrConnectWithoutStockWorkOrderInput | Prisma.ProductionSupplyRequestCreateOrConnectWithoutStockWorkOrderInput[]
+  createMany?: Prisma.ProductionSupplyRequestCreateManyStockWorkOrderInputEnvelope
+  connect?: Prisma.ProductionSupplyRequestWhereUniqueInput | Prisma.ProductionSupplyRequestWhereUniqueInput[]
+}
+
+export type ProductionSupplyRequestUpdateManyWithoutStockWorkOrderNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductionSupplyRequestCreateWithoutStockWorkOrderInput, Prisma.ProductionSupplyRequestUncheckedCreateWithoutStockWorkOrderInput> | Prisma.ProductionSupplyRequestCreateWithoutStockWorkOrderInput[] | Prisma.ProductionSupplyRequestUncheckedCreateWithoutStockWorkOrderInput[]
+  connectOrCreate?: Prisma.ProductionSupplyRequestCreateOrConnectWithoutStockWorkOrderInput | Prisma.ProductionSupplyRequestCreateOrConnectWithoutStockWorkOrderInput[]
+  upsert?: Prisma.ProductionSupplyRequestUpsertWithWhereUniqueWithoutStockWorkOrderInput | Prisma.ProductionSupplyRequestUpsertWithWhereUniqueWithoutStockWorkOrderInput[]
+  createMany?: Prisma.ProductionSupplyRequestCreateManyStockWorkOrderInputEnvelope
+  set?: Prisma.ProductionSupplyRequestWhereUniqueInput | Prisma.ProductionSupplyRequestWhereUniqueInput[]
+  disconnect?: Prisma.ProductionSupplyRequestWhereUniqueInput | Prisma.ProductionSupplyRequestWhereUniqueInput[]
+  delete?: Prisma.ProductionSupplyRequestWhereUniqueInput | Prisma.ProductionSupplyRequestWhereUniqueInput[]
+  connect?: Prisma.ProductionSupplyRequestWhereUniqueInput | Prisma.ProductionSupplyRequestWhereUniqueInput[]
+  update?: Prisma.ProductionSupplyRequestUpdateWithWhereUniqueWithoutStockWorkOrderInput | Prisma.ProductionSupplyRequestUpdateWithWhereUniqueWithoutStockWorkOrderInput[]
+  updateMany?: Prisma.ProductionSupplyRequestUpdateManyWithWhereWithoutStockWorkOrderInput | Prisma.ProductionSupplyRequestUpdateManyWithWhereWithoutStockWorkOrderInput[]
+  deleteMany?: Prisma.ProductionSupplyRequestScalarWhereInput | Prisma.ProductionSupplyRequestScalarWhereInput[]
+}
+
+export type ProductionSupplyRequestUncheckedUpdateManyWithoutStockWorkOrderNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductionSupplyRequestCreateWithoutStockWorkOrderInput, Prisma.ProductionSupplyRequestUncheckedCreateWithoutStockWorkOrderInput> | Prisma.ProductionSupplyRequestCreateWithoutStockWorkOrderInput[] | Prisma.ProductionSupplyRequestUncheckedCreateWithoutStockWorkOrderInput[]
+  connectOrCreate?: Prisma.ProductionSupplyRequestCreateOrConnectWithoutStockWorkOrderInput | Prisma.ProductionSupplyRequestCreateOrConnectWithoutStockWorkOrderInput[]
+  upsert?: Prisma.ProductionSupplyRequestUpsertWithWhereUniqueWithoutStockWorkOrderInput | Prisma.ProductionSupplyRequestUpsertWithWhereUniqueWithoutStockWorkOrderInput[]
+  createMany?: Prisma.ProductionSupplyRequestCreateManyStockWorkOrderInputEnvelope
+  set?: Prisma.ProductionSupplyRequestWhereUniqueInput | Prisma.ProductionSupplyRequestWhereUniqueInput[]
+  disconnect?: Prisma.ProductionSupplyRequestWhereUniqueInput | Prisma.ProductionSupplyRequestWhereUniqueInput[]
+  delete?: Prisma.ProductionSupplyRequestWhereUniqueInput | Prisma.ProductionSupplyRequestWhereUniqueInput[]
+  connect?: Prisma.ProductionSupplyRequestWhereUniqueInput | Prisma.ProductionSupplyRequestWhereUniqueInput[]
+  update?: Prisma.ProductionSupplyRequestUpdateWithWhereUniqueWithoutStockWorkOrderInput | Prisma.ProductionSupplyRequestUpdateWithWhereUniqueWithoutStockWorkOrderInput[]
+  updateMany?: Prisma.ProductionSupplyRequestUpdateManyWithWhereWithoutStockWorkOrderInput | Prisma.ProductionSupplyRequestUpdateManyWithWhereWithoutStockWorkOrderInput[]
+  deleteMany?: Prisma.ProductionSupplyRequestScalarWhereInput | Prisma.ProductionSupplyRequestScalarWhereInput[]
+}
+
 export type ProductionSupplyRequestCreateNestedOneWithoutPurchaseRequestsInput = {
   create?: Prisma.XOR<Prisma.ProductionSupplyRequestCreateWithoutPurchaseRequestsInput, Prisma.ProductionSupplyRequestUncheckedCreateWithoutPurchaseRequestsInput>
   connectOrCreate?: Prisma.ProductionSupplyRequestCreateOrConnectWithoutPurchaseRequestsInput
@@ -702,13 +774,15 @@ export type ProductionSupplyRequestCreateWithoutItemInput = {
   requiredBy: Date | string
   createdAt?: Date | string
   purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutProductionSupplyRequestInput
-  release: Prisma.SalesProductionReleaseCreateNestedOneWithoutSupplyRequestsInput
+  release?: Prisma.SalesProductionReleaseCreateNestedOneWithoutSupplyRequestsInput
+  stockWorkOrder?: Prisma.WorkOrderCreateNestedOneWithoutStockSupplyRequestsInput
   location: Prisma.StockLocationCreateNestedOneWithoutProductionSupplyRequestsInput
 }
 
 export type ProductionSupplyRequestUncheckedCreateWithoutItemInput = {
   id?: string
-  salesOrderId: string
+  salesOrderId?: string | null
+  stockWorkOrderId?: string | null
   locationId: string
   itemSku: string
   itemName: string
@@ -752,7 +826,8 @@ export type ProductionSupplyRequestScalarWhereInput = {
   OR?: Prisma.ProductionSupplyRequestScalarWhereInput[]
   NOT?: Prisma.ProductionSupplyRequestScalarWhereInput | Prisma.ProductionSupplyRequestScalarWhereInput[]
   id?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
-  salesOrderId?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
+  salesOrderId?: Prisma.StringNullableFilter<"ProductionSupplyRequest"> | string | null
+  stockWorkOrderId?: Prisma.StringNullableFilter<"ProductionSupplyRequest"> | string | null
   itemId?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
   locationId?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
   itemSku?: Prisma.StringFilter<"ProductionSupplyRequest"> | string
@@ -776,13 +851,15 @@ export type ProductionSupplyRequestCreateWithoutLocationInput = {
   requiredBy: Date | string
   createdAt?: Date | string
   purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutProductionSupplyRequestInput
-  release: Prisma.SalesProductionReleaseCreateNestedOneWithoutSupplyRequestsInput
+  release?: Prisma.SalesProductionReleaseCreateNestedOneWithoutSupplyRequestsInput
+  stockWorkOrder?: Prisma.WorkOrderCreateNestedOneWithoutStockSupplyRequestsInput
   item: Prisma.ItemCreateNestedOneWithoutProductionSupplyRequestsInput
 }
 
 export type ProductionSupplyRequestUncheckedCreateWithoutLocationInput = {
   id?: string
-  salesOrderId: string
+  salesOrderId?: string | null
+  stockWorkOrderId?: string | null
   itemId: string
   itemSku: string
   itemName: string
@@ -821,6 +898,64 @@ export type ProductionSupplyRequestUpdateManyWithWhereWithoutLocationInput = {
   data: Prisma.XOR<Prisma.ProductionSupplyRequestUpdateManyMutationInput, Prisma.ProductionSupplyRequestUncheckedUpdateManyWithoutLocationInput>
 }
 
+export type ProductionSupplyRequestCreateWithoutStockWorkOrderInput = {
+  id?: string
+  itemSku: string
+  itemName: string
+  unit: $Enums.UnitOfMeasure
+  requiredQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  coveredQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  requiredBy: Date | string
+  createdAt?: Date | string
+  purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutProductionSupplyRequestInput
+  release?: Prisma.SalesProductionReleaseCreateNestedOneWithoutSupplyRequestsInput
+  item: Prisma.ItemCreateNestedOneWithoutProductionSupplyRequestsInput
+  location: Prisma.StockLocationCreateNestedOneWithoutProductionSupplyRequestsInput
+}
+
+export type ProductionSupplyRequestUncheckedCreateWithoutStockWorkOrderInput = {
+  id?: string
+  salesOrderId?: string | null
+  itemId: string
+  locationId: string
+  itemSku: string
+  itemName: string
+  unit: $Enums.UnitOfMeasure
+  requiredQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  coveredQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  requiredBy: Date | string
+  createdAt?: Date | string
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedCreateNestedManyWithoutProductionSupplyRequestInput
+}
+
+export type ProductionSupplyRequestCreateOrConnectWithoutStockWorkOrderInput = {
+  where: Prisma.ProductionSupplyRequestWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductionSupplyRequestCreateWithoutStockWorkOrderInput, Prisma.ProductionSupplyRequestUncheckedCreateWithoutStockWorkOrderInput>
+}
+
+export type ProductionSupplyRequestCreateManyStockWorkOrderInputEnvelope = {
+  data: Prisma.ProductionSupplyRequestCreateManyStockWorkOrderInput | Prisma.ProductionSupplyRequestCreateManyStockWorkOrderInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProductionSupplyRequestUpsertWithWhereUniqueWithoutStockWorkOrderInput = {
+  where: Prisma.ProductionSupplyRequestWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProductionSupplyRequestUpdateWithoutStockWorkOrderInput, Prisma.ProductionSupplyRequestUncheckedUpdateWithoutStockWorkOrderInput>
+  create: Prisma.XOR<Prisma.ProductionSupplyRequestCreateWithoutStockWorkOrderInput, Prisma.ProductionSupplyRequestUncheckedCreateWithoutStockWorkOrderInput>
+}
+
+export type ProductionSupplyRequestUpdateWithWhereUniqueWithoutStockWorkOrderInput = {
+  where: Prisma.ProductionSupplyRequestWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProductionSupplyRequestUpdateWithoutStockWorkOrderInput, Prisma.ProductionSupplyRequestUncheckedUpdateWithoutStockWorkOrderInput>
+}
+
+export type ProductionSupplyRequestUpdateManyWithWhereWithoutStockWorkOrderInput = {
+  where: Prisma.ProductionSupplyRequestScalarWhereInput
+  data: Prisma.XOR<Prisma.ProductionSupplyRequestUpdateManyMutationInput, Prisma.ProductionSupplyRequestUncheckedUpdateManyWithoutStockWorkOrderInput>
+}
+
 export type ProductionSupplyRequestCreateWithoutPurchaseRequestsInput = {
   id?: string
   itemSku: string
@@ -831,14 +966,16 @@ export type ProductionSupplyRequestCreateWithoutPurchaseRequestsInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   requiredBy: Date | string
   createdAt?: Date | string
-  release: Prisma.SalesProductionReleaseCreateNestedOneWithoutSupplyRequestsInput
+  release?: Prisma.SalesProductionReleaseCreateNestedOneWithoutSupplyRequestsInput
+  stockWorkOrder?: Prisma.WorkOrderCreateNestedOneWithoutStockSupplyRequestsInput
   item: Prisma.ItemCreateNestedOneWithoutProductionSupplyRequestsInput
   location: Prisma.StockLocationCreateNestedOneWithoutProductionSupplyRequestsInput
 }
 
 export type ProductionSupplyRequestUncheckedCreateWithoutPurchaseRequestsInput = {
   id?: string
-  salesOrderId: string
+  salesOrderId?: string | null
+  stockWorkOrderId?: string | null
   itemId: string
   locationId: string
   itemSku: string
@@ -877,14 +1014,16 @@ export type ProductionSupplyRequestUpdateWithoutPurchaseRequestsInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   requiredBy?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  release?: Prisma.SalesProductionReleaseUpdateOneRequiredWithoutSupplyRequestsNestedInput
+  release?: Prisma.SalesProductionReleaseUpdateOneWithoutSupplyRequestsNestedInput
+  stockWorkOrder?: Prisma.WorkOrderUpdateOneWithoutStockSupplyRequestsNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutProductionSupplyRequestsNestedInput
   location?: Prisma.StockLocationUpdateOneRequiredWithoutProductionSupplyRequestsNestedInput
 }
 
 export type ProductionSupplyRequestUncheckedUpdateWithoutPurchaseRequestsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockWorkOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   itemSku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -908,12 +1047,14 @@ export type ProductionSupplyRequestCreateWithoutReleaseInput = {
   requiredBy: Date | string
   createdAt?: Date | string
   purchaseRequests?: Prisma.WarehousePurchaseRequestCreateNestedManyWithoutProductionSupplyRequestInput
+  stockWorkOrder?: Prisma.WorkOrderCreateNestedOneWithoutStockSupplyRequestsInput
   item: Prisma.ItemCreateNestedOneWithoutProductionSupplyRequestsInput
   location: Prisma.StockLocationCreateNestedOneWithoutProductionSupplyRequestsInput
 }
 
 export type ProductionSupplyRequestUncheckedCreateWithoutReleaseInput = {
   id?: string
+  stockWorkOrderId?: string | null
   itemId: string
   locationId: string
   itemSku: string
@@ -955,7 +1096,8 @@ export type ProductionSupplyRequestUpdateManyWithWhereWithoutReleaseInput = {
 
 export type ProductionSupplyRequestCreateManyItemInput = {
   id?: string
-  salesOrderId: string
+  salesOrderId?: string | null
+  stockWorkOrderId?: string | null
   locationId: string
   itemSku: string
   itemName: string
@@ -978,13 +1120,15 @@ export type ProductionSupplyRequestUpdateWithoutItemInput = {
   requiredBy?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutProductionSupplyRequestNestedInput
-  release?: Prisma.SalesProductionReleaseUpdateOneRequiredWithoutSupplyRequestsNestedInput
+  release?: Prisma.SalesProductionReleaseUpdateOneWithoutSupplyRequestsNestedInput
+  stockWorkOrder?: Prisma.WorkOrderUpdateOneWithoutStockSupplyRequestsNestedInput
   location?: Prisma.StockLocationUpdateOneRequiredWithoutProductionSupplyRequestsNestedInput
 }
 
 export type ProductionSupplyRequestUncheckedUpdateWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockWorkOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   itemSku?: Prisma.StringFieldUpdateOperationsInput | string
   itemName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -999,7 +1143,8 @@ export type ProductionSupplyRequestUncheckedUpdateWithoutItemInput = {
 
 export type ProductionSupplyRequestUncheckedUpdateManyWithoutItemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockWorkOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   itemSku?: Prisma.StringFieldUpdateOperationsInput | string
   itemName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1013,7 +1158,8 @@ export type ProductionSupplyRequestUncheckedUpdateManyWithoutItemInput = {
 
 export type ProductionSupplyRequestCreateManyLocationInput = {
   id?: string
-  salesOrderId: string
+  salesOrderId?: string | null
+  stockWorkOrderId?: string | null
   itemId: string
   itemSku: string
   itemName: string
@@ -1036,13 +1182,15 @@ export type ProductionSupplyRequestUpdateWithoutLocationInput = {
   requiredBy?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutProductionSupplyRequestNestedInput
-  release?: Prisma.SalesProductionReleaseUpdateOneRequiredWithoutSupplyRequestsNestedInput
+  release?: Prisma.SalesProductionReleaseUpdateOneWithoutSupplyRequestsNestedInput
+  stockWorkOrder?: Prisma.WorkOrderUpdateOneWithoutStockSupplyRequestsNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutProductionSupplyRequestsNestedInput
 }
 
 export type ProductionSupplyRequestUncheckedUpdateWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockWorkOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   itemSku?: Prisma.StringFieldUpdateOperationsInput | string
   itemName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1057,8 +1205,71 @@ export type ProductionSupplyRequestUncheckedUpdateWithoutLocationInput = {
 
 export type ProductionSupplyRequestUncheckedUpdateManyWithoutLocationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  salesOrderId?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stockWorkOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemSku?: Prisma.StringFieldUpdateOperationsInput | string
+  itemName?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
+  requiredQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  coveredQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  requiredBy?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProductionSupplyRequestCreateManyStockWorkOrderInput = {
+  id?: string
+  salesOrderId?: string | null
+  itemId: string
+  locationId: string
+  itemSku: string
+  itemName: string
+  unit: $Enums.UnitOfMeasure
+  requiredQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  coveredQuantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  requiredBy: Date | string
+  createdAt?: Date | string
+}
+
+export type ProductionSupplyRequestUpdateWithoutStockWorkOrderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  itemSku?: Prisma.StringFieldUpdateOperationsInput | string
+  itemName?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
+  requiredQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  coveredQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  requiredBy?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutProductionSupplyRequestNestedInput
+  release?: Prisma.SalesProductionReleaseUpdateOneWithoutSupplyRequestsNestedInput
+  item?: Prisma.ItemUpdateOneRequiredWithoutProductionSupplyRequestsNestedInput
+  location?: Prisma.StockLocationUpdateOneRequiredWithoutProductionSupplyRequestsNestedInput
+}
+
+export type ProductionSupplyRequestUncheckedUpdateWithoutStockWorkOrderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  itemSku?: Prisma.StringFieldUpdateOperationsInput | string
+  itemName?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
+  requiredQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  coveredQuantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  requiredBy?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  purchaseRequests?: Prisma.WarehousePurchaseRequestUncheckedUpdateManyWithoutProductionSupplyRequestNestedInput
+}
+
+export type ProductionSupplyRequestUncheckedUpdateManyWithoutStockWorkOrderInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  salesOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  itemId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
   itemSku?: Prisma.StringFieldUpdateOperationsInput | string
   itemName?: Prisma.StringFieldUpdateOperationsInput | string
   unit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
@@ -1071,6 +1282,7 @@ export type ProductionSupplyRequestUncheckedUpdateManyWithoutLocationInput = {
 
 export type ProductionSupplyRequestCreateManyReleaseInput = {
   id?: string
+  stockWorkOrderId?: string | null
   itemId: string
   locationId: string
   itemSku: string
@@ -1094,12 +1306,14 @@ export type ProductionSupplyRequestUpdateWithoutReleaseInput = {
   requiredBy?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseRequests?: Prisma.WarehousePurchaseRequestUpdateManyWithoutProductionSupplyRequestNestedInput
+  stockWorkOrder?: Prisma.WorkOrderUpdateOneWithoutStockSupplyRequestsNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutProductionSupplyRequestsNestedInput
   location?: Prisma.StockLocationUpdateOneRequiredWithoutProductionSupplyRequestsNestedInput
 }
 
 export type ProductionSupplyRequestUncheckedUpdateWithoutReleaseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  stockWorkOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   itemSku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1115,6 +1329,7 @@ export type ProductionSupplyRequestUncheckedUpdateWithoutReleaseInput = {
 
 export type ProductionSupplyRequestUncheckedUpdateManyWithoutReleaseInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  stockWorkOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   itemId?: Prisma.StringFieldUpdateOperationsInput | string
   locationId?: Prisma.StringFieldUpdateOperationsInput | string
   itemSku?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1161,6 +1376,7 @@ export type ProductionSupplyRequestCountOutputTypeCountPurchaseRequestsArgs<ExtA
 export type ProductionSupplyRequestSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   salesOrderId?: boolean
+  stockWorkOrderId?: boolean
   itemId?: boolean
   locationId?: boolean
   itemSku?: boolean
@@ -1172,7 +1388,8 @@ export type ProductionSupplyRequestSelect<ExtArgs extends runtime.Types.Extensio
   requiredBy?: boolean
   createdAt?: boolean
   purchaseRequests?: boolean | Prisma.ProductionSupplyRequest$purchaseRequestsArgs<ExtArgs>
-  release?: boolean | Prisma.SalesProductionReleaseDefaultArgs<ExtArgs>
+  release?: boolean | Prisma.ProductionSupplyRequest$releaseArgs<ExtArgs>
+  stockWorkOrder?: boolean | Prisma.ProductionSupplyRequest$stockWorkOrderArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StockLocationDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.ProductionSupplyRequestCountOutputTypeDefaultArgs<ExtArgs>
@@ -1181,6 +1398,7 @@ export type ProductionSupplyRequestSelect<ExtArgs extends runtime.Types.Extensio
 export type ProductionSupplyRequestSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   salesOrderId?: boolean
+  stockWorkOrderId?: boolean
   itemId?: boolean
   locationId?: boolean
   itemSku?: boolean
@@ -1191,7 +1409,8 @@ export type ProductionSupplyRequestSelectCreateManyAndReturn<ExtArgs extends run
   quantity?: boolean
   requiredBy?: boolean
   createdAt?: boolean
-  release?: boolean | Prisma.SalesProductionReleaseDefaultArgs<ExtArgs>
+  release?: boolean | Prisma.ProductionSupplyRequest$releaseArgs<ExtArgs>
+  stockWorkOrder?: boolean | Prisma.ProductionSupplyRequest$stockWorkOrderArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StockLocationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productionSupplyRequest"]>
@@ -1199,6 +1418,7 @@ export type ProductionSupplyRequestSelectCreateManyAndReturn<ExtArgs extends run
 export type ProductionSupplyRequestSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   salesOrderId?: boolean
+  stockWorkOrderId?: boolean
   itemId?: boolean
   locationId?: boolean
   itemSku?: boolean
@@ -1209,7 +1429,8 @@ export type ProductionSupplyRequestSelectUpdateManyAndReturn<ExtArgs extends run
   quantity?: boolean
   requiredBy?: boolean
   createdAt?: boolean
-  release?: boolean | Prisma.SalesProductionReleaseDefaultArgs<ExtArgs>
+  release?: boolean | Prisma.ProductionSupplyRequest$releaseArgs<ExtArgs>
+  stockWorkOrder?: boolean | Prisma.ProductionSupplyRequest$stockWorkOrderArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StockLocationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["productionSupplyRequest"]>
@@ -1217,6 +1438,7 @@ export type ProductionSupplyRequestSelectUpdateManyAndReturn<ExtArgs extends run
 export type ProductionSupplyRequestSelectScalar = {
   id?: boolean
   salesOrderId?: boolean
+  stockWorkOrderId?: boolean
   itemId?: boolean
   locationId?: boolean
   itemSku?: boolean
@@ -1229,21 +1451,24 @@ export type ProductionSupplyRequestSelectScalar = {
   createdAt?: boolean
 }
 
-export type ProductionSupplyRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "salesOrderId" | "itemId" | "locationId" | "itemSku" | "itemName" | "unit" | "requiredQuantity" | "coveredQuantity" | "quantity" | "requiredBy" | "createdAt", ExtArgs["result"]["productionSupplyRequest"]>
+export type ProductionSupplyRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "salesOrderId" | "stockWorkOrderId" | "itemId" | "locationId" | "itemSku" | "itemName" | "unit" | "requiredQuantity" | "coveredQuantity" | "quantity" | "requiredBy" | "createdAt", ExtArgs["result"]["productionSupplyRequest"]>
 export type ProductionSupplyRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   purchaseRequests?: boolean | Prisma.ProductionSupplyRequest$purchaseRequestsArgs<ExtArgs>
-  release?: boolean | Prisma.SalesProductionReleaseDefaultArgs<ExtArgs>
+  release?: boolean | Prisma.ProductionSupplyRequest$releaseArgs<ExtArgs>
+  stockWorkOrder?: boolean | Prisma.ProductionSupplyRequest$stockWorkOrderArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StockLocationDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.ProductionSupplyRequestCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductionSupplyRequestIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  release?: boolean | Prisma.SalesProductionReleaseDefaultArgs<ExtArgs>
+  release?: boolean | Prisma.ProductionSupplyRequest$releaseArgs<ExtArgs>
+  stockWorkOrder?: boolean | Prisma.ProductionSupplyRequest$stockWorkOrderArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StockLocationDefaultArgs<ExtArgs>
 }
 export type ProductionSupplyRequestIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  release?: boolean | Prisma.SalesProductionReleaseDefaultArgs<ExtArgs>
+  release?: boolean | Prisma.ProductionSupplyRequest$releaseArgs<ExtArgs>
+  stockWorkOrder?: boolean | Prisma.ProductionSupplyRequest$stockWorkOrderArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
   location?: boolean | Prisma.StockLocationDefaultArgs<ExtArgs>
 }
@@ -1252,13 +1477,15 @@ export type $ProductionSupplyRequestPayload<ExtArgs extends runtime.Types.Extens
   name: "ProductionSupplyRequest"
   objects: {
     purchaseRequests: Prisma.$WarehousePurchaseRequestPayload<ExtArgs>[]
-    release: Prisma.$SalesProductionReleasePayload<ExtArgs>
+    release: Prisma.$SalesProductionReleasePayload<ExtArgs> | null
+    stockWorkOrder: Prisma.$WorkOrderPayload<ExtArgs> | null
     item: Prisma.$ItemPayload<ExtArgs>
     location: Prisma.$StockLocationPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    salesOrderId: string
+    salesOrderId: string | null
+    stockWorkOrderId: string | null
     itemId: string
     locationId: string
     itemSku: string
@@ -1664,7 +1891,8 @@ readonly fields: ProductionSupplyRequestFieldRefs;
 export interface Prisma__ProductionSupplyRequestClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   purchaseRequests<T extends Prisma.ProductionSupplyRequest$purchaseRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductionSupplyRequest$purchaseRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WarehousePurchaseRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  release<T extends Prisma.SalesProductionReleaseDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesProductionReleaseDefaultArgs<ExtArgs>>): Prisma.Prisma__SalesProductionReleaseClient<runtime.Types.Result.GetResult<Prisma.$SalesProductionReleasePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  release<T extends Prisma.ProductionSupplyRequest$releaseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductionSupplyRequest$releaseArgs<ExtArgs>>): Prisma.Prisma__SalesProductionReleaseClient<runtime.Types.Result.GetResult<Prisma.$SalesProductionReleasePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  stockWorkOrder<T extends Prisma.ProductionSupplyRequest$stockWorkOrderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductionSupplyRequest$stockWorkOrderArgs<ExtArgs>>): Prisma.Prisma__WorkOrderClient<runtime.Types.Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   item<T extends Prisma.ItemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ItemDefaultArgs<ExtArgs>>): Prisma.Prisma__ItemClient<runtime.Types.Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   location<T extends Prisma.StockLocationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.StockLocationDefaultArgs<ExtArgs>>): Prisma.Prisma__StockLocationClient<runtime.Types.Result.GetResult<Prisma.$StockLocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1698,6 +1926,7 @@ export interface Prisma__ProductionSupplyRequestClient<T, Null = never, ExtArgs 
 export interface ProductionSupplyRequestFieldRefs {
   readonly id: Prisma.FieldRef<"ProductionSupplyRequest", 'String'>
   readonly salesOrderId: Prisma.FieldRef<"ProductionSupplyRequest", 'String'>
+  readonly stockWorkOrderId: Prisma.FieldRef<"ProductionSupplyRequest", 'String'>
   readonly itemId: Prisma.FieldRef<"ProductionSupplyRequest", 'String'>
   readonly locationId: Prisma.FieldRef<"ProductionSupplyRequest", 'String'>
   readonly itemSku: Prisma.FieldRef<"ProductionSupplyRequest", 'String'>
@@ -2125,6 +2354,44 @@ export type ProductionSupplyRequest$purchaseRequestsArgs<ExtArgs extends runtime
   take?: number
   skip?: number
   distinct?: Prisma.WarehousePurchaseRequestScalarFieldEnum | Prisma.WarehousePurchaseRequestScalarFieldEnum[]
+}
+
+/**
+ * ProductionSupplyRequest.release
+ */
+export type ProductionSupplyRequest$releaseArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SalesProductionRelease
+   */
+  select?: Prisma.SalesProductionReleaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SalesProductionRelease
+   */
+  omit?: Prisma.SalesProductionReleaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SalesProductionReleaseInclude<ExtArgs> | null
+  where?: Prisma.SalesProductionReleaseWhereInput
+}
+
+/**
+ * ProductionSupplyRequest.stockWorkOrder
+ */
+export type ProductionSupplyRequest$stockWorkOrderArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkOrder
+   */
+  select?: Prisma.WorkOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkOrder
+   */
+  omit?: Prisma.WorkOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkOrderInclude<ExtArgs> | null
+  where?: Prisma.WorkOrderWhereInput
 }
 
 /**

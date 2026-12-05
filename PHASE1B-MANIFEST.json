@@ -1,0 +1,43 @@
+{
+  "project": "Sahand ERP",
+  "phase": "Sales Phase 1B - Stock Visibility",
+  "date": "2026-12-03",
+  "base": "sahand-source-final-20261203-074121.zip + CRM-03B..CRM-06 overlays + Sales Phase 1A",
+  "files": [
+    "modules/sales/product-catalog-service.ts",
+    "components/sales/product-catalog-workspace.tsx",
+    "tests/sales-product-catalog.test.cjs",
+    "README-PHASE1B-FA.md",
+    "HANDOVER-PHASE1B-FA.md",
+    "PHASE1B-MANIFEST.json"
+  ],
+  "database": {
+    "schema_changes": false,
+    "migrations": [],
+    "seed_changes": false,
+    "prisma_generate_required": false
+  },
+  "permissions": [
+    {
+      "key": "warehouse.stock.view",
+      "required_scope": "ALL",
+      "auto_grant": false,
+      "behavior_without_grant": "catalog remains visible; inventory is hidden and no stock query runs"
+    }
+  ],
+  "inventory_sources": [
+    "StockBalance",
+    "StockReservation",
+    "Batch",
+    "StockLocation",
+    "Warehouse",
+    "StockMeasurement"
+  ],
+  "shared_policy": "modules/warehouse/stock-availability-policy.ts::projectStockAvailability",
+  "tests": {
+    "phase1b_and_stock_policy_pass": 26,
+    "selected_regression_pass": 231,
+    "failed": 0,
+    "full_tsc_and_eslint_in_build_container": false
+  }
+}

@@ -3,6 +3,7 @@
 /* Explicit source for the dashboard utilities (Tailwind v4). */
 @source "./(erp)/dashboard";
 @source "./(erp)/sales";
+@source "./(erp)/accounting";
 @source "../components/orders";
 @source "./(erp)/production";
 @source "../components/production";

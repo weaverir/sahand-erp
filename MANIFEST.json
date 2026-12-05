@@ -1,17 +1,31 @@
-[
-  {
-    "path": "components/production/production-ui.tsx",
-    "before": [
-      "d3f5e7fb84ebc845cd4d7e66e2117a88599632abe6b0217685da120ed51f1a09",
-      "1b03dd73aceeb3197a3d84152d41c682138c6ae3f95284b74de1d18562e325e9"
-    ],
-    "after": "2785870184d4d740f249935d03644b955bd7fb4dcd3899695f3f2cb1639a782d"
-  },
-  {
-    "path": "tests/erp-workspace-ui.test.cjs",
-    "before": [
-      "973a6e38f5da54fc3e6713fe2f217b13b640ab94e571f28ab7290b3940e02a05"
-    ],
-    "after": "36b42fd0b5637831463581461e2f5b6adeb1b921145e81e1a82b422eaf3d899f"
-  }
-]
+{
+  "package": "Sahand-CRM-05-TS-Fix",
+  "migration_required": false,
+  "files": [
+    {
+      "path": "README-CRM-05-TS-Fix.md",
+      "size_bytes": 2274,
+      "sha256": "dc91ac5c2335fe155b293ac28e38607dbe10faa49bd1ad6d24c50ca150813cd3"
+    },
+    {
+      "path": "app/(erp)/sales/customers/follow-ups/page.tsx",
+      "size_bytes": 11550,
+      "sha256": "80c7121a9e4af6d4f3ed1aa64e02e814fc022fccb9ffdb6ca59e1527aeaf3c22"
+    },
+    {
+      "path": "modules/sales/customer-follow-up-policy.ts",
+      "size_bytes": 9448,
+      "sha256": "2ec5fa592d203bef18724bfc5dab5d9204c6432fcb0e72c42413877a8fd92bcd"
+    },
+    {
+      "path": "modules/sales/customer-follow-up-service.ts",
+      "size_bytes": 9469,
+      "sha256": "a5d6d0cf05b6cfb34d45bd7dd9d2b95bba75c625bba50122fbdd3f807f527834"
+    },
+    {
+      "path": "tests/customer-follow-up.test.cjs",
+      "size_bytes": 13412,
+      "sha256": "bd8f315866ac316efd9b3e166b82a3b22ae2dec104365c240b2f91df10b0bc01"
+    }
+  ]
+}

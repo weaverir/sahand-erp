@@ -135,6 +135,7 @@ export default function WarehouseReadClient({ initialView }: { initialView: View
         </div>
       </div>
 
+      <div className="grid gap-2 sm:grid-cols-3">{[["موجودی آزاد دفتری","قابل‌اتکا پس از کسر رزرو؛ نه شمارش فیزیکی"],["رزروشده","برای کار دیگری تعهد شده است"],["قرنطینه / نامطمئن","نیازمند بررسی کیفیت یا اندازه‌گیری"]].map(([label,detail])=><div key={label} className={`${cardClass} p-3`}><strong className="text-sm">{label}</strong><p className="mt-1 text-xs opacity-75">{detail}</p></div>)}</div>
       <div className="flex items-start gap-3 rounded-2xl border border-amber-300/50 bg-amber-50/70 p-4 text-sm leading-7 text-amber-900 group-data-[theme=dark]/theme:border-amber-400/20 group-data-[theme=dark]/theme:bg-amber-400/10 group-data-[theme=dark]/theme:text-amber-100">
         <AlertTriangle size={20} className="mt-1 shrink-0" aria-hidden="true" />
         <p>متراژ، وزن و حجم فاقد مدرک اندازه‌گیری، و موجودی بدون بچ تأییدشده، در ستون «نامطمئن» قرار می‌گیرند. عدد «قابل استفاده دفتری» جایگزین شمارش فیزیکی یا تأیید فروش نیست. رزرو فعال از موجودی قابل‌اتکای دفتری کسر می‌شود.</p>
@@ -166,7 +167,7 @@ export default function WarehouseReadClient({ initialView }: { initialView: View
       </form>
 
       {error && <div role="alert" className="flex gap-2 rounded-xl border border-red-300/50 bg-red-50 p-4 text-sm text-red-800 group-data-[theme=dark]/theme:bg-red-500/10 group-data-[theme=dark]/theme:text-red-200"><AlertCircle size={18} aria-hidden="true" />{error}</div>}
-      {initialView === "availability" && !!availability && !loading && (
+      {initialView === "availability" && !!availability && !loading && !error && (
         <div className="grid gap-3 sm:grid-cols-3">
           <div className={cardClass}><p className="text-xs text-slate-500">کالاهای این صفحه</p><p className="mt-2 text-2xl font-black">{rows.length.toLocaleString("fa-IR")}</p></div>
           <div className={cardClass}><p className="text-xs text-slate-500">دارای مقدار نامطمئن در همین صفحه</p><p className="mt-2 text-2xl font-black text-amber-600">{uncertain.toLocaleString("fa-IR")}</p></div>
@@ -179,10 +180,10 @@ export default function WarehouseReadClient({ initialView }: { initialView: View
           <h2 className="flex items-center gap-2 text-sm font-black"><PackageSearch size={18} aria-hidden="true" />{initialView === "availability" ? "گزارش موجودی" : "ردیابی رزروها"}</h2>
           <span className="text-xs text-slate-500">{loading ? "در حال دریافت..." : `${total.toLocaleString("fa-IR")} ردیف یافت شد`}</span>
         </div>
-        {loading ? <div className="flex items-center justify-center gap-2 py-16 text-sm text-slate-500"><Loader2 className="animate-spin" size={20} aria-hidden="true" /> در حال دریافت اطلاعات...</div> :
+        {error ? <div className="p-6 text-sm opacity-75">گزارش جاری در دسترس نیست؛ دوباره تلاش کنید.</div> : loading ? <div className="flex items-center justify-center gap-2 py-16 text-sm text-slate-500"><Loader2 className="animate-spin" size={20} aria-hidden="true" /> در حال دریافت اطلاعات...</div> :
           initialView === "availability" ? (
             rows.length ? (
-              <div className="overflow-x-auto"><table className="min-w-[1000px] w-full text-right text-xs sm:text-sm">
+              <div><div className="space-y-2 p-3 lg:hidden">{rows.map(r=><article key={r.itemId} className="rounded-xl border border-slate-400/25 p-3"><h3 className="font-bold">{r.name}</h3><p className="text-xs opacity-70">{r.sku} / {UNITS[r.baseUnit]??r.baseUnit}</p><dl className="mt-3 grid grid-cols-2 gap-2 text-sm">{[["آزاد دفتری",r.freeVerified],["رزروشده",r.reserved],["کل ثبت‌شده",r.physical],["قابل‌اتکا",r.verified],["نامطمئن",r.uncertain],["محدود / قرنطینه",r.restricted]].map(([label,value])=><div key={label} className="rounded-lg border border-slate-400/20 p-2"><dt className="text-xs opacity-70">{label}</dt><dd className="font-bold tabular-nums">{pretty(value)}</dd></div>)}</dl>{isPositive(r.uncoveredReservation)?<p className="mt-2 text-sm text-red-600">رزرو بدون پوشش: {pretty(r.uncoveredReservation)}</p>:isPositive(r.uncertain)?<p className="mt-2 text-sm text-amber-600">نیاز به بررسی</p>:<p className="mt-2 text-xs opacity-75">بدون هشدار ثبت‌شده در این گزارش</p>}</article>)}</div><div className="hidden overflow-x-auto lg:block"><table className="min-w-[1000px] w-full text-right text-xs sm:text-sm">
                 <thead className="bg-slate-50 text-slate-500 group-data-[theme=dark]/theme:bg-white/5"><tr>{["کالا", "کل ثبت‌شده", "قابل‌اتکای دفتری", "نامطمئن", "محدود/قرنطینه", "رزروشده", "آزادِ دفتری", "وضعیت"].map(x => <th key={x} className="whitespace-nowrap px-4 py-3 font-semibold">{x}</th>)}</tr></thead>
                 <tbody className="divide-y divide-slate-100 group-data-[theme=dark]/theme:divide-white/10">
                   {rows.map(r => <tr key={r.itemId} className="hover:bg-slate-50/70 group-data-[theme=dark]/theme:hover:bg-white/5">
@@ -191,10 +192,10 @@ export default function WarehouseReadClient({ initialView }: { initialView: View
                     <td className="px-4 py-3">{isPositive(r.uncoveredReservation) ? <span className="inline-flex gap-1 whitespace-nowrap text-red-600"><AlertTriangle size={15} /> رزرو بدون پوشش: {pretty(r.uncoveredReservation)}</span> : isPositive(r.uncertain) ? <span className="whitespace-nowrap text-amber-600">نیاز به بررسی</span> : <span className="inline-flex items-center gap-1 whitespace-nowrap text-emerald-600"><CheckCircle2 size={15}/> بدون هشدار</span>}</td>
                   </tr>)}
                 </tbody>
-              </table></div>
+              </table></div></div>
             ) : <div className="py-14 text-center text-sm text-slate-500">کالایی با این فیلتر یافت نشد.</div>
           ) : (reservations?.reservations.length ? (
-            <div className="overflow-x-auto"><table className="min-w-[850px] w-full text-right text-xs sm:text-sm">
+            <div><div className="space-y-2 p-3 lg:hidden">{reservations.reservations.map(r=><article key={r.id} className="rounded-xl border border-slate-400/25 p-3"><h3 className="font-bold">{r.item.name}</h3><p className="text-xs opacity-70">{r.item.sku}</p><p className="mt-2 text-lg font-bold">{pretty(r.quantity)} {UNITS[r.item.baseUnit]??r.item.baseUnit}</p><p className="text-sm">{r.location.warehouse.name} / {r.location.name}</p><p className="text-xs">بچ: {r.batchNumber??"بدون بچ"}</p><p className="text-xs">{r.referenceType==='SALES_ORDER_LINE'?'رزرو محصول آماده فروش':r.referenceType==='MATERIAL_KIT'?'رزرو کیت تولید':r.referenceType}</p><p dir="ltr" className="break-all text-xs">{r.referenceId}</p><p className="text-xs opacity-70">{new Intl.DateTimeFormat("fa-IR",{dateStyle:"short"}).format(new Date(r.createdAt))}</p></article>)}</div><div className="hidden overflow-x-auto lg:block"><table className="min-w-[850px] w-full text-right text-xs sm:text-sm">
               <thead className="bg-slate-50 text-slate-500 group-data-[theme=dark]/theme:bg-white/5"><tr>{["کالا", "مقدار رزرو", "انبار / محل", "بچ", "نوع مرجع", "شناسه مرجع", "تاریخ ثبت"].map(x => <th key={x} className="px-4 py-3 font-semibold">{x}</th>)}</tr></thead>
               <tbody className="divide-y divide-slate-100 group-data-[theme=dark]/theme:divide-white/10">
                 {reservations.reservations.map(r => <tr key={r.id} className="hover:bg-slate-50/70 group-data-[theme=dark]/theme:hover:bg-white/5">
@@ -207,7 +208,7 @@ export default function WarehouseReadClient({ initialView }: { initialView: View
                   <td className="px-4 py-3">{new Intl.DateTimeFormat("fa-IR", { dateStyle: "short" }).format(new Date(r.createdAt))}</td>
                 </tr>)}
               </tbody>
-            </table></div>
+            </table></div></div>
           ) : <div className="py-14 text-center text-sm text-slate-500">رزرو فعالی با این فیلتر یافت نشد.</div>)}
         <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-xs group-data-[theme=dark]/theme:border-white/10">
           <span>صفحه {(data?.pagination.page ?? page).toLocaleString("fa-IR")} از {Math.max(1,data?.pagination.totalPages ?? 1).toLocaleString("fa-IR")}</span>

@@ -1,0 +1,35 @@
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { productionTheme } from '@/components/production/production-ui';
+import ApsScenarioCharts from '@/components/production/aps-scenario-charts';
+import { requirePagePermission } from '@/modules/permissions/page-access';
+import { checkPermission } from '@/modules/permissions/access-control';
+import { ApsError, APS_VIEW, parseApsQuery } from '@/modules/production/aps-policy';
+import { recoveryId } from '@/modules/production/aps-recovery-policy';
+import { readApsWipRecovery } from '@/modules/production/aps-service';
+const path='/production/aps/continuation';
+const panel='rounded-2xl border border-[var(--prd-border)] bg-[var(--prd-panel)] p-4 min-w-0 space-y-3';
+const field='block w-full rounded-lg border border-slate-400/40 bg-[var(--prd-panel)] p-2';
+const fmt=new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',dateStyle:'short',timeStyle:'short'});
+const num=new Intl.NumberFormat('fa-IR');
+const time=(s:string|null)=>s?fmt.format(new Date(s)):'—';
+const labels={COMPLETE_VERIFIED:'خروجی کامل تأییدشده؛ خارج از برنامه جدید',CONTINUATION_CONDITIONAL:'ادامه مشروط از ایستگاه بعد',UNSTARTED:'بدون سابقه اجرا'} as const;
+const reasons:Record<string,string>={NO_SLOT:'پنجره معتبر کافی نیست',RESERVATION_UNVERIFIED:'رزرو معتبر احراز نشده',MATERIAL_NOT_ACCEPTED:'تحویل مواد احراز نشده',UNSUPPORTED_ROUTE:'مسیر عملیات نامعتبر',INVALID_TARGET:'هدف نامعتبر'};
+export default async function ContinuationPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
+  const user=await requirePagePermission('production.work_order.view');
+  const grants=await Promise.all(['production.work_order.view',APS_VIEW,'warehouse.stock.view','items.items.view'].map(permission=>checkPermission({userId:user.id,permission})));
+  if(grants.some(g=>!g.allowed||!g.scopes.includes('ALL')))redirect('/forbidden');
+  const p=await searchParams;
+  let r:Awaited<ReturnType<typeof readApsWipRecovery>>;let query:ReturnType<typeof parseApsQuery>;
+  try{const id=recoveryId(p.baselineId);const filters=new URLSearchParams({scope:'reserved'});for(const [k,v] of Object.entries(p)){if(k==='baselineId')continue;if((k!=='days'&&k!=='buffer')||typeof v!=='string')throw new ApsError('فیلتر نامعتبر است.',400);filters.set(k,v);}query=parseApsQuery(filters);r=await readApsWipRecovery(user.id,query,id);}
+  catch(e){if(!(e instanceof ApsError))throw e;if(e.statusCode===403)redirect('/forbidden');return <main dir="rtl" className={productionTheme}><section className={panel}><h1 className="font-bold">ادامه پیشنهادی در دسترس نیست</h1><p role="alert">{e.message}</p><p className="text-sm">برنامه مصوب همچنان فعال است؛ پیش از هر تصمیم وضعیت واقعی پک و مواد را بررسی کنید.</p><Link className="underline" href="/production/aps/deviation">بازگشت به پایش انحراف</Link></section></main>;}
+  return <main dir="rtl" className={productionTheme}>
+    <header className={panel}><h1 className="text-xl font-bold">پیش‌نمایش ادامه تولید — {r.orderNumber}</h1><p>فقط در مرز ایستگاه تأییدشده با خروجی کامل. پیش‌نمایش مشروط به کنترل فیزیکی پک، مواد باقیمانده، کیفیت و تحویل QR است؛ هیچ برنامه، رزرو، حواله یا تخصیص اجرایی تغییر نمی‌کند.</p><Link className="underline" href={`/production/aps/deviation?baselineId=${encodeURIComponent(r.baselineId)}`}>بازگشت به گزارش انحراف</Link></header>
+    <section className={panel}><form method="get" action={path} className="grid gap-3 sm:grid-cols-2"><input type="hidden" name="baselineId" value={r.baselineId}/><label>افق بررسی (روز)<input className={field} name="days" type="number" min={1} max={14} required defaultValue={query.days}/></label><label>حاشیه هر عملیات (دقیقه)<input className={field} name="buffer" type="number" min={0} max={120} required defaultValue={query.buffer}/></label><button className="rounded-xl bg-blue-700 text-white p-2 sm:col-span-2">محاسبه دوباره</button></form></section>
+    <section className={panel}><h2 className="font-bold">عملیات باقیمانده</h2><div className="grid grid-cols-2 md:grid-cols-4 gap-3">{([['تعداد با خروجی نهایی تأییدشده',num.format(r.completedPieces)],['هدف پک‌های باقیمانده',num.format(r.remainingPieces)],['عملیات تأییدشده',num.format(r.verifiedSteps)],['عملیات باقیمانده',num.format(r.remainingSteps)],['پایان مصوب قبلی',time(r.oldFinish)],['پایان مشروط عملیات باقیمانده',time(r.finish)],['انحراف زمانی (دقیقه)',r.delayMinutes===null?'—':num.format(r.delayMinutes)],['پنجره‌های حذف‌شده',num.format(r.excludedWindows)]] as const).map(([label,value])=><div key={label} className="rounded-xl bg-slate-500/10 p-3"><p className="text-xs opacity-80">{label}</p><p className="font-bold">{value}</p></div>)}</div><div className="flex h-4 rounded-full overflow-hidden bg-slate-500/10" role="img" aria-label="نسبت عملیات تأییدشده به باقیمانده"><div className="bg-teal-600" style={{width:`${r.verifiedSteps/Math.max(1,r.verifiedSteps+r.remainingSteps)*100}%`}}/><div className="bg-amber-500 flex-1"/></div><p className="text-sm">{num.format(r.protectedOperations)} بازه سایر سفارش‌ها محافظت شده است. شمار خروجی نهایی به معنی رسید انبار نیست.</p>{!r.finish&&<p role="alert" className="text-amber-600">{r.remainingSteps===0?'عملیات باقیمانده‌ای برای پیش‌نمایش وجود ندارد.':'پوشش کامل عملیات باقیمانده احراز نشده؛ تاریخ پایان کل اعلام نمی‌شود.'}</p>}</section>
+    <section className={panel}><h2 className="font-bold">مرز ادامه هر پک</h2><div className="overflow-x-auto"><table className="w-full text-right text-sm whitespace-nowrap [&_td]:p-2 [&_th]:p-2"><thead><tr>{['پک','هدف','وضعیت','عملیات تأییدشده','عملیات باقی‌مانده','آخرین تأیید','پایان پیشنهادی / مانع'].map(t=><th key={t}>{t}</th>)}</tr></thead><tbody>{r.rows.map(k=><tr key={k.kitId} className="border-t border-[var(--prd-border)]"><td>{num.format(k.sequence)}</td><td>{num.format(k.target)}</td><td>{labels[k.state]}</td><td>{num.format(k.verifiedSteps)} / {num.format(k.totalSteps)}</td><td>{num.format(k.remainingSteps)}</td><td>{time(k.lastVerified)}</td><td>{k.reason?reasons[k.reason]??k.reason:time(k.proposedFinish)}</td></tr>)}</tbody></table></div></section>
+    <ApsScenarioCharts kits={r.kits} operations={r.operations} asOf={r.asOf} horizon={r.horizon}/>
+    <section className={panel}><h2 className="font-bold">فقط عملیات باقیمانده در سناریو</h2><div className="overflow-x-auto"><table className="w-full text-right text-sm whitespace-nowrap [&_td]:p-2 [&_th]:p-2"><thead><tr>{['پک','شماره واقعی مرحله','عملیات','دستگاه','اپراتور','زمان پیشنهادی'].map(t=><th key={t}>{t}</th>)}</tr></thead><tbody>{r.operations.map(o=><tr key={`${o.kitId}/${o.stepId}`} className="border-t border-[var(--prd-border)]"><td>{num.format(r.rows.find(k=>k.kitId===o.kitId)!.sequence)}</td><td>{num.format(o.sequence)}</td><td>{o.step}</td><td>{o.machine}</td><td>{o.operator}</td><td>{time(o.start)} ـ {time(o.end)}</td></tr>)}</tbody></table></div></section>
+    <p className="text-sm opacity-80">پیش‌نمایش فقط برای ارزیابی است؛ نه امکان تصویب دارد و نه مجوز ابطال برنامه قبلی یا دور زدن کنترل اجرای مصوب. ادامه واقعی نیازمند بررسی مسئول تولید و انبار است.</p>
+  </main>;
+}

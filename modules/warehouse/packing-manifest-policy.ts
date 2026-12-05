@@ -4,6 +4,15 @@ export const PACKING_MANIFEST_VIEW='warehouse.packing.view';
 export const PACKING_MANIFEST_MANAGE='warehouse.packing.manage';
 export const PACKING_RESERVATION='PACKING_PACKAGE';
 export const MAX_PACKAGES=40;
+export const MAX_NEW_PACKAGE_PIECES=100;
+/** New manifests use packs of at most 100. Old stored manifests retain their original quantities. */
+export function defaultPackageSplit(quantity:string):string[]|null{
+ if(!/^[1-9][0-9]{0,13}$/.test(quantity))return null;
+ const n=Number(quantity);if(n>MAX_PACKAGES*MAX_NEW_PACKAGE_PIECES)return null;
+ const full=Math.floor(n/MAX_NEW_PACKAGE_PIECES),tail=n%MAX_NEW_PACKAGE_PIECES;
+ return [...Array.from({length:full},()=>String(MAX_NEW_PACKAGE_PIECES)),...(tail?[String(tail)]:[])];
+}
+export function isNewPackageQuantity(v:unknown):v is string{return typeof v==='string'&&/^[1-9][0-9]{0,2}$/.test(v)&&Number(v)<=MAX_NEW_PACKAGE_PIECES;}
 const fail=(message:string,status=409):never=>{throw new PackingReadinessError(message,status);};
 const zero=BigInt(0), scale=BigInt(10000);
 function count(raw:string,positive=false){let v:bigint;try{v=parseStockDecimal(raw);}catch{return fail('مقدار بسته نامعتبر است.');}if(v%scale!==zero||(positive&&v===zero))return fail('مقدار بسته باید شمارشی باشد.');return v;}
@@ -20,7 +29,7 @@ export function parsePackingCommand(raw:unknown):PackingCommand{
  const order=parsePackingQuery(new URLSearchParams({order:v.order})).order!;
  if(action==='CANCEL')return {action,order,manifestId:id(v.manifestId),note:note(v.note)};
  if(!Array.isArray(v.packages)||v.packages.length<1||v.packages.length>MAX_PACKAGES)return fail('تعداد بسته باید بین ۱ تا ۴۰ باشد.',400);
- const packages=v.packages.map(raw=>{const p=exact(raw,['lineId','batchId','locationId','quantity']);if(typeof p.quantity!=='string'||! /^[1-9][0-9]{0,13}$/.test(p.quantity))return fail('تعداد بسته باید عدد صحیح مثبت باشد.',400);return {lineId:id(p.lineId),batchId:id(p.batchId),locationId:id(p.locationId),quantity:p.quantity};});
+ const packages=v.packages.map(raw=>{const p=exact(raw,['lineId','batchId','locationId','quantity']);if(!isNewPackageQuantity(p.quantity))return fail('تعداد هر بسته جدید باید بین ۱ تا ۱۰۰ عدد باشد.',400);return {lineId:id(p.lineId),batchId:id(p.batchId),locationId:id(p.locationId),quantity:p.quantity};});
  return {action,order,packages,note:note(v.note)};
 }
 export type PackingCoverage={status:string;rows:{lineId:string;itemId:string;requested:string;initialReserved:string;plannedProduction:string;reasons:string[];candidates:{batchId:string;locationId:string;reserved:string;producedFree:string;proposed:string}[]}[]};

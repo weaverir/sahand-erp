@@ -6,12 +6,10 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   Activity,
   ArrowDownLeft,
-  ArrowUpLeft,
   Bell,
   Cable,
   CalendarDays,
   CheckCircle2,
-  ChevronDown,
   ClipboardList,
   Factory,
   LayoutDashboard,

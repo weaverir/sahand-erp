@@ -92,10 +92,11 @@ test('section home preserves labels, descriptions and only supplied links, even 
  assert.equal(walk(landing({title:'Empty',description:'Intro',cards:[]}),n=>n.props.role==='status').length,1);
 });
 test('daily target performance is grouped under quality, no additional links created',()=>{
+ currentSearch='';stateIndex=0;
  const cards=[{title:'Daily',description:'description',href:'/production/daily-performance'}];const tree=workspace({cards});
  assert.equal(walk(tree,n=>n.type==='Link').length,1);
  const headings=walk(tree,n=>n.type==='h2').map(n=>n.props.children);assert.deepEqual(headings,['کیفیت و عملکرد']);
- assert.equal(walk(workspace({cards:[]}),n=>n.type==='Link').length,0);
+ stateIndex=0;assert.equal(walk(workspace({cards:[]}),n=>n.type==='Link').length,0);
 });
 test('workspace styles are scoped and support both themes, reduced motion, responsive layout',()=>{
  const css=read('app/globals.css').split('/* Phase 34A: shared ERP workspace only. Keep legacy page and authentication styles intact. */')[1];assert.ok(css);assert.match(css,/\.erp-workspace\[data-theme="dark"\]/);assert.match(css,/prefers-reduced-motion: reduce/);assert.match(css,/100dvh/);assert.match(css,/max-width: 420px/);

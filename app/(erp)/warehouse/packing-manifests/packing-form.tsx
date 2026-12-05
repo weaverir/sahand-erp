@@ -1,20 +1,30 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import type { PackingCommand } from '@/modules/warehouse/packing-manifest-policy';
-type Source={lineId:string;batchId:string;locationId:string;label:string;proposed:string};
+import { defaultPackageSplit, isNewPackageQuantity, MAX_PACKAGES, type PackingCommand } from '@/modules/warehouse/packing-manifest-policy';
+import { parseIssueCode } from '@/modules/warehouse/issue-slip-policy';
+import CameraScan from '../issue-slips/camera-scan';
+type Source={lineId:string;batchId:string;locationId:string;label:string;proposed:string;availableBefore:string;remainingAfter:string;sourcePack:{code:string;initial:string;remaining:string}|null};
 export default function PackingForm({order,sources,manifestId}:{order:string;sources?:Source[];manifestId?:string}){
- const router=useRouter();const [splits,setSplits]=useState(()=>sources?.map(s=>s.proposed)??[]);const [note,setNote]=useState('');const [busy,setBusy]=useState(false);const [error,setError]=useState('');
+ const router=useRouter();const [splits,setSplits]=useState(()=>sources?.map(s=>defaultPackageSplit(s.proposed)?.join(',')??'')??[]);const [note,setNote]=useState('');const [busy,setBusy]=useState(false);const [error,setError]=useState('');
+ const [scan,setScan]=useState('');const [scanMatch,setScanMatch]=useState<number|null>(null);const [scanMessage,setScanMessage]=useState('');
+ const packageCount=splits.reduce((n,s)=>n+(s.trim()?s.split(/[,،]/).length:0),0);
+ const sourceLimitExceeded=(sources?.reduce((n,s)=>n+(defaultPackageSplit(s.proposed)?.length??MAX_PACKAGES+1),0)??0)>MAX_PACKAGES;
+ function findSource(raw:string){setScan(raw);setScanMatch(null);try{const q=parseIssueCode(raw);if(q.kind!=='pack')throw new Error('QR اصلی پک تولید را اسکن کنید، نه QR نوع کالا یا بسته ارسال.');const matches=(sources??[]).map((s,i)=>s.sourcePack?.code===q.code?i:-1).filter(i=>i>=0);if(matches.length!==1)throw new Error('این QR در منابع معتبر همین سفارش یافت نشد؛ بچ و محل را بررسی کنید.');setScanMatch(matches[0]);setScanMessage('پک مبدا شناسایی شد؛ تعداد و محل را کنترل کنید. اسکن به معنی خروج یا تأیید فیزیکی نیست.');}catch(e){setScanMessage(e instanceof Error?e.message:'QR نامعتبر است.');}}
+
  async function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();if(busy)return;setBusy(true);setError('');try{
   const packages=sources?.flatMap((s,i)=>splits[i].split(/[,،]/).map(v=>({lineId:s.lineId,batchId:s.batchId,locationId:s.locationId,quantity:v.trim()})))??[];
-  if(!manifestId&&(packages.length<1||packages.length>40||packages.some(p=>! /^[1-9][0-9]{0,13}$/.test(p.quantity))))throw new Error('حداکثر ۴۰ بسته با تعداد صحیح مثبت ثبت کنید.');
+  if(!manifestId&&(sourceLimitExceeded||packages.length<1||packages.length>MAX_PACKAGES||packages.some(p=>!isNewPackageQuantity(p.quantity))))throw new Error('حداکثر ۴۰ بسته، هر بسته بین ۱ تا ۱۰۰ عدد ثبت کنید.');
+  if(!manifestId&&sources?.some((s,i)=>splits[i].split(/[,،]/).reduce((n,v)=>n+Number(v.trim()),0)!==Number(s.proposed)))throw new Error('جمع بسته‌های هر بچ باید دقیقاً با مقدار قابل تخصیص همان بچ برابر باشد.');
   const command:PackingCommand=manifestId?{action:'CANCEL',order,manifestId,note}:{action:'CREATE',order,packages,note};
   const body=JSON.stringify(command);if(new TextEncoder().encode(body).length>8192)throw new Error('حجم سند از سقف مجاز بیشتر است.');
   const response=await fetch('/api/warehouse/packing-manifests',{method:'POST',headers:{'Content-Type':'application/json'},body,cache:'no-store'});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.error??'ثبت ناموفق بود.');router.refresh();
  }catch(e){setError(e instanceof Error?e.message:'عملیات ناموفق بود.');}finally{setBusy(false);}}
  return <form onSubmit={submit} className="space-y-3 rounded-xl border border-slate-400/30 p-3">
-  {sources?.map((s,i)=><label key={JSON.stringify([s.lineId,s.batchId,s.locationId])} className="block text-sm">{s.label} — تعداد قابل تخصیص: {s.proposed}<input dir="ltr" className="block w-full rounded-lg border bg-transparent p-2" disabled={busy} required maxLength={600} value={splits[i]} onChange={e=>setSplits(prev=>prev.map((v,j)=>i===j?e.target.value:v))}/></label>)}
+  {sources?.some(s=>s.sourcePack)&&<section className="space-y-2 rounded-lg border p-3"><p className="text-sm font-medium">شناسایی پک مبدا (اختیاری)</p><div className="flex gap-2"><input aria-label="QR اصلی پک" dir="ltr" value={scan} disabled={busy} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();if(!busy)findSource(scan);}}} onChange={e=>{setScan(e.target.value);setScanMatch(null);setScanMessage('');}} maxLength={512} className="min-w-0 flex-1 rounded-lg border bg-transparent p-2"/><button type="button" disabled={busy} onClick={()=>findSource(scan)} className="rounded-lg border px-3">شناسایی</button></div><CameraScan onScan={findSource} disabled={busy}/>{scanMessage&&<p role="status" className="text-sm">{scanMessage}</p>}</section>}
+  {sources?.map((s,i)=><div key={JSON.stringify([s.lineId,s.batchId,s.locationId])} className={`space-y-2 rounded-lg border p-3 ${scanMatch===i?'border-teal-500 ring-1 ring-teal-500':'border-slate-400/25'}`}><p className="text-sm font-medium">{s.label}</p>{s.sourcePack&&<p className="break-all text-xs">QR اصلی پک مبدا: <span dir="ltr">{s.sourcePack.code}</span> · تعداد اولیه {s.sourcePack.initial}</p>}<dl className="grid grid-cols-3 gap-2 text-xs"><div><dt>مانده معتبر بچ</dt><dd className="font-bold">{s.availableBefore}</dd></div><div><dt>تخصیص این سفارش</dt><dd className="font-bold">{s.proposed}</dd></div><div><dt>مانده پس از حواله (پیشنهادی)</dt><dd className="font-bold">{s.remainingAfter}</dd></div></dl><label className="block text-sm">تقسیم به بسته‌های ارسال (هر بسته ۱ تا ۱۰۰)<input dir="ltr" className="block w-full rounded-lg border bg-transparent p-2" disabled={busy||sourceLimitExceeded} required maxLength={600} value={splits[i]} onChange={e=>setSplits(prev=>prev.map((v,j)=>i===j?e.target.value:v))}/></label></div>)}
+  {sources&&<p className="text-sm">تعداد بسته‌های پیشنهادی: {packageCount} از {MAX_PACKAGES}؛ مانده نمایش‌داده‌شده قطعی نیست و هنگام حواله دوباره محاسبه می‌شود.</p>}{sourceLimitExceeded&&<p role="alert" className="text-sm text-red-600">تقسیم کامل سفارش با سقف فعلی ۴۰ بسته ممکن نیست؛ نیازمند بررسی مسئول برنامه‌ریزی است. ثبت ناقص مجاز نیست.</p>}
   <label className="block text-sm">{manifestId?'دلیل لغو پیش‌نویس':'شرح ثبت پیش‌نویس'}<input className="block w-full rounded-lg border bg-transparent p-2" required minLength={3} maxLength={500} value={note} disabled={busy} onChange={e=>setNote(e.target.value)}/></label>
-  {error&&<p role="alert">{error}</p>}<button disabled={busy} className="rounded-lg border px-4 py-2" type="submit">{busy?'در حال ثبت…':manifestId?'لغو پیش‌نویس و آزادسازی رزرو تکمیلی':'ثبت پیش‌نویس بسته‌ها و رزرو تکمیلی'}</button>
+  {error&&<p role="alert">{error}</p>}<button disabled={busy||sourceLimitExceeded} className="rounded-lg border px-4 py-2" type="submit">{busy?'در حال ثبت…':manifestId?'لغو پیش‌نویس و آزادسازی رزرو تکمیلی':'ثبت پیش‌نویس بسته‌ها و رزرو تکمیلی'}</button>
  </form>;
 }

@@ -283,8 +283,6 @@ export default function CandidatePortalPage() {
     (item) => item.reviewerType === "EXECUTIVE"
   );
 
-  const hrApproved = initialHR?.decision === "APPROVED";
-
   const executiveWaiting =
     workflow.initial.status === "EXECUTIVE_REVIEW" ||
     workflow.initial.status === "APPROVED" ||

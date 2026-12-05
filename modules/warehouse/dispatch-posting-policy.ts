@@ -23,3 +23,19 @@ export function assertDispatchPackages(packages:Package[],positions:DispatchPosi
  for(const id of pos.reservationIds){if(!id||holds.has(id))return fail('رزرو تکراری است.');holds.add(id);}}
  if(used.size!==packages.length)return fail('بسته‌ای از حواله جا افتاده است.');return [...holds].sort();
 }
+
+/** Historical values only. No current stock lookup, and no fabricated remainder for legacy/corrupt evidence. */
+export function projectDispatchRemainders(evidence:unknown,packages:Package[]){
+ if(!evidence||typeof evidence!=='object'||Array.isArray(evidence))return null;
+ const e=evidence as Record<string,unknown>;
+ const record=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
+ const ids=(v:unknown):v is string[]=>Array.isArray(v)&&v.length>0&&v.length<=240&&v.every(x=>typeof x==='string'&&x.length>0&&x.length<=128)&&new Set(v).size===v.length;
+ const quantity=(v:unknown):v is string=>typeof v==='string'&&/^(0|[1-9][0-9]{0,13})$/.test(v);
+ if(e.version!==1||!Array.isArray(e.positions)||e.positions.length<1||e.positions.length>MAX_PACKAGES||!ids(e.observedCodes)||!ids(e.reservationIds))return null;
+ const positions:DispatchPosition[]=[];const keys=new Set<string>();
+ for(const r of e.positions){if(!record(r)||typeof r.itemId!=='string'||!r.itemId||typeof r.batchId!=='string'||!r.batchId||typeof r.locationId!=='string'||!r.locationId||typeof r.balanceId!=='string'||!r.balanceId||!quantity(r.before)||!quantity(r.quantity)||r.quantity==='0'||!quantity(r.after)||!quantity(r.otherReserved)||!ids(r.packageIds)||!ids(r.reservationIds))return null;
+  const key=JSON.stringify([r.itemId,r.batchId,r.locationId]);if(keys.has(key))return null;keys.add(key);
+  positions.push({itemId:r.itemId,batchId:r.batchId,locationId:r.locationId,balanceId:r.balanceId,before:r.before,quantity:r.quantity,after:r.after,otherReserved:r.otherReserved,packageIds:r.packageIds,reservationIds:r.reservationIds});
+ }
+ try{const used=assertDispatchPackages(packages,positions,e.observedCodes);if(used.length!==e.reservationIds.length||!used.every(id=>(e.reservationIds as string[]).includes(id)))return null;return positions.map(({itemId,batchId,locationId,before,quantity,after,otherReserved})=>({itemId,batchId,locationId,before,quantity,after,otherReserved}));}catch{return null;}
+}

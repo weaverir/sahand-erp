@@ -325,11 +325,6 @@ export type SalesProductionReleaseMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
 }
 
-export type SalesProductionReleaseScalarRelationFilter = {
-  is?: Prisma.SalesProductionReleaseWhereInput
-  isNot?: Prisma.SalesProductionReleaseWhereInput
-}
-
 export type SalesProductionReleaseCreateNestedManyWithoutActorInput = {
   create?: Prisma.XOR<Prisma.SalesProductionReleaseCreateWithoutActorInput, Prisma.SalesProductionReleaseUncheckedCreateWithoutActorInput> | Prisma.SalesProductionReleaseCreateWithoutActorInput[] | Prisma.SalesProductionReleaseUncheckedCreateWithoutActorInput[]
   connectOrCreate?: Prisma.SalesProductionReleaseCreateOrConnectWithoutActorInput | Prisma.SalesProductionReleaseCreateOrConnectWithoutActorInput[]
@@ -410,10 +405,12 @@ export type SalesProductionReleaseCreateNestedOneWithoutSupplyRequestsInput = {
   connect?: Prisma.SalesProductionReleaseWhereUniqueInput
 }
 
-export type SalesProductionReleaseUpdateOneRequiredWithoutSupplyRequestsNestedInput = {
+export type SalesProductionReleaseUpdateOneWithoutSupplyRequestsNestedInput = {
   create?: Prisma.XOR<Prisma.SalesProductionReleaseCreateWithoutSupplyRequestsInput, Prisma.SalesProductionReleaseUncheckedCreateWithoutSupplyRequestsInput>
   connectOrCreate?: Prisma.SalesProductionReleaseCreateOrConnectWithoutSupplyRequestsInput
   upsert?: Prisma.SalesProductionReleaseUpsertWithoutSupplyRequestsInput
+  disconnect?: Prisma.SalesProductionReleaseWhereInput | boolean
+  delete?: Prisma.SalesProductionReleaseWhereInput | boolean
   connect?: Prisma.SalesProductionReleaseWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.SalesProductionReleaseUpdateToOneWithWhereWithoutSupplyRequestsInput, Prisma.SalesProductionReleaseUpdateWithoutSupplyRequestsInput>, Prisma.SalesProductionReleaseUncheckedUpdateWithoutSupplyRequestsInput>
 }

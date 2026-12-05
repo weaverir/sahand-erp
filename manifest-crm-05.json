@@ -1,0 +1,91 @@
+{
+  "package": "Sahand-CRM-05",
+  "migration": "20261203100000_customer_crm_followups",
+  "focused_tests": "131/131 passed",
+  "files": [
+    {
+      "path": "prisma/schema.prisma",
+      "operation": "replace",
+      "size_bytes": 126328,
+      "sha256": "f4b3b26b675e93af0c53b42e4fc4b946ab52207d39c1a70d5a14035a59abfdf4"
+    },
+    {
+      "path": "prisma/seed.ts",
+      "operation": "replace",
+      "size_bytes": 11038,
+      "sha256": "d637534169e6e720ecb9c006c2dad4c4d4fccbbae475bec9d40b391255b72cf9"
+    },
+    {
+      "path": "prisma/migrations/20261203100000_customer_crm_followups/migration.sql",
+      "operation": "add",
+      "size_bytes": 5130,
+      "sha256": "7b6323c2824bbbe8b094d1f29df721cffeabe622c82cff1b933dc3eca101a456"
+    },
+    {
+      "path": "modules/sales/customer-activity-service.ts",
+      "operation": "replace",
+      "size_bytes": 8706,
+      "sha256": "74942f8e02fb2dd50680cb7fd1b17bc17f7c0eb6d2cae57c39f7b80fb77c905f"
+    },
+    {
+      "path": "modules/sales/customer-follow-up-policy.ts",
+      "operation": "add",
+      "size_bytes": 9491,
+      "sha256": "7a8b36b8b3290b7e41e8ad6c592dc0bb0db7304b9b5ec899ee3a20c2ddee053c"
+    },
+    {
+      "path": "modules/sales/customer-follow-up-service.ts",
+      "operation": "add",
+      "size_bytes": 9442,
+      "sha256": "39cbb598725b6c972be9eea7889cbe0ee78d412947e13bfea19c03ce49ece932"
+    },
+    {
+      "path": "app/(erp)/sales/customers/[id]/activities/page.tsx",
+      "operation": "replace",
+      "size_bytes": 5316,
+      "sha256": "d35c2603b8c53f5e7a97668010691c34c0263bb3fae2cec776ce7bee03d4ba75"
+    },
+    {
+      "path": "app/(erp)/sales/customers/[id]/activities/activity-form.tsx",
+      "operation": "replace",
+      "size_bytes": 4204,
+      "sha256": "1a013f29ca94946d89d8d0331f390d25eaf3343f6d9cf3fde866dc8f7a278ae2"
+    },
+    {
+      "path": "app/(erp)/sales/customers/follow-ups/page.tsx",
+      "operation": "add",
+      "size_bytes": 11564,
+      "sha256": "33e2536b616653aadb6b2d8a2ddb444c9deeddd47831cf0ab50d9ea415b03ea3"
+    },
+    {
+      "path": "app/(erp)/sales/customers/follow-ups/actions.ts",
+      "operation": "add",
+      "size_bytes": 1642,
+      "sha256": "d9ecc234ca95082abf4ce698770a6155f3a9f1efb8cec7e58db7c5a74223dfec"
+    },
+    {
+      "path": "app/(erp)/sales/customers/follow-ups/follow-up-controls.tsx",
+      "operation": "add",
+      "size_bytes": 2913,
+      "sha256": "8794877f95b5c6b94026bbc4ff7c33dce6ae4d6911729dfc2566c6458f263de4"
+    },
+    {
+      "path": "components/layout/erp-shell.tsx",
+      "operation": "replace",
+      "size_bytes": 53582,
+      "sha256": "ae9cf2112d7dac8f9ea5cd5cf18113c665e37c32c0b773fb2ddff116bab69513"
+    },
+    {
+      "path": "tests/customer-activity.test.cjs",
+      "operation": "replace",
+      "size_bytes": 11865,
+      "sha256": "ac49bb8d2719743dbd439450edc6606341111c228ae926d6ec49754d30e82e33"
+    },
+    {
+      "path": "tests/customer-follow-up.test.cjs",
+      "operation": "add",
+      "size_bytes": 13456,
+      "sha256": "e4b051ff06ff84c37bb2baecd1c87a0b0aec1967a77eb7fc35a2915116ee8189"
+    }
+  ]
+}

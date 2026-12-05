@@ -1,5 +1,5 @@
 "use client";
-import { CountDistribution, productionTheme } from "@/components/production/production-ui";
+import { CountDistribution, productionTheme, EvidenceCard } from "@/components/production/production-ui";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ClipboardCheck, RefreshCcw, ShieldCheck, TriangleAlert } from "lucide-react";
@@ -50,6 +50,8 @@ export default function QualityAnalyticsClient({ currentUserId, canReview }: { c
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [caseFilter,setCaseFilter]=useState<"ALL"|Case["status"]>("ALL");
+  const visibleOverview=!loading&&!error&&overview?.days===days?overview:null;
   const load = useCallback(async () => {
     setLoading(true);
     try { setOverview(await api<Overview>(`/api/production/quality/overview?days=${days}`)); setError(""); }
@@ -57,15 +59,16 @@ export default function QualityAnalyticsClient({ currentUserId, canReview }: { c
     finally { setLoading(false); }
   }, [days]);
   useEffect(() => { void Promise.resolve().then(load); }, [load]);
-  const activeCases = useMemo(() => new Map(overview?.cases.filter(c => c.status !== "REJECTED")
-    .map(c => [`${c.sourceType}:${c.sourceId}`, c]) ?? []), [overview]);
-  const eligibleSources = useMemo(() => overview?.sources.filter(s =>
-    (s.operatorId === currentUserId || s.supervisorId === currentUserId) && !activeCases.has(sourceKey(s))) ?? [], [overview, activeCases, currentUserId]);
+  const activeCases = useMemo(() => new Map(visibleOverview?.cases.filter(c => c.status !== "REJECTED")
+    .map(c => [`${c.sourceType}:${c.sourceId}`, c]) ?? []), [visibleOverview]);
+  const eligibleSources = useMemo(() => visibleOverview?.sources.filter(s =>
+    (s.operatorId === currentUserId || s.supervisorId === currentUserId) && !activeCases.has(sourceKey(s))) ?? [], [visibleOverview, activeCases, currentUserId]);
   const selected = eligibleSources.find(s => sourceKey(s) === selectedKey);
+  const visibleCases=visibleOverview?.cases.filter(c=>caseFilter==="ALL"||c.status===caseFilter)??[];
   async function act(url: string, payload: unknown) {
     if (busy) return;
     setBusy(true); setError(""); setNotice("");
-    try { await api(url, "POST", payload); setNotice("عملیات ثبت شد؛ برای جلوگیری از ثبت تکراری، فهرست تازه شد.");
+    try { await api(url, "POST", payload); setNotice("عملیات ثبت شد؛ پیش از ثبت مجدد، وضعیت تازه را بررسی کنید.");
       setSelectedKey(""); setNote(""); await load(); }
     catch (e) { setError(e instanceof Error ? e.message : "وضعیت عملیات نامشخص است؛ پیش از ثبت مجدد فهرست را بررسی کنید."); }
     finally { setBusy(false); }
@@ -80,32 +83,32 @@ export default function QualityAnalyticsClient({ currentUserId, canReview }: { c
       <p className="mt-3 text-sm leading-7 text-blue-100">علت‌ها ابتدا «پیشنهادی» هستند و فقط پس از بازبینی مستقل تأیید می‌شوند. نرخ تولید بر اساس خروجی تأییدشده و زمان قابل‌ارزیابی شیفت است؛ امتیاز عملکرد، مقایسه کارکنان، پاداش یا جریمه نیست.</p>
       <div className="mt-3 flex flex-wrap items-center gap-3 min-w-0">
         <label htmlFor="quality-days" className="text-sm min-w-0 max-w-full">بازه گزارش</label>
-        <select id="quality-days" value={days} onChange={e => setDays(Number(e.target.value) as 7 | 30 | 90)} className="w-full min-w-0 max-w-full rounded-xl border border-[var(--prd-border)] bg-[var(--prd-soft)] px-3 py-2.5 text-sm text-[var(--prd-text)] focus-visible:outline-2 focus-visible:outline-[var(--prd-accent)] disabled:opacity-50"><option value={7}>۷ روز</option><option value={30}>۳۰ روز</option><option value={90}>۹۰ روز</option></select>
+        <select id="quality-days" value={days} disabled={busy||loading} onChange={e => {setSelectedKey("");setNote("");setReviewNotes({});setDays(Number(e.target.value) as 7 | 30 | 90);}} className="w-full min-w-0 max-w-full rounded-xl border border-[var(--prd-border)] bg-[var(--prd-soft)] px-3 py-2.5 text-sm text-[var(--prd-text)] focus-visible:outline-2 focus-visible:outline-[var(--prd-accent)] disabled:opacity-50"><option value={7}>۷ روز</option><option value={30}>۳۰ روز</option><option value={90}>۹۰ روز</option></select>
         <Link href="/production/consumption" className="text-sm text-blue-100">گزارش مصرف مواد</Link>
         <Link href="/production/shifts" className="text-sm text-blue-100">شیفت و خرابی دستگاه</Link>
       </div>
       {error && <p role="alert" className="mt-3 rounded-xl border border-red-300 p-3 text-sm text-red-200">{error}</p>}
       {notice && <p role="status" className="mt-3 text-sm text-emerald-200">{notice}</p>}
-      {overview && Object.values(overview.limits).some(Boolean) && <p className="mt-3 flex items-center gap-2 text-xs text-amber-200"><TriangleAlert size={15}/> این نما برای حفظ سرعت به آخرین ۱۲۰ تخصیص، ۲۰۰ ایستگاه و ۲۰۰ پرونده محدود است؛ فهرست کامل و مبنای ارزیابی نهایی نیست.</p>}
+      {visibleOverview && Object.values(visibleOverview.limits).some(Boolean) && <p className="mt-3 flex items-center gap-2 text-xs text-amber-200"><TriangleAlert size={15}/> این نما برای حفظ سرعت به آخرین ۱۲۰ تخصیص، ۲۰۰ ایستگاه و ۲۰۰ پرونده محدود است؛ فهرست کامل و مبنای ارزیابی نهایی نیست.</p>}
     </section>
 
-    {overview&&<CountDistribution title="وضعیت پرونده‌های علت ضایعات" description="تعداد پرونده‌های خوانده‌شده در بازه گزارش؛ مقدار فیزیکی ضایعات با واحدهای مختلف جمع نشده است." segments={[{label:"در انتظار بازبینی",count:overview.cases.filter(r=>r.status==="REPORTED").length,tone:"amber"},{label:"تأییدشده",count:overview.cases.filter(r=>r.status==="CONFIRMED").length,tone:"teal"},{label:"ردشده",count:overview.cases.filter(r=>r.status==="REJECTED").length,tone:"rose"}]}/>}
+    {visibleOverview&&<CountDistribution title="وضعیت پرونده‌های علت ضایعات" description="تعداد پرونده‌های خوانده‌شده در بازه گزارش؛ مقدار فیزیکی ضایعات با واحدهای مختلف جمع نشده است." segments={[{label:"در انتظار بازبینی",count:visibleOverview.cases.filter(r=>r.status==="REPORTED").length,tone:"amber"},{label:"تأییدشده",count:visibleOverview.cases.filter(r=>r.status==="CONFIRMED").length,tone:"teal"},{label:"ردشده",count:visibleOverview.cases.filter(r=>r.status==="REJECTED").length,tone:"rose"}]}/>}
     <section className={panel}>
       <h2 className="flex items-center gap-2 text-base font-bold leading-7 [overflow-wrap:anywhere]"><ShieldCheck size={19}/> گزارش توصیفی شیفت‌ها و دستگاه‌ها</h2>
       <p className="mt-2 text-xs leading-6 text-amber-700 group-data-[theme=dark]/theme:text-amber-300">زمان خرابی فنی فقط با تأیید مدیر و فقط برای دلایل غیرمنتسب به اپراتور حذف می‌شود. دقیقه‌های کل شیفت لزوماً زمان کار روی یک عملیات نیست؛ نرخ‌های زیر برای پایش هستند، نه مقایسه فردی.</p>
-      <div className="mt-4 overflow-x-auto min-w-0 max-w-full rounded-xl"><table className="w-full min-w-[960px] text-right text-sm border-separate border-spacing-0 [&_th]:bg-[var(--prd-soft)] [&_th]:px-3 [&_th]:py-2.5 [&_td]:border-b [&_td]:border-[var(--prd-border)] [&_td]:px-3 [&_td]:py-2.5"><thead><tr className="border-b text-xs text-[var(--prd-muted)] border-[var(--prd-border)]"><th className="pb-3">تاریخ / دستور</th><th>اپراتور / دستگاه</th><th>ایستگاه‌های تأییدشده</th><th>زمان قابل ارزیابی</th><th>توقف فنی تأییدشده</th><th>خروجی سالم و ضایعات</th><th>نرخ خروجی در ساعت</th></tr></thead>
-        <tbody>{overview?.performance.map(row => <tr key={row.id} className="border-b align-top border-[var(--prd-border)]"><td className="py-3">{row.workDate}<p className="text-xs text-[var(--prd-muted)]">{row.orderNumber}</p></td><td className="py-3"><strong>{row.operatorName}</strong><p className="text-xs text-[var(--prd-muted)]">{row.machineCode} — {row.machineName}</p></td><td>{row.verifiedStages}</td><td>{row.eligibleMinutes} دقیقه</td><td>{row.excludedMachineMinutes} دقیقه</td><td>{row.good === null ? "—" : `${row.good} سالم / ${row.rejected} ضایعات (${row.outputUnit})`}</td><td>{row.goodPerEligibleHour === null ? <span className="text-xs text-[var(--prd-muted)]">{row.reason}</span> : `${row.goodPerEligibleHour} ${row.outputUnit} / ساعت`}</td></tr>)}</tbody>
+      <div className="mt-4 grid gap-2 md:hidden">{visibleOverview?.performance.map(row=><EvidenceCard key={row.id} title={row.operatorName} fields={[["تاریخ",row.workDate],["دستور",row.orderNumber],["دستگاه",`${row.machineCode} — ${row.machineName}`],["ایستگاه تأییدشده",row.verifiedStages],["زمان قابل ارزیابی",`${row.eligibleMinutes} دقیقه`],["توقف فنی",`${row.excludedMachineMinutes} دقیقه`],["خروجی و ضایعات",row.good===null?"—":`${row.good} سالم / ${row.rejected} ضایعات (${row.outputUnit})`],["نرخ ساعتی",row.goodPerEligibleHour===null?row.reason:`${row.goodPerEligibleHour} ${row.outputUnit} / ساعت`]]}/>)}</div><div className="mt-4 overflow-x-auto min-w-0 max-w-full rounded-xl"><table className="hidden md:table w-full min-w-[960px] text-right text-sm border-separate border-spacing-0 [&_th]:bg-[var(--prd-soft)] [&_th]:px-3 [&_th]:py-2.5 [&_td]:border-b [&_td]:border-[var(--prd-border)] [&_td]:px-3 [&_td]:py-2.5"><thead><tr className="border-b text-xs text-[var(--prd-muted)] border-[var(--prd-border)]"><th className="pb-3">تاریخ / دستور</th><th>اپراتور / دستگاه</th><th>ایستگاه‌های تأییدشده</th><th>زمان قابل ارزیابی</th><th>توقف فنی تأییدشده</th><th>خروجی سالم و ضایعات</th><th>نرخ خروجی در ساعت</th></tr></thead>
+        <tbody>{visibleOverview?.performance.map(row => <tr key={row.id} className="border-b align-top border-[var(--prd-border)]"><td className="py-3">{row.workDate}<p className="text-xs text-[var(--prd-muted)]">{row.orderNumber}</p></td><td className="py-3"><strong>{row.operatorName}</strong><p className="text-xs text-[var(--prd-muted)]">{row.machineCode} — {row.machineName}</p></td><td>{row.verifiedStages}</td><td>{row.eligibleMinutes} دقیقه</td><td>{row.excludedMachineMinutes} دقیقه</td><td>{row.good === null ? "—" : `${row.good} سالم / ${row.rejected} ضایعات (${row.outputUnit})`}</td><td>{row.goodPerEligibleHour === null ? <span className="text-xs text-[var(--prd-muted)]">{row.reason}</span> : `${row.goodPerEligibleHour} ${row.outputUnit} / ساعت`}</td></tr>)}</tbody>
       </table></div>
-      {!loading && !overview?.performance.length && <p className="py-5 text-sm text-[var(--prd-muted)]">اطلاعات تأییدشده‌ای در این بازه وجود ندارد.</p>}
+      {!!visibleOverview && !visibleOverview.performance.length && <p className="py-5 text-sm text-[var(--prd-muted)]">اطلاعات تأییدشده‌ای در این بازه وجود ندارد.</p>}
     </section>
 
     <section className={panel}>
       <h2 className="font-bold leading-7 [overflow-wrap:anywhere]">خلاصه علت‌های تأییدشده در آخرین پرونده‌ها</h2>
       <p className="mt-2 text-xs text-[var(--prd-muted)]">مقادیر فقط از پرونده‌های بازبینی‌شده محاسبه می‌شوند. ضایعات خروجی و ضایعات مواد و همچنین واحدهای متفاوت هرگز با هم جمع نمی‌شوند. این خلاصه به جدیدترین ۲۰۰ پرونده محدود است.</p>
-      <div className="mt-3 overflow-x-auto min-w-0 max-w-full rounded-xl"><table className="w-full min-w-[580px] text-right text-sm border-separate border-spacing-0 [&_th]:bg-[var(--prd-soft)] [&_th]:px-3 [&_th]:py-2.5 [&_td]:border-b [&_td]:border-[var(--prd-border)] [&_td]:px-3 [&_td]:py-2.5"><thead><tr className="border-b text-xs text-[var(--prd-muted)] border-[var(--prd-border)]"><th className="pb-2">منبع</th><th>علت تأییدشده</th><th>تعداد پرونده</th><th>مجموع ضایعات / واحد</th></tr></thead><tbody>
-      {overview?.causeSummary.map(row => <tr key={`${row.sourceType}-${row.cause}-${row.unit}`} className="border-b border-[var(--prd-border)]"><td className="py-3">{row.sourceType === "OUTPUT" ? "خروجی ایستگاه" : "مواد اولیه"}</td><td>{causes[row.cause]}</td><td>{row.cases}</td><td>{row.quantity} {row.unit}</td></tr>)}
+      <div className="mt-3 grid gap-2 md:hidden">{visibleOverview?.causeSummary.map(row=><EvidenceCard key={`${row.sourceType}-${row.cause}-${row.unit}`} title={causes[row.cause]} fields={[["منبع",row.sourceType==="OUTPUT"?"خروجی ایستگاه":"مواد اولیه"],["تعداد پرونده",row.cases],["مجموع ضایعات",`${row.quantity} ${row.unit}`]]}/>)}</div><div className="mt-3 overflow-x-auto min-w-0 max-w-full rounded-xl"><table className="hidden md:table w-full min-w-[580px] text-right text-sm border-separate border-spacing-0 [&_th]:bg-[var(--prd-soft)] [&_th]:px-3 [&_th]:py-2.5 [&_td]:border-b [&_td]:border-[var(--prd-border)] [&_td]:px-3 [&_td]:py-2.5"><thead><tr className="border-b text-xs text-[var(--prd-muted)] border-[var(--prd-border)]"><th className="pb-2">منبع</th><th>علت تأییدشده</th><th>تعداد پرونده</th><th>مجموع ضایعات / واحد</th></tr></thead><tbody>
+      {visibleOverview?.causeSummary.map(row => <tr key={`${row.sourceType}-${row.cause}-${row.unit}`} className="border-b border-[var(--prd-border)]"><td className="py-3">{row.sourceType === "OUTPUT" ? "خروجی ایستگاه" : "مواد اولیه"}</td><td>{causes[row.cause]}</td><td>{row.cases}</td><td>{row.quantity} {row.unit}</td></tr>)}
       </tbody></table></div>
-      {!loading && !overview?.causeSummary.length && <p className="py-3 text-sm text-[var(--prd-muted)]">هنوز علت تأییدشده‌ای ثبت نشده است.</p>}
+      {!!visibleOverview && !visibleOverview.causeSummary.length && <p className="py-3 text-sm text-[var(--prd-muted)]">هنوز علت تأییدشده‌ای ثبت نشده است.</p>}
     </section>
 
     <section className={panel}>
@@ -122,8 +125,8 @@ export default function QualityAnalyticsClient({ currentUserId, canReview }: { c
 
     <section className={panel}>
       <h2 className="font-bold leading-7 [overflow-wrap:anywhere]">پرونده‌های علت ضایعات و بازبینی مستقل</h2>
-      <div className="mt-4 space-y-3 min-w-0">{overview?.cases.map(c => {
-        const src = overview.sources.find(s => s.sourceId === c.sourceId && s.sourceType === c.sourceType);
+      <label className="mt-3 block text-sm">وضعیت پرونده<select className={control} value={caseFilter} onChange={e=>setCaseFilter(e.target.value as typeof caseFilter)}><option value="ALL">همه</option><option value="REPORTED">در انتظار بازبینی</option><option value="CONFIRMED">تأییدشده</option><option value="REJECTED">ردشده</option></select></label><p className="mt-2 text-xs text-[var(--prd-muted)]">{visibleOverview?`${visibleCases.length} از ${visibleOverview.cases.length} پرونده دریافت‌شده`:"فهرست جاری در دسترس نیست"}</p><div className="mt-4 space-y-3 min-w-0">{visibleCases.map(c => {
+        const src = visibleOverview?.sources.find(s => s.sourceId === c.sourceId && s.sourceType === c.sourceType);
         const allowed = canReview && c.status === "REPORTED" && c.reportedByUserId !== currentUserId && c.operatorId !== currentUserId;
         return <div key={c.id} className="rounded-xl border border-[var(--prd-border)] p-3 text-sm min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2 min-w-0"><strong>{causes[c.cause]}</strong><span className="text-xs text-[var(--prd-muted)]">{c.status === "REPORTED" ? "در انتظار بازبینی" : c.status === "CONFIRMED" ? "علت تأییدشده" : "ردشده"} — نسخه {c.revision}</span></div>
@@ -133,7 +136,7 @@ export default function QualityAnalyticsClient({ currentUserId, canReview }: { c
           {allowed && <div className="mt-3 space-y-2 min-w-0"><label className="block text-xs min-w-0 max-w-full">توضیح بازبینی<input className={`${control} mt-1`} value={reviewNotes[c.id] ?? ""} maxLength={1000} onChange={e => setReviewNotes(p => ({ ...p, [c.id]: e.target.value }))} /></label><div className="flex gap-2 min-w-0 flex-wrap"><button disabled={busy || !(reviewNotes[c.id] ?? "").trim()} className={button} onClick={() => void act(`/api/production/quality/scrap-cases/${c.id}/decision`, { decision: "CONFIRMED", note: reviewNotes[c.id] })}>تأیید علت</button><button disabled={busy || !(reviewNotes[c.id] ?? "").trim()} className="rounded-xl border px-4 py-2 text-sm disabled:opacity-50 min-h-10 max-w-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--prd-accent)] hover:bg-[var(--prd-soft)] border-[var(--prd-border)]" onClick={() => void act(`/api/production/quality/scrap-cases/${c.id}/decision`, { decision: "REJECTED", note: reviewNotes[c.id] })}>رد علت</button></div></div>}
         </div>;
       })}</div>
-      {!loading && !overview?.cases.length && <p className="py-4 text-sm text-[var(--prd-muted)]">پرونده‌ای ثبت نشده است.</p>}
+      {!!visibleOverview && !visibleCases.length && <p className="py-4 text-sm text-[var(--prd-muted)]">پرونده‌ای با این فیلتر یافت نشد.</p>}
     </section>
   </main>;
 }

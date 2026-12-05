@@ -5,8 +5,7 @@
  */
 import { prisma } from './libs/prisma';
 const ROLLBACK = 'SAHAND_TEST_ROLLBACK';
-let checks = 0;
-const ok = (label: string) => { checks++; console.log('PASS', label); };
+const ok = (label: string) => { console.log('PASS', label); };
 async function main() {
   const triggers = await prisma.$queryRaw<Array<{ name: string }>>`
     SELECT tgname AS name FROM pg_trigger

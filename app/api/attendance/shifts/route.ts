@@ -115,7 +115,7 @@ function parseDays(value: unknown): ShiftDayInput[] {
     WorkShiftDayType
   ) as string[];
 
-  const days = value.map((item, index) => {
+  const days = value.map((item) => {
     if (!isObject(item)) {
       throw new ShiftError("ساختار روز شیفت معتبر نیست.");
     }

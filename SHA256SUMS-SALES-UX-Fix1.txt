@@ -1,0 +1,4 @@
+7bd0fc41535c9d613a90162dd459829217ecf406bd3a178194091956fdc97d0c  app/(erp)/sales/layout.tsx
+b6cb55086d8387ecfd05b25416c35b624e052ad7dac511a9e54895da4b86c3c4  components/layout/erp-shell.tsx
+fe22d0cbac76d4950cef83648fdec5c440d1ae4498139ef447568b52740fe890  tests/sales-workspace-redesign.test.cjs
+a5d358ea2040d11714b9524e5eea4e2313bc395c3a852190ffe4974def2fc2a0  HANDOVER-SALES-UX-Fix1-FA.md

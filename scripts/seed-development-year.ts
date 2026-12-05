@@ -18,7 +18,6 @@ function dateKey(d:Date){return d.toISOString().slice(0,10)}
 function dateUTC(key:string){return new Date(`${key}T00:00:00.000Z`)}
 function tehranInstant(key:string,minute:number){return new Date(dateUTC(key).getTime()+(minute-210)*MINUTE)}
 function rng(seed:number){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
-function jalali(date:Date){const p=new Intl.DateTimeFormat('en-US-u-ca-persian',{timeZone:'Asia/Tehran',year:'numeric',month:'numeric'}).formatToParts(date);return {year:Number(p.find(x=>x.type==='year')?.value),month:Number(p.find(x=>x.type==='month')?.value)}}
 async function main(){
  if(!process.argv.includes('--confirm-development-year'))throw Error('پرچم --confirm-development-year لازم است');
  const url=new URL(process.env.DATABASE_URL||'');
@@ -68,7 +67,6 @@ async function main(){
    for(let d=dateUTC(START);dateKey(d)<=END;d=new Date(d.getTime()+86400000)){
      const key=dateKey(d),dow=(d.getUTCDay()+1)%7;
      if(!p.days.includes(dow))continue;
-     const leave=leaveDates.get(key);
      // Pending/draft/rejected/cancelled leave does not imply absence.
      const roll=random();
      const absent=roll<0.035;

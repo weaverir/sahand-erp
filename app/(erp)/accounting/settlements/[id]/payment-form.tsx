@@ -1,0 +1,13 @@
+"use client";
+import { useActionState,useState } from "react";
+import { orderPanel,orderPrimary,orderField,orderMuted } from "@/components/orders/order-ui";
+import { JalaliDatePicker } from "@/components/jalali-date-picker";
+import { savePayment } from "../actions";
+export default function PaymentForm({id,quotationId,revision,version,today}:{id:string;quotationId:string;revision:string;version:number;today:string}) {
+  const [method,setMethod]=useState("BANK_TRANSFER");
+  const [received,setReceived]=useState(today),[due,setDue]=useState("");
+  const [state,action,pending]=useActionState(savePayment,{error:""});
+  return <form action={action} className={`${orderPanel} grid gap-3`}><h2 className="font-black">ثبت یک ردیف پرداخت</h2><p className={orderMuted}>برای پرداخت ترکیبی هر واریز یا چک را جدا ثبت کنید. این ثبت به معنی وصول یا تأیید مالی نیست. اصلاح ثبت اشتباه با ابطال ثبت و درج ردیف صحیح انجام می‌شود؛ قبل از ذخیره کنترل کنید.</p>
+  <input type="hidden" name="id" value={id}/><input type="hidden" name="quotationId" value={quotationId}/><input type="hidden" name="revision" value={revision}/><input type="hidden" name="version" value={version}/>
+  <div className="grid gap-3 sm:grid-cols-2"><label>روش پرداخت<select className={orderField} name="method" value={method} onChange={e=>setMethod(e.target.value)}><option value="BANK_TRANSFER">واریز بانکی</option><option value="CHEQUE">چک دریافت‌شده</option></select></label><label>مبلغ (ریال)<input className={orderField} name="amount" inputMode="numeric" maxLength={18} required dir="ltr"/></label><label>نام بانک<input className={orderField} name="bank" maxLength={100} required/></label><label>{method==="CHEQUE"?"شناسه یا شماره چک":"شماره پیگیری واریز"}<input className={orderField} name="reference" maxLength={80} required dir="ltr"/></label><div>تاریخ دریافت (شمسی)<JalaliDatePicker value={received} onChange={setReceived}/><input type="hidden" name="receivedDate" value={received}/></div>{method==="CHEQUE"?<><label>شعبه<input className={orderField} name="branch" maxLength={100} required/></label><div>سررسید چک (شمسی)<JalaliDatePicker value={due} onChange={setDue}/><input type="hidden" name="dueDate" value={due}/></div></>:<><input type="hidden" name="branch" value=""/><input type="hidden" name="dueDate" value=""/></>}</div><label>توضیحات<input className={orderField} name="note" maxLength={500}/></label><label className="flex gap-2 text-sm"><input type="checkbox" name="confirm" value="yes" required/>اطلاعات و مبلغ این ثبت را بررسی کرده‌ام.</label>{state.error&&<p role="alert" className="text-red-600">{state.error}</p>}<button disabled={pending} className={`${orderPrimary} justify-self-start`}>{pending?"در حال ثبت…":"ثبت شواهد پرداخت"}</button></form>;
+}

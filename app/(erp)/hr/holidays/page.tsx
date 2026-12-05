@@ -15,7 +15,6 @@ import {
   CalendarDays,
   CheckCircle2,
   ChevronLeft,
-  Clock3,
   FilePenLine,
   Info,
   Loader2,

@@ -7,7 +7,7 @@ const fail=(message:string,statusCode=409):never=>{throw new DeskError(message,s
 async function allowed(tx:Prisma.TransactionClient,actor:string,permission:string){const g=await checkPermission({userId:actor,permission},tx);return g.allowed&&g.scopes.includes("ALL");}
 async function requireGrant(tx:Prisma.TransactionClient,actor:string,permission:string){if(!await allowed(tx,actor,permission))fail("مجوز سراسری لازم است.",403);}
 async function base(tx:Prisma.TransactionClient,actor:string,desk:Desk){if(desk==='production')await requireGrant(tx,actor,'production.work_order.view');await requireGrant(tx,actor,desk==='sales'?SALES_VIEW:PRODUCTION_VIEW);}
-const select={crmIntake:{select:{externalReference:true}},release:{select:{createdAt:true,evidence:true}},salesOrderId:true,stage:true,revision:true,createdByUserId:true,salesActorId:true,productionActorId:true,salesNote:true,productionNote:true,createdAt:true,salesAt:true,productionAt:true,proposedStart:true,proposedDelivery:true,salesOrder:{select:{orderNumber:true,status:true,requestedDeliveryDate:true,customer:{select:{code:true,name:true}},lines:{orderBy:{lineNumber:'asc'},select:{id:true,itemId:true,quantity:true,unitPrice:true,item:{select:{sku:true,name:true,baseUnit:true}}}}}}} satisfies Prisma.SalesProductionReviewSelect;
+const select={crmIntake:{select:{externalReference:true}},release:{select:{createdAt:true,evidence:true}},salesOrderId:true,stage:true,revision:true,createdByUserId:true,salesActorId:true,productionActorId:true,salesNote:true,productionNote:true,createdAt:true,salesAt:true,productionAt:true,proposedStart:true,proposedDelivery:true,salesOrder:{select:{quotationId:true,orderNumber:true,status:true,requestedDeliveryDate:true,customer:{select:{code:true,name:true}},lines:{orderBy:{lineNumber:'asc'},select:{id:true,itemId:true,quantity:true,unitPrice:true,item:{select:{sku:true,name:true,baseUnit:true}}}}}}} satisfies Prisma.SalesProductionReviewSelect;
 function date(d:Date|null){return d?.toISOString().slice(0,10)??null;}
 function today(){const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>parts.find(p=>p.type===k)?.value).join('-');}
 // Shared commercial projection; callers must authorize and constrain the selected order first.
@@ -42,7 +42,8 @@ export async function readDesk(actor:string,desk:Desk,q:ReturnType<typeof parseQ
     // Only the selected, released order is expanded. Existing desk grants authorize this commercial projection, not APS details.
     const timeline=selected?.release?await loadProductionTimeline(tx,selected,new Date()):null;
     const serialize=(r:typeof rows[number])=>({crmReference:r.crmIntake?.externalReference??null,releaseAt:r.release?.createdAt.toISOString()??null,initialCoverage:initialKitCoverage(r.release?.evidence),initialSupplyCount:initialSupplyCount(r.release?.evidence),initialFinished:initialFinishedAllocation(r.release?.evidence),id:r.salesOrderId,stage:r.stage,revision:r.revision,number:r.salesOrder.orderNumber,orderStatus:r.salesOrder.status,customer:desk==='sales'?r.salesOrder.customer.name:null,requested:date(r.salesOrder.requestedDeliveryDate),createdAt:r.createdAt.toISOString(),start:date(r.proposedStart),delivery:date(r.proposedDelivery),salesNote:r.salesNote,productionNote:r.productionNote,salesAt:r.salesAt?.toISOString()??null,productionAt:r.productionAt?.toISOString()??null,lines:r.salesOrder.lines.map(l=>({id:l.id,sku:l.item.sku,name:l.item.name,unit:l.item.baseUnit,quantity:l.quantity.toString(),unitPrice:desk==='sales'?l.unitPrice.toString():null})),canDecide:approve&&r.createdByUserId!==actor&&(desk==='sales'?r.stage==='SALES_PENDING'&&r.salesOrder.status==='DRAFT':r.stage==='PRODUCTION_PENDING'&&r.salesOrder.status==='CONFIRMED'&&r.salesActorId!==actor)});
-    return {timeline,rows:rows.slice(0,25).map(serialize),selected:selected?serialize(selected):null,counts:counts.map(c=>({stage:c.stage,count:c._count._all})),hasNext:rows.length>25,create,canPreviewRelease,canViewKit};
+    const invoiceQuotationId=desk==='sales'&&selected?.salesOrder.quotationId&&await allowed(tx,actor,'sales.quotation.view')&&await allowed(tx,actor,'sales.customer.view')&&await allowed(tx,actor,'items.items.view')?selected.salesOrder.quotationId:null;
+    return {invoiceQuotationId,timeline,rows:rows.slice(0,25).map(serialize),selected:selected?serialize(selected):null,counts:counts.map(c=>({stage:c.stage,count:c._count._all})),hasNext:rows.length>25,create,canPreviewRelease,canViewKit};
   },{isolationLevel:'RepeatableRead',timeout:15000});
 }
 export async function actDesk(actor:string,desk:Desk,raw:unknown){
@@ -58,9 +59,10 @@ export async function actDesk(actor:string,desk:Desk,raw:unknown){
     const existing=await tx.salesProductionReview.findUnique({where:{salesOrderId:input.orderId},include:{salesOrder:{select:{status:true,customer:{select:{isActive:true}},lines:{select:{quantity:true,item:{select:{isActive:true,itemType:true,baseUnit:true}}}}}}}});
     if(!existing)return fail('سفارش یافت نشد.',404);
     const next=decide(desk,existing,input,actor,today());
+    if(input.action==='SALES_APPROVE')return fail('تأیید نهایی فقط از فاکتور نهایی دارای تأیید مالی معتبر امکان‌پذیر است.');
     const expectedStatus=desk==='sales'?'DRAFT':'CONFIRMED';
     if(existing.salesOrder.status!==expectedStatus)return fail('وضعیت سفارش تغییر کرده است.');
-    if(input.action==='SALES_APPROVE'||input.action==='PROPOSE'){
+    if(input.action==='PROPOSE'){
       if(!existing.salesOrder.customer.isActive||existing.salesOrder.lines.length===0||existing.salesOrder.lines.some(l=>!l.item.isActive||l.item.itemType!=='FINISHED_GOOD'))return fail('مشتری یا محصول معتبر نیست.');
       for(const l of existing.salesOrder.lines)validateQuantity(l.quantity.toString(),l.item.baseUnit);
     }

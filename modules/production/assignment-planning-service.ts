@@ -177,3 +177,22 @@ export async function requireManagedCustody(tx:Prisma.TransactionClient, assignm
   const result=await evaluate(tx,c,a.operatorUserId,now,a.id);
   if(!result.eligible) fail(result.reasons.join(" "));
 }
+
+/** Internal transaction helper: a human-confirmed APS resource, never an AUTO choice. */
+export async function registerReviewedApsResource(tx:Prisma.TransactionClient,actor:string,row:{sessionId:string;stepId:string;machineId:string;operatorId:string;start:string;end:string},batchId:string,note:string){
+  const key={sessionId:row.sessionId,machineId:row.machineId,routingStepId:row.stepId};
+  const c=await context(tx,key),now=new Date();
+  if(c.session.startsAt<=now||c.session.startsAt.toISOString()!==row.start||c.session.endsAt.toISOString()!==row.end)fail('جلسه تغییر کرده یا شروع شده است.');
+  const [existing,leave,capacity]=await Promise.all([
+    tx.productionMachineAssignment.findFirst({where:{sessionId:key.sessionId,routingStepId:key.routingStepId},select:{id:true}}),
+    tx.leaveRequest.findFirst({where:{employeeUserId:row.operatorId,status:'APPROVED',startAt:{lt:c.session.endsAt},endAt:{gt:c.session.startsAt}},select:{id:true}}),
+    loadCapacity(tx),
+  ]);
+  if(existing||leave)fail('مرحله قبلاً تخصیص یافته یا اپراتور مرخصی دارد.');
+  const chosen=withCapacity(await evaluate(tx,c,row.operatorId,now),c,capacity);
+  if(!chosen.eligible||chosen.usedMachines!==0||c.session.startsAt<=new Date())fail(chosen.reasons.join(' ')||'منبع دیگر آزاد نیست یا جلسه شروع شده است.');
+  const data={...key,operatorUserId:row.operatorId,allocationMode:'MANUAL' as const};
+  const result=await tx.productionMachineAssignment.create({data:{...data,assignedByUserId:actor},select:{id:true,operatorUserId:true}});
+  await tx.auditLog.create({data:{actorUserId:actor,action:'PRODUCTION_MACHINE_ASSIGNED',entityType:'ProductionMachineAssignment',entityId:result.id,details:{...data,source:'APS_RESOURCE_REVIEW',batchId,reason:note,previousOperatorUserId:null,live:false,presenceVerified:false,exceptionalShiftId:chosen.exceptionalShiftId,usedMachines:chosen.usedMachines,maxMachines:chosen.maxMachines}}});
+  return result;
+}

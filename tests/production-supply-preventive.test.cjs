@@ -1,0 +1,16 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {forecastPreventiveSupply:f}=require('../modules/warehouse/preventive-mrp-policy.ts');
+const profile={itemId:'raw1',locationId:'loc1',unit:'METER',safetyStock:'10000',bufferDays:2,tiers:[{maxQuantity:'10000',leadDays:2},{maxQuantity:'50000',leadDays:4}]};
+const base={profile,today:'2026-12-01',horizonDays:6,freeVerified:'30000',demands:Array.from({length:6},(_,i)=>({id:'d'+i,orderId:'o'+i,day:'2026-12-0'+(i+2),outstanding:'5000'})),receipts:[]};
+test('warn before shortage despite positive stock',()=>{const r=f(base);assert.equal(r.suggestedQuantity,'10000');assert.equal(r.leadDays,2);assert.equal(r.firstSafety,'2026-12-06');assert.equal(r.actionBy,'2026-12-02');assert.equal(r.status,'MONITOR');assert.equal(r.firstShortage,null);});
+test('larger requirement selects longer lead tier',()=>{const r=f({...base,freeVerified:'15000'});assert.equal(r.suggestedQuantity,'25000');assert.equal(r.leadDays,4);assert.equal(r.status,'STOP_RISK');assert.equal(r.firstShortage,'2026-12-05');});
+test('shared demand consumes same free stock only once',()=>{const r=f({...base,freeVerified:'6000',demands:[{id:'a',orderId:'a',day:'2026-12-02',outstanding:'5000'},{id:'b',orderId:'b',day:'2026-12-02',outstanding:'5000'}]});assert.equal(r.firstShortage,'2026-12-02');assert.deepEqual(r.affectedOrderIds,['a','b']);});
+test('incoming purchase is conditional and cannot change guaranteed plan',()=>{const a=f(base),b=f({...base,receipts:[{id:'p1',day:'2026-12-03',quantity:'50000'}]});assert.equal(a.suggestedQuantity,b.suggestedQuantity);assert.equal(a.status,b.status);assert.notEqual(b.rows[2].guaranteedBalance,b.rows[2].conditionalBalance);});
+test('same day receipt does not hide risk',()=>{const r=f({...base,freeVerified:'0',receipts:[{id:'p',day:'2026-12-02',quantity:'50000'}]});assert.equal(r.conditionalShortage,'2026-12-02');});
+test('overdue demand moved to today',()=>{const r=f({...base,freeVerified:'0',demands:[{id:'d',orderId:'o',day:'2026-11-30',outstanding:'1'}]});assert.equal(r.firstShortage,base.today);});
+test('no demand and adequate safety stock means no purchase',()=>assert.equal(f({...base,demands:[]}).status,'OK'));
+test('no extrapolation outside defined quantity ceiling',()=>assert.equal(f({...base,demands:[{id:'d',orderId:'o',day:base.today,outstanding:'100000'}]}).status,'QUANTITY_OUTSIDE_PROFILE'));
+test('duplicate evidence fails closed',()=>assert.throws(()=>f({...base,demands:[base.demands[0],base.demands[0]]})));
+test('fractional measured quantities exact',()=>{const r=f({...base,profile:{...profile,safetyStock:'0'},freeVerified:'0.3',demands:[{id:'a',orderId:'a',day:base.today,outstanding:'0.1'},{id:'b',orderId:'b',day:base.today,outstanding:'0.2'}]});assert.equal(r.rows[0].guaranteedBalance,'0');});
+test('invalid tiers and count fractions rejected',()=>{assert.throws(()=>f({...base,profile:{...profile,tiers:[{maxQuantity:'100',leadDays:3},{maxQuantity:'99',leadDays:4}]}}));assert.throws(()=>f({...base,profile:{...profile,unit:'PIECE'},freeVerified:'1.1'}));});
+test('input immutable and stable with reversed demand order',()=>{const before=JSON.stringify(base);assert.deepEqual(f(base),f({...base,demands:[...base.demands].reverse()}));assert.equal(JSON.stringify(base),before);});

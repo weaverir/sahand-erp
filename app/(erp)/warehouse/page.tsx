@@ -1,4 +1,4 @@
-import ErpSectionHome from "@/components/layout/erp-section-home";
+import ProductionWorkspace from "@/components/orders/production-workspace";
 import { DataScope } from "@/generated/prisma/client";
 import { checkPermission } from "@/modules/permissions/access-control";
 import { requirePagePermission } from "@/modules/permissions/page-access";
@@ -23,17 +23,23 @@ export default async function WarehousePage() {
   const salesPermission = await checkPermission({ userId: user.id, permission: "sales.sales_order.view" });
   const packingPermission = await checkPermission({ userId: user.id, permission: "warehouse.packing.view" });
   const canTrace = globalView && globalGrant(itemPermission);
+  const issuePermission = await checkPermission({ userId: user.id, permission: "warehouse.goods_issue.view" });
+  const finishedGrants = await Promise.all(["production.finished_receipt.receive", "production.finished_receipt.quality"].map(permission => checkPermission({ userId: user.id, permission })));
+  const canReceiveFinished = canTrace && canPlanIssues && finishedGrants.some(globalGrant);
   const canCount = canTrace && globalGrant(countPermission);
   const canRequest = canTrace && globalGrant(requestPermission);
   const canOrder = canRequest && globalGrant(orderPermission);
   return (
-    <ErpSectionHome
-      title="مرکز انبار"
-      description="مرکز موجودی، رسید، کنترل کیفیت، اندازه‌گیری واقعی رول‌ها و تحویل QRدار مواد به تولید."
+    <ProductionWorkspace
+      mode="warehouse"
       cards={[
+        ...(canReceiveFinished ? [{ title: "دریافت محصول نهایی از تولید", description: "اسکن QR اصلی پک، شمارش و دریافت به قرنطینه؛ سپس کنترل کیفیت مستقل.", href: "/production/finished-receipts" }] : []),
+        ...(canTrace && canPlanIssues && !permission.isSystemAdmin && !itemPermission.isSystemAdmin && !productionPermission.isSystemAdmin ? [{ title: "تأمین پیشگیرانه مواد", description: "پیش‌بینی کسری و زمان اقدام؛ بدون ثبت خرید.", href: "/warehouse/production-supply/preventive" }] : []),
         ...(canTrace && canPlanIssues && globalGrant(salesPermission) && globalGrant(packingPermission) ? [{ title: "بسته‌بندی سفارش", description: "رزرو تکمیلی، چاپ QR و تأیید مستقل شمارش؛ بدون خروج موجودی.", href: "/warehouse/packing-manifests", label: "ثبت و مشاهده" }] : []),
         ...(canTrace && canPlanIssues && globalGrant(salesPermission) ? [{ title: "پیش‌بررسی بسته‌بندی سفارش", description: "بررسی رزرو و محصول دریافتی تأییدشده همان سفارش؛ بدون خروج موجودی.", href: "/warehouse/packing-readiness", label: "بررسی پوشش" }] : []),
         ...(canCount ? [{ title: "انبارگردانی و شمارش فیزیکی", description: "ثبت شمارش بچ در محل، بررسی مستقل مغایرت؛ بدون تعدیل موجودی.", href: "/warehouse/stock-counts", label: "مدیریت شمارش" }] : []),
+        ...(canTrace && globalGrant(issuePermission) ? [{ title: "فیش خروج عمومی", description: "اسکن نوع کالا، ثبت پیش‌نویس و خروج اقلام آزاد شمارشی پس از تأیید مستقل.", href: "/warehouse/issue-slips", label: "فیش خروج" }] : []),
+        ...(canTrace ? [{ title: "QR و برچسب نوع کالا", description: "چاپ شناسه ثابت کالا و شناسایی با اسکن، مستقل از بچ و کیت تولید؛ بدون تغییر موجودی.", href: "/warehouse/item-labels", label: "برچسب کالا" }] : []),
         ...(canTrace ? [{ title: "ردیابی بچ و تطبیق موجودی", description: "تطبیق مانده دفتری و گردش بچ در هر محل.", href: "/warehouse/batch-trace", label: "ردیابی بچ" }] : []),
         ...(canRequest ? [{ title: "درخواست تأمین کسری تولید", description: "درخواست خودکار، مانده رزرو، خریدهای در جریان، خاتمه مستند چرخه خرید و خرید مجدد کسری.", href: "/warehouse/production-supply", label: "کارتابل تأمین" }] : []),
         ...(canRequest ? [{ title: "درخواست خرید", description: "ثبت درخواست مستقل یا مرتبط با تولید؛ کنترل کسری جاری قبل از تأیید خرید مرتبط.", href: "/warehouse/purchase-requests", label: "درخواست‌ها" }] : []),

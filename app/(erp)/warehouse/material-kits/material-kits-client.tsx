@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import QRCode from "qrcode";
 import Image from "next/image";
-import { ArrowRight, Boxes, CheckCircle2, Copy, Printer, RefreshCw, ShieldAlert } from "lucide-react";
+import { ArrowRight, Boxes, CheckCircle2, Copy, Printer, RefreshCw, ShieldAlert, ChevronDown, Plus } from "lucide-react";
 
 type Order={id:string;orderNumber:string;status:string;plannedQuantity:string;productProfile:{item:{sku:string;name:string;baseUnit:string}}};
 type Option={id:string;name:string;code:string;warehouse:{name:string}};
@@ -11,7 +11,15 @@ type Receiver={id:string;fullName:string;username:string};
 type Kit={id:string;qrCode:string;status:"WAITING_MATERIALS"|"PREPARED"|"ISSUED"|"ACCEPTED"|"CANCELLED";sequence:number;targetFinishedPieces:number;receiverUserId:string;sourceLocationId:string;createdAt:string;issuedAt:string|null;acceptedAt:string|null;workOrder:{id:string;orderNumber:string;status:string};receiver:{fullName:string;username:string};sourceLocation:{name:string;code:string;warehouse:{name:string}};lines:{id:string;itemId:string;batchId:string;quantity:string;item:{name:string;sku:string;baseUnit:string};batch:{batchNumber:string}}[]};
 type Envelope<T>={success:boolean;data:T;error?:string};
 const inputClass="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:bg-[#202944] group-data-[theme=dark]/theme:text-white";
-const panel="rounded-2xl border border-slate-200 bg-white/90 p-5 group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:bg-[#151b37]/90";
+const panel="min-w-0 rounded-2xl border border-slate-200 bg-white/90 p-3 sm:p-5 group-data-[theme=dark]/theme:border-white/10 group-data-[theme=dark]/theme:bg-[#151b37]/90";
+const statusInfo: Record<Kit["status"], {label:string; next:string; tone:string}> = {
+  WAITING_MATERIALS: {label:"کسری مواد",next:"تکمیل رزرو؛ خروج و چاپ QR هنوز مجاز نیست.",tone:"border-amber-500/30 bg-amber-500/10 text-amber-800 group-data-[theme=dark]/theme:text-amber-300"},
+  PREPARED: {label:"آماده خروج",next:"چاپ QR، الصاق به پک و ثبت خروج قطعی توسط کاربر مجاز.",tone:"border-blue-500/30 bg-blue-500/10 text-blue-800 group-data-[theme=dark]/theme:text-blue-300"},
+  ISSUED: {label:"منتظر دریافت",next:"مسئول شیفت با حساب خودش QR را اسکن و دریافت را تأیید کند.",tone:"border-violet-500/30 bg-violet-500/10 text-violet-800 group-data-[theme=dark]/theme:text-violet-300"},
+  ACCEPTED: {label:"تحویل تأییدشده",next:"پک در اختیار تولید است؛ گردش بعدی در ایستگاه‌های تولید انجام می‌شود.",tone:"border-teal-500/30 bg-teal-500/10 text-teal-800 group-data-[theme=dark]/theme:text-teal-300"},
+  CANCELLED: {label:"لغوشده",next:"این پک دیگر قابل تحویل نیست؛ سابقه آن حفظ شده است.",tone:"border-slate-400/30 bg-slate-500/10 text-slate-700 group-data-[theme=dark]/theme:text-slate-300"},
+};
+const statusKeys = Object.keys(statusInfo) as Kit["status"][];
 async function api<T>(url:string,init?:RequestInit):Promise<T>{
   const response=await fetch(url,{...init,credentials:"same-origin",cache:"no-store"});
   const json=await response.json() as Envelope<T>;
@@ -27,8 +35,9 @@ export default function MaterialKitsClient({canPrepare,canIssue}:{canPrepare:boo
   const [selectedId,setSelectedId]=useState("");const [qrImage,setQrImage]=useState<{code:string;src:string}|null>(null);
   const [busy,setBusy]=useState(false);const [loading,setLoading]=useState(false);const [error,setError]=useState("");const [success,setSuccess]=useState("");
   const [waitingOnly,setWaitingOnly]=useState(false);const [search,setSearch]=useState("");
+  const [localStatus,setLocalStatus]=useState<Kit["status"]|"ALL">("ALL");
   const kitsUrl=waitingOnly?"/api/warehouse/material-kits?status=WAITING_MATERIALS":"/api/warehouse/material-kits";
-  const visibleKits=useMemo(()=>kits.filter(k=>`${k.workOrder.orderNumber} ${k.receiver.fullName} ${k.qrCode}`.toLowerCase().includes(search.trim().toLowerCase())),[kits,search]);
+  const visibleKits=useMemo(()=>kits.filter(k=>(localStatus==="ALL"||waitingOnly||k.status===localStatus)&&`${k.workOrder.orderNumber} ${k.receiver.fullName} ${k.qrCode} ${k.sequence}`.toLowerCase().includes(search.trim().toLowerCase())),[kits,search,localStatus,waitingOnly]);
   const selected=useMemo(()=>kits.find(k=>k.id===selectedId)??null,[kits,selectedId]);
   const load=useCallback(async()=>{
     setLoading(true);setError("");
@@ -54,7 +63,7 @@ export default function MaterialKitsClient({canPrepare,canIssue}:{canPrepare:boo
     try{
       const result=await api<{id?:string;status?:string}>(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body??{})});
       if(url==="/api/warehouse/material-kits"&&result.id)setSelectedId(result.id);
-      setSuccess(result.status==="WAITING_MATERIALS"?"مواد جدید رزرو شد؛ کیت همچنان در انتظار تکمیل است.":url.endsWith("/top-up")?"تمام مواد کیت رزرو شد. برای صدور، فیلتر همه بسته‌ها را انتخاب کنید.":"عملیات ثبت شد. وضعیت را در جدول و گردش‌های انبار بررسی کنید.");
+      setSuccess(result.status==="WAITING_MATERIALS"?"مواد جدید رزرو شد؛ کیت همچنان در انتظار تکمیل است.":url.endsWith("/top-up")?"تمام مواد کیت رزرو شد. برای صدور، فیلتر همه پک‌ها را انتخاب کنید.":"عملیات ثبت شد. وضعیت را در جدول و گردش‌های انبار بررسی کنید.");
       await load();
     }catch(e){setError(e instanceof Error?e.message:"ثبت ناموفق بود؛ قبل از تلاش دوباره وضعیت بسته را بررسی کنید.");}
     finally{setBusy(false);}
@@ -82,12 +91,14 @@ export default function MaterialKitsClient({canPrepare,canIssue}:{canPrepare:boo
   return <main dir="rtl" className="space-y-5 pb-12">
     <header className={panel}>
       <Link href="/warehouse" className="mb-2 inline-flex items-center gap-2 text-xs text-blue-600"><ArrowRight size={15}/> انبار</Link>
-      <h1 className="flex items-center gap-2 text-xl font-black"><Boxes size={24}/> حواله و تحویل QRدار کیت‌های ۱۰۰تایی</h1>
-      <p className="mt-3 text-sm leading-7 text-slate-600 group-data-[theme=dark]/theme:text-slate-300">۱) رزرو امن یک کیت بر اساس BOM و بچ تأییدشده، ۲) خروج قطعی از انبار، ۳) تأیید دریافت با حساب مسئول شیفت. اسکن QR به‌تنهایی مجوز تحویل نیست.</p>
+      <h1 className="flex items-center gap-2 text-xl font-black sm:text-2xl"><Boxes size={24}/> پک‌های QRدار تولید</h1>
+      <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">{[["۱","آماده‌سازی و رزرو","موجودی هنوز کسر نمی‌شود."],["۲","چاپ QR و خروج قطعی","موجودی انبار کسر می‌شود."],["۳","دریافت در تولید","مسئول شیفت دریافت را تأیید می‌کند."]].map(([n,title,desc])=><div key={n} className="flex items-start gap-2 rounded-xl border border-slate-400/25 p-3"><span className="grid size-8 shrink-0 place-items-center rounded-lg bg-blue-500/10 font-bold text-blue-700 group-data-[theme=dark]/theme:text-blue-300">{n}</span><div><h2 className="text-sm font-bold">{title}</h2><p className="mt-1 text-xs opacity-75">{desc}</p></div></div>)}</div>
+      <p className="mt-2 text-xs opacity-75">اسکن QR به‌تنهایی مجوز تحویل نیست. پک‌های موجود را از فهرست پایین انتخاب کنید.</p>
       <p className="mt-2 flex items-start gap-2 text-xs leading-6 text-amber-700"><ShieldAlert size={16} className="mt-1 shrink-0"/>مواد متری یا وزنی فاقد ثبت اندازه‌گیری معتبر در این مرحله قابل صدور نیستند؛ حتی اگر از کنترل کیفیت عبور کرده باشند.</p>
     </header>
-    {canPrepare&&<section className={panel}>
-      <h2 className="mb-4 text-base font-bold">آماده‌سازی و رزرو یک کیت</h2>
+    {canPrepare&&<details className={`${panel} group print:hidden`}>
+      <summary className="flex cursor-pointer list-none items-center gap-2 text-base font-bold [&::-webkit-details-marker]:hidden"><Plus size={20} className="text-blue-600"/> آماده‌سازی پک جدید یا همه پک‌های سفارش <ChevronDown size={18} className="mr-auto group-open:rotate-180"/></summary>
+      <p className="mb-4 mt-2 text-xs opacity-75">این فرم فقط برای رزرو مواد است. برای چاپ یا صدور پک موجود از فهرست استفاده کنید.</p>
       <div className="grid gap-3 md:grid-cols-2">
         <label className="space-y-1 text-xs">دستور تولید آزادشده
           <select className={inputClass} value={orderId} onChange={e=>setOrderId(e.target.value)}><option value="">انتخاب دستور ساخت</option>{orders.map(o=><option key={o.id} value={o.id}>{o.orderNumber} — {o.productProfile.item.name} — {o.plannedQuantity} عدد</option>)}</select>
@@ -104,20 +115,27 @@ export default function MaterialKitsClient({canPrepare,canIssue}:{canPrepare:boo
       </div>
       <p className="my-3 text-xs text-slate-500">انتخاب مسئول شیفت باید مطابق مسئولیت سازمانی واقعی انجام شود؛ فهرست فعلاً کاربران فعال دارای دسترسی تولید را نشان می‌دهد.</p>
       <button type="button" disabled={!orderId||!locationId||!receiverUserId||!sequence||busy} onClick={()=>void prepare()} className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white disabled:opacity-40">ثبت و رزرو بسته (بدون کسر موجودی)</button> <button type="button" disabled={!orderId||!locationId||!receiverUserId||busy} onClick={()=>void prepareAll()} className="mr-2 mt-2 rounded-xl border border-blue-400 px-5 py-2.5 text-sm font-bold text-blue-700 disabled:opacity-40">آماده‌سازی خودکار همه کیت‌های سفارش (۱۰۰تایی)</button><p className="mt-2 text-xs text-slate-500">تخصیص مواد و درصد ضایعات هر کیت بر اساس BOM تأییدشده و بچ‌های آزاد انجام می‌شود. در کمبود موجودی عملیات در کیت مربوط متوقف می‌شود و موارد قبلی حفظ می‌شوند؛ صدور حواله و تحویل هنوز جداگانه است.</p>
-    </section>}
-    <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+    </details>}
+    <div className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
     <section className={panel}>
       <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-base font-bold">بسته‌ها و وضعیت تحویل</h2><button type="button" disabled={loading||busy} onClick={()=>void load()} className="flex items-center gap-2 rounded-lg border px-3 py-2 text-xs"><RefreshCw size={14}/> بروزرسانی</button></div>
       {error&&<p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       {success&&<p role="status" className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-700">{success}</p>}
-      <div className="mt-3 flex flex-wrap items-center gap-2"><button type="button" aria-pressed={!waitingOnly} disabled={busy||loading} onClick={()=>{setWaitingOnly(false);setSelectedId("");}} className={`rounded-lg border px-3 py-2 text-sm ${!waitingOnly?"bg-teal-500/10 border-teal-500":""}`}>همه بسته‌ها</button><button type="button" aria-pressed={waitingOnly} disabled={busy||loading} onClick={()=>{setWaitingOnly(true);setSelectedId("");}} className={`rounded-lg border px-3 py-2 text-sm ${waitingOnly?"bg-amber-500/10 border-amber-500":""}`}>در انتظار مواد</button><input aria-label="جست‌وجو در بسته‌های نمایش داده شده" placeholder="شماره دستور، مسئول یا QR" className={`${inputClass} sm:max-w-xs`} value={search} onChange={e=>setSearch(e.target.value)}/></div>
-      <p className="mt-2 text-xs opacity-70">حداکثر ۶۰ بسته اخیر در فیلتر انتخابی؛ جست‌وجو در همین فهرست.</p>
-      <div className="mt-4 max-h-[38rem] space-y-2 overflow-y-auto">{visibleKits.map(kit=><button type="button" key={kit.id} onClick={()=>setSelectedId(kit.id)} className={`w-full rounded-xl border p-3 text-right transition ${selectedId===kit.id?"border-blue-500 bg-blue-50/60":"border-slate-200 hover:border-blue-300"} group-data-[theme=dark]/theme:bg-white/5`}><div className="flex flex-wrap items-center justify-between gap-2 text-sm"><strong>{kit.workOrder.orderNumber} — کیت {kit.sequence} — {kit.targetFinishedPieces} عدد</strong><span className="rounded-lg bg-slate-100 px-2 py-1 text-xs text-slate-700">{kit.status==="WAITING_MATERIALS"?"در انتظار تکمیل مواد":kit.status==="PREPARED"?"رزرو کامل":kit.status==="ISSUED"?"خارج‌شده؛ منتظر دریافت":kit.status==="ACCEPTED"?"تحویل تأییدشده":"لغوشده"}</span></div><p className="mt-1 text-xs text-slate-500">تحویل‌گیرنده: {kit.receiver.fullName} — {date(kit.createdAt)}</p></button>)}{!visibleKits.length&&!loading&&<p className="text-sm text-slate-500">هنوز بسته‌ای ثبت نشده است.</p>}</div>
+      <div className="mt-3 flex flex-wrap gap-2" aria-label="فیلتر وضعیت پک">
+        <button type="button" aria-pressed={!waitingOnly&&localStatus==="ALL"} disabled={busy||loading} onClick={()=>{setWaitingOnly(false);setLocalStatus("ALL");setSelectedId("");}} className={`min-h-10 rounded-lg border px-3 text-sm ${!waitingOnly&&localStatus==="ALL"?"border-blue-500 bg-blue-500/10":""}`}>همه پک‌ها</button>
+        <button type="button" aria-pressed={waitingOnly} disabled={busy||loading} onClick={()=>{setWaitingOnly(true);setLocalStatus("ALL");setSelectedId("");}} className={`min-h-10 rounded-lg border px-3 text-sm ${waitingOnly?"border-amber-500 bg-amber-500/10":""}`}>کسری مواد (فیلتر سرور)</button>
+        {!waitingOnly&&statusKeys.filter(k=>k!=="WAITING_MATERIALS").map(k=><button type="button" key={k} aria-pressed={localStatus===k} disabled={busy||loading} onClick={()=>{setLocalStatus(k);setSelectedId("");}} className={`min-h-10 rounded-lg border px-3 text-xs ${localStatus===k?statusInfo[k].tone:""}`}>{statusInfo[k].label}{!loading&&!error?` (${kits.filter(x=>x.status===k).length.toLocaleString("fa-IR")})`:""}</button>)}
+      </div>
+      <input aria-label="جست‌وجو در بسته‌های نمایش داده شده" placeholder="شماره دستور، مسئول، شماره پک یا QR" className={`${inputClass} mt-3`} value={search} onChange={e=>setSearch(e.target.value)}/>
+      <p className="mt-2 text-xs opacity-70">حداکثر ۶۰ پک اخیر؛ شمارش وضعیت‌ها و جست‌وجو فقط در همین فهرست است. فیلتر کسری مواد از سرور دریافت می‌شود.</p>
+      {selected&&<a href="#kit-details" className="mt-3 inline-flex min-h-11 items-center rounded-xl border border-blue-500/30 px-4 text-sm font-bold text-blue-700 group-data-[theme=dark]/theme:text-blue-300 xl:hidden">مشاهده جزئیات و QR پک انتخاب‌شده</a>}
+      <div className="mt-4 max-h-[38rem] space-y-2 overflow-y-auto">{visibleKits.map(kit=><button type="button" key={kit.id} aria-pressed={selectedId===kit.id} disabled={busy||loading} onClick={()=>setSelectedId(kit.id)} className={`w-full rounded-xl border p-3 text-right transition ${selectedId===kit.id?"border-blue-500 bg-blue-50/60":"border-slate-200 hover:border-blue-300"} group-data-[theme=dark]/theme:bg-white/5`}><div className="flex flex-wrap items-center justify-between gap-2 text-sm"><strong>{kit.workOrder.orderNumber} — کیت {kit.sequence} — {kit.targetFinishedPieces} عدد</strong><span className={`rounded-lg border px-2 py-1 text-xs ${statusInfo[kit.status].tone}`}>{statusInfo[kit.status].label}</span></div><p className="mt-1 text-xs text-slate-500">تحویل‌گیرنده: {kit.receiver.fullName} — {date(kit.createdAt)}</p></button>)}{!visibleKits.length&&!loading&&!error&&<p className="text-sm text-slate-500">پکی در فهرست و فیلتر فعلی پیدا نشد.</p>}</div>
     </section>
-    {selected&&<section className={`${panel} space-y-4`}>
+    {selected&&<section id="kit-details" className={`${panel} space-y-4 scroll-mt-24`}>
       <div className="grid gap-4 2xl:grid-cols-[minmax(0,1fr)_200px]">
         <div className="space-y-3">
-          <h2 className="font-bold">جزئیات بسته — {selected.qrCode}</h2>
+          <div className="flex flex-wrap items-center gap-2"><h2 className="font-bold">پک {selected.sequence} — {selected.workOrder.orderNumber}</h2><span className={`rounded-lg border px-2 py-1 text-xs ${statusInfo[selected.status].tone}`}>{statusInfo[selected.status].label}</span></div>
+          <p className="rounded-xl bg-blue-500/5 p-3 text-sm leading-6"><b>اقدام بعدی:</b> {statusInfo[selected.status].next}</p>
           <p className="text-sm">مبدأ: {selected.sourceLocation.warehouse.name} / {selected.sourceLocation.name}</p>
           <p className="text-sm">تحویل‌گیرنده: {selected.receiver.fullName}</p>
           <p className="text-xs text-slate-500">خروج: {date(selected.issuedAt)} | دریافت: {date(selected.acceptedAt)}</p>

@@ -31,6 +31,7 @@ export type QuotationLineAvgAggregateOutputType = {
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
   discountPercent: runtime.Decimal | null
+  discountAmount: runtime.Decimal | null
 }
 
 export type QuotationLineSumAggregateOutputType = {
@@ -38,6 +39,7 @@ export type QuotationLineSumAggregateOutputType = {
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
   discountPercent: runtime.Decimal | null
+  discountAmount: runtime.Decimal | null
 }
 
 export type QuotationLineMinAggregateOutputType = {
@@ -49,6 +51,7 @@ export type QuotationLineMinAggregateOutputType = {
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
   discountPercent: runtime.Decimal | null
+  discountAmount: runtime.Decimal | null
 }
 
 export type QuotationLineMaxAggregateOutputType = {
@@ -60,6 +63,7 @@ export type QuotationLineMaxAggregateOutputType = {
   quantity: runtime.Decimal | null
   unitPrice: runtime.Decimal | null
   discountPercent: runtime.Decimal | null
+  discountAmount: runtime.Decimal | null
 }
 
 export type QuotationLineCountAggregateOutputType = {
@@ -71,6 +75,7 @@ export type QuotationLineCountAggregateOutputType = {
   quantity: number
   unitPrice: number
   discountPercent: number
+  discountAmount: number
   _all: number
 }
 
@@ -80,6 +85,7 @@ export type QuotationLineAvgAggregateInputType = {
   quantity?: true
   unitPrice?: true
   discountPercent?: true
+  discountAmount?: true
 }
 
 export type QuotationLineSumAggregateInputType = {
@@ -87,6 +93,7 @@ export type QuotationLineSumAggregateInputType = {
   quantity?: true
   unitPrice?: true
   discountPercent?: true
+  discountAmount?: true
 }
 
 export type QuotationLineMinAggregateInputType = {
@@ -98,6 +105,7 @@ export type QuotationLineMinAggregateInputType = {
   quantity?: true
   unitPrice?: true
   discountPercent?: true
+  discountAmount?: true
 }
 
 export type QuotationLineMaxAggregateInputType = {
@@ -109,6 +117,7 @@ export type QuotationLineMaxAggregateInputType = {
   quantity?: true
   unitPrice?: true
   discountPercent?: true
+  discountAmount?: true
 }
 
 export type QuotationLineCountAggregateInputType = {
@@ -120,6 +129,7 @@ export type QuotationLineCountAggregateInputType = {
   quantity?: true
   unitPrice?: true
   discountPercent?: true
+  discountAmount?: true
   _all?: true
 }
 
@@ -218,6 +228,7 @@ export type QuotationLineGroupByOutputType = {
   quantity: runtime.Decimal
   unitPrice: runtime.Decimal
   discountPercent: runtime.Decimal
+  discountAmount: runtime.Decimal | null
   _count: QuotationLineCountAggregateOutputType | null
   _avg: QuotationLineAvgAggregateOutputType | null
   _sum: QuotationLineSumAggregateOutputType | null
@@ -252,6 +263,7 @@ export type QuotationLineWhereInput = {
   quantity?: Prisma.DecimalFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalNullableFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quotation?: Prisma.XOR<Prisma.QuotationScalarRelationFilter, Prisma.QuotationWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
 }
@@ -265,6 +277,7 @@ export type QuotationLineOrderByWithRelationInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discountPercent?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   quotation?: Prisma.QuotationOrderByWithRelationInput
   item?: Prisma.ItemOrderByWithRelationInput
 }
@@ -282,6 +295,7 @@ export type QuotationLineWhereUniqueInput = Prisma.AtLeast<{
   quantity?: Prisma.DecimalFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalNullableFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quotation?: Prisma.XOR<Prisma.QuotationScalarRelationFilter, Prisma.QuotationWhereInput>
   item?: Prisma.XOR<Prisma.ItemScalarRelationFilter, Prisma.ItemWhereInput>
 }, "id" | "quotationId_lineNumber">
@@ -295,6 +309,7 @@ export type QuotationLineOrderByWithAggregationInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discountPercent?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.QuotationLineCountOrderByAggregateInput
   _avg?: Prisma.QuotationLineAvgOrderByAggregateInput
   _max?: Prisma.QuotationLineMaxOrderByAggregateInput
@@ -314,6 +329,7 @@ export type QuotationLineScalarWhereWithAggregatesInput = {
   quantity?: Prisma.DecimalWithAggregatesFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalWithAggregatesFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalWithAggregatesFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalNullableWithAggregatesFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineCreateInput = {
@@ -323,6 +339,7 @@ export type QuotationLineCreateInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quotation: Prisma.QuotationCreateNestedOneWithoutLinesInput
   item: Prisma.ItemCreateNestedOneWithoutQuotationLinesInput
 }
@@ -336,6 +353,7 @@ export type QuotationLineUncheckedCreateInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineUpdateInput = {
@@ -345,6 +363,7 @@ export type QuotationLineUpdateInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quotation?: Prisma.QuotationUpdateOneRequiredWithoutLinesNestedInput
   item?: Prisma.ItemUpdateOneRequiredWithoutQuotationLinesNestedInput
 }
@@ -358,6 +377,7 @@ export type QuotationLineUncheckedUpdateInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineCreateManyInput = {
@@ -369,6 +389,7 @@ export type QuotationLineCreateManyInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineUpdateManyMutationInput = {
@@ -378,6 +399,7 @@ export type QuotationLineUpdateManyMutationInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineUncheckedUpdateManyInput = {
@@ -389,6 +411,7 @@ export type QuotationLineUncheckedUpdateManyInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineListRelationFilter = {
@@ -415,6 +438,7 @@ export type QuotationLineCountOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discountPercent?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
 }
 
 export type QuotationLineAvgOrderByAggregateInput = {
@@ -422,6 +446,7 @@ export type QuotationLineAvgOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discountPercent?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
 }
 
 export type QuotationLineMaxOrderByAggregateInput = {
@@ -433,6 +458,7 @@ export type QuotationLineMaxOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discountPercent?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
 }
 
 export type QuotationLineMinOrderByAggregateInput = {
@@ -444,6 +470,7 @@ export type QuotationLineMinOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discountPercent?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
 }
 
 export type QuotationLineSumOrderByAggregateInput = {
@@ -451,6 +478,7 @@ export type QuotationLineSumOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
   unitPrice?: Prisma.SortOrder
   discountPercent?: Prisma.SortOrder
+  discountAmount?: Prisma.SortOrder
 }
 
 export type QuotationLineCreateNestedManyWithoutItemInput = {
@@ -544,6 +572,7 @@ export type QuotationLineCreateWithoutItemInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quotation: Prisma.QuotationCreateNestedOneWithoutLinesInput
 }
 
@@ -555,6 +584,7 @@ export type QuotationLineUncheckedCreateWithoutItemInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineCreateOrConnectWithoutItemInput = {
@@ -595,6 +625,7 @@ export type QuotationLineScalarWhereInput = {
   quantity?: Prisma.DecimalFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.DecimalNullableFilter<"QuotationLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineCreateWithoutQuotationInput = {
@@ -604,6 +635,7 @@ export type QuotationLineCreateWithoutQuotationInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   item: Prisma.ItemCreateNestedOneWithoutQuotationLinesInput
 }
 
@@ -615,6 +647,7 @@ export type QuotationLineUncheckedCreateWithoutQuotationInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineCreateOrConnectWithoutQuotationInput = {
@@ -651,6 +684,7 @@ export type QuotationLineCreateManyItemInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineUpdateWithoutItemInput = {
@@ -660,6 +694,7 @@ export type QuotationLineUpdateWithoutItemInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   quotation?: Prisma.QuotationUpdateOneRequiredWithoutLinesNestedInput
 }
 
@@ -671,6 +706,7 @@ export type QuotationLineUncheckedUpdateWithoutItemInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineUncheckedUpdateManyWithoutItemInput = {
@@ -681,6 +717,7 @@ export type QuotationLineUncheckedUpdateManyWithoutItemInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineCreateManyQuotationInput = {
@@ -691,6 +728,7 @@ export type QuotationLineCreateManyQuotationInput = {
   quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineUpdateWithoutQuotationInput = {
@@ -700,6 +738,7 @@ export type QuotationLineUpdateWithoutQuotationInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   item?: Prisma.ItemUpdateOneRequiredWithoutQuotationLinesNestedInput
 }
 
@@ -711,6 +750,7 @@ export type QuotationLineUncheckedUpdateWithoutQuotationInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 export type QuotationLineUncheckedUpdateManyWithoutQuotationInput = {
@@ -721,6 +761,7 @@ export type QuotationLineUncheckedUpdateManyWithoutQuotationInput = {
   quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountPercent?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
 }
 
 
@@ -734,6 +775,7 @@ export type QuotationLineSelect<ExtArgs extends runtime.Types.Extensions.Interna
   quantity?: boolean
   unitPrice?: boolean
   discountPercent?: boolean
+  discountAmount?: boolean
   quotation?: boolean | Prisma.QuotationDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quotationLine"]>
@@ -747,6 +789,7 @@ export type QuotationLineSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   quantity?: boolean
   unitPrice?: boolean
   discountPercent?: boolean
+  discountAmount?: boolean
   quotation?: boolean | Prisma.QuotationDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quotationLine"]>
@@ -760,6 +803,7 @@ export type QuotationLineSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   quantity?: boolean
   unitPrice?: boolean
   discountPercent?: boolean
+  discountAmount?: boolean
   quotation?: boolean | Prisma.QuotationDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quotationLine"]>
@@ -773,9 +817,10 @@ export type QuotationLineSelectScalar = {
   quantity?: boolean
   unitPrice?: boolean
   discountPercent?: boolean
+  discountAmount?: boolean
 }
 
-export type QuotationLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "quotationId" | "itemId" | "lineNumber" | "description" | "quantity" | "unitPrice" | "discountPercent", ExtArgs["result"]["quotationLine"]>
+export type QuotationLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "quotationId" | "itemId" | "lineNumber" | "description" | "quantity" | "unitPrice" | "discountPercent" | "discountAmount", ExtArgs["result"]["quotationLine"]>
 export type QuotationLineInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   quotation?: boolean | Prisma.QuotationDefaultArgs<ExtArgs>
   item?: boolean | Prisma.ItemDefaultArgs<ExtArgs>
@@ -804,6 +849,7 @@ export type $QuotationLinePayload<ExtArgs extends runtime.Types.Extensions.Inter
     quantity: runtime.Decimal
     unitPrice: runtime.Decimal
     discountPercent: runtime.Decimal
+    discountAmount: runtime.Decimal | null
   }, ExtArgs["result"]["quotationLine"]>
   composites: {}
 }
@@ -1237,6 +1283,7 @@ export interface QuotationLineFieldRefs {
   readonly quantity: Prisma.FieldRef<"QuotationLine", 'Decimal'>
   readonly unitPrice: Prisma.FieldRef<"QuotationLine", 'Decimal'>
   readonly discountPercent: Prisma.FieldRef<"QuotationLine", 'Decimal'>
+  readonly discountAmount: Prisma.FieldRef<"QuotationLine", 'Decimal'>
 }
     
 

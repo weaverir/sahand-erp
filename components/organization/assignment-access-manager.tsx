@@ -299,12 +299,6 @@ function AssignmentAccessContent({ assignment, close }: { assignment: Assignment
     });
   }
 
-  function selectAll() {
-    setSelectedPermissions(
-      catalog.permissions.map((item) => item.id)
-    );
-  }
-
   function clearSelection() {
     setSelectedPermissions([]);
   }

@@ -274,6 +274,12 @@ enum SalesOrderStatus {
   DISPATCHED
 }
 
+enum CustomerType {
+  UNSPECIFIED
+  INDIVIDUAL
+  COMPANY
+}
+
 enum DeliveryStatus {
   DRAFT
 
@@ -286,6 +292,9 @@ enum DeliveryStatus {
 // MASTER DATA
 // ==========================================
 model Item {
+  stockProductionRequests StockProductionRequest[]
+  productDefinitionTargets ProductDefinitionRequest[] @relation("ProductDefinitionTarget")
+  productDefinitionResults ProductDefinitionRequest[] @relation("ProductDefinitionResult")
   packingPackages WarehousePackingPackage[]
   productionSupplyRequests ProductionSupplyRequest[]
   purchaseRequests WarehousePurchaseRequest[]
@@ -833,6 +842,10 @@ model WorkOrder {
 
   salesOrderLineId String?
 
+  stockProductionRequestId String? @unique
+  stockProductionRequest StockProductionRequest? @relation(fields: [stockProductionRequestId], references: [id], onDelete: Restrict)
+  stockSupplyRequests ProductionSupplyRequest[] @relation("StockWorkOrderSupply")
+
   plannedQuantity Decimal @db.Decimal(18, 4)
 
   status WorkOrderStatus @default(DRAFT)
@@ -1062,8 +1075,29 @@ model QCInspection {
 // ==========================================
 // CUSTOMERS
 // ==========================================
+enum CommercialPartyKind {
+  INDIVIDUAL
+  COMPANY
+}
+
+model AccountingCompanyProfile {
+  id                 String   @id
+  nationalId         String
+  economicCode       String
+  registrationNumber String
+  phone              String?
+  address            String?
+  postalCode         String?
+  version            Int      @default(1)
+  updatedAt          DateTime @updatedAt
+}
+
 model Customer {
+  crmOpportunities CustomerCrmOpportunity[]
+  crmActivities CustomerCrmActivity[]
+  crmFollowUps CustomerCrmFollowUp[]
   crmAssignment CustomerCrmAssignment?
+  crmClassification CustomerCrmClassification?
   id String @id @default(cuid())
 
   code String @unique
@@ -1071,6 +1105,10 @@ model Customer {
   name String
 
   nationalId String?
+
+  partyKind CommercialPartyKind?
+  economicCode String?
+  registrationNumber String?
 
   phone String?
 
@@ -1120,11 +1158,16 @@ model Quotation {
 
   notes String?
 
+  vatRatePercent Int?
+  pricingSnapshot Json?
+
   customer Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
 
   lines QuotationLine[]
 
   salesOrder SalesOrder?
+  financialCase QuotationFinancialCase?
+  finalInvoice SalesFinalInvoice?
 
   createdAt DateTime @default(now())
 
@@ -1151,6 +1194,7 @@ model QuotationLine {
   unitPrice Decimal @db.Decimal(18, 4)
 
   discountPercent Decimal @default(0) @db.Decimal(8, 4)
+  discountAmount Decimal? @db.Decimal(18, 4)
 
   quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Restrict)
 
@@ -1164,6 +1208,7 @@ model QuotationLine {
 // SALES ORDERS
 // ==========================================
 model SalesOrder {
+  crmOpportunity CustomerCrmOpportunity?
   warehouseDispatch WarehouseOrderDispatch?
   packingManifests WarehousePackingManifest[]
   productionReview SalesProductionReview?
@@ -1328,6 +1373,22 @@ enum EmployeeEmploymentStatus {
 }
 
 model User {
+  generalIssueSlipsCreated WarehouseIssueSlip[] @relation("GeneralIssueCreator")
+  generalIssueSlipsDecided WarehouseIssueSlip[] @relation("GeneralIssueDecider")
+  stockProductionRequestsCreated StockProductionRequest[] @relation("StockProductionRequestCreator")
+  stockProductionRequestsReviewed StockProductionRequest[] @relation("StockProductionRequestReviewer")
+  finalInvoices SalesFinalInvoice[]
+  quotationFinancialCases QuotationFinancialCase[]
+  quotationPaymentEntries QuotationPaymentEntry[]
+  quotationChequeImages QuotationChequeImage[]
+  productDefinitionRequests ProductDefinitionRequest[] @relation("ProductDefinitionCreator")
+  productDefinitionReviews ProductDefinitionRequest[] @relation("ProductDefinitionReviewer")
+  crmOpportunitiesCreated CustomerCrmOpportunity[] @relation("CrmOpportunityCreator")
+  crmActivitiesCreated CustomerCrmActivity[] @relation("CrmActivityCreator")
+  crmFollowUpsAssigned CustomerCrmFollowUp[] @relation("CrmFollowUpAssignee")
+  crmFollowUpsCreated CustomerCrmFollowUp[] @relation("CrmFollowUpCreator")
+  crmFollowUpsCompleted CustomerCrmFollowUp[] @relation("CrmFollowUpCompleter")
+  crmFollowUpEvents CustomerCrmFollowUpEvent[]
   monthlyWorkReviewEmployees MonthlyWorkReviewSnapshot[] @relation("MonthlyReviewEmployee")
   monthlyWorkReviewActors MonthlyWorkReviewSnapshot[] @relation("MonthlyReviewActor")
   specialOvertimeEmployees SpecialOvertimeDecision[] @relation("SpecialOvertimeEmployee")
@@ -3547,6 +3608,8 @@ model ProductionOperationStandard {
   status ProductionStandardStatus @default(DRAFT)
   outputUnit UnitOfMeasure
   goodPerHour Decimal @db.Decimal(18, 4)
+  minGoodPerHour Decimal? @db.Decimal(18, 4)
+  maxGoodPerHour Decimal? @db.Decimal(18, 4)
   notes String?
   createdByUserId String
   approvedByUserId String?
@@ -4093,8 +4156,10 @@ model SalesProductionRelease {
 model ProductionSupplyRequest {
   purchaseRequests WarehousePurchaseRequest[]
   id String @id @default(cuid())
-  salesOrderId String
-  release SalesProductionRelease @relation(fields: [salesOrderId], references: [salesOrderId], onDelete: Restrict)
+  salesOrderId String?
+  release SalesProductionRelease? @relation(fields: [salesOrderId], references: [salesOrderId], onDelete: Restrict)
+  stockWorkOrderId String?
+  stockWorkOrder WorkOrder? @relation("StockWorkOrderSupply", fields: [stockWorkOrderId], references: [id], onDelete: Restrict)
   itemId String
   item Item @relation(fields: [itemId], references: [id], onDelete: Restrict)
   locationId String
@@ -4108,6 +4173,7 @@ model ProductionSupplyRequest {
   requiredBy DateTime @db.Date
   createdAt DateTime @default(now())
   @@unique([salesOrderId, itemId])
+  @@unique([stockWorkOrderId, itemId])
   @@index([requiredBy, createdAt])
   @@index([itemId])
   @@index([locationId])
@@ -4432,6 +4498,58 @@ model CustomerCrmShare {
   @@index([userId])
 }
 
+// Customer classification is kept separate from commercial customer data.
+// Existing customers remain UNSPECIFIED until explicitly classified.
+model CustomerCrmClassification {
+  customerId String @id
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  customerType CustomerType @default(UNSPECIFIED)
+  categoryId String?
+  category CustomerCrmCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags CustomerCrmTagAssignment[]
+  revision Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([categoryId])
+  @@index([customerType])
+}
+
+model CustomerCrmCategory {
+  id String @id @default(cuid())
+  name String
+  normalizedName String @unique
+  description String?
+  colorKey String @default("slate")
+  isActive Boolean @default(true)
+  classifications CustomerCrmClassification[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([isActive, name])
+}
+
+model CustomerCrmTag {
+  id String @id @default(cuid())
+  name String
+  normalizedName String @unique
+  description String?
+  colorKey String @default("slate")
+  isActive Boolean @default(true)
+  assignments CustomerCrmTagAssignment[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([isActive, name])
+}
+
+model CustomerCrmTagAssignment {
+  customerId String
+  tagId String
+  classification CustomerCrmClassification @relation(fields: [customerId], references: [customerId], onDelete: Cascade)
+  tag CustomerCrmTag @relation(fields: [tagId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+  @@id([customerId, tagId])
+  @@index([tagId])
+}
+
 // Design-time correspondence templates; never mutate a running letter.
 model CorrespondenceWorkflowTemplate {
   id               String   @id @default(cuid())
@@ -4491,4 +4609,312 @@ model ExceptionalShift {
   attendanceRecords AttendanceRecord[]
   @@index([employeeAssignmentId, workDate, status])
   @@index([workDate, status])
+}
+
+
+enum CustomerCrmActivityType {
+  CALL_IN
+  CALL_OUT
+  MEETING
+  ONLINE_MEETING
+  MESSAGE
+  NEGOTIATION
+  OTHER
+}
+
+enum CustomerCrmActivityOutcome {
+  COMPLETED
+  FOLLOW_UP
+  NO_RESPONSE
+  NOT_INTERESTED
+}
+
+enum CustomerCrmFollowUpStatus {
+  OPEN
+  COMPLETED
+  CANCELLED
+}
+
+enum CustomerCrmFollowUpEventAction {
+  CREATE
+  RESCHEDULE
+  COMPLETE
+  CANCEL
+}
+
+model CustomerCrmActivity {
+  id            String @id @default(cuid())
+  customerId    String
+  createdById   String
+  requestId     String @unique
+  type          CustomerCrmActivityType
+  outcome       CustomerCrmActivityOutcome
+  subject       String
+  notes         String
+  occurredAt    DateTime
+  followUpOn    DateTime? @db.Date
+  createdAt     DateTime @default(now())
+  customer      Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  createdBy     User @relation("CrmActivityCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  followUp      CustomerCrmFollowUp?
+
+  @@index([customerId, occurredAt, id])
+  @@index([createdById, occurredAt])
+  @@index([followUpOn])
+}
+
+
+// CRM follow-ups are separate from correspondence OfficeTask records. A follow-up
+// is created atomically with a CRM activity whose outcome is FOLLOW_UP.
+model CustomerCrmFollowUp {
+  id            String @id @default(cuid())
+  customerId    String
+  activityId    String? @unique
+  requestId     String @unique
+  assignedToId  String
+  createdById   String
+  completedById String?
+  title         String
+  notes         String @db.Text
+  dueOn         DateTime @db.Date
+  status        CustomerCrmFollowUpStatus @default(OPEN)
+  version       Int @default(1)
+  completedAt   DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  customer      Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  activity      CustomerCrmActivity? @relation(fields: [activityId], references: [id], onDelete: Restrict)
+  assignedTo    User @relation("CrmFollowUpAssignee", fields: [assignedToId], references: [id], onDelete: Restrict)
+  createdBy     User @relation("CrmFollowUpCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  completedBy   User? @relation("CrmFollowUpCompleter", fields: [completedById], references: [id], onDelete: Restrict)
+  events        CustomerCrmFollowUpEvent[]
+
+  @@index([assignedToId, status, dueOn, id])
+  @@index([customerId, status, dueOn])
+  @@index([dueOn, status])
+}
+
+model CustomerCrmFollowUpEvent {
+  id         String @id @default(cuid())
+  followUpId String
+  actorUserId String
+  action     CustomerCrmFollowUpEventAction
+  fromDueOn  DateTime? @db.Date
+  toDueOn    DateTime? @db.Date
+  note       String
+  version    Int
+  createdAt  DateTime @default(now())
+  followUp  CustomerCrmFollowUp @relation(fields: [followUpId], references: [id], onDelete: Restrict)
+  actor     User @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@unique([followUpId, version])
+  @@index([followUpId, createdAt, id])
+}
+
+
+enum CustomerCrmOpportunityStage {
+  LEAD
+  NEGOTIATION
+  QUOTED
+  DECISION
+  WON
+  LOST
+}
+
+model CustomerCrmOpportunity {
+  id String @id @default(cuid())
+  customerId String
+  createdById String
+  title String
+  notes String @db.Text
+  estimatedAmount Decimal @db.Decimal(18, 0)
+  probability Int
+  expectedOn DateTime? @db.Date
+  stage CustomerCrmOpportunityStage @default(LEAD)
+  closureReason String?
+  closedAt DateTime?
+  salesOrderId String? @unique
+  version Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  createdBy User @relation("CrmOpportunityCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  salesOrder SalesOrder? @relation(fields: [salesOrderId], references: [id], onDelete: Restrict)
+  @@index([customerId, stage, updatedAt])
+  @@index([stage, updatedAt])
+  @@index([createdById])
+}
+
+
+enum ProductDefinitionRequestStatus {
+  SUBMITTED
+  IN_REVIEW
+  COMPLETED
+  REJECTED
+}
+
+model ProductDefinitionRequest {
+  id String @id
+  title String
+  specification String
+  targetItemId String?
+  targetSku String?
+  resolvedItemId String?
+  status ProductDefinitionRequestStatus @default(SUBMITTED)
+  createdById String
+  reviewedById String?
+  reviewNote String?
+  reviewedAt DateTime?
+  version Int @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  targetItem Item? @relation("ProductDefinitionTarget", fields: [targetItemId], references: [id], onDelete: Restrict)
+  resolvedItem Item? @relation("ProductDefinitionResult", fields: [resolvedItemId], references: [id], onDelete: Restrict)
+  createdBy User @relation("ProductDefinitionCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  reviewedBy User? @relation("ProductDefinitionReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+  @@index([status, updatedAt])
+  @@index([createdById])
+  @@index([targetItemId])
+  @@index([resolvedItemId])
+}
+
+// Phase 3A: registered payment evidence, not cash reconciliation or approval.
+enum QuotationPaymentMethod {
+  BANK_TRANSFER
+  CHEQUE
+}
+
+enum QuotationPaymentStatus {
+  REGISTERED
+  CLEARED
+  BOUNCED
+  VOIDED
+  TRANSFERRED
+  TRANSFERRED_CLEARED
+}
+
+model QuotationFinancialCase {
+  quotationId String @id
+  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+  quotationRevision DateTime
+  documentDigest String
+  totalAmount Decimal @db.Decimal(18, 0)
+  version Int @default(1)
+  createdById String
+  createdBy User @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  payments QuotationPaymentEntry[]
+  decisionCount Int @default(0)
+  approvedAt DateTime?
+  approvedById String?
+  approvalNote String?
+}
+
+model QuotationPaymentEntry {
+  id String @id
+  quotationId String
+  financialCase QuotationFinancialCase @relation(fields: [quotationId], references: [quotationId], onDelete: Restrict)
+  method QuotationPaymentMethod
+  amount Decimal @db.Decimal(18, 0)
+  bank String
+  reference String
+  branch String?
+  receivedDate DateTime @db.Date
+  dueDate DateTime? @db.Date
+  note String
+  createdById String
+  createdBy User @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+  status QuotationPaymentStatus @default(REGISTERED)
+  sayadId String?
+  issuerName String?
+  transferredTo String?
+  transferredAt DateTime?
+  chequeImages QuotationChequeImage[]
+  @@index([method, status, dueDate])
+  @@index([quotationId, createdAt])
+  @@index([createdById])
+}
+
+model QuotationChequeImage {
+  paymentId String
+  side String
+  payment QuotationPaymentEntry @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  mime String
+  content Bytes
+  digest String
+  createdAt DateTime @default(now())
+  createdById String
+  createdBy User @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  @@id([paymentId, side])
+}
+
+model SalesFinalInvoice {
+  quotationId String @id
+  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+  invoiceNumber String @unique
+  quotationRevision DateTime
+  documentDigest String
+  snapshotJson String @db.Text
+  totalAmount Decimal @db.Decimal(18, 0)
+  settlementVersion Int
+  financialApprovedAt DateTime
+  issuedAt DateTime
+  issuedById String
+  issuedBy User @relation(fields: [issuedById], references: [id], onDelete: Restrict)
+  @@index([issuedAt])
+}
+
+// Phase 5A: independent make-to-stock demand; approval is not a work-order release.
+enum StockProductionRequestStatus {
+  SUBMITTED
+  APPROVED
+  REJECTED
+}
+
+model StockProductionRequest {
+  id String @id
+  itemId String
+  sku String
+  productName String
+  quantity Int
+  requestedDate DateTime? @db.Date
+  reason String
+  status StockProductionRequestStatus @default(SUBMITTED)
+  version Int @default(1)
+  createdById String
+  reviewedById String?
+  reviewNote String?
+  reviewedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  item Item @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  createdBy User @relation("StockProductionRequestCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  reviewedBy User? @relation("StockProductionRequestReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+  workOrder WorkOrder?
+  @@index([status, updatedAt])
+  @@index([itemId])
+  @@index([createdById])
+  @@index([reviewedById])
+}
+
+// General counted-stock issue; never a sales shipment or production kit.
+model WarehouseIssueSlip {
+  id String @id
+  status DocumentStatus @default(DRAFT)
+  revision Int @default(1)
+  recipient String
+  reason String
+  commandJson String @db.Text
+  snapshotJson String @db.Text
+  createdByUserId String
+  creator User @relation("GeneralIssueCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  decidedByUserId String?
+  decider User? @relation("GeneralIssueDecider", fields: [decidedByUserId], references: [id], onDelete: Restrict)
+  decisionNote String?
+  decidedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+  @@index([status, createdAt])
 }

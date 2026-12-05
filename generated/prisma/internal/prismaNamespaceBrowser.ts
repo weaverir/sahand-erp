@@ -70,6 +70,7 @@ export const ModelName = {
   MaterialConsumption: 'MaterialConsumption',
   ProductionOutput: 'ProductionOutput',
   QCInspection: 'QCInspection',
+  AccountingCompanyProfile: 'AccountingCompanyProfile',
   Customer: 'Customer',
   Quotation: 'Quotation',
   QuotationLine: 'QuotationLine',
@@ -180,9 +181,24 @@ export const ModelName = {
   CorrespondenceDestinationRule: 'CorrespondenceDestinationRule',
   CustomerCrmAssignment: 'CustomerCrmAssignment',
   CustomerCrmShare: 'CustomerCrmShare',
+  CustomerCrmClassification: 'CustomerCrmClassification',
+  CustomerCrmCategory: 'CustomerCrmCategory',
+  CustomerCrmTag: 'CustomerCrmTag',
+  CustomerCrmTagAssignment: 'CustomerCrmTagAssignment',
   CorrespondenceWorkflowTemplate: 'CorrespondenceWorkflowTemplate',
   CorrespondenceWorkflowVersion: 'CorrespondenceWorkflowVersion',
-  ExceptionalShift: 'ExceptionalShift'
+  ExceptionalShift: 'ExceptionalShift',
+  CustomerCrmActivity: 'CustomerCrmActivity',
+  CustomerCrmFollowUp: 'CustomerCrmFollowUp',
+  CustomerCrmFollowUpEvent: 'CustomerCrmFollowUpEvent',
+  CustomerCrmOpportunity: 'CustomerCrmOpportunity',
+  ProductDefinitionRequest: 'ProductDefinitionRequest',
+  QuotationFinancialCase: 'QuotationFinancialCase',
+  QuotationPaymentEntry: 'QuotationPaymentEntry',
+  QuotationChequeImage: 'QuotationChequeImage',
+  SalesFinalInvoice: 'SalesFinalInvoice',
+  StockProductionRequest: 'StockProductionRequest',
+  WarehouseIssueSlip: 'WarehouseIssueSlip'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -448,6 +464,7 @@ export const WorkOrderScalarFieldEnum = {
   bomVersionId: 'bomVersionId',
   routingVersionId: 'routingVersionId',
   salesOrderLineId: 'salesOrderLineId',
+  stockProductionRequestId: 'stockProductionRequestId',
   plannedQuantity: 'plannedQuantity',
   status: 'status',
   plannedStartAt: 'plannedStartAt',
@@ -554,11 +571,29 @@ export const QCInspectionScalarFieldEnum = {
 export type QCInspectionScalarFieldEnum = (typeof QCInspectionScalarFieldEnum)[keyof typeof QCInspectionScalarFieldEnum]
 
 
+export const AccountingCompanyProfileScalarFieldEnum = {
+  id: 'id',
+  nationalId: 'nationalId',
+  economicCode: 'economicCode',
+  registrationNumber: 'registrationNumber',
+  phone: 'phone',
+  address: 'address',
+  postalCode: 'postalCode',
+  version: 'version',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AccountingCompanyProfileScalarFieldEnum = (typeof AccountingCompanyProfileScalarFieldEnum)[keyof typeof AccountingCompanyProfileScalarFieldEnum]
+
+
 export const CustomerScalarFieldEnum = {
   id: 'id',
   code: 'code',
   name: 'name',
   nationalId: 'nationalId',
+  partyKind: 'partyKind',
+  economicCode: 'economicCode',
+  registrationNumber: 'registrationNumber',
   phone: 'phone',
   mobile: 'mobile',
   email: 'email',
@@ -583,6 +618,8 @@ export const QuotationScalarFieldEnum = {
   validUntil: 'validUntil',
   currencyCode: 'currencyCode',
   notes: 'notes',
+  vatRatePercent: 'vatRatePercent',
+  pricingSnapshot: 'pricingSnapshot',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -598,7 +635,8 @@ export const QuotationLineScalarFieldEnum = {
   description: 'description',
   quantity: 'quantity',
   unitPrice: 'unitPrice',
-  discountPercent: 'discountPercent'
+  discountPercent: 'discountPercent',
+  discountAmount: 'discountAmount'
 } as const
 
 export type QuotationLineScalarFieldEnum = (typeof QuotationLineScalarFieldEnum)[keyof typeof QuotationLineScalarFieldEnum]
@@ -1754,6 +1792,8 @@ export const ProductionOperationStandardScalarFieldEnum = {
   status: 'status',
   outputUnit: 'outputUnit',
   goodPerHour: 'goodPerHour',
+  minGoodPerHour: 'minGoodPerHour',
+  maxGoodPerHour: 'maxGoodPerHour',
   notes: 'notes',
   createdByUserId: 'createdByUserId',
   approvedByUserId: 'approvedByUserId',
@@ -2151,6 +2191,7 @@ export type SalesProductionReleaseScalarFieldEnum = (typeof SalesProductionRelea
 export const ProductionSupplyRequestScalarFieldEnum = {
   id: 'id',
   salesOrderId: 'salesOrderId',
+  stockWorkOrderId: 'stockWorkOrderId',
   itemId: 'itemId',
   locationId: 'locationId',
   itemSku: 'itemSku',
@@ -2438,6 +2479,55 @@ export const CustomerCrmShareScalarFieldEnum = {
 export type CustomerCrmShareScalarFieldEnum = (typeof CustomerCrmShareScalarFieldEnum)[keyof typeof CustomerCrmShareScalarFieldEnum]
 
 
+export const CustomerCrmClassificationScalarFieldEnum = {
+  customerId: 'customerId',
+  customerType: 'customerType',
+  categoryId: 'categoryId',
+  revision: 'revision',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerCrmClassificationScalarFieldEnum = (typeof CustomerCrmClassificationScalarFieldEnum)[keyof typeof CustomerCrmClassificationScalarFieldEnum]
+
+
+export const CustomerCrmCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  description: 'description',
+  colorKey: 'colorKey',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerCrmCategoryScalarFieldEnum = (typeof CustomerCrmCategoryScalarFieldEnum)[keyof typeof CustomerCrmCategoryScalarFieldEnum]
+
+
+export const CustomerCrmTagScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  description: 'description',
+  colorKey: 'colorKey',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerCrmTagScalarFieldEnum = (typeof CustomerCrmTagScalarFieldEnum)[keyof typeof CustomerCrmTagScalarFieldEnum]
+
+
+export const CustomerCrmTagAssignmentScalarFieldEnum = {
+  customerId: 'customerId',
+  tagId: 'tagId',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerCrmTagAssignmentScalarFieldEnum = (typeof CustomerCrmTagAssignmentScalarFieldEnum)[keyof typeof CustomerCrmTagAssignmentScalarFieldEnum]
+
+
 export const CorrespondenceWorkflowTemplateScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -2489,6 +2579,209 @@ export const ExceptionalShiftScalarFieldEnum = {
 } as const
 
 export type ExceptionalShiftScalarFieldEnum = (typeof ExceptionalShiftScalarFieldEnum)[keyof typeof ExceptionalShiftScalarFieldEnum]
+
+
+export const CustomerCrmActivityScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  createdById: 'createdById',
+  requestId: 'requestId',
+  type: 'type',
+  outcome: 'outcome',
+  subject: 'subject',
+  notes: 'notes',
+  occurredAt: 'occurredAt',
+  followUpOn: 'followUpOn',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerCrmActivityScalarFieldEnum = (typeof CustomerCrmActivityScalarFieldEnum)[keyof typeof CustomerCrmActivityScalarFieldEnum]
+
+
+export const CustomerCrmFollowUpScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  activityId: 'activityId',
+  requestId: 'requestId',
+  assignedToId: 'assignedToId',
+  createdById: 'createdById',
+  completedById: 'completedById',
+  title: 'title',
+  notes: 'notes',
+  dueOn: 'dueOn',
+  status: 'status',
+  version: 'version',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerCrmFollowUpScalarFieldEnum = (typeof CustomerCrmFollowUpScalarFieldEnum)[keyof typeof CustomerCrmFollowUpScalarFieldEnum]
+
+
+export const CustomerCrmFollowUpEventScalarFieldEnum = {
+  id: 'id',
+  followUpId: 'followUpId',
+  actorUserId: 'actorUserId',
+  action: 'action',
+  fromDueOn: 'fromDueOn',
+  toDueOn: 'toDueOn',
+  note: 'note',
+  version: 'version',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerCrmFollowUpEventScalarFieldEnum = (typeof CustomerCrmFollowUpEventScalarFieldEnum)[keyof typeof CustomerCrmFollowUpEventScalarFieldEnum]
+
+
+export const CustomerCrmOpportunityScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  createdById: 'createdById',
+  title: 'title',
+  notes: 'notes',
+  estimatedAmount: 'estimatedAmount',
+  probability: 'probability',
+  expectedOn: 'expectedOn',
+  stage: 'stage',
+  closureReason: 'closureReason',
+  closedAt: 'closedAt',
+  salesOrderId: 'salesOrderId',
+  version: 'version',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerCrmOpportunityScalarFieldEnum = (typeof CustomerCrmOpportunityScalarFieldEnum)[keyof typeof CustomerCrmOpportunityScalarFieldEnum]
+
+
+export const ProductDefinitionRequestScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  specification: 'specification',
+  targetItemId: 'targetItemId',
+  targetSku: 'targetSku',
+  resolvedItemId: 'resolvedItemId',
+  status: 'status',
+  createdById: 'createdById',
+  reviewedById: 'reviewedById',
+  reviewNote: 'reviewNote',
+  reviewedAt: 'reviewedAt',
+  version: 'version',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductDefinitionRequestScalarFieldEnum = (typeof ProductDefinitionRequestScalarFieldEnum)[keyof typeof ProductDefinitionRequestScalarFieldEnum]
+
+
+export const QuotationFinancialCaseScalarFieldEnum = {
+  quotationId: 'quotationId',
+  quotationRevision: 'quotationRevision',
+  documentDigest: 'documentDigest',
+  totalAmount: 'totalAmount',
+  version: 'version',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  decisionCount: 'decisionCount',
+  approvedAt: 'approvedAt',
+  approvedById: 'approvedById',
+  approvalNote: 'approvalNote'
+} as const
+
+export type QuotationFinancialCaseScalarFieldEnum = (typeof QuotationFinancialCaseScalarFieldEnum)[keyof typeof QuotationFinancialCaseScalarFieldEnum]
+
+
+export const QuotationPaymentEntryScalarFieldEnum = {
+  id: 'id',
+  quotationId: 'quotationId',
+  method: 'method',
+  amount: 'amount',
+  bank: 'bank',
+  reference: 'reference',
+  branch: 'branch',
+  receivedDate: 'receivedDate',
+  dueDate: 'dueDate',
+  note: 'note',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  status: 'status',
+  sayadId: 'sayadId',
+  issuerName: 'issuerName',
+  transferredTo: 'transferredTo',
+  transferredAt: 'transferredAt'
+} as const
+
+export type QuotationPaymentEntryScalarFieldEnum = (typeof QuotationPaymentEntryScalarFieldEnum)[keyof typeof QuotationPaymentEntryScalarFieldEnum]
+
+
+export const QuotationChequeImageScalarFieldEnum = {
+  paymentId: 'paymentId',
+  side: 'side',
+  mime: 'mime',
+  content: 'content',
+  digest: 'digest',
+  createdAt: 'createdAt',
+  createdById: 'createdById'
+} as const
+
+export type QuotationChequeImageScalarFieldEnum = (typeof QuotationChequeImageScalarFieldEnum)[keyof typeof QuotationChequeImageScalarFieldEnum]
+
+
+export const SalesFinalInvoiceScalarFieldEnum = {
+  quotationId: 'quotationId',
+  invoiceNumber: 'invoiceNumber',
+  quotationRevision: 'quotationRevision',
+  documentDigest: 'documentDigest',
+  snapshotJson: 'snapshotJson',
+  totalAmount: 'totalAmount',
+  settlementVersion: 'settlementVersion',
+  financialApprovedAt: 'financialApprovedAt',
+  issuedAt: 'issuedAt',
+  issuedById: 'issuedById'
+} as const
+
+export type SalesFinalInvoiceScalarFieldEnum = (typeof SalesFinalInvoiceScalarFieldEnum)[keyof typeof SalesFinalInvoiceScalarFieldEnum]
+
+
+export const StockProductionRequestScalarFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  sku: 'sku',
+  productName: 'productName',
+  quantity: 'quantity',
+  requestedDate: 'requestedDate',
+  reason: 'reason',
+  status: 'status',
+  version: 'version',
+  createdById: 'createdById',
+  reviewedById: 'reviewedById',
+  reviewNote: 'reviewNote',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StockProductionRequestScalarFieldEnum = (typeof StockProductionRequestScalarFieldEnum)[keyof typeof StockProductionRequestScalarFieldEnum]
+
+
+export const WarehouseIssueSlipScalarFieldEnum = {
+  id: 'id',
+  status: 'status',
+  revision: 'revision',
+  recipient: 'recipient',
+  reason: 'reason',
+  commandJson: 'commandJson',
+  snapshotJson: 'snapshotJson',
+  createdByUserId: 'createdByUserId',
+  decidedByUserId: 'decidedByUserId',
+  decisionNote: 'decisionNote',
+  decidedAt: 'decidedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type WarehouseIssueSlipScalarFieldEnum = (typeof WarehouseIssueSlipScalarFieldEnum)[keyof typeof WarehouseIssueSlipScalarFieldEnum]
 
 
 export const SortOrder = {

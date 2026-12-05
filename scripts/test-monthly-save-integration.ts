@@ -6,8 +6,8 @@ import { saveEmployeeMonthlyCalculation } from "../modules/attendance/monthly-wo
 const assert: (ok: unknown, message: string) => asserts ok is true = (ok, message) => {
   if (!ok) throw new Error(message);
 };
-const permitted = async (_actor: string) => {};
-const denied = async (_actor: string): Promise<void> => { throw new Error("TEST_ACCESS_DENIED"); };
+const permitted = async () => {};
+const denied = async (): Promise<void> => { throw new Error("TEST_ACCESS_DENIED"); };
 
 async function main() {
   const db = await prisma.$queryRaw<Array<{ name: string }>>`SELECT current_database() AS name`;

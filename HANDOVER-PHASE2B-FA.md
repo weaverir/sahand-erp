@@ -1,0 +1,217 @@
+# دفترچه تحویل — Sahand ERP / Sales Phase 1B
+تاریخ: ۳ دسامبر ۲۰۲۶
+
+## وضعیت
+مرحله ۱A (کاتالوگ محصولات نهایی) در محیط محلی کاربر با ESLint موفق و ۱۵۵ تست موفق تأیید شد.
+مرحله ۱B (نمایش موجودی در کاتالوگ فروش) در بسته فعلی پیاده‌سازی و در محیط ساخت بسته با ۲۳۱ تست رگرسیون منتخب موفق بررسی شد؛ تأیید نهایی محلی هنوز باید با `tsc` و ESLint انجام شود.
+
+## مبنای سورس
+بسته بر اساس آرشیو `sahand-source-final-20261203-074121.zip` و overlayهای CRM-03B تا CRM-06 و اصلاحیه‌هایشان، سپس بسته Phase 1A ساخته شده است. فایل تست Phase 1A با اصلاح `module` به `loadedModule` که کاربر قبلاً در محیط محلی اعمال و تست کرده بود، حفظ شده است.
+
+## تغییرات Phase 1B
+۱. `modules/sales/product-catalog-service.ts`
+- بررسی مستقل `warehouse.stock.view`.
+- موجودی فقط در صورت داشتن مجوز `ALL` خوانده می‌شود.
+- نبود مجوز انبار، نمایش کاتالوگ را مسدود نمی‌کند؛ فقط اطلاعات موجودی پنهان می‌شود.
+- موجودی از `StockBalance` و رزروها از `StockReservation` خوانده می‌شوند.
+- از تابع مشترک `projectStockAvailability` استفاده می‌شود.
+- داده‌ها در همان تراکنش `RepeatableRead` خوانده می‌شوند.
+- سقف امن ۱۵٬۰۰۰ ردیف برای موجودی و رزرو رعایت می‌شود.
+- هیچ عملیات نوشتنی در سرویس اضافه نشده است.
+
+۲. `components/sales/product-catalog-workspace.tsx`
+- پنل موجودی در کارت هر محصول اضافه شد.
+- نمایش موجودی ثبت‌شده، موجودی قابل اتکا، رزرو فعال و آزاد قابل تخصیص.
+- هشدار برای موجودی نامطمئن، محدودشده و رزرو بدون پوشش.
+- عدم ادعای شمارش فیزیکی تازه.
+
+۳. `tests/sales-product-catalog.test.cjs`
+- اصلاح نام متغیر `module` به `loadedModule` حفظ شد.
+- تست تجمیع موجودی و رزرو.
+- تست جلوگیری از خواندن موجودی بدون مجوز `ALL`.
+- تست transpile فایل‌های TypeScript/TSX.
+
+## تصمیمات و قیود حفظ‌شده
+- هیچ موجودی موازی ایجاد نشده است.
+- هیچ Migration یا تغییر Prisma Schema/Seed در Phase 1B وجود ندارد.
+- هیچ تغییر در موتور MRP، BOM، رزرو تولید، MaterialIssueKit یا پک‌های ۱۰۰تایی ایجاد نشده است.
+- QR کالا و QR پک تولید همچنان دو مفهوم جدا هستند.
+- فروش فقط خواننده موجودی است؛ این مرحله هیچ رزرو یا خروجی ایجاد نمی‌کند.
+- `warehouse.stock.view` به‌صورت خودکار به هیچ نقش/کاربری اعطا نمی‌شود.
+
+## تعریف موجودی
+- «موجودی ثبت‌شده» مجموع دفتر انبار است، نه شمارش فیزیکی تازه.
+- «موجودی قابل اتکا» تابع سیاست فعلی انبار است: AVAILABLE، محل/انبار فعال، بچ تأییدشده و برای واحدهای اندازه‌گیری‌شده گواهی معتبر.
+- «رزروهای فعال» از StockReservation خوانده می‌شوند.
+- «آزاد قابل تخصیص» از تابع مشترک انبار محاسبه می‌شود.
+- مقادیر نامطمئن و محدودشده از مقدار آزاد قابل اتکا جدا می‌مانند.
+
+## نتیجه آزمون در محیط ساخت بسته
+- ۲۶ تست کاتالوگ/سیاست موجودی PASS.
+- ۲۳۱ تست منتخب CRM، فروش، ناوبری، انبار، MRP و کیت تولید PASS.
+- اجرای `tsc --noEmit` و ESLint کامل در محیط ساخت بسته ممکن نبود؛ پروژه `node_modules` نداشت. کاربر باید هر دو را در پروژه محلی اجرا کند.
+
+## گام بعدی
+پس از تأیید محلی Phase 1B، مرحله ۱C آغاز شود:
+- نمایش سفارش‌های تأییدشده و در انتظار تولید برای فروش.
+- نمایش وضعیت برنامه‌ریزی، ظرفیت و زمان‌بندی تولید.
+- فقط خواندن از گردش فعلی تولید/APS؛ بدون تغییر موتور برنامه‌ریزی یا ایجاد گردش موازی.
+
+
+# الحاقیه مرحله ۱C
+
+# Sahand ERP — Sales Phase 1C (2026-12-03)
+
+پیش‌نیاز: مرحله ۱B تأییدشده (۲۳۱ تست، TypeScript و ESLint موفق). بسته فایل‌های کامل است؛ بدون نصب‌کننده. پیش از جایگزینی سه فایل قبلی (صفحه فروش، ERP Shell، تست sales-order-workspace-ui) از آن‌ها نسخه پشتیبان بگیرید. همه مسیرها نسبت به ریشه پروژه هستند. هیچ Migration، تغییر schema، نصب پکیج، نوشتن داده یا بازسازی Prisma لازم نیست.
+
+## تغییرات
+مسیر `/sales/production` در منوی فروش و صفحه اصلی فروش؛ مشاهده صرفاً خواندنی سفارش‌های CONFIRMED در PRODUCTION_PENDING/SCHEDULE_PROPOSED که هنوز release ندارند؛ چهار وضعیت فعال WorkOrder، جست‌وجو و صفحه‌بندی ۳۰ ردیف، سفارش مرتبط، مقدار و تاریخ دستور. فهرست ورودی حداکثر ۳۰ مورد قدیمی‌تر است، شمارش‌ها کامل. ظرفیت استاندارد فعال دستگاه فعال با Routing مصوب و تاریخ فعال‌سازی معتبر؛ اعتبار نرخ با parseRate/parseCapacityRange موجود بررسی می‌شود؛ حداکثر ۴۰۰ استاندارد، اگر سقف یا شواهد نامعتبر یا چند نسخه فعال یکسان باشد پنل ظرفیت منتشر نمی‌شود. حداقل/حداکثر قدیمی تعریف‌نشده نامشخص است. خروجی دستگاه بر ساعت مفید است نه ظرفیت آزاد.
+
+APS: خواندن readApsDeviationInTransaction و summarizeSipeDeviation موجود؛ snapshot مستقل با کنترل مجدد مجوز. برای پیشرفت فقط شناسه ثابت دستور و تطابق وضعیت و هدف با snapshot اول، بدون تغییر دستور، استفاده می‌شود. بدون شواهد معتبر، درصد پیشرفت نشان داده نمی‌شود. خروجی مستند آخرین ایستگاه نه رسید انبار و نه تحویل مشتری است. بار زمانی مصوب ۱۴ روز آینده حداکثر ۲۰ دستگاه با ساعت، نه درصد بهره‌برداری. هشدارها همان هشدارهای مستند برنامه هستند، گلوگاه قطعی نیستند. موتور APS/MRP/کیت و فروش موجود تغییر نکرده است.
+
+## مجوزها
+سه مجوز سراسری ALL لازم: sales.sales_order.view، production.work_order.view، items.items.view. APS اختیاری با production.aps.view سراسری و بدون دسترسی ضمنی مدیر سیستم مانند SIPE. عدم دسترسی APS به معنی نبود داده نیست. هیچ grant جدیدی ایجاد نشده و موتور مجوز تغییر نکرده است. مسیر جدید هیچ اکشن نوشتنی ندارد.
+
+## بررسی
+۴۲۰ تست منتخب در نسخه بازسازی‌شده تا ۱B موفق؛ ۱۱ تست جدید. تست قدیمی منوی فروش برای لینک کاتالوگ و پایش و ترتیب کنترل‌های مجوز به‌روز شد؛ سایر بررسی‌ها حفظ شدند. تست‌های سرویس از mock و سیاست‌های واقعی استفاده می‌کنند؛ TypeScript کامل، ESLint واقعی، دیتابیس زنده و UI مرورگر در محیط بررسی قابل تأیید نبودند (وابستگی‌های کامل موجود نیست). تست عملی محلی: با کاربر فروش دارای مجوزهای لازم وارد صفحه شوید؛ اعداد و تاریخ‌ها را با کارتابل فروش، تولید، SIPE و استاندارد دستگاه تطبیق دهید. بدون مجوز APS صفحه باید بماند و اطلاعات APS پنهان شود. بدون یکی از سه مجوز پایه صفحه ممنوع باشد. هیچ عملیات نوشتنی انجام ندهید.
+
+```powershell
+npx tsc --noEmit
+npx eslint 'modules/sales/production-visibility-service.ts' 'app/(erp)/sales/production/page.tsx' 'app/(erp)/sales/page.tsx' 'components/layout/erp-shell.tsx' 'tests/sales-production-visibility.test.cjs' 'tests/sales-order-workspace-ui.test.cjs' --max-warnings 0
+node --experimental-strip-types --test tests/sales-production-visibility.test.cjs tests/sales-product-catalog.test.cjs tests/stock-availability-policy.test.cjs tests/customer-directory.test.cjs tests/customer-profile.test.cjs tests/customer-assignment.test.cjs tests/customer-bulk-assignment.test.cjs tests/customer-classification.test.cjs tests/customer-activity.test.cjs tests/customer-follow-up.test.cjs tests/customer-opportunity.test.cjs tests/erp-shell-navigation.test.cjs tests/warehouse-query-policy.test.cjs tests/warehouse-navigation-security.test.cjs tests/warehouse-workspace-ux.test.cjs tests/mrp-db-snapshot.test.cjs tests/material-kit-policy.test.cjs tests/material-kit-plan.test.cjs tests/material-kit-top-up.test.cjs tests/production-aps-sipe-dashboard.test.cjs tests/production-aps-deviation.test.cjs tests/production-operation-standard-capacity.test.cjs tests/sales-production-timeline.test.cjs tests/sales-production-intake.test.cjs tests/sales-order-workspace-ui.test.cjs
+```
+
+## ادامه
+پس از تأیید محلی، مرحله ۱D درخواست تعریف محصول/BOM و مسیر تولید؛ سپس پیش‌فاکتور با تخفیف قلم و VAT اختیاری ۱۰٪ (تنظیم تجاری با رعایت قواعد مالیاتی)، تعیین تکلیف مالی ترکیبی بانکی/چک، تأیید مستقل حسابداری و فروش، تولید مازاد، QR SKU، فیش خروج و تخصیص مواد. BOM فعلی به ازای یک واحد است؛ موتور کیت نیاز ۱۰۰ محصول را با ضایعات محاسبه می‌کند. انبار بسته ۱۰۰تایی اجباری ندارد؛ کیت و QR تولید حفظ می‌شوند. رزرو و خروج فیزیکی جدا هستند. هیچ تأیید عملی UAT یا صحت دیتابیس اصلی جدید اعلام نشده است.
+
+
+## الحاقیه Phase 1D — 2026-12-03
+
+مرحله 1C طبق خروجی کاربر: 420/420، tsc و ESLint موفق. مرحله 1D آماده نصب و پذیرش محلی است؛ نتیجه عملی هنوز تأیید نشده.
+
+# Sahand ERP — Sales Phase 1D / درخواست تعریف فنی محصول
+
+مبنای توسعه: سورس 20261203 و مراحل CRM تا 06 با اصلاحیه، سپس 1A/1B/1C. مرحله 1C با 420 تست موفق، TypeScript و ESLint بدون خطا در سیستم کاربر تأیید شده است.
+
+## نصب
+سرور توسعه را متوقف کنید. از سورس و دیتابیس نسخه پشتیبان معتبر بگیرید. همه فایل‌ها را دستی، با حفظ مسیرهای داخل ZIP، در ریشه پروژه کپی کنید. این بسته نصب‌کننده ندارد. Migration جدید فقط یک جدول، enum، index، FK و چهار تعریف Permission اضافه می‌کند؛ هیچ رکورد عملیاتی قبلی تغییر نمی‌کند. Schema و seed بر اساس نسخه CRM-06 بررسی و تکمیل شده‌اند. `db seed` یا reset لازم نیست. پیش از deploy، وضعیت migrationها را بررسی کنید؛ اگر migration قدیمی pending یا failed است یا validate خطا می‌دهد، ادامه ندهید. پس از deploy و generate، سرور را مجدداً راه‌اندازی کنید.
+
+## مجوزها (همگی ALL)
+| کاربر | مشاهده | اقدام |
+|---|---|---|
+| فروش | sales.sales_order.view + sales.product_request.view + items.items.view | sales.product_request.create |
+| تولید | production.work_order.view + production.product_request.view + items.items.view | production.product_request.review |
+
+مجوزهای جدید به هیچ نقش/کاربری در migration اختصاص نمی‌یابند؛ seed نیز از اعطای خودکار این چهار مجوز به مدیر سیستم مستثنا شده است. سیاست موجود مدیر سیستم برای مشاهده و ثبت همچنان برقرار است؛ تصمیم review طبق access-control موجود به مجوز صریح نیاز دارد. مجوزهای قبلی BOM/Item/Routing تغییر نکرده‌اند. کارتابل سراسری است، نه محدود به مشتری یا درخواست‌های شخصی؛ برای این مرحله انتخاب طراحی است. اطلاعات مشتری و پرداخت در مدل وجود ندارد. 
+
+## گردش کار
+۱. فروش > درخواست تعریف محصول (`/sales/product-requests`): نام و شرح فنی، کد محصول موجود اختیاری؛ ثبت به معنی ایجاد کالا، سفارش، BOM، رزرو یا دستور تولید نیست. برای محصول موجود فقط کد کالای نهایی فعال قابل قبول است.
+۲. تولید > برنامه‌ریزی > درخواست‌های فنی محصول (`/production/product-requests`): ثبت شروع بررسی یا رد/تکمیل با دلیل. ثبت‌کننده حتی با مجوز بررسی نمی‌تواند درخواست خودش را تعیین تکلیف کند.
+۳. کارشناس فنی با مجوزهای قبلی در بخش کالاها/BOM و مسیرهای تولید، محصول واقعی را تعریف/تصویب می‌کند. در کارتابل درخواست هیچ ویرایش یا تصویب مستقیم BOM/Routing وجود ندارد.
+۴. تکمیل نیازمند SKU کالای نهایی فعال، دقیقاً یک BOM مصوب و مؤثر در زمان بررسی، خطوط BOM غیرخالی و بدون مواد optional (طبق سیاست کاتالوگ موجود)، و دقیقاً یک Routing مصوب و غیرخالی است. برای درخواست تکمیل کالای موجود، نتیجه باید همان شناسه کالا باشد. شناسه نسخه BOM و Routing در AuditLog ثبت می‌شود. تکمیل، سابقه تصمیم است؛ تضمین جاری آمادگی/موجودی/موعد نیست.
+۵. فروش نتیجه و آخرین دلیل را در کارتابل می‌بیند. تاریخچه کامل تصمیم‌ها در AuditLog است. اعلان realtime و کارتابل اختصاصی فردی در این بسته اضافه نشده است.
+
+## کنترل‌ها
+فیلتر وضعیت و صفحه‌بندی 25 ردیف؛ بررسی مجوز سمت سرور در صفحه و هر action/transaction؛ read RepeatableRead و write Serializable؛ شناسه UUID برای retry ثبت بدون تکرار؛ نسخه CAS برای بررسی؛ رد/تکمیل نهایی؛ audit اتمیک؛ عدم تغییر موتور تولید/انبار/MRP/BOM/کیت 100تایی. درخواست بدون SKU می‌تواند به محصول موجود مشابه که مسئول فنی تأیید کرده متصل شود؛ هیچ تطبیق خودکار نام یا تأیید خودکار انجام نمی‌شود. آزمون واقعی اتصال به دیتابیس و صفحه در محیط ویندوز لازم است. 
+
+## فرمان‌ها (در PowerShell ریشه پروژه)
+```powershell
+npx prisma validate
+npx prisma migrate status
+npx prisma migrate deploy
+npx prisma generate
+npx tsc --noEmit
+npx eslint 'modules/sales/product-request-policy.ts' 'modules/sales/product-request-service.ts' 'app/(erp)/sales/product-requests' 'app/(erp)/production/product-requests' 'components/layout/erp-shell.tsx' 'prisma/seed.ts' 'tests/sales-product-request.test.cjs' 'tests/production-shell-navigation.test.cjs' --max-warnings 0
+node --experimental-strip-types --test tests/sales-product-request.test.cjs tests/production-shell-navigation.test.cjs tests/sales-production-visibility.test.cjs tests/sales-product-catalog.test.cjs tests/stock-availability-policy.test.cjs tests/customer-directory.test.cjs tests/customer-profile.test.cjs tests/customer-assignment.test.cjs tests/customer-bulk-assignment.test.cjs tests/customer-classification.test.cjs tests/customer-activity.test.cjs tests/customer-follow-up.test.cjs tests/customer-opportunity.test.cjs tests/erp-shell-navigation.test.cjs tests/warehouse-query-policy.test.cjs tests/warehouse-navigation-security.test.cjs tests/warehouse-workspace-ux.test.cjs tests/mrp-db-snapshot.test.cjs tests/material-kit-policy.test.cjs tests/material-kit-plan.test.cjs tests/material-kit-top-up.test.cjs tests/production-aps-sipe-dashboard.test.cjs tests/production-aps-deviation.test.cjs tests/production-operation-standard-capacity.test.cjs tests/sales-production-timeline.test.cjs tests/sales-production-intake.test.cjs tests/sales-order-workspace-ui.test.cjs
+```
+`migrate status` قبل از deploy می‌تواند یک migration pending جدید گزارش کند که در این مرحله طبیعی است؛ فقط migration `20261203120000_product_definition_requests` باید pending باشد. در صورت هر اختلاف دیگر متوقف شوید. از PowerShell 5.1 استفاده می‌شود، دستورها به صورت جداگانه بررسی شوند و پس از خطای غیرمنتظره ادامه ندهید.
+
+## نتایج محیط ساخت
+453/453 تست منتخب موفق با Node 22.16.0 و TypeScript نصب سراسری. 10 تست اختصاصی جدید + 23 تست ناوبری تولید (یک مورد جدید). TypeScript strict فایل policy به‌صورت مستقل موفق؛ transpile فایل‌های TS/TSX در تست موفق. پروژه کامل فاقد node_modules و generated Prisma Client در محیط ساخت بوده، بنابراین Prisma validate/deploy، tsc کامل، ESLint واقعی، تست مرورگر و دیتابیس اجرا نشده‌اند. این موارد برای پذیرش محلی لازم‌اند. هیچ اتصال به دیتابیس اصلی برقرار نشده است.
+
+## آزمون پذیرش (در محیط آزمایشی یا با داده مجاز)
+- کاربر فروش با مجوز ثبت درخواست محصول جدید، و درخواست با کد کالای موجود را ثبت کند؛ درخواست در کارتابل تولید قابل مشاهده باشد.
+- بررسی با حساب مستقل؛ تکمیل با SKU بدون BOM یا Routing مصوب باید خطا دهد. سپس با محصول واقعاً آماده و مطابق درخواست تکمیل شود؛ فروش نتیجه را مشاهده کند. خودتأییدی و اقدام روی درخواست بسته نباید ممکن باشد.
+- کاربر فقط‌خواندنی فرم نبیند؛ کاربر با مجوز ناقص مستقیم URL را باز نکند. هیچ سفارش تولید/گردش انبار جدید توسط این درخواست تولید نشود.
+
+مرحله بعدی: Phase 2 — پیش‌فاکتور با تخفیف قلم و ارزش افزوده اختیاری 10%، پس از پذیرش این مرحله. مالیات قانونی و صورتحساب رسمی باید جداگانه با قواعد معتبر کنترل شود. مرحله 3 حسابداری و پرداخت ترکیبی؛ مرحله 4 آزادسازی سفارش پس از تأیید مالی/فروش. تولید مازاد، QR عمومی کالا و توزیع مواد در مراحل جدا باقی مانده‌اند.
+
+
+---
+
+# Sahand ERP — Sales Phase 2A: پیش‌نویس پیش‌فاکتور و موتور قیمت‌گذاری
+تاریخ: 2026-12-03
+
+## مبنا و وضعیت
+مرحله 1D روی محیط ویندوز: schema valid، migration `20261203120000_product_definition_requests` موفق (98 migration)، Prisma generate 6.19.3، TypeScript و ESLint بدون خطا، 453/453 تست منتخب موفق. آزمون عملی مرورگر و گردش فیزیکی UAT قبلی هنوز مستند نشده است.
+نسخه کاری Phase 1D با ZIP تحویل‌شده (15/15 فایل مطابق) مبنا قرار گرفت. راهنمای محلی Next.js ارسالی برای Server Actions و Forms بررسی شد.
+
+## دامنه این تحویل (فقط 2A)
+- مسیر `/sales/quotations` در منوی فروش: ثبت پیش‌نویس روی مدل‌های موجود `Quotation` و `QuotationLine`، مشاهده اسناد جدید، اقلام و مبالغ، 25 سند در هر صفحه.
+- 1 تا 20 ردیف، کد مشتری فعال و SKU کالای نهایی فعال، مقدار بر اساس واحد واقعی، قیمت واحد صحیح ریال، تخفیف درصدی یا مبلغ ثابت برای کل ردیف (یکی از دو نوع در هر ردیف). SKU تکراری در ردیف مستقل مجاز است. آماده بودن فنی/BOM یا موجودی شرط ثبت پیش‌نویس نیست و باید در مراحل تأیید بعدی بررسی شود.
+- گزینه ارزش افزوده 10%، پیش‌فرض خاموش؛ نرخ فقط 0 یا 10، ذخیره در سند. این گزینه تجاری دلیل معافیت مالیاتی نیست؛ قواعد صورتحساب رسمی باید مستقل بررسی شود.
+- محاسبات با BigInt در سرور و پیش‌نمایش یکسان در مرورگر؛ تعداد تا 4 رقم اعشار، قیمت واحد و تخفیف مبلغی ریال صحیح، درصد تا 4 رقم اعشار، سقف هر مبلغ/جمع 18 رقم و قیمت واحد/تخفیف مبلغی 14 رقم مطابق ظرفیت Decimal(18,4). برای مقادیر شمارشی اعشار غیرصفر ممنوع. اعداد ورودی لاتین بدون جداکننده.
+- تصمیم محاسباتی 2A: مبلغ ناخالص هر ردیف = تعداد × قیمت واحد، گردکردن نیم به بالا به ریال؛ سپس تخفیف درصدی بر همان مبلغ ناخالص با گردکردن نیم به بالا (یا مبلغ ثابت کل ردیف)، خالص = ناخالص − تخفیف؛ جمع خالص ردیف‌ها × نرخ VAT و گردکردن نیم به بالا. مبلغ منفی، تخفیف بیشتر از ردیف و سرریز رد می‌شود. تخفیف 100% مجاز است؛ سیاست پذیرش فاکتور صفر در مرحله صدور جداگانه بررسی می‌شود.
+- نسخه 1 محاسبات، نام و کد مشتری و کالا هنگام ثبت، مبالغ و اطلاعات درخواست در pricingSnapshot ذخیره می‌شوند. مبلغ ثابت در QuotationLine.discountAmount و نرخ در Quotation.vatRatePercent ثبت می‌شود. اسناد قدیمی مقدار null دارند؛ هیچ مالیات تاریخی حدس زده نمی‌شود. شماره پیش‌نویس PF-UUID یکتا است؛ شماره‌گذاری سند صادره مرحله 2B است.
+- مجوزهای مستقل از قبل موجود: `sales.quotation.view`، `sales.customer.view`، `items.items.view` همگی ALL برای خواندن، و `sales.quotation.create` ALL برای ثبت. هیچ grant خودکاری انجام نمی‌شود. در صورت نداشتن مجوز ثبت فرم نمایش داده نمی‌شود. اگر یکی از مجوزهای خواندن ALL نباشد، هیچ سند/مشتری/کالایی خوانده نمی‌شود. کاربر فقط‌خواندنی امکان ثبت از طریق action نیز ندارد.
+- ثبت تراکنشی Serializable با AuditLog، retry همسان با UUID و fingerprint و actor، جلوگیری از درج تکراری، read RepeatableRead و صفحه‌بندی محدود. Snapshot در مرحله 2B باید با داده جاری اقلام اعتبارسنجی و در زمان صدور قفل شود؛ جمع‌های ناسازگار در نمای جدید نمایش داده نمی‌شوند. نام‌های نمایش داده‌شده در فهرست اقلام جاری هستند؛ snapshot نام ثبت اولیه را نگه می‌دارد.
+
+## خارج از دامنه و محدودیت‌ها
+در 2A هنوز صدور/ارسال/چاپ سند، ویرایش یا لغو پیش‌نویس، جست‌وجوگر درون فرم (فعلاً کد مشتری و SKU از بانک/کاتالوگ وارد می‌شود)، تاریخ اعتبار، شماره‌گذاری رسمی، حسابداری، چک، فاکتور نهایی، ثبت سفارش اولیه در SalesOrder و درگاه اجباری تأیید مالی پیاده نشده‌اند. مسیر سفارش CRM قبلی عمداً تغییر نکرده و هنوز تابع قواعد فعلی است؛ این بسته به‌تنهایی جلوی تأیید مسیر قبلی بدون تأیید مالی را نمی‌گیرد. در 2B صدور و نسخه‌بندی و انتخاب مشتری/محصول، در 3 پرونده مالی و در 4 کنترل اجباری همه ورودی‌های سفارش جدید پیش از ارسال به تولید. هیچ تغییر در موتور BOM، MRP، QR، انبار یا دستور تولید. هیچ رزرو یا گردش موجودی توسط ثبت پیش‌نویس صورت نمی‌گیرد. اعلان realtime در این مرحله ندارد.
+
+## نصب
+سرور را ببندید و از دیتابیس و فایل‌های جایگزینی نسخه پشتیبان تهیه کنید. ZIP را با حفظ مسیرها در ریشه پروژه کپی کنید. فایل schema و ERP Shell جایگزین کامل هستند؛ سایر فایل‌های اجرایی جدیدند. نیازی به Seed، Reset یا نصب کتابخانه نیست. فقط migration `20261203130000_quotation_draft_pricing` باید pending باشد (99 migration بعد از deploy). در صورت خطای غیرمنتظره یا migration دیگری ادامه ندهید. خروجی هشدار deprecated مربوط به Prisma قدیمی مانع نیست. migration وضعیت دیتابیس اصلی را تغییر می‌دهد؛ در محیط ساخت اجرا نشده است.
+
+```powershell
+npx prisma validate
+npx prisma migrate status
+npx prisma migrate deploy
+npx prisma generate
+npx tsc --noEmit
+npx eslint 'modules/sales/quotation-pricing-policy.ts' 'modules/sales/quotation-draft-service.ts' 'app/(erp)/sales/quotations' 'components/layout/erp-shell.tsx' 'tests/sales-quotation-draft.test.cjs' --max-warnings 0
+node --experimental-strip-types --test tests/sales-quotation-draft.test.cjs tests/sales-product-request.test.cjs tests/production-shell-navigation.test.cjs tests/sales-production-visibility.test.cjs tests/sales-product-catalog.test.cjs tests/stock-availability-policy.test.cjs tests/customer-directory.test.cjs tests/customer-profile.test.cjs tests/customer-assignment.test.cjs tests/customer-bulk-assignment.test.cjs tests/customer-classification.test.cjs tests/customer-activity.test.cjs tests/customer-follow-up.test.cjs tests/customer-opportunity.test.cjs tests/erp-shell-navigation.test.cjs tests/warehouse-query-policy.test.cjs tests/warehouse-navigation-security.test.cjs tests/warehouse-workspace-ux.test.cjs tests/mrp-db-snapshot.test.cjs tests/material-kit-policy.test.cjs tests/material-kit-plan.test.cjs tests/material-kit-top-up.test.cjs tests/production-aps-sipe-dashboard.test.cjs tests/production-aps-deviation.test.cjs tests/production-operation-standard-capacity.test.cjs tests/sales-production-timeline.test.cjs tests/sales-production-intake.test.cjs tests/sales-order-workspace-ui.test.cjs
+```
+
+## نتیجه واقعی محیط ساخت
+465/465 تست منتخب (453 قبلی + 12 جدید)، Node 22.16.0، TypeScript سراسری؛ بررسی TypeScript strict فایل policy به‌صورت مستقل و transpile فایل‌های TS/TSX در تست موفق. پروژه کامل در محیط ساخت فاقد node_modules و generated Prisma Client است؛ Prisma validate/deploy، tsc کامل، ESLint واقعی، تست مرورگر و آزمون عملی دیتابیس برای این مرحله اجرا نشده‌اند. تراکنش‌ها در تست سرویس با mock بررسی شده‌اند، نه DB زنده. هیچ اتصال به دیتابیس اصلی ایجاد نشده است.
+
+## پذیرش عملی پیشنهادی (فقط داده مجاز/آزمایشی)
+- مشتری فعال و محصول نهایی فعال، دو قلم: 100 × 10000 ریال با 5% تخفیف؛ 2 × 50000 با تخفیف 10000 ریال؛ خالص 1040000، VAT خاموش 0 و نهایی 1040000؛ VAT روشن 104000 و نهایی 1144000. ثبت و مشاهده اقلام و مبلغ، تاریخ و شماره. چک کنید DRAFT باقی بماند، سفارش/رزرو/دستور تولید ساخته نشود.
+- کد مشتری/کالا نامعتبر، مقدار اعشاری کالای PIECE و تخفیف بیش از ناخالص رد شوند. حساب فقط‌خواندنی و حساب با مجوز ناقص را بررسی کنید.
+- برای آزمون در DB اصلی داده غیرواقعی نسازید؛ محیط تست یا داده عملی مجاز استفاده شود.
+
+
+## الحاقیه مرحله 2B — 2026-12-03
+
+# Sahand ERP — Sales Phase 2B: ویرایش، صدور و چاپ پیش‌فاکتور
+تاریخ: 2026-12-03
+
+## مبنا
+مرحله 2A روی ویندوز: Prisma validate، deploy (99 migration)، generate، TypeScript، ESLint و 465/465 تست منتخب موفق. نسخه کاری 2A مبنای توسعه است. مستندات محلی Next.js 16.4.6 درباره Server Actions، Forms و Route Handlers مرور شدند.
+
+## امکانات
+- `/sales/quotations`: جست‌وجوی مشتری و کالای نهایی فعال با نام/کد (حداقل 2 نویسه، حداکثر 20 نتیجه، جست‌وجوی صریح)؛ امکان ورود کد دقیق نیز حفظ شده است. کنترل سمت سرور و محاسبات 2A بدون تغییر.
+- `/sales/quotations/[id]`: نمایش نسخه ذخیره‌شده و مبالغ، ویرایش پیش‌نویس و صدور با تأیید صریح. برای ویرایش، updatedAt به عنوان نسخه خوش‌بینانه و CAS استفاده می‌شود؛ در تراکنش Serializable تغییر سربرگ، جایگزینی اقلام پیش‌نویس و AuditLog حاوی نسخه قبل و بعد انجام می‌شود. هیچ سند متصل به سفارش یا سند غیر DRAFT ویرایش یا صادر نمی‌شود. اطلاعات ساخت اولیه و fingerprint اولیه حفظ می‌شوند؛ retry ساخت اولیه سند را بازنویسی نمی‌کند.
+- هنگام صدور، تطبیق نسخه قیمت‌گذاری، مبلغ، مقادیر و شناسه‌های اقلام واقعی، نرخ و مبلغ تخفیف و مالیات، فعال بودن مشتری و محصولات و تطابق نام/واحد فعلی با نسخه ذخیره‌شده بررسی می‌شوند. مبلغ صفر برای صدور رد می‌شود (تصمیم محافظه‌کارانه این بسته؛ پیش‌نویس صفر همچنان مجاز است). وضعیت موجود SENT به معنای «صادرشده» استفاده می‌شود و issueDate و شواهد صدور در snapshot ذخیره می‌شوند؛ این وضعیت اثبات ارسال یا دریافت مشتری نیست. صدور نسخه ذخیره‌شده است؛ تغییرات فرم باید قبل از صدور ذخیره شوند. شماره یکتای قبلی PF-UUID حفظ می‌شود، شماره رسمی ترتیبی نیست.
+- `/sales/quotations/issued`: فهرست اسناد صادرشده جدید با صفحه‌بندی 25. اسناد تاریخی بدون قیمت‌گذاری جدید وارد این گردش نمی‌شوند.
+- `/sales/quotations/[id]/print`: HTML مستقل راست‌چین، A4، نام شرکت، مشخصات ذخیره‌شده مشتری و کالا، شماره و تاریخ شمسی تهران، تعداد/نرخ/تخفیف/جمع/مالیات؛ Ctrl+P یا Print مرورگر برای چاپ یا Save as PDF. هیچ اسکریپت یا منبع بیرونی ندارد؛ متن‌ها escape و پاسخ private/no-store و CSP محدود است. فقط سند صادرشده با مجوز مستقل چاپ. اطلاعات فعلی نام مشتری یا کالا جایگزین نسخه چاپی نمی‌شود. این قالب، پیش‌فاکتور تجاری است، نه صورتحساب رسمی مالیاتی؛ شماره رسمی/لوگو/مهر/امضا/ارسال خودکار در این مرحله ندارد.
+- دسترسی خواندن: سه مجوز `sales.quotation.view`، `sales.customer.view`، `items.items.view` همگی ALL؛ ثبت `sales.quotation.create`، ویرایش `sales.quotation.update`، صدور `sales.quotation.approve`، چاپ `sales.quotation.export` همگی مستقل و ALL. کلیدها در seed موجود هستند، هیچ grant یا تغییر schema انجام نمی‌شود. همان مسیر ناوبری قبلی فقط با عنوان «پیش‌فاکتورها».
+- قفل سند صادرشده در سرویس‌های این مرحله اعمال شده، نه trigger غیرقابل دورزدن در دیتابیس؛ در مرحله مالی و تبدیل سفارش باید همه مسیرهای جدید آن را حفظ کنند. پس از صدور، این بسته اصلاحیه/ابطال/تجدید نسخه ندارد. وضعیت CONVERTED هنوز در این گردش پیاده نشده است. صدور به خودی خود مالیات قانونی یا تحویل مشتری را تأیید نمی‌کند.
+
+## نصب و تست
+از فایل‌های جایگزینی بکاپ بگیرید؛ ZIP را با حفظ مسیرها در ریشه پروژه کپی کنید. هیچ migration، Prisma Generate، Seed، Reset یا نصب وابستگی لازم نیست. شمار migration همان 99 باقی می‌ماند.
+
+```powershell
+npx tsc --noEmit
+npx eslint 'modules/sales/quotation-document-service.ts' 'modules/sales/quotation-print.ts' 'app/(erp)/sales/quotations' 'components/layout/erp-shell.tsx' 'tests/sales-quotation-document.test.cjs' --max-warnings 0
+node --experimental-strip-types --test tests/sales-quotation-document.test.cjs tests/sales-quotation-draft.test.cjs tests/sales-product-request.test.cjs tests/production-shell-navigation.test.cjs tests/sales-production-visibility.test.cjs tests/sales-product-catalog.test.cjs tests/stock-availability-policy.test.cjs tests/customer-directory.test.cjs tests/customer-profile.test.cjs tests/customer-assignment.test.cjs tests/customer-bulk-assignment.test.cjs tests/customer-classification.test.cjs tests/customer-activity.test.cjs tests/customer-follow-up.test.cjs tests/customer-opportunity.test.cjs tests/erp-shell-navigation.test.cjs tests/warehouse-query-policy.test.cjs tests/warehouse-navigation-security.test.cjs tests/warehouse-workspace-ux.test.cjs tests/mrp-db-snapshot.test.cjs tests/material-kit-policy.test.cjs tests/material-kit-plan.test.cjs tests/material-kit-top-up.test.cjs tests/production-aps-sipe-dashboard.test.cjs tests/production-aps-deviation.test.cjs tests/production-operation-standard-capacity.test.cjs tests/sales-production-timeline.test.cjs tests/sales-production-intake.test.cjs tests/sales-order-workspace-ui.test.cjs
+```
+
+## نتایج واقعی محیط ساخت
+479/479 تست منتخب (465 قبلی + 14 جدید) در Node 22.16.0 با TypeScript سراسری. تست‌های سرویس mock تراکنش هستند؛ بررسی نحوی TS/TSX در تست موفق است. به علت نبود node_modules و generated Prisma Client، TypeScript کل پروژه و ESLint و مرورگر/چاپ و آزمون DB واقعی در محیط ساخت اجرا نشده‌اند. هیچ اتصال به DB اصلی یا تغییر داده واقعی انجام نشد.
+
+## پذیرش عملی (داده مجاز در محیط تست)
+با کاربر دارای مجوزهای مستقل، مشتری و محصول را با نام جست‌وجو، انتخاب، پیش‌نویس را ثبت و تغییر دهید. نمونه دو ردیف مرحله 2A با VAT روشن 1,144,000 ریال. در دو تب بازکردن همان سند، پس از ذخیره یکی، عملیات نسخه قدیمی باید رد شود. صدور با تأیید صریح؛ بعد از صدور دکمه ویرایش/صدور نباشد. چاپ A4 و Save as PDF را در مرورگر بررسی کنید. دسترسی مستقیم چاپ بدون export باید 403 بدهد. نام محصول/مشتری پس از صدور در نسخه چاپی ثابت باشد. هیچ SalesOrder، WorkOrder یا StockReservation ایجاد نشود. در دیتابیس اصلی داده آزمایشی غیرمجاز نسازید.
+
+## خارج از دامنه و ادامه
+مرحله 3: پرونده مالی متصل به نسخه صادرشده، چند ردیف پرداخت بانکی/چک، وضعیت وصول مستقل، تأیید مالی حسابدار؛ مرحله 4: فاکتور نهایی و کنترل اجباری تمام مسیرهای سفارش جدید (از جمله CRM قدیمی) قبل از ارسال به تولید. مسیر قبلی سفارش هنوز عمداً تغییر نکرده و الزام تأیید مالی سراسری فعال نشده است. مراحل 5 تولید مازاد، 6 QR عمومی کالا/فیش خروج، 7 تحویل سرپرست و تخصیص اپراتورها، 8 UAT و رگرسیون. مکانیزم BOM/MRP/رزرو و کیت‌های 100تایی، HR و مجوزهای قبلی دست‌نخورده هستند. اعلان لحظه‌ای و تحویل فیزیکی مشتری در این بسته نیستند.

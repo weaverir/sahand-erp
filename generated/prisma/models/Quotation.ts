@@ -20,8 +20,18 @@ export type QuotationModel = runtime.Types.Result.DefaultSelection<Prisma.$Quota
 
 export type AggregateQuotation = {
   _count: QuotationCountAggregateOutputType | null
+  _avg: QuotationAvgAggregateOutputType | null
+  _sum: QuotationSumAggregateOutputType | null
   _min: QuotationMinAggregateOutputType | null
   _max: QuotationMaxAggregateOutputType | null
+}
+
+export type QuotationAvgAggregateOutputType = {
+  vatRatePercent: number | null
+}
+
+export type QuotationSumAggregateOutputType = {
+  vatRatePercent: number | null
 }
 
 export type QuotationMinAggregateOutputType = {
@@ -33,6 +43,7 @@ export type QuotationMinAggregateOutputType = {
   validUntil: Date | null
   currencyCode: string | null
   notes: string | null
+  vatRatePercent: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +57,7 @@ export type QuotationMaxAggregateOutputType = {
   validUntil: Date | null
   currencyCode: string | null
   notes: string | null
+  vatRatePercent: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,11 +71,21 @@ export type QuotationCountAggregateOutputType = {
   validUntil: number
   currencyCode: number
   notes: number
+  vatRatePercent: number
+  pricingSnapshot: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type QuotationAvgAggregateInputType = {
+  vatRatePercent?: true
+}
+
+export type QuotationSumAggregateInputType = {
+  vatRatePercent?: true
+}
 
 export type QuotationMinAggregateInputType = {
   id?: true
@@ -74,6 +96,7 @@ export type QuotationMinAggregateInputType = {
   validUntil?: true
   currencyCode?: true
   notes?: true
+  vatRatePercent?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,6 +110,7 @@ export type QuotationMaxAggregateInputType = {
   validUntil?: true
   currencyCode?: true
   notes?: true
+  vatRatePercent?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +124,8 @@ export type QuotationCountAggregateInputType = {
   validUntil?: true
   currencyCode?: true
   notes?: true
+  vatRatePercent?: true
+  pricingSnapshot?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -143,6 +169,18 @@ export type QuotationAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inte
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: QuotationAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: QuotationSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: QuotationMinAggregateInputType
@@ -173,6 +211,8 @@ export type QuotationGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   _count?: QuotationCountAggregateInputType | true
+  _avg?: QuotationAvgAggregateInputType
+  _sum?: QuotationSumAggregateInputType
   _min?: QuotationMinAggregateInputType
   _max?: QuotationMaxAggregateInputType
 }
@@ -186,9 +226,13 @@ export type QuotationGroupByOutputType = {
   validUntil: Date | null
   currencyCode: string
   notes: string | null
+  vatRatePercent: number | null
+  pricingSnapshot: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
   _count: QuotationCountAggregateOutputType | null
+  _avg: QuotationAvgAggregateOutputType | null
+  _sum: QuotationSumAggregateOutputType | null
   _min: QuotationMinAggregateOutputType | null
   _max: QuotationMaxAggregateOutputType | null
 }
@@ -220,11 +264,15 @@ export type QuotationWhereInput = {
   validUntil?: Prisma.DateTimeNullableFilter<"Quotation"> | Date | string | null
   currencyCode?: Prisma.StringFilter<"Quotation"> | string
   notes?: Prisma.StringNullableFilter<"Quotation"> | string | null
+  vatRatePercent?: Prisma.IntNullableFilter<"Quotation"> | number | null
+  pricingSnapshot?: Prisma.JsonNullableFilter<"Quotation">
   createdAt?: Prisma.DateTimeFilter<"Quotation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Quotation"> | Date | string
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   lines?: Prisma.QuotationLineListRelationFilter
   salesOrder?: Prisma.XOR<Prisma.SalesOrderNullableScalarRelationFilter, Prisma.SalesOrderWhereInput> | null
+  financialCase?: Prisma.XOR<Prisma.QuotationFinancialCaseNullableScalarRelationFilter, Prisma.QuotationFinancialCaseWhereInput> | null
+  finalInvoice?: Prisma.XOR<Prisma.SalesFinalInvoiceNullableScalarRelationFilter, Prisma.SalesFinalInvoiceWhereInput> | null
 }
 
 export type QuotationOrderByWithRelationInput = {
@@ -236,11 +284,15 @@ export type QuotationOrderByWithRelationInput = {
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   currencyCode?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  vatRatePercent?: Prisma.SortOrderInput | Prisma.SortOrder
+  pricingSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   customer?: Prisma.CustomerOrderByWithRelationInput
   lines?: Prisma.QuotationLineOrderByRelationAggregateInput
   salesOrder?: Prisma.SalesOrderOrderByWithRelationInput
+  financialCase?: Prisma.QuotationFinancialCaseOrderByWithRelationInput
+  finalInvoice?: Prisma.SalesFinalInvoiceOrderByWithRelationInput
 }
 
 export type QuotationWhereUniqueInput = Prisma.AtLeast<{
@@ -255,11 +307,15 @@ export type QuotationWhereUniqueInput = Prisma.AtLeast<{
   validUntil?: Prisma.DateTimeNullableFilter<"Quotation"> | Date | string | null
   currencyCode?: Prisma.StringFilter<"Quotation"> | string
   notes?: Prisma.StringNullableFilter<"Quotation"> | string | null
+  vatRatePercent?: Prisma.IntNullableFilter<"Quotation"> | number | null
+  pricingSnapshot?: Prisma.JsonNullableFilter<"Quotation">
   createdAt?: Prisma.DateTimeFilter<"Quotation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Quotation"> | Date | string
   customer?: Prisma.XOR<Prisma.CustomerScalarRelationFilter, Prisma.CustomerWhereInput>
   lines?: Prisma.QuotationLineListRelationFilter
   salesOrder?: Prisma.XOR<Prisma.SalesOrderNullableScalarRelationFilter, Prisma.SalesOrderWhereInput> | null
+  financialCase?: Prisma.XOR<Prisma.QuotationFinancialCaseNullableScalarRelationFilter, Prisma.QuotationFinancialCaseWhereInput> | null
+  finalInvoice?: Prisma.XOR<Prisma.SalesFinalInvoiceNullableScalarRelationFilter, Prisma.SalesFinalInvoiceWhereInput> | null
 }, "id" | "quoteNumber">
 
 export type QuotationOrderByWithAggregationInput = {
@@ -271,11 +327,15 @@ export type QuotationOrderByWithAggregationInput = {
   validUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   currencyCode?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  vatRatePercent?: Prisma.SortOrderInput | Prisma.SortOrder
+  pricingSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.QuotationCountOrderByAggregateInput
+  _avg?: Prisma.QuotationAvgOrderByAggregateInput
   _max?: Prisma.QuotationMaxOrderByAggregateInput
   _min?: Prisma.QuotationMinOrderByAggregateInput
+  _sum?: Prisma.QuotationSumOrderByAggregateInput
 }
 
 export type QuotationScalarWhereWithAggregatesInput = {
@@ -290,6 +350,8 @@ export type QuotationScalarWhereWithAggregatesInput = {
   validUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"Quotation"> | Date | string | null
   currencyCode?: Prisma.StringWithAggregatesFilter<"Quotation"> | string
   notes?: Prisma.StringNullableWithAggregatesFilter<"Quotation"> | string | null
+  vatRatePercent?: Prisma.IntNullableWithAggregatesFilter<"Quotation"> | number | null
+  pricingSnapshot?: Prisma.JsonNullableWithAggregatesFilter<"Quotation">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Quotation"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Quotation"> | Date | string
 }
@@ -302,11 +364,15 @@ export type QuotationCreateInput = {
   validUntil?: Date | string | null
   currencyCode?: string
   notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutQuotationsInput
   lines?: Prisma.QuotationLineCreateNestedManyWithoutQuotationInput
   salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutQuotationInput
+  financialCase?: Prisma.QuotationFinancialCaseCreateNestedOneWithoutQuotationInput
+  finalInvoice?: Prisma.SalesFinalInvoiceCreateNestedOneWithoutQuotationInput
 }
 
 export type QuotationUncheckedCreateInput = {
@@ -318,10 +384,14 @@ export type QuotationUncheckedCreateInput = {
   validUntil?: Date | string | null
   currencyCode?: string
   notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.QuotationLineUncheckedCreateNestedManyWithoutQuotationInput
   salesOrder?: Prisma.SalesOrderUncheckedCreateNestedOneWithoutQuotationInput
+  financialCase?: Prisma.QuotationFinancialCaseUncheckedCreateNestedOneWithoutQuotationInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUncheckedCreateNestedOneWithoutQuotationInput
 }
 
 export type QuotationUpdateInput = {
@@ -332,11 +402,15 @@ export type QuotationUpdateInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutQuotationsNestedInput
   lines?: Prisma.QuotationLineUpdateManyWithoutQuotationNestedInput
   salesOrder?: Prisma.SalesOrderUpdateOneWithoutQuotationNestedInput
+  financialCase?: Prisma.QuotationFinancialCaseUpdateOneWithoutQuotationNestedInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUpdateOneWithoutQuotationNestedInput
 }
 
 export type QuotationUncheckedUpdateInput = {
@@ -348,10 +422,14 @@ export type QuotationUncheckedUpdateInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.QuotationLineUncheckedUpdateManyWithoutQuotationNestedInput
   salesOrder?: Prisma.SalesOrderUncheckedUpdateOneWithoutQuotationNestedInput
+  financialCase?: Prisma.QuotationFinancialCaseUncheckedUpdateOneWithoutQuotationNestedInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUncheckedUpdateOneWithoutQuotationNestedInput
 }
 
 export type QuotationCreateManyInput = {
@@ -363,6 +441,8 @@ export type QuotationCreateManyInput = {
   validUntil?: Date | string | null
   currencyCode?: string
   notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -375,6 +455,8 @@ export type QuotationUpdateManyMutationInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -388,6 +470,8 @@ export type QuotationUncheckedUpdateManyInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -411,8 +495,14 @@ export type QuotationCountOrderByAggregateInput = {
   validUntil?: Prisma.SortOrder
   currencyCode?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  vatRatePercent?: Prisma.SortOrder
+  pricingSnapshot?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type QuotationAvgOrderByAggregateInput = {
+  vatRatePercent?: Prisma.SortOrder
 }
 
 export type QuotationMaxOrderByAggregateInput = {
@@ -424,6 +514,7 @@ export type QuotationMaxOrderByAggregateInput = {
   validUntil?: Prisma.SortOrder
   currencyCode?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  vatRatePercent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -437,8 +528,13 @@ export type QuotationMinOrderByAggregateInput = {
   validUntil?: Prisma.SortOrder
   currencyCode?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  vatRatePercent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type QuotationSumOrderByAggregateInput = {
+  vatRatePercent?: Prisma.SortOrder
 }
 
 export type QuotationScalarRelationFilter = {
@@ -527,6 +623,34 @@ export type QuotationUpdateOneWithoutSalesOrderNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.QuotationUpdateToOneWithWhereWithoutSalesOrderInput, Prisma.QuotationUpdateWithoutSalesOrderInput>, Prisma.QuotationUncheckedUpdateWithoutSalesOrderInput>
 }
 
+export type QuotationCreateNestedOneWithoutFinancialCaseInput = {
+  create?: Prisma.XOR<Prisma.QuotationCreateWithoutFinancialCaseInput, Prisma.QuotationUncheckedCreateWithoutFinancialCaseInput>
+  connectOrCreate?: Prisma.QuotationCreateOrConnectWithoutFinancialCaseInput
+  connect?: Prisma.QuotationWhereUniqueInput
+}
+
+export type QuotationUpdateOneRequiredWithoutFinancialCaseNestedInput = {
+  create?: Prisma.XOR<Prisma.QuotationCreateWithoutFinancialCaseInput, Prisma.QuotationUncheckedCreateWithoutFinancialCaseInput>
+  connectOrCreate?: Prisma.QuotationCreateOrConnectWithoutFinancialCaseInput
+  upsert?: Prisma.QuotationUpsertWithoutFinancialCaseInput
+  connect?: Prisma.QuotationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.QuotationUpdateToOneWithWhereWithoutFinancialCaseInput, Prisma.QuotationUpdateWithoutFinancialCaseInput>, Prisma.QuotationUncheckedUpdateWithoutFinancialCaseInput>
+}
+
+export type QuotationCreateNestedOneWithoutFinalInvoiceInput = {
+  create?: Prisma.XOR<Prisma.QuotationCreateWithoutFinalInvoiceInput, Prisma.QuotationUncheckedCreateWithoutFinalInvoiceInput>
+  connectOrCreate?: Prisma.QuotationCreateOrConnectWithoutFinalInvoiceInput
+  connect?: Prisma.QuotationWhereUniqueInput
+}
+
+export type QuotationUpdateOneRequiredWithoutFinalInvoiceNestedInput = {
+  create?: Prisma.XOR<Prisma.QuotationCreateWithoutFinalInvoiceInput, Prisma.QuotationUncheckedCreateWithoutFinalInvoiceInput>
+  connectOrCreate?: Prisma.QuotationCreateOrConnectWithoutFinalInvoiceInput
+  upsert?: Prisma.QuotationUpsertWithoutFinalInvoiceInput
+  connect?: Prisma.QuotationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.QuotationUpdateToOneWithWhereWithoutFinalInvoiceInput, Prisma.QuotationUpdateWithoutFinalInvoiceInput>, Prisma.QuotationUncheckedUpdateWithoutFinalInvoiceInput>
+}
+
 export type QuotationCreateWithoutCustomerInput = {
   id?: string
   quoteNumber: string
@@ -535,10 +659,14 @@ export type QuotationCreateWithoutCustomerInput = {
   validUntil?: Date | string | null
   currencyCode?: string
   notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.QuotationLineCreateNestedManyWithoutQuotationInput
   salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutQuotationInput
+  financialCase?: Prisma.QuotationFinancialCaseCreateNestedOneWithoutQuotationInput
+  finalInvoice?: Prisma.SalesFinalInvoiceCreateNestedOneWithoutQuotationInput
 }
 
 export type QuotationUncheckedCreateWithoutCustomerInput = {
@@ -549,10 +677,14 @@ export type QuotationUncheckedCreateWithoutCustomerInput = {
   validUntil?: Date | string | null
   currencyCode?: string
   notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.QuotationLineUncheckedCreateNestedManyWithoutQuotationInput
   salesOrder?: Prisma.SalesOrderUncheckedCreateNestedOneWithoutQuotationInput
+  financialCase?: Prisma.QuotationFinancialCaseUncheckedCreateNestedOneWithoutQuotationInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUncheckedCreateNestedOneWithoutQuotationInput
 }
 
 export type QuotationCreateOrConnectWithoutCustomerInput = {
@@ -593,6 +725,8 @@ export type QuotationScalarWhereInput = {
   validUntil?: Prisma.DateTimeNullableFilter<"Quotation"> | Date | string | null
   currencyCode?: Prisma.StringFilter<"Quotation"> | string
   notes?: Prisma.StringNullableFilter<"Quotation"> | string | null
+  vatRatePercent?: Prisma.IntNullableFilter<"Quotation"> | number | null
+  pricingSnapshot?: Prisma.JsonNullableFilter<"Quotation">
   createdAt?: Prisma.DateTimeFilter<"Quotation"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Quotation"> | Date | string
 }
@@ -605,10 +739,14 @@ export type QuotationCreateWithoutLinesInput = {
   validUntil?: Date | string | null
   currencyCode?: string
   notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutQuotationsInput
   salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutQuotationInput
+  financialCase?: Prisma.QuotationFinancialCaseCreateNestedOneWithoutQuotationInput
+  finalInvoice?: Prisma.SalesFinalInvoiceCreateNestedOneWithoutQuotationInput
 }
 
 export type QuotationUncheckedCreateWithoutLinesInput = {
@@ -620,9 +758,13 @@ export type QuotationUncheckedCreateWithoutLinesInput = {
   validUntil?: Date | string | null
   currencyCode?: string
   notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   salesOrder?: Prisma.SalesOrderUncheckedCreateNestedOneWithoutQuotationInput
+  financialCase?: Prisma.QuotationFinancialCaseUncheckedCreateNestedOneWithoutQuotationInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUncheckedCreateNestedOneWithoutQuotationInput
 }
 
 export type QuotationCreateOrConnectWithoutLinesInput = {
@@ -649,10 +791,14 @@ export type QuotationUpdateWithoutLinesInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutQuotationsNestedInput
   salesOrder?: Prisma.SalesOrderUpdateOneWithoutQuotationNestedInput
+  financialCase?: Prisma.QuotationFinancialCaseUpdateOneWithoutQuotationNestedInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUpdateOneWithoutQuotationNestedInput
 }
 
 export type QuotationUncheckedUpdateWithoutLinesInput = {
@@ -664,9 +810,13 @@ export type QuotationUncheckedUpdateWithoutLinesInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   salesOrder?: Prisma.SalesOrderUncheckedUpdateOneWithoutQuotationNestedInput
+  financialCase?: Prisma.QuotationFinancialCaseUncheckedUpdateOneWithoutQuotationNestedInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUncheckedUpdateOneWithoutQuotationNestedInput
 }
 
 export type QuotationCreateWithoutSalesOrderInput = {
@@ -677,10 +827,14 @@ export type QuotationCreateWithoutSalesOrderInput = {
   validUntil?: Date | string | null
   currencyCode?: string
   notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutQuotationsInput
   lines?: Prisma.QuotationLineCreateNestedManyWithoutQuotationInput
+  financialCase?: Prisma.QuotationFinancialCaseCreateNestedOneWithoutQuotationInput
+  finalInvoice?: Prisma.SalesFinalInvoiceCreateNestedOneWithoutQuotationInput
 }
 
 export type QuotationUncheckedCreateWithoutSalesOrderInput = {
@@ -692,9 +846,13 @@ export type QuotationUncheckedCreateWithoutSalesOrderInput = {
   validUntil?: Date | string | null
   currencyCode?: string
   notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.QuotationLineUncheckedCreateNestedManyWithoutQuotationInput
+  financialCase?: Prisma.QuotationFinancialCaseUncheckedCreateNestedOneWithoutQuotationInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUncheckedCreateNestedOneWithoutQuotationInput
 }
 
 export type QuotationCreateOrConnectWithoutSalesOrderInput = {
@@ -721,10 +879,14 @@ export type QuotationUpdateWithoutSalesOrderInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutQuotationsNestedInput
   lines?: Prisma.QuotationLineUpdateManyWithoutQuotationNestedInput
+  financialCase?: Prisma.QuotationFinancialCaseUpdateOneWithoutQuotationNestedInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUpdateOneWithoutQuotationNestedInput
 }
 
 export type QuotationUncheckedUpdateWithoutSalesOrderInput = {
@@ -736,9 +898,189 @@ export type QuotationUncheckedUpdateWithoutSalesOrderInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.QuotationLineUncheckedUpdateManyWithoutQuotationNestedInput
+  financialCase?: Prisma.QuotationFinancialCaseUncheckedUpdateOneWithoutQuotationNestedInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUncheckedUpdateOneWithoutQuotationNestedInput
+}
+
+export type QuotationCreateWithoutFinancialCaseInput = {
+  id?: string
+  quoteNumber: string
+  status?: $Enums.QuotationStatus
+  issueDate?: Date | string
+  validUntil?: Date | string | null
+  currencyCode?: string
+  notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  customer: Prisma.CustomerCreateNestedOneWithoutQuotationsInput
+  lines?: Prisma.QuotationLineCreateNestedManyWithoutQuotationInput
+  salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutQuotationInput
+  finalInvoice?: Prisma.SalesFinalInvoiceCreateNestedOneWithoutQuotationInput
+}
+
+export type QuotationUncheckedCreateWithoutFinancialCaseInput = {
+  id?: string
+  quoteNumber: string
+  customerId: string
+  status?: $Enums.QuotationStatus
+  issueDate?: Date | string
+  validUntil?: Date | string | null
+  currencyCode?: string
+  notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.QuotationLineUncheckedCreateNestedManyWithoutQuotationInput
+  salesOrder?: Prisma.SalesOrderUncheckedCreateNestedOneWithoutQuotationInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUncheckedCreateNestedOneWithoutQuotationInput
+}
+
+export type QuotationCreateOrConnectWithoutFinancialCaseInput = {
+  where: Prisma.QuotationWhereUniqueInput
+  create: Prisma.XOR<Prisma.QuotationCreateWithoutFinancialCaseInput, Prisma.QuotationUncheckedCreateWithoutFinancialCaseInput>
+}
+
+export type QuotationUpsertWithoutFinancialCaseInput = {
+  update: Prisma.XOR<Prisma.QuotationUpdateWithoutFinancialCaseInput, Prisma.QuotationUncheckedUpdateWithoutFinancialCaseInput>
+  create: Prisma.XOR<Prisma.QuotationCreateWithoutFinancialCaseInput, Prisma.QuotationUncheckedCreateWithoutFinancialCaseInput>
+  where?: Prisma.QuotationWhereInput
+}
+
+export type QuotationUpdateToOneWithWhereWithoutFinancialCaseInput = {
+  where?: Prisma.QuotationWhereInput
+  data: Prisma.XOR<Prisma.QuotationUpdateWithoutFinancialCaseInput, Prisma.QuotationUncheckedUpdateWithoutFinancialCaseInput>
+}
+
+export type QuotationUpdateWithoutFinancialCaseInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quoteNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumQuotationStatusFieldUpdateOperationsInput | $Enums.QuotationStatus
+  issueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutQuotationsNestedInput
+  lines?: Prisma.QuotationLineUpdateManyWithoutQuotationNestedInput
+  salesOrder?: Prisma.SalesOrderUpdateOneWithoutQuotationNestedInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUpdateOneWithoutQuotationNestedInput
+}
+
+export type QuotationUncheckedUpdateWithoutFinancialCaseInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quoteNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumQuotationStatusFieldUpdateOperationsInput | $Enums.QuotationStatus
+  issueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.QuotationLineUncheckedUpdateManyWithoutQuotationNestedInput
+  salesOrder?: Prisma.SalesOrderUncheckedUpdateOneWithoutQuotationNestedInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUncheckedUpdateOneWithoutQuotationNestedInput
+}
+
+export type QuotationCreateWithoutFinalInvoiceInput = {
+  id?: string
+  quoteNumber: string
+  status?: $Enums.QuotationStatus
+  issueDate?: Date | string
+  validUntil?: Date | string | null
+  currencyCode?: string
+  notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  customer: Prisma.CustomerCreateNestedOneWithoutQuotationsInput
+  lines?: Prisma.QuotationLineCreateNestedManyWithoutQuotationInput
+  salesOrder?: Prisma.SalesOrderCreateNestedOneWithoutQuotationInput
+  financialCase?: Prisma.QuotationFinancialCaseCreateNestedOneWithoutQuotationInput
+}
+
+export type QuotationUncheckedCreateWithoutFinalInvoiceInput = {
+  id?: string
+  quoteNumber: string
+  customerId: string
+  status?: $Enums.QuotationStatus
+  issueDate?: Date | string
+  validUntil?: Date | string | null
+  currencyCode?: string
+  notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.QuotationLineUncheckedCreateNestedManyWithoutQuotationInput
+  salesOrder?: Prisma.SalesOrderUncheckedCreateNestedOneWithoutQuotationInput
+  financialCase?: Prisma.QuotationFinancialCaseUncheckedCreateNestedOneWithoutQuotationInput
+}
+
+export type QuotationCreateOrConnectWithoutFinalInvoiceInput = {
+  where: Prisma.QuotationWhereUniqueInput
+  create: Prisma.XOR<Prisma.QuotationCreateWithoutFinalInvoiceInput, Prisma.QuotationUncheckedCreateWithoutFinalInvoiceInput>
+}
+
+export type QuotationUpsertWithoutFinalInvoiceInput = {
+  update: Prisma.XOR<Prisma.QuotationUpdateWithoutFinalInvoiceInput, Prisma.QuotationUncheckedUpdateWithoutFinalInvoiceInput>
+  create: Prisma.XOR<Prisma.QuotationCreateWithoutFinalInvoiceInput, Prisma.QuotationUncheckedCreateWithoutFinalInvoiceInput>
+  where?: Prisma.QuotationWhereInput
+}
+
+export type QuotationUpdateToOneWithWhereWithoutFinalInvoiceInput = {
+  where?: Prisma.QuotationWhereInput
+  data: Prisma.XOR<Prisma.QuotationUpdateWithoutFinalInvoiceInput, Prisma.QuotationUncheckedUpdateWithoutFinalInvoiceInput>
+}
+
+export type QuotationUpdateWithoutFinalInvoiceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quoteNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumQuotationStatusFieldUpdateOperationsInput | $Enums.QuotationStatus
+  issueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutQuotationsNestedInput
+  lines?: Prisma.QuotationLineUpdateManyWithoutQuotationNestedInput
+  salesOrder?: Prisma.SalesOrderUpdateOneWithoutQuotationNestedInput
+  financialCase?: Prisma.QuotationFinancialCaseUpdateOneWithoutQuotationNestedInput
+}
+
+export type QuotationUncheckedUpdateWithoutFinalInvoiceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  quoteNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumQuotationStatusFieldUpdateOperationsInput | $Enums.QuotationStatus
+  issueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.QuotationLineUncheckedUpdateManyWithoutQuotationNestedInput
+  salesOrder?: Prisma.SalesOrderUncheckedUpdateOneWithoutQuotationNestedInput
+  financialCase?: Prisma.QuotationFinancialCaseUncheckedUpdateOneWithoutQuotationNestedInput
 }
 
 export type QuotationCreateManyCustomerInput = {
@@ -749,6 +1091,8 @@ export type QuotationCreateManyCustomerInput = {
   validUntil?: Date | string | null
   currencyCode?: string
   notes?: string | null
+  vatRatePercent?: number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -761,10 +1105,14 @@ export type QuotationUpdateWithoutCustomerInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.QuotationLineUpdateManyWithoutQuotationNestedInput
   salesOrder?: Prisma.SalesOrderUpdateOneWithoutQuotationNestedInput
+  financialCase?: Prisma.QuotationFinancialCaseUpdateOneWithoutQuotationNestedInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUpdateOneWithoutQuotationNestedInput
 }
 
 export type QuotationUncheckedUpdateWithoutCustomerInput = {
@@ -775,10 +1123,14 @@ export type QuotationUncheckedUpdateWithoutCustomerInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.QuotationLineUncheckedUpdateManyWithoutQuotationNestedInput
   salesOrder?: Prisma.SalesOrderUncheckedUpdateOneWithoutQuotationNestedInput
+  financialCase?: Prisma.QuotationFinancialCaseUncheckedUpdateOneWithoutQuotationNestedInput
+  finalInvoice?: Prisma.SalesFinalInvoiceUncheckedUpdateOneWithoutQuotationNestedInput
 }
 
 export type QuotationUncheckedUpdateManyWithoutCustomerInput = {
@@ -789,6 +1141,8 @@ export type QuotationUncheckedUpdateManyWithoutCustomerInput = {
   validUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  vatRatePercent?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  pricingSnapshot?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -833,11 +1187,15 @@ export type QuotationSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   validUntil?: boolean
   currencyCode?: boolean
   notes?: boolean
+  vatRatePercent?: boolean
+  pricingSnapshot?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   lines?: boolean | Prisma.Quotation$linesArgs<ExtArgs>
   salesOrder?: boolean | Prisma.Quotation$salesOrderArgs<ExtArgs>
+  financialCase?: boolean | Prisma.Quotation$financialCaseArgs<ExtArgs>
+  finalInvoice?: boolean | Prisma.Quotation$finalInvoiceArgs<ExtArgs>
   _count?: boolean | Prisma.QuotationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quotation"]>
 
@@ -850,6 +1208,8 @@ export type QuotationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   validUntil?: boolean
   currencyCode?: boolean
   notes?: boolean
+  vatRatePercent?: boolean
+  pricingSnapshot?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
@@ -864,6 +1224,8 @@ export type QuotationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   validUntil?: boolean
   currencyCode?: boolean
   notes?: boolean
+  vatRatePercent?: boolean
+  pricingSnapshot?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
@@ -878,15 +1240,19 @@ export type QuotationSelectScalar = {
   validUntil?: boolean
   currencyCode?: boolean
   notes?: boolean
+  vatRatePercent?: boolean
+  pricingSnapshot?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type QuotationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "quoteNumber" | "customerId" | "status" | "issueDate" | "validUntil" | "currencyCode" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["quotation"]>
+export type QuotationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "quoteNumber" | "customerId" | "status" | "issueDate" | "validUntil" | "currencyCode" | "notes" | "vatRatePercent" | "pricingSnapshot" | "createdAt" | "updatedAt", ExtArgs["result"]["quotation"]>
 export type QuotationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   lines?: boolean | Prisma.Quotation$linesArgs<ExtArgs>
   salesOrder?: boolean | Prisma.Quotation$salesOrderArgs<ExtArgs>
+  financialCase?: boolean | Prisma.Quotation$financialCaseArgs<ExtArgs>
+  finalInvoice?: boolean | Prisma.Quotation$finalInvoiceArgs<ExtArgs>
   _count?: boolean | Prisma.QuotationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type QuotationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -902,6 +1268,8 @@ export type $QuotationPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     customer: Prisma.$CustomerPayload<ExtArgs>
     lines: Prisma.$QuotationLinePayload<ExtArgs>[]
     salesOrder: Prisma.$SalesOrderPayload<ExtArgs> | null
+    financialCase: Prisma.$QuotationFinancialCasePayload<ExtArgs> | null
+    finalInvoice: Prisma.$SalesFinalInvoicePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -912,6 +1280,8 @@ export type $QuotationPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     validUntil: Date | null
     currencyCode: string
     notes: string | null
+    vatRatePercent: number | null
+    pricingSnapshot: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["quotation"]>
@@ -1311,6 +1681,8 @@ export interface Prisma__QuotationClient<T, Null = never, ExtArgs extends runtim
   customer<T extends Prisma.CustomerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CustomerDefaultArgs<ExtArgs>>): Prisma.Prisma__CustomerClient<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   lines<T extends Prisma.Quotation$linesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Quotation$linesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuotationLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   salesOrder<T extends Prisma.Quotation$salesOrderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Quotation$salesOrderArgs<ExtArgs>>): Prisma.Prisma__SalesOrderClient<runtime.Types.Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  financialCase<T extends Prisma.Quotation$financialCaseArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Quotation$financialCaseArgs<ExtArgs>>): Prisma.Prisma__QuotationFinancialCaseClient<runtime.Types.Result.GetResult<Prisma.$QuotationFinancialCasePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  finalInvoice<T extends Prisma.Quotation$finalInvoiceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Quotation$finalInvoiceArgs<ExtArgs>>): Prisma.Prisma__SalesFinalInvoiceClient<runtime.Types.Result.GetResult<Prisma.$SalesFinalInvoicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1348,6 +1720,8 @@ export interface QuotationFieldRefs {
   readonly validUntil: Prisma.FieldRef<"Quotation", 'DateTime'>
   readonly currencyCode: Prisma.FieldRef<"Quotation", 'String'>
   readonly notes: Prisma.FieldRef<"Quotation", 'String'>
+  readonly vatRatePercent: Prisma.FieldRef<"Quotation", 'Int'>
+  readonly pricingSnapshot: Prisma.FieldRef<"Quotation", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Quotation", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Quotation", 'DateTime'>
 }
@@ -1786,6 +2160,44 @@ export type Quotation$salesOrderArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   include?: Prisma.SalesOrderInclude<ExtArgs> | null
   where?: Prisma.SalesOrderWhereInput
+}
+
+/**
+ * Quotation.financialCase
+ */
+export type Quotation$financialCaseArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QuotationFinancialCase
+   */
+  select?: Prisma.QuotationFinancialCaseSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QuotationFinancialCase
+   */
+  omit?: Prisma.QuotationFinancialCaseOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuotationFinancialCaseInclude<ExtArgs> | null
+  where?: Prisma.QuotationFinancialCaseWhereInput
+}
+
+/**
+ * Quotation.finalInvoice
+ */
+export type Quotation$finalInvoiceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SalesFinalInvoice
+   */
+  select?: Prisma.SalesFinalInvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SalesFinalInvoice
+   */
+  omit?: Prisma.SalesFinalInvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SalesFinalInvoiceInclude<ExtArgs> | null
+  where?: Prisma.SalesFinalInvoiceWhereInput
 }
 
 /**

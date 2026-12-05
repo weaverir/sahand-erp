@@ -246,6 +246,7 @@ export type SalesOrderWhereInput = {
   notes?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
+  crmOpportunity?: Prisma.XOR<Prisma.CustomerCrmOpportunityNullableScalarRelationFilter, Prisma.CustomerCrmOpportunityWhereInput> | null
   warehouseDispatch?: Prisma.XOR<Prisma.WarehouseOrderDispatchNullableScalarRelationFilter, Prisma.WarehouseOrderDispatchWhereInput> | null
   packingManifests?: Prisma.WarehousePackingManifestListRelationFilter
   productionReview?: Prisma.XOR<Prisma.SalesProductionReviewNullableScalarRelationFilter, Prisma.SalesProductionReviewWhereInput> | null
@@ -269,6 +270,7 @@ export type SalesOrderOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  crmOpportunity?: Prisma.CustomerCrmOpportunityOrderByWithRelationInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchOrderByWithRelationInput
   packingManifests?: Prisma.WarehousePackingManifestOrderByRelationAggregateInput
   productionReview?: Prisma.SalesProductionReviewOrderByWithRelationInput
@@ -295,6 +297,7 @@ export type SalesOrderWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"SalesOrder"> | string | null
   createdAt?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"SalesOrder"> | Date | string
+  crmOpportunity?: Prisma.XOR<Prisma.CustomerCrmOpportunityNullableScalarRelationFilter, Prisma.CustomerCrmOpportunityWhereInput> | null
   warehouseDispatch?: Prisma.XOR<Prisma.WarehouseOrderDispatchNullableScalarRelationFilter, Prisma.WarehouseOrderDispatchWhereInput> | null
   packingManifests?: Prisma.WarehousePackingManifestListRelationFilter
   productionReview?: Prisma.XOR<Prisma.SalesProductionReviewNullableScalarRelationFilter, Prisma.SalesProductionReviewWhereInput> | null
@@ -354,6 +357,7 @@ export type SalesOrderCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestCreateNestedManyWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewCreateNestedOneWithoutSalesOrderInput
@@ -377,6 +381,7 @@ export type SalesOrderUncheckedCreateInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedCreateNestedManyWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewUncheckedCreateNestedOneWithoutSalesOrderInput
@@ -396,6 +401,7 @@ export type SalesOrderUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUpdateManyWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUpdateOneWithoutSalesOrderNestedInput
@@ -419,6 +425,7 @@ export type SalesOrderUncheckedUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedUpdateManyWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUncheckedUpdateOneWithoutSalesOrderNestedInput
@@ -688,6 +695,22 @@ export type SalesOrderUpdateOneRequiredWithoutWarehouseDispatchNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderUpdateToOneWithWhereWithoutWarehouseDispatchInput, Prisma.SalesOrderUpdateWithoutWarehouseDispatchInput>, Prisma.SalesOrderUncheckedUpdateWithoutWarehouseDispatchInput>
 }
 
+export type SalesOrderCreateNestedOneWithoutCrmOpportunityInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutCrmOpportunityInput, Prisma.SalesOrderUncheckedCreateWithoutCrmOpportunityInput>
+  connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutCrmOpportunityInput
+  connect?: Prisma.SalesOrderWhereUniqueInput
+}
+
+export type SalesOrderUpdateOneWithoutCrmOpportunityNestedInput = {
+  create?: Prisma.XOR<Prisma.SalesOrderCreateWithoutCrmOpportunityInput, Prisma.SalesOrderUncheckedCreateWithoutCrmOpportunityInput>
+  connectOrCreate?: Prisma.SalesOrderCreateOrConnectWithoutCrmOpportunityInput
+  upsert?: Prisma.SalesOrderUpsertWithoutCrmOpportunityInput
+  disconnect?: Prisma.SalesOrderWhereInput | boolean
+  delete?: Prisma.SalesOrderWhereInput | boolean
+  connect?: Prisma.SalesOrderWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SalesOrderUpdateToOneWithWhereWithoutCrmOpportunityInput, Prisma.SalesOrderUpdateWithoutCrmOpportunityInput>, Prisma.SalesOrderUncheckedUpdateWithoutCrmOpportunityInput>
+}
+
 export type SalesOrderCreateWithoutCustomerInput = {
   id?: string
   orderNumber: string
@@ -700,6 +723,7 @@ export type SalesOrderCreateWithoutCustomerInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestCreateNestedManyWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewCreateNestedOneWithoutSalesOrderInput
@@ -721,6 +745,7 @@ export type SalesOrderUncheckedCreateWithoutCustomerInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedCreateNestedManyWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewUncheckedCreateNestedOneWithoutSalesOrderInput
@@ -785,6 +810,7 @@ export type SalesOrderCreateWithoutQuotationInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestCreateNestedManyWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewCreateNestedOneWithoutSalesOrderInput
@@ -806,6 +832,7 @@ export type SalesOrderUncheckedCreateWithoutQuotationInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedCreateNestedManyWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewUncheckedCreateNestedOneWithoutSalesOrderInput
@@ -841,6 +868,7 @@ export type SalesOrderUpdateWithoutQuotationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUpdateManyWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUpdateOneWithoutSalesOrderNestedInput
@@ -862,6 +890,7 @@ export type SalesOrderUncheckedUpdateWithoutQuotationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedUpdateManyWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUncheckedUpdateOneWithoutSalesOrderNestedInput
@@ -881,6 +910,7 @@ export type SalesOrderCreateWithoutLinesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestCreateNestedManyWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewCreateNestedOneWithoutSalesOrderInput
@@ -903,6 +933,7 @@ export type SalesOrderUncheckedCreateWithoutLinesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedCreateNestedManyWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewUncheckedCreateNestedOneWithoutSalesOrderInput
@@ -937,6 +968,7 @@ export type SalesOrderUpdateWithoutLinesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUpdateManyWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUpdateOneWithoutSalesOrderNestedInput
@@ -959,6 +991,7 @@ export type SalesOrderUncheckedUpdateWithoutLinesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedUpdateManyWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUncheckedUpdateOneWithoutSalesOrderNestedInput
@@ -977,6 +1010,7 @@ export type SalesOrderCreateWithoutDeliveriesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestCreateNestedManyWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewCreateNestedOneWithoutSalesOrderInput
@@ -999,6 +1033,7 @@ export type SalesOrderUncheckedCreateWithoutDeliveriesInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedCreateNestedManyWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewUncheckedCreateNestedOneWithoutSalesOrderInput
@@ -1033,6 +1068,7 @@ export type SalesOrderUpdateWithoutDeliveriesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUpdateManyWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUpdateOneWithoutSalesOrderNestedInput
@@ -1055,6 +1091,7 @@ export type SalesOrderUncheckedUpdateWithoutDeliveriesInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedUpdateManyWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUncheckedUpdateOneWithoutSalesOrderNestedInput
@@ -1073,6 +1110,7 @@ export type SalesOrderCreateWithoutProductionReviewInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestCreateNestedManyWithoutSalesOrderInput
   customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
@@ -1095,6 +1133,7 @@ export type SalesOrderUncheckedCreateWithoutProductionReviewInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedCreateNestedManyWithoutSalesOrderInput
   lines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutSalesOrderInput
@@ -1129,6 +1168,7 @@ export type SalesOrderUpdateWithoutProductionReviewInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUpdateManyWithoutSalesOrderNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
@@ -1151,6 +1191,7 @@ export type SalesOrderUncheckedUpdateWithoutProductionReviewInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedUpdateManyWithoutSalesOrderNestedInput
   lines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutSalesOrderNestedInput
@@ -1169,6 +1210,7 @@ export type SalesOrderCreateWithoutPackingManifestsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchCreateNestedOneWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewCreateNestedOneWithoutSalesOrderInput
   customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
@@ -1191,6 +1233,7 @@ export type SalesOrderUncheckedCreateWithoutPackingManifestsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedOneWithoutSalesOrderInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedCreateNestedOneWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewUncheckedCreateNestedOneWithoutSalesOrderInput
   lines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutSalesOrderInput
@@ -1225,6 +1268,7 @@ export type SalesOrderUpdateWithoutPackingManifestsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUpdateOneWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUpdateOneWithoutSalesOrderNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
@@ -1247,6 +1291,7 @@ export type SalesOrderUncheckedUpdateWithoutPackingManifestsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedUpdateOneWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUncheckedUpdateOneWithoutSalesOrderNestedInput
   lines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutSalesOrderNestedInput
@@ -1265,6 +1310,7 @@ export type SalesOrderCreateWithoutWarehouseDispatchInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestCreateNestedManyWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewCreateNestedOneWithoutSalesOrderInput
   customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
@@ -1287,6 +1333,7 @@ export type SalesOrderUncheckedCreateWithoutWarehouseDispatchInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedCreateNestedOneWithoutSalesOrderInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedCreateNestedManyWithoutSalesOrderInput
   productionReview?: Prisma.SalesProductionReviewUncheckedCreateNestedOneWithoutSalesOrderInput
   lines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutSalesOrderInput
@@ -1321,6 +1368,7 @@ export type SalesOrderUpdateWithoutWarehouseDispatchInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUpdateManyWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUpdateOneWithoutSalesOrderNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
@@ -1343,6 +1391,107 @@ export type SalesOrderUncheckedUpdateWithoutWarehouseDispatchInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedUpdateOneWithoutSalesOrderNestedInput
+  packingManifests?: Prisma.WarehousePackingManifestUncheckedUpdateManyWithoutSalesOrderNestedInput
+  productionReview?: Prisma.SalesProductionReviewUncheckedUpdateOneWithoutSalesOrderNestedInput
+  lines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutSalesOrderNestedInput
+  deliveries?: Prisma.DeliveryUncheckedUpdateManyWithoutSalesOrderNestedInput
+}
+
+export type SalesOrderCreateWithoutCrmOpportunityInput = {
+  id?: string
+  orderNumber: string
+  status?: $Enums.SalesOrderStatus
+  orderDate?: Date | string
+  requestedDeliveryDate?: Date | string | null
+  currencyCode?: string
+  shippingAddress?: string | null
+  billingAddress?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchCreateNestedOneWithoutSalesOrderInput
+  packingManifests?: Prisma.WarehousePackingManifestCreateNestedManyWithoutSalesOrderInput
+  productionReview?: Prisma.SalesProductionReviewCreateNestedOneWithoutSalesOrderInput
+  customer: Prisma.CustomerCreateNestedOneWithoutSalesOrdersInput
+  quotation?: Prisma.QuotationCreateNestedOneWithoutSalesOrderInput
+  lines?: Prisma.SalesOrderLineCreateNestedManyWithoutSalesOrderInput
+  deliveries?: Prisma.DeliveryCreateNestedManyWithoutSalesOrderInput
+}
+
+export type SalesOrderUncheckedCreateWithoutCrmOpportunityInput = {
+  id?: string
+  orderNumber: string
+  customerId: string
+  quotationId?: string | null
+  status?: $Enums.SalesOrderStatus
+  orderDate?: Date | string
+  requestedDeliveryDate?: Date | string | null
+  currencyCode?: string
+  shippingAddress?: string | null
+  billingAddress?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedCreateNestedOneWithoutSalesOrderInput
+  packingManifests?: Prisma.WarehousePackingManifestUncheckedCreateNestedManyWithoutSalesOrderInput
+  productionReview?: Prisma.SalesProductionReviewUncheckedCreateNestedOneWithoutSalesOrderInput
+  lines?: Prisma.SalesOrderLineUncheckedCreateNestedManyWithoutSalesOrderInput
+  deliveries?: Prisma.DeliveryUncheckedCreateNestedManyWithoutSalesOrderInput
+}
+
+export type SalesOrderCreateOrConnectWithoutCrmOpportunityInput = {
+  where: Prisma.SalesOrderWhereUniqueInput
+  create: Prisma.XOR<Prisma.SalesOrderCreateWithoutCrmOpportunityInput, Prisma.SalesOrderUncheckedCreateWithoutCrmOpportunityInput>
+}
+
+export type SalesOrderUpsertWithoutCrmOpportunityInput = {
+  update: Prisma.XOR<Prisma.SalesOrderUpdateWithoutCrmOpportunityInput, Prisma.SalesOrderUncheckedUpdateWithoutCrmOpportunityInput>
+  create: Prisma.XOR<Prisma.SalesOrderCreateWithoutCrmOpportunityInput, Prisma.SalesOrderUncheckedCreateWithoutCrmOpportunityInput>
+  where?: Prisma.SalesOrderWhereInput
+}
+
+export type SalesOrderUpdateToOneWithWhereWithoutCrmOpportunityInput = {
+  where?: Prisma.SalesOrderWhereInput
+  data: Prisma.XOR<Prisma.SalesOrderUpdateWithoutCrmOpportunityInput, Prisma.SalesOrderUncheckedUpdateWithoutCrmOpportunityInput>
+}
+
+export type SalesOrderUpdateWithoutCrmOpportunityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
+  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedDeliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchUpdateOneWithoutSalesOrderNestedInput
+  packingManifests?: Prisma.WarehousePackingManifestUpdateManyWithoutSalesOrderNestedInput
+  productionReview?: Prisma.SalesProductionReviewUpdateOneWithoutSalesOrderNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutSalesOrdersNestedInput
+  quotation?: Prisma.QuotationUpdateOneWithoutSalesOrderNestedInput
+  lines?: Prisma.SalesOrderLineUpdateManyWithoutSalesOrderNestedInput
+  deliveries?: Prisma.DeliveryUpdateManyWithoutSalesOrderNestedInput
+}
+
+export type SalesOrderUncheckedUpdateWithoutCrmOpportunityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  quotationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumSalesOrderStatusFieldUpdateOperationsInput | $Enums.SalesOrderStatus
+  orderDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestedDeliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  shippingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedUpdateManyWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUncheckedUpdateOneWithoutSalesOrderNestedInput
   lines?: Prisma.SalesOrderLineUncheckedUpdateManyWithoutSalesOrderNestedInput
@@ -1376,6 +1525,7 @@ export type SalesOrderUpdateWithoutCustomerInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUpdateManyWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUpdateOneWithoutSalesOrderNestedInput
@@ -1397,6 +1547,7 @@ export type SalesOrderUncheckedUpdateWithoutCustomerInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  crmOpportunity?: Prisma.CustomerCrmOpportunityUncheckedUpdateOneWithoutSalesOrderNestedInput
   warehouseDispatch?: Prisma.WarehouseOrderDispatchUncheckedUpdateOneWithoutSalesOrderNestedInput
   packingManifests?: Prisma.WarehousePackingManifestUncheckedUpdateManyWithoutSalesOrderNestedInput
   productionReview?: Prisma.SalesProductionReviewUncheckedUpdateOneWithoutSalesOrderNestedInput
@@ -1482,6 +1633,7 @@ export type SalesOrderSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  crmOpportunity?: boolean | Prisma.SalesOrder$crmOpportunityArgs<ExtArgs>
   warehouseDispatch?: boolean | Prisma.SalesOrder$warehouseDispatchArgs<ExtArgs>
   packingManifests?: boolean | Prisma.SalesOrder$packingManifestsArgs<ExtArgs>
   productionReview?: boolean | Prisma.SalesOrder$productionReviewArgs<ExtArgs>
@@ -1546,6 +1698,7 @@ export type SalesOrderSelectScalar = {
 
 export type SalesOrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "orderNumber" | "customerId" | "quotationId" | "status" | "orderDate" | "requestedDeliveryDate" | "currencyCode" | "shippingAddress" | "billingAddress" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["salesOrder"]>
 export type SalesOrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  crmOpportunity?: boolean | Prisma.SalesOrder$crmOpportunityArgs<ExtArgs>
   warehouseDispatch?: boolean | Prisma.SalesOrder$warehouseDispatchArgs<ExtArgs>
   packingManifests?: boolean | Prisma.SalesOrder$packingManifestsArgs<ExtArgs>
   productionReview?: boolean | Prisma.SalesOrder$productionReviewArgs<ExtArgs>
@@ -1567,6 +1720,7 @@ export type SalesOrderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.E
 export type $SalesOrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "SalesOrder"
   objects: {
+    crmOpportunity: Prisma.$CustomerCrmOpportunityPayload<ExtArgs> | null
     warehouseDispatch: Prisma.$WarehouseOrderDispatchPayload<ExtArgs> | null
     packingManifests: Prisma.$WarehousePackingManifestPayload<ExtArgs>[]
     productionReview: Prisma.$SalesProductionReviewPayload<ExtArgs> | null
@@ -1983,6 +2137,7 @@ readonly fields: SalesOrderFieldRefs;
  */
 export interface Prisma__SalesOrderClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  crmOpportunity<T extends Prisma.SalesOrder$crmOpportunityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrder$crmOpportunityArgs<ExtArgs>>): Prisma.Prisma__CustomerCrmOpportunityClient<runtime.Types.Result.GetResult<Prisma.$CustomerCrmOpportunityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   warehouseDispatch<T extends Prisma.SalesOrder$warehouseDispatchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrder$warehouseDispatchArgs<ExtArgs>>): Prisma.Prisma__WarehouseOrderDispatchClient<runtime.Types.Result.GetResult<Prisma.$WarehouseOrderDispatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   packingManifests<T extends Prisma.SalesOrder$packingManifestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrder$packingManifestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WarehousePackingManifestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   productionReview<T extends Prisma.SalesOrder$productionReviewArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SalesOrder$productionReviewArgs<ExtArgs>>): Prisma.Prisma__SalesProductionReviewClient<runtime.Types.Result.GetResult<Prisma.$SalesProductionReviewPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2425,6 +2580,25 @@ export type SalesOrderDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many SalesOrders to delete.
    */
   limit?: number
+}
+
+/**
+ * SalesOrder.crmOpportunity
+ */
+export type SalesOrder$crmOpportunityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerCrmOpportunity
+   */
+  select?: Prisma.CustomerCrmOpportunitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerCrmOpportunity
+   */
+  omit?: Prisma.CustomerCrmOpportunityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerCrmOpportunityInclude<ExtArgs> | null
+  where?: Prisma.CustomerCrmOpportunityWhereInput
 }
 
 /**

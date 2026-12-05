@@ -9,7 +9,6 @@ type DecimalValue={toString():string};
 type Hold={id:string;itemId:string;batchId:string|null;locationId:string;referenceType:string;referenceId:string;isActive:boolean;quantity:DecimalValue};
 type Balance={itemId:string;locationId:string;batchId:string|null;quantity:DecimalValue;batch:{itemId:string;qualityStatus:string}|null;measurements:{status:string;verifiedRemaining:DecimalValue|null;unverifiedBookQuantity:DecimalValue|null}[]};
 export type PreparedEvidence={id:string;workOrderId:string;sequence:number;targetFinishedPieces:number;status:string;sourceLocationId:string;issuedAt:Date|null;issuedByUserId:string|null;acceptedAt:Date|null;sourceLocation:{isActive:boolean;warehouse:{isActive:boolean}};lines:{id:string;lineNumber:number;itemId:string;batchId:string;reservationId:string;quantity:DecimalValue}[]};
-const key=(...parts:string[])=>JSON.stringify(parts);
 const scale=BigInt(10000), zero=BigInt(0);
 function quantity(v:DecimalValue,unit:string,positive=false){
   const n=parseStockDecimal(v.toString());

@@ -1,5 +1,6 @@
 "use client";
 import { useState, useRef, type FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Plus, X, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 import CatalogPicker from "./catalog-picker";
@@ -9,7 +10,7 @@ type Props={desk:Desk;order?:{id:string;revision:number}};
 export default function OrderActions({desk,order}:Props){
   const router=useRouter();
   const [rows,setRows]=useState([1]);const [formVersion,setFormVersion]=useState(0);const nextId=useRef(2);
-  const [action,setAction]=useState(desk==='sales'?'SALES_APPROVE':'PROPOSE');
+  const [action,setAction]=useState(desk==='sales'?'SALES_REJECT':'PROPOSE');
   const [busy,setBusy]=useState(false);const lock=useRef(false);
   const [error,setError]=useState('');const [success,setSuccess]=useState('');
   const path=desk==='sales'?'/sales/orders':'/production/incoming-orders';
@@ -23,7 +24,7 @@ export default function OrderActions({desk,order}:Props){
   }
   return <form onSubmit={submit} className="space-y-4"><fieldset key={formVersion} disabled={busy||!!success} className="min-w-0 space-y-4 disabled:opacity-70">
     {!order?<>
-      <p className={orderMuted}>ورود دستی سفارش دریافتی. ارتباط عملیاتی سایت مستقل CRM هنوز نیازمند راه‌اندازی است. مشتری و محصول را با نام یا کد جست‌وجو کنید؛ مبلغ واحد به ریال است.</p>
+      <p className={orderMuted}>ورود دستی سفارش دریافتی (فقط پیش‌نویس؛ تأیید و ارسال از فاکتور نهایی). ارتباط عملیاتی سایت مستقل CRM هنوز نیازمند راه‌اندازی است. مشتری و محصول را با نام یا کد جست‌وجو کنید؛ مبلغ واحد به ریال است.</p>
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="min-w-0 space-y-1 text-sm"><span>مرجع یکتای سفارش</span><input name="reference" required maxLength={80} pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,79}" className={field} dir="ltr" placeholder="REF-001"/></label>
         <CatalogPicker kind="customer" name="customerCode" label="مشتری"/>
@@ -37,7 +38,8 @@ export default function OrderActions({desk,order}:Props){
       </div>)}</div>
       <button type="button" disabled={rows.length>=10} className={secondary} onClick={()=>{const id=nextId.current++;setRows(old=>[...old,id]);}}><Plus size={16}/>افزودن محصول</button>
     </>:<>
-      <label className="block space-y-1 text-sm"><span>اقدام</span><select className={field} value={action} onChange={e=>setAction(e.target.value)}>{desk==='sales'?<><option value="SALES_APPROVE">تأیید و ارسال به تولید</option><option value="SALES_REJECT">رد سفارش فروش</option></>:<><option value="PROPOSE">ثبت پیشنهاد زمان‌بندی (غیرقطعی)</option><option value="RETURN">بازگرداندن به فروش با دلیل</option></>}</select></label>
+      {desk==='sales'&&<p className={orderMuted}>برای تأیید و ارسال، از بخش فاکتور نهایی اقدام و شماره همین سفارش را وارد کنید. <Link href="/sales/quotations/issued" className="underline">پیش‌فاکتورهای صادرشده</Link></p>}
+      <label className="block space-y-1 text-sm"><span>اقدام</span><select className={field} value={action} onChange={e=>setAction(e.target.value)}>{desk==='sales'?<><option value="SALES_REJECT">رد سفارش فروش</option></>:<><option value="PROPOSE">ثبت پیشنهاد زمان‌بندی (غیرقطعی)</option><option value="RETURN">بازگرداندن به فروش با دلیل</option></>}</select></label>
       {action==='PROPOSE'&&<div className="grid gap-3 sm:grid-cols-2"><label className="min-w-0 space-y-1 text-sm"><span>شروع پیشنهادی (میلادی)</span><input name="start" className={field} type="date" required/></label><label className="min-w-0 space-y-1 text-sm"><span>تحویل پیشنهادی (میلادی)</span><input name="delivery" className={field} type="date" required/></label></div>}
       <label className="block space-y-1 text-sm"><span>شرح تصمیم و دلیل</span><textarea name="note" className={field} minLength={3} maxLength={1000} rows={3} required/></label>
       <p className={orderMuted}>تصمیم ثبت‌شده در این مرحله قابل بازنویسی نیست. پیشنهاد زمان‌بندی باعث رزرو موجودی، خرید یا تعهد قطعی نمی‌شود.</p>

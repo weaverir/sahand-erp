@@ -27,3 +27,8 @@ export function AttainmentBar({value,label="تحقق هدف"}:{value:string|numb
   const known=Number.isFinite(n)&&n>=0;
   return <div className="grid min-w-0 gap-2" aria-label={label}><div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs text-[var(--prd-muted)]">{label}</span><strong className="text-lg font-black tabular-nums">{known?`${fmt.format(n)}٪`:"فاقد مبنا"}</strong></div>{known&&<div aria-hidden="true" className="h-2.5 w-full overflow-hidden rounded-full bg-[var(--prd-soft)]"><div className="h-full rounded-full bg-linear-to-r from-blue-600 to-teal-500" style={{width:`${Math.min(100,n)}%`}}/></div>}{known&&n>100&&<span className="text-xs text-[var(--prd-muted)]">بیش از هدف؛ طول نوار تا ۱۰۰٪ نمایش داده می‌شود.</span>}</div>;
 }
+
+/** Read-only mobile presentation of the same evidence as the desktop table. */
+export function EvidenceCard({title,fields,children}:{title:ReactNode;fields:readonly (readonly [string,ReactNode])[];children?:ReactNode}) {
+  return <article className="min-w-0 rounded-xl border border-[var(--prd-border)] bg-[var(--prd-soft)] p-3 [overflow-wrap:anywhere]"><h3 className="font-bold leading-7">{title}</h3><dl className="mt-3 grid grid-cols-2 gap-3 text-sm">{fields.map(([name,value])=><div key={name} className="min-w-0"><dt className="text-xs text-[var(--prd-muted)]">{name}</dt><dd className="mt-1 font-semibold tabular-nums">{value??"—"}</dd></div>)}</dl>{children&&<div className="mt-3">{children}</div>}</article>;
+}

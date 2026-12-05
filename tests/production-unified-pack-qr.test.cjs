@@ -32,7 +32,7 @@ test('only one KIT QR is printed and scanned; internal station IDs stay distinct
   assert.match(service, /qrCode: `STN-\$\{randomUUID\(\)\}`/);
   assert.match(service, /handoff\.kit\.qrCode !== qrCode/);
   assert.match(ui, /encodeURIComponent\(selectedHandoff\.kit\.qrCode\)/);
-  assert.match(scan, /prisma\.materialIssueKit\.findUnique/);
+  assert.match(scan, /tx\.materialIssueKit\.findUnique/);
   assert.match(scan, /routingVersion/);
 });
 test('independent supervisor reviews corrected values and records before/after in audit', () => {

@@ -150,6 +150,11 @@ export type ProductionOutput = Prisma.ProductionOutputModel
  */
 export type QCInspection = Prisma.QCInspectionModel
 /**
+ * Model AccountingCompanyProfile
+ * 
+ */
+export type AccountingCompanyProfile = Prisma.AccountingCompanyProfileModel
+/**
  * Model Customer
  * 
  */
@@ -700,6 +705,26 @@ export type CustomerCrmAssignment = Prisma.CustomerCrmAssignmentModel
  */
 export type CustomerCrmShare = Prisma.CustomerCrmShareModel
 /**
+ * Model CustomerCrmClassification
+ * 
+ */
+export type CustomerCrmClassification = Prisma.CustomerCrmClassificationModel
+/**
+ * Model CustomerCrmCategory
+ * 
+ */
+export type CustomerCrmCategory = Prisma.CustomerCrmCategoryModel
+/**
+ * Model CustomerCrmTag
+ * 
+ */
+export type CustomerCrmTag = Prisma.CustomerCrmTagModel
+/**
+ * Model CustomerCrmTagAssignment
+ * 
+ */
+export type CustomerCrmTagAssignment = Prisma.CustomerCrmTagAssignmentModel
+/**
  * Model CorrespondenceWorkflowTemplate
  * 
  */
@@ -714,3 +739,58 @@ export type CorrespondenceWorkflowVersion = Prisma.CorrespondenceWorkflowVersion
  * 
  */
 export type ExceptionalShift = Prisma.ExceptionalShiftModel
+/**
+ * Model CustomerCrmActivity
+ * 
+ */
+export type CustomerCrmActivity = Prisma.CustomerCrmActivityModel
+/**
+ * Model CustomerCrmFollowUp
+ * 
+ */
+export type CustomerCrmFollowUp = Prisma.CustomerCrmFollowUpModel
+/**
+ * Model CustomerCrmFollowUpEvent
+ * 
+ */
+export type CustomerCrmFollowUpEvent = Prisma.CustomerCrmFollowUpEventModel
+/**
+ * Model CustomerCrmOpportunity
+ * 
+ */
+export type CustomerCrmOpportunity = Prisma.CustomerCrmOpportunityModel
+/**
+ * Model ProductDefinitionRequest
+ * 
+ */
+export type ProductDefinitionRequest = Prisma.ProductDefinitionRequestModel
+/**
+ * Model QuotationFinancialCase
+ * 
+ */
+export type QuotationFinancialCase = Prisma.QuotationFinancialCaseModel
+/**
+ * Model QuotationPaymentEntry
+ * 
+ */
+export type QuotationPaymentEntry = Prisma.QuotationPaymentEntryModel
+/**
+ * Model QuotationChequeImage
+ * 
+ */
+export type QuotationChequeImage = Prisma.QuotationChequeImageModel
+/**
+ * Model SalesFinalInvoice
+ * 
+ */
+export type SalesFinalInvoice = Prisma.SalesFinalInvoiceModel
+/**
+ * Model StockProductionRequest
+ * 
+ */
+export type StockProductionRequest = Prisma.StockProductionRequestModel
+/**
+ * Model WarehouseIssueSlip
+ * 
+ */
+export type WarehouseIssueSlip = Prisma.WarehouseIssueSlipModel

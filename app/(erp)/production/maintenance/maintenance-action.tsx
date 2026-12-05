@@ -18,7 +18,7 @@ export default function MaintenanceActionForm({machines,ticket,actions}:Props){
       const r=await fetch("/api/production/maintenance",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",cache:"no-store",body:JSON.stringify(body)});
       const data=await r.json() as {success?:boolean;message?:string;error?:string;data?:{id:string}};
       if(!r.ok||data.success===false||!data.data?.id)throw new Error(data.message||data.error||"نتیجه ثبت مشخص نیست.");
-      window.location.assign(`/production/maintenance?status=ALL&ticketId=${encodeURIComponent(data.data.id)}`);
+      window.location.assign(new URL(`/production/maintenance?status=ALL&ticketId=${encodeURIComponent(data.data.id)}`, window.location.origin).href);
     }catch(e){setMustRefresh(true);setError((e instanceof Error?e.message:"نتیجه ثبت مشخص نیست.")+" پیش از تلاش مجدد صفحه را تازه کنید.");}finally{setBusy(false);}
   }
   if(ticket&&!actions.length)return null;

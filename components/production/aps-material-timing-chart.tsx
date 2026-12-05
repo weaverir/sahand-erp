@@ -1,0 +1,16 @@
+import type {forecastFromReleaseEvidence} from '@/modules/warehouse/preventive-mrp-evidence';
+const n=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:4});
+const date=(v:string)=>new Intl.DateTimeFormat('fa-IR',{timeZone:'UTC',dateStyle:'short'}).format(new Date(v+'T00:00:00Z'));
+export default function ApsMaterialTimingChart({timing,unit}:{timing:ReturnType<typeof forecastFromReleaseEvidence>['timing'];unit:string}){
+ const rows=timing.rows.filter(r=>Number(r.reserved)>0||Number(r.unreserved)>0);
+ const max=Math.max(1,...rows.map(r=>Number(r.reserved)+Number(r.unreserved)));
+ return <section className="space-y-3 rounded-xl border border-slate-400/25 p-4">
+  <h2 className="font-bold">تقویم نیاز مواد؛ اتصال APS و MRP</h2>
+  <p className="text-xs opacity-75">روز شروع اولین عملیات هر پک از نسخه فعال مصوب، به عنوان زمان نیاز برنامه‌ای مواد رزروشده نمایش داده می‌شود. حواله واقعی ممکن است زودتر انجام شود. تاریخ‌های بدون نسخه معتبر از سند آزادسازی می‌آیند؛ برای مانده بدون رزرو هیچ تاریخ دورتری جایگزین مهلت اولیه نمی‌شود.</p>
+  {timing.invalid&&<p role="alert" className="rounded bg-amber-500/10 p-2 text-sm">بخشی از شواهد برنامه مصوب ناسازگار است؛ مبنای محافظه‌کارانه آزادسازی حفظ شده و بررسی دستی لازم است.</p>}
+  <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{([['رزرو با تاریخ APS',timing.reservedRecorded],['رزرو با تاریخ آزادسازی',timing.reservedFallback],['رزرو با موعد گذشته',timing.reservedOverdue],['رزرو خارج افق',timing.reservedOutsideHorizon]] as const).map(([label,v])=><div key={label} className="rounded-lg border border-slate-400/25 p-3"><p className="text-xs opacity-70">{label}</p><p className="font-bold tabular-nums">{n.format(Number(v))} <span className="text-xs">{unit}</span></p></div>)}</div>
+  <div className="flex flex-wrap gap-3 text-xs"><span className="text-teal-600 dark:text-teal-400">● رزرو با تاریخ مصوب APS</span><span className="text-slate-500 dark:text-slate-300">● رزرو با تاریخ آزادسازی</span><span className="text-amber-600 dark:text-amber-400">● مانده بدون رزرو</span></div>
+  {rows.length===0?<p className="text-sm opacity-75">نیاز زمان‌بندی‌شده‌ای در افق انتخابی وجود ندارد.</p>:<div className="max-h-96 space-y-3 overflow-y-auto" role="region" aria-label="نمودار روزانه نیاز مواد">{rows.map(r=>{const recorded=Number(r.recorded),reserved=Number(r.reserved),net=Number(r.unreserved);return <div key={r.day} className="space-y-1"><div className="flex flex-wrap justify-between gap-2 text-xs"><span>{date(r.day)}</span><span>رزرو {n.format(reserved)} (مصوب {n.format(recorded)}) · بدون رزرو {n.format(net)}</span></div><div className="flex h-4 overflow-hidden rounded bg-slate-400/10" role="img" aria-label={`رزرو مصوب ${r.recorded}، رزرو کل ${r.reserved}، مانده ${r.unreserved}`}><div className="bg-teal-600" style={{width:`${recorded/max*100}%`}}/><div className="bg-slate-400" style={{width:`${Math.max(0,reserved-recorded)/max*100}%`}}/><div className="bg-amber-500" style={{width:`${net/max*100}%`}}/></div></div>;})}</div>}
+  <p className="text-xs opacity-75">رزروها در موجودی آزاد قبلاً لحاظ شده‌اند؛ این نمودار آن‌ها را دوباره از موجودی کم نمی‌کند. مقادیر حواله‌شده در نمودار نیاز باقی‌مانده وارد نمی‌شوند. ثبت نسخه مصوب به معنای تأیید سلامت جاری منابع یا تحویل مواد نیست.</p>
+ </section>;
+}

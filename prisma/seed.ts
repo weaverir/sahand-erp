@@ -266,6 +266,78 @@ async function main() {
   const crmSalesModule = await prisma.module.findUniqueOrThrow({ where: { key: "sales" } });
   await prisma.permission.upsert({ where: { key: "sales.customer.assign" }, update: {}, create: { key: "sales.customer.assign", name: "تخصیص و اشتراک مشتریان", moduleId: crmSalesModule.id, resource: "customer", action: "assign" } });
   permissionCount++;
+  await prisma.permission.upsert({ where: { key: "sales.customer.classify" }, update: {}, create: { key: "sales.customer.classify", name: "دسته‌بندی و برچسب‌گذاری مشتریان", moduleId: crmSalesModule.id, resource: "customer", action: "classify" } });
+  permissionCount++;
+  await prisma.permission.upsert({ where: { key: "sales.customer.classification.manage" }, update: {}, create: { key: "sales.customer.classification.manage", name: "مدیریت دسته‌بندی‌ها و برچسب‌های مشتریان", moduleId: crmSalesModule.id, resource: "customer", action: "classification_manage" } });
+  permissionCount++;
+
+  // CRM activity permissions are independent of commercial customer editing.
+  for (const [action, name] of [["view", "مشاهده ارتباطات مشتریان"], ["create", "ثبت ارتباط با مشتری"]] as const) {
+    await prisma.permission.upsert({ where: { key: `sales.customer_activity.${action}` }, update: {}, create: { key: `sales.customer_activity.${action}`, name, moduleId: crmSalesModule.id, resource: "customer_activity", action } });
+    permissionCount++;
+  }
+
+  // CRM follow-up visibility and updates are independent from customer editing.
+  for (const [action, name] of [["view", "مشاهده کارتابل پیگیری مشتریان"], ["update", "تغییر وضعیت و موعد پیگیری مشتریان"]] as const) {
+    await prisma.permission.upsert({ where: { key: `sales.customer_followup.${action}` }, update: {}, create: { key: `sales.customer_followup.${action}`, name, moduleId: crmSalesModule.id, resource: "customer_followup", action } });
+    permissionCount++;
+  }
+
+  for (const [action, name] of [["view", "مشاهده فرصت‌های فروش"], ["create", "ثبت فرصت فروش"], ["update", "ویرایش و تعیین نتیجه فرصت فروش"]] as const) {
+    await prisma.permission.upsert({ where: { key: `sales.customer_opportunity.${action}` }, update: {}, create: { key: `sales.customer_opportunity.${action}`, name, moduleId: crmSalesModule.id, resource: "customer_opportunity", action } });
+    permissionCount++;
+  }
+
+  // Product definition requests are separate from item/BOM writes.
+  for (const [moduleKey, action, name] of [
+    ["sales", "view", "مشاهده درخواست‌های تعریف محصول"],
+    ["sales", "create", "ثبت درخواست تعریف محصول"],
+    ["production", "view", "مشاهده درخواست‌های فنی محصول"],
+    ["production", "review", "بررسی و تعیین تکلیف درخواست فنی محصول"],
+  ] as const) {
+    const requestModule = await prisma.module.findUniqueOrThrow({ where: { key: moduleKey } });
+    await prisma.permission.upsert({ where: { key: `${moduleKey}.product_request.${action}` }, update: {}, create: { key: `${moduleKey}.product_request.${action}`, name, moduleId: requestModule.id, resource: "product_request", action } });
+    permissionCount++;
+  }
+
+  // Make-to-stock demand permissions, without automatic role grants.
+  for (const [moduleKey, action, name] of [
+    ["sales", "view", "مشاهده درخواست‌های تولید مازاد"],
+    ["sales", "create", "ثبت درخواست تولید مازاد"],
+    ["production", "view", "مشاهده کارتابل تولید مازاد"],
+    ["production", "review", "تأیید یا رد درخواست تولید مازاد"],
+    ["production", "approve", "آزادسازی دستور ساخت تولید مازاد"],
+  ] as const) {
+    const requestModule = await prisma.module.findUniqueOrThrow({ where: { key: moduleKey } });
+    await prisma.permission.upsert({ where: { key: `${moduleKey}.stock_production_request.${action}` }, update: {}, create: { key: `${moduleKey}.stock_production_request.${action}`, name, moduleId: requestModule.id, resource: "stock_production_request", action } });
+    permissionCount++;
+  }
+
+  await prisma.permission.upsert({ where: { key: "sales.final_invoice.approve" }, update: {}, create: { key: "sales.final_invoice.approve", name: "صدور فاکتور نهایی فروش", moduleId: crmSalesModule.id, resource: "final_invoice", action: "approve" } });
+  permissionCount++;
+
+  const settlementModule = await prisma.module.findUniqueOrThrow({ where: { key: "accounting" } });
+  for (const [action, name] of [["view", "مشاهده پرونده مالی پیش‌فاکتور"], ["create", "ثبت شواهد پرداخت پیش‌فاکتور"], ["update", "تعیین وضعیت و اصلاح ثبت پرداخت"], ["approve", "تأیید شرایط مالی پیش‌فاکتور"]] as const) {
+    await prisma.permission.upsert({ where: { key: `accounting.sales_settlement.${action}` }, update: {}, create: { key: `accounting.sales_settlement.${action}`, name, moduleId: settlementModule.id, resource: "sales_settlement", action } });
+    permissionCount++;
+  }
+
+  for (const [action, name] of [["view", "مشاهده مشخصات حقوقی فروشنده"], ["update", "ثبت و ویرایش مشخصات حقوقی فروشنده"]] as const) {
+    await prisma.permission.upsert({ where: { key: `accounting.company_profile.${action}` }, update: {}, create: { key: `accounting.company_profile.${action}`, name, moduleId: settlementModule.id, resource: "company_profile", action } });
+    permissionCount++;
+  }
+
+  for (const [resource, action, name] of [["cheque","view","مشاهده خزانه چک"],["cheque","transfer","واگذاری و تعیین تکلیف چک واگذارشده"],["cheque","evidence","ثبت مشخصات و تصاویر چک"],["cheque","image_view","مشاهده تصویر چک"],["notification","receive","دریافت اعلان سررسید چک"]] as const) {
+    const key=`accounting.${resource}.${action}`;
+    await prisma.permission.upsert({where:{key},update:{},create:{key,name,moduleId:settlementModule.id,resource,action}});
+    permissionCount++;
+  }
+
+  for (const [action, name] of [["view", "مشاهده صورتحساب مشتریان"], ["print", "چاپ صورتحساب مشتریان"]] as const) {
+    const key=`accounting.customer_statement.${action}`;
+    await prisma.permission.upsert({where:{key},update:{},create:{key,name,moduleId:settlementModule.id,resource:"customer_statement",action}});
+    permissionCount++;
+  }
 
   // Register the five narrowly scoped task permissions on a fresh database too.
   // No implicit system-admin grant; do not restore an explicitly denied HR grant.
@@ -335,7 +407,7 @@ async function main() {
     });
 
   for (const permission of allPermissions) {
-    if (permission.key === "correspondence.oversight.view" || permission.key.startsWith("correspondence.task.") || permission.key.startsWith("correspondence.referral.") || /\.(?:task_)?notification\.receive$/.test(permission.key)) continue;
+    if (permission.key === "sales.final_invoice.approve" || permission.key.startsWith("accounting.sales_settlement.") || permission.key.startsWith("accounting.company_profile.") || permission.key.startsWith("accounting.cheque.") || permission.key.startsWith("accounting.customer_statement.") || permission.key.includes(".product_request.") || permission.key.includes(".stock_production_request.") || permission.key === "correspondence.oversight.view" || permission.key.startsWith("correspondence.task.") || permission.key.startsWith("correspondence.referral.") || /\.(?:task_)?notification\.receive$/.test(permission.key)) continue;
     await prisma.rolePermission.upsert({
       where: {
         roleId_permissionId: {

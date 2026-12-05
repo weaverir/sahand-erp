@@ -201,7 +201,7 @@ export async function checkPermission({
       userRole.role.key === "system_admin"
   );
 
-  if (isSystemAdmin && !businessDecision && permission !== "correspondence.oversight.view" && !permission.startsWith("correspondence.task.") && !permission.startsWith("correspondence.referral.") && !permission.startsWith("correspondence.return.") && permission !== "correspondence.close" && !/\.(?:task_)?notification\.receive$/.test(permission)) {
+  if (isSystemAdmin && !businessDecision && !permission.startsWith("accounting.sales_settlement.") && !permission.startsWith("accounting.cheque.") && !permission.startsWith("accounting.customer_statement.") && permission !== "correspondence.oversight.view" && !permission.startsWith("correspondence.task.") && !permission.startsWith("correspondence.referral.") && !permission.startsWith("correspondence.return.") && permission !== "correspondence.close" && !/\.(?:task_)?notification\.receive$/.test(permission)) {
     return {
       allowed: true,
       scopes: [DataScope.ALL],

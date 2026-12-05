@@ -1,0 +1,3 @@
+283c571ef1748fafbc4502fb727e770d9d76cba4d503dacd2323114a0d0194ff  modules/uat/preflight.ts
+e370e93486519d85bbc07bab7adf17af0a4153dbb0e5dbe3ef79a9c73f172030  scripts/uat-preflight.ts
+aa4c7739a4158600cb2f3801e64d6f49a47f41c1991756a740ebc8db641e3e6f  tests/uat-preflight.test.cjs

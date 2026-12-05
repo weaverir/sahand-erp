@@ -1,0 +1,34 @@
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { BarChart3 } from "lucide-react";
+import { requirePagePermission } from "@/modules/permissions/page-access";
+import { CustomerDirectoryError } from "@/modules/sales/customer-directory-policy";
+import { OPPORTUNITY_VIEW, parseOpportunityQuery, stageLabels, isClosed } from "@/modules/sales/customer-opportunity-policy";
+import { readOpportunityBoard } from "@/modules/sales/customer-opportunity-service";
+import { orderPanel, orderTheme, orderMuted, orderButton, orderField } from "@/components/orders/order-ui";
+import OpportunityForm from "./opportunity-form";
+const n = new Intl.NumberFormat("fa-IR");
+const date = new Intl.DateTimeFormat("fa-IR-u-ca-persian", { dateStyle: "medium", timeZone: "UTC" });
+export default async function OpportunityBoard({ customerId, searchParams }: { customerId?: string; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const user = await requirePagePermission(OPPORTUNITY_VIEW);
+  let query, data;
+  try { query = parseOpportunityQuery(await searchParams); data = await readOpportunityBoard(user.id, query, customerId); } catch (error) { if (error instanceof CustomerDirectoryError) { if (error.statusCode === 403) redirect("/forbidden"); if (error.statusCode === 404 || error.statusCode === 400) notFound(); } throw error; }
+  const root = customerId ? `/sales/customers/${encodeURIComponent(customerId)}/opportunities` : "/sales/opportunities";
+  const href = (stage: string, page = 1) => { const p = new URLSearchParams(); if (stage !== "ALL") p.set("stage",stage); if (page > 1) p.set("page", String(page)); if (query.q) p.set("q",query.q); return `${root}?${p}`; };
+  const open = data.stages.filter(s => !isClosed(s.stage));
+  const openAmount = open.reduce((sum,s) => sum + s.amount, BigInt(0));
+  const forecast = (open.reduce((sum,s) => sum + s.weighted, BigInt(0)) + BigInt(50)) / BigInt(100);
+  const won = data.stages.find(s => s.stage === "WON")?.count ?? 0;
+  const lost = data.stages.find(s => s.stage === "LOST")?.count ?? 0;
+  const max = Math.max(1,...data.stages.map(s => s.count));
+  return <main dir="rtl" className={orderTheme}>
+    <header className={`${orderPanel} flex flex-wrap items-center justify-between gap-3`}><div className="flex items-center gap-3"><BarChart3 size={28} className="text-[var(--ord-accent)]"/><div><p className={orderMuted}>Sahand CRM / توسعه فروش</p><h1 className="text-2xl font-black">فرصت‌ها و قیف فروش</h1>{data.customer && <p>{data.customer.name} · {data.customer.code}</p>}</div></div><div className="flex flex-wrap gap-2"><Link className={orderButton} href="/sales/customers">بانک مشتریان / ثبت فرصت</Link>{customerId && <><Link className={orderButton} href={`/sales/customers/${encodeURIComponent(customerId)}`}>پرونده مشتری</Link><Link className={orderButton} href="/sales/opportunities">همه فرصت‌ها</Link></>}</div></header>
+    <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[["ارزش فرصت‌های باز (ریال)",n.format(openAmount)],["پیش‌بینی وزنی (ریال)",n.format(forecast)],["فرصت‌های موفق",n.format(won)],["نرخ موفقیت فرصت‌های بسته",won+lost ? `${n.format(Math.round(won/(won+lost)*100))}٪` : "—"]].map(([label,value]) => <article key={label} className={orderPanel}><p className={orderMuted}>{label}</p><strong className="text-xl font-black break-all">{value}</strong></article>)}</section>
+    <section className={`${orderPanel} grid gap-3`}><h2 className="font-bold">توزیع مراحل</h2><p className={orderMuted}>آمار کل فرصت‌های قابل مشاهده در این نما، مستقل از فیلتر جست‌وجو و صفحه. مبالغ برآورد هستند، نه فروش ثبت‌شده حسابداری.</p>{data.stages.map(s => <Link key={s.stage} href={href(s.stage)} aria-current={query.stage===s.stage?"page":undefined} className="grid gap-1"><div className="flex justify-between text-sm"><span>{stageLabels[s.stage]}</span><span>{n.format(s.count)} فرصت · {n.format(s.amount)} ریال</span></div><div className="h-2 overflow-hidden rounded-full bg-[var(--ord-subtle)]"><div className="h-full rounded-full bg-[var(--ord-accent)]" style={{width:`${s.count/max*100}%`}}/></div></Link>)}</section>
+    {data.canCreate && data.customer && <OpportunityForm customerId={data.customer.id}/>}
+    <form className={`${orderPanel} flex flex-wrap items-end gap-3`}><label className="flex-1 min-w-40">جست‌وجو<input name="q" defaultValue={query.q} className={orderField} maxLength={100}/></label><label>مرحله<select name="stage" defaultValue={query.stage} className={orderField}><option value="ALL">همه مراحل</option>{data.stages.map(s => <option key={s.stage} value={s.stage}>{stageLabels[s.stage]}</option>)}</select></label><button className={orderButton}>فیلتر</button><Link className={orderButton} href={root}>پاک کردن فیلتر</Link></form>
+    <p className={orderMuted}>نمایش {n.format(data.rows.length)} مورد از {n.format(data.count)} مورد مطابق فیلتر؛ صفحه {n.format(data.page)} از {n.format(data.pageCount)}</p>
+    <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{data.stages.filter(s => query.stage === "ALL" || query.stage === s.stage).map(s => <div key={s.stage} className="min-w-0 rounded-2xl bg-[var(--ord-subtle)] p-3"><div className="mb-3 flex justify-between"><h2 className="font-bold">{stageLabels[s.stage]}</h2><Link className="text-xs underline" href={href(s.stage)}>همه موارد مرحله</Link></div><div className="grid gap-2">{data.rows.filter(r => r.stage===s.stage).map(r => <article key={r.id} className={`${orderPanel} grid gap-2 !p-3`}><h3 className="font-bold break-words">{r.title}</h3><Link className="text-sm underline" href={`/sales/customers/${encodeURIComponent(r.customer.id)}/opportunities`}>{r.customer.name}</Link><p className="text-sm">{n.format(BigInt(r.estimatedAmount.toFixed(0)))} ریال · {n.format(r.probability)}٪</p><p className={orderMuted}>موعد: {r.expectedOn ? date.format(r.expectedOn) : "نامشخص"} · ثبت‌کننده: {r.createdBy.fullName}</p>{r.notes && <details className="text-sm"><summary>شرح مذاکره</summary><p className="whitespace-pre-wrap break-words">{r.notes}</p></details>}{r.closureReason && <p className="text-sm break-words">نتیجه: {r.closureReason}</p>}{r.linkedOrder && <p className={orderMuted}>سفارش مرتبط: {r.linkedOrder.number}{r.linkedOrder.status === "CANCELLED" ? " (لغوشده)" : ""}</p>}{r.canEdit && <Link className={orderButton} href={`/sales/customers/${encodeURIComponent(r.customerId)}/opportunities/${encodeURIComponent(r.id)}`}>ویرایش و تغییر مرحله</Link>}</article>)}{!data.rows.some(r=>r.stage===s.stage) && <p className={orderMuted}>در این صفحه موردی وجود ندارد.</p>}</div></div>)}</section>
+    <footer className="flex justify-between">{data.page>1?<Link className={orderButton} href={href(query.stage,data.page-1)}>قبلی</Link>:<span/>}{data.page<data.pageCount&&<Link className={orderButton} href={href(query.stage,data.page+1)}>بعدی</Link>}</footer>
+  </main>;
+}

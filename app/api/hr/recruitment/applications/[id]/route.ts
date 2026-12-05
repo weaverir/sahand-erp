@@ -6,9 +6,6 @@ import { prisma } from "@/libs/prisma";
 import {
   ApplicationStage,
   ApplicationReviewerType,
-  ApplicationApproval,
-  ApplicationDecision,
-  DocumentsApplicationStatus,
   InitialApplicationStatus,
 } from "@/generated/prisma/client";
 

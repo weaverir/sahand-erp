@@ -17,7 +17,10 @@ const eslintConfig = defineConfig([
   ]),
 
   {
-    files: ["tests/**/*.test.cjs"],
+    files: [
+      "tests/**/*.test.cjs",
+      "https-local.cjs",
+    ],
     rules: {
       "@typescript-eslint/no-require-imports": "off",
     },

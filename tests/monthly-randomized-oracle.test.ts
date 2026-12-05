@@ -74,7 +74,7 @@ test('Thursday night to Friday: existing day-key attribution is a known limitati
  // Thursday 2026-01-22 22:00 to Friday 2026-01-23 06:00 Tehran;
  // UTC: Thursday 18:30 to Friday 02:30. This oracle splits at Tehran midnight (20:30 UTC).
  const intervalNight={startAt:'2026-01-22T18:30:00.000Z',endAt:'2026-01-23T02:30:00.000Z'};
- const startMs=Date.parse(intervalNight.startAt),endMs=Date.parse(intervalNight.endAt);
+ const endMs=Date.parse(intervalNight.endAt);
  const midnight=Date.parse('2026-01-22T20:30:00.000Z');
  const fridayExpected=(endMs-midnight)/60000;
  assert.equal(fridayExpected,360);

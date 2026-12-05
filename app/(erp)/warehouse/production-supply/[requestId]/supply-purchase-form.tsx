@@ -1,10 +1,12 @@
 'use client';
 import { useRef,useState,type FormEvent } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 type Props={supplyId:string;sku:string;shortage:string;quantityLabel:string;suppliers:{code:string;name:string}[]};
 const field='mt-1 block w-full rounded-lg border border-slate-400/40 bg-transparent px-3 py-2 text-sm';
 export default function SupplyPurchaseForm({supplyId,sku,shortage,quantityLabel,suppliers}:Props){
   const [supplierCode,setSupplier]=useState(''),[note,setNote]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[locked,setLocked]=useState(false),[submitted,setSubmitted]=useState<string|null>(null);
+  const router=useRouter();
   const pending=useRef(false);
   async function submit(e:FormEvent){
     e.preventDefault();if(pending.current||locked||!supplierCode||note.trim().length<3)return;
@@ -15,7 +17,7 @@ export default function SupplyPurchaseForm({supplyId,sku,shortage,quantityLabel,
       const r=await fetch('/api/warehouse/production-supply-purchases',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({supplyId,requestId,sku,supplierCode,expectedShortage:shortage,note})});
       const body=await r.json() as {data?:{id:string};message?:string;error?:string};
       if(!r.ok||!body.data?.id){setLocked(true);throw new Error(body.message||body.error||'ثبت ناموفق بود؛ صفحه را به‌روز کنید.');}
-      setLocked(true);window.location.assign(`/warehouse/purchase-requests?status=ALL&requestId=${encodeURIComponent(body.data.id)}`);
+      setLocked(true);router.push(`/warehouse/purchase-requests?status=ALL&requestId=${encodeURIComponent(body.data.id)}`);
     }catch(e){setLocked(true);setError(e instanceof Error?e.message:'نتیجه ثبت مشخص نیست.');}finally{pending.current=false;setBusy(false);}
   }
   return <form className="space-y-3" onSubmit={submit}><fieldset disabled={busy||locked} className="space-y-3">

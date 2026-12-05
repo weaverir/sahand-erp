@@ -24,6 +24,7 @@ import {
   ScanFace,
   ChevronDown,
   ClipboardList,
+  Wallet,
   ClipboardCheck,
   Factory,
   LayoutDashboard,
@@ -64,7 +65,7 @@ interface NavItem {
   requiredPermissions?: readonly string[];
   requiredGlobalPermissions?: readonly string[];
   anyGlobalPermissions?: readonly string[];
-  group?: ProductionGroupId;
+  group?: ProductionGroupId | WarehouseGroupId | SalesGroupId;
 }
 /**
 * * Tailwind theme handling:*
@@ -112,66 +113,99 @@ const organizationNavigation: NavItem[] = [
 ];
 type ProductionGroupId = "planning" | "operations" | "quality" | "equipment";
 const productionGroups: { id: ProductionGroupId; title: string; icon: LucideIcon }[] = [
-  { id: "planning", title: "برنامه‌ریزی و مهندسی", icon: CalendarDays },
-  { id: "operations", title: "عملیات تولید", icon: Factory },
+  { id: "planning", title: "سفارش و برنامه‌ریزی", icon: CalendarDays },
+  { id: "operations", title: "اجرای تولید و گردش پک", icon: Factory },
   { id: "quality", title: "کیفیت و راندمان", icon: BarChart3 },
-  { id: "equipment", title: "تجهیزات و نگهداری", icon: Settings2 },
+  { id: "equipment", title: "اطلاعات پایه و تجهیزات", icon: Settings2 },
 ];
 const productionNavigation: NavItem[] = [
   { title: "نمای کلی تولید", href: "/production", icon: Factory, permission: "production.work_order.view" },
-  { title: "سفارش‌ها و تأیید تولید / اعلان موعد", href: "/production/incoming-orders", group: "planning", icon: ClipboardCheck, requiredGlobalPermissions: ["production.work_order.view", "production.sales_review.view"] },
-  { title: "کالاها و ساختار BOM", href: "/items", group: "planning", icon: Cable, permission: "items.items.view" },
+  { title: "درخواست‌های تولید مازاد", href: "/production/stock-requests", group: "planning", icon: ClipboardList, requiredGlobalPermissions: ["production.work_order.view", "production.stock_production_request.view", "items.items.view"] },
+  { title: "درخواست‌های فنی محصول", href: "/production/product-requests", group: "planning", icon: ClipboardList, requiredGlobalPermissions: ["production.work_order.view", "production.product_request.view", "items.items.view"] },
+  { title: "سفارش‌ها و تأیید تولید", href: "/production/incoming-orders", group: "planning", icon: ClipboardCheck, requiredGlobalPermissions: ["production.work_order.view", "production.sales_review.view"] },
+  { title: "کالاها و ساختار BOM", href: "/items", group: "equipment", icon: Cable, permission: "items.items.view" },
   {
     title: "بررسی نیاز مواد (MRP)",
     href: "/production/mrp", group: "planning",
     icon: ClipboardCheck,
     requiredPermissions: ["items.items.view", "production.work_order.view", "warehouse.stock.view"],
   },
-  { title: "دستگاه‌های تولید", href: "/production/machines", group: "operations", icon: Factory, permission: "production.work_order.view" },
-  { title: "اپراتور و برنامه دستگاه", href: "/production/shifts", group: "operations", icon: Users, permission: "production.work_order.view" },
-  { title: "تعریف فرآیند هر محصول", href: "/production/routings", group: "planning", icon: ClipboardList, permission: "production.work_order.view" },
-  { title: "تحویل QR و اجرای برنامه ایستگاه‌ها", href: "/production/stations", group: "operations", icon: ClipboardCheck, permission: "production.work_order.view" },
+  { title: "دستگاه‌های تولید", href: "/production/machines", group: "equipment", icon: Factory, permission: "production.work_order.view" },
+  { title: "جلسه شیفت و تخصیص دستگاه", href: "/production/shifts", group: "planning", icon: Users, permission: "production.work_order.view" },
+  { title: "مسیر ساخت و ایستگاه‌ها", href: "/production/routings", group: "equipment", icon: ClipboardList, permission: "production.work_order.view" },
+  { title: "اسکن QR پک (اپراتور)", href: "/production/stations/scan", group: "operations", icon: ClipboardCheck, permission: "production.work_order.view" },
+  { title: "گردش پک و اسکن QR", href: "/production/stations", group: "operations", icon: ClipboardCheck, requiredGlobalPermissions: ["production.work_order.view"] },
   { title: "مصرف و ضایعات ایستگاه‌ها", href: "/production/consumption", group: "operations", icon: ClipboardCheck, permission: "production.work_order.view" },
   { title: "تحلیل کیفیت و علت ضایعات", href: "/production/quality", icon: ShieldCheck, group: "quality", permission: "production.work_order.view" },
   { title: "داشبورد پایش تولید", href: "/production/overview", group: "quality", icon: BarChart3, permission: "production.work_order.view" },
-  { title: "استاندارد عملیات و راندمان", href: "/production/standards", group: "planning", icon: Calculator, permission: "production.work_order.view" },
+  { title: "ظرفیت ساعتی دستگاه", href: "/production/standards", group: "equipment", icon: Calculator, permission: "production.work_order.view" },
   { title: "برگشت مانده مواد به انبار", href: "/production/returns", group: "operations", icon: ArrowLeftRight, permission: "production.work_order.view" },
-  { title: "تخصیص هوشمند اپراتور و دستگاه", href: "/production/shifts/planning", group: "operations", icon: Users, requiredGlobalPermissions: ["production.work_order.view"] },
+  { title: "تخصیص هوشمند اپراتور و دستگاه", href: "/production/shifts/planning", group: "planning", icon: Users, requiredGlobalPermissions: ["production.work_order.view"] },
   { title: "کنترل کیفیت مستقل تولید", href: "/production/inspections", group: "quality", icon: ShieldCheck, requiredGlobalPermissions: ["production.work_order.view"], anyGlobalPermissions: ["production.quality.plan.approve", "production.quality.approve"] },
   { title: "مغایرت مواد و BOM", href: "/production/material-variance", group: "quality", icon: ClipboardCheck, requiredGlobalPermissions: ["production.work_order.view", "warehouse.stock.view", "items.items.view"] },
   { title: "اهداف روزانه تولید", href: "/production/daily-targets", group: "quality", icon: BarChart3, requiredGlobalPermissions: ["production.work_order.view", "production.performance.target.view"] },
   { title: "راندمان هدف روزانه", href: "/production/daily-performance", group: "quality", icon: BarChart3, requiredGlobalPermissions: ["production.work_order.view", "production.performance.target.view", "production.performance.view"] },
   { title: "راندمان اپراتورها", href: "/production/operator-performance", group: "quality", icon: BarChart3, requiredGlobalPermissions: ["production.work_order.view", "production.performance.view"] },
   { title: "تحویل محصول نهایی به انبار", href: "/production/finished-receipts", group: "operations", icon: PackagePlus, requiredGlobalPermissions: ["production.work_order.view", "warehouse.stock.view", "items.items.view"], anyGlobalPermissions: ["production.finished_receipt.request", "production.finished_receipt.receive", "production.finished_receipt.quality"] },
-  { title: "برنامه‌ریزی و نسخه مصوب / اعتبار منابع (APS)", href: "/production/aps", group: "planning", icon: CalendarDays, requiredGlobalPermissions: ["production.work_order.view", "production.aps.view"] },
+  { title: "مرکز یکپارچه برنامه‌ریزی (SIPE)", href: "/production/aps/center", group: "planning", icon: BarChart3, requiredGlobalPermissions: ["production.work_order.view"] },
+  { title: "برنامه‌ریزی و نسخه مصوب (APS) / اعتبار منابع", href: "/production/aps", group: "planning", icon: CalendarDays, requiredGlobalPermissions: ["production.work_order.view", "production.aps.view"] },
   { title: "تعمیرات و نگهداری (CMMS)", href: "/production/maintenance", group: "equipment", icon: Settings2, requiredGlobalPermissions: ["production.work_order.view", "production.maintenance.view"] },
   { title: "اتصال و پایش دستگاه‌های صنعتی", href: "/production/device-telemetry", group: "equipment", icon: Network, requiredGlobalPermissions: ["production.work_order.view", "production.telemetry.view"] },
 ];
+type SalesGroupId = "commercial" | "crm" | "product-supply";
+const salesGroups: { id: SalesGroupId; title: string; icon: LucideIcon }[] = [
+  { id: "commercial", title: "فروش و اسناد", icon: ClipboardList },
+  { id: "crm", title: "ارتباط با مشتری", icon: Users },
+  { id: "product-supply", title: "محصول و تأمین", icon: PackageSearch },
+];
 const salesNavigation: NavItem[] = [
   { title: "نمای کلی فروش", href: "/sales", icon: ShoppingCart, permission: "sales.sales_order.view" },
-  { title: "سفارش‌های مشتری (CRM) و اعلان تغییر موعد تولید", href: "/sales/orders", icon: ClipboardList, requiredGlobalPermissions: ["sales.sales_order.view"] },
+  { title: "پیش‌فاکتورها", href: "/sales/quotations", group: "commercial", icon: ClipboardList, requiredGlobalPermissions: ["sales.quotation.view", "sales.customer.view", "items.items.view"] },
+  { title: "پایش تولید برای فروش", href: "/sales/production", group: "product-supply", icon: Factory, requiredGlobalPermissions: ["sales.sales_order.view", "production.work_order.view", "items.items.view"] },
+  { title: "درخواست تولید مازاد", href: "/sales/stock-requests", group: "product-supply", icon: PackagePlus, requiredGlobalPermissions: ["sales.sales_order.view", "sales.stock_production_request.view", "items.items.view"] },
+  { title: "درخواست تعریف محصول", href: "/sales/product-requests", group: "product-supply", icon: PackagePlus, requiredGlobalPermissions: ["sales.sales_order.view", "sales.product_request.view", "items.items.view"] },
+  { title: "کاتالوگ محصولات نهایی", href: "/sales/catalog", group: "product-supply", icon: PackageSearch, requiredGlobalPermissions: ["sales.sales_order.view", "items.items.view", "production.work_order.view"] },
+  { title: "بانک مشتریان و CRM", href: "/sales/customers", group: "crm", icon: Users, permission: "sales.customer.view" },
+  { title: "فرصت‌ها و قیف فروش", href: "/sales/opportunities", group: "crm", icon: BarChart3, requiredPermissions: ["sales.customer_opportunity.view", "sales.customer.view"] },
+  { title: "کارتابل پیگیری مشتریان", href: "/sales/customers/follow-ups", group: "crm", icon: CalendarDays, requiredPermissions: ["sales.customer_followup.view", "sales.customer.view"] },
+  { title: "سفارش‌های مشتری (CRM) و تغییر موعد", href: "/sales/orders", group: "commercial", icon: ClipboardList, requiredGlobalPermissions: ["sales.sales_order.view"] },
+];
+type WarehouseGroupId = "kits" | "inbound" | "outbound" | "inventory" | "supply";
+const warehouseGroups: { id: WarehouseGroupId; title: string; icon: LucideIcon }[] = [
+  { id: "kits", title: "تحویل مواد به تولید", icon: Boxes },
+  { id: "inbound", title: "ورود کالا و کنترل کیفیت", icon: PackagePlus },
+  { id: "outbound", title: "آماده‌سازی ارسال", icon: ShoppingCart },
+  { id: "inventory", title: "موجودی و ردیابی", icon: PackageSearch },
+  { id: "supply", title: "تأمین و خرید", icon: ClipboardList },
 ];
 const warehouseNavigation: NavItem[] = [
   { title: "نمای کلی انبار", href: "/warehouse", icon: Warehouse, permission: "warehouse.stock.view" },
-  { title: "موجودی کالا", href: "/warehouse/stock", icon: PackageSearch, permission: "warehouse.stock.view" },
-  { title: "رزروهای فعال (فروش و تولید)", href: "/warehouse/reservations", icon: ClipboardList, permission: "warehouse.stock.view" },
-  { title: "گردش‌های انبار", href: "/warehouse/movements", icon: ArrowLeftRight, permission: "warehouse.stock.view" },
-  { title: "ردیابی بچ و تطبیق موجودی", href: "/warehouse/batch-trace", icon: PackageSearch, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view"] },
-  { title: "بسته‌بندی سفارش", href: "/warehouse/packing-manifests", icon: ClipboardCheck, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "sales.sales_order.view", "production.work_order.view", "warehouse.packing.view"] },
-  { title: "پیش‌بررسی بسته‌بندی سفارش", href: "/warehouse/packing-readiness", icon: ClipboardCheck, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "sales.sales_order.view", "production.work_order.view"] },
-  { title: "انبارگردانی و شمارش فیزیکی", href: "/warehouse/stock-counts", icon: ClipboardCheck, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.stock_count.view"] },
-  { title: "رسید کالا", href: "/warehouse/receipts", icon: PackagePlus, permission: "warehouse.goods_receipt.view" },
-  { title: "کنترل کیفیت ورودی", href: "/warehouse/quality", icon: ClipboardCheck, permission: "warehouse.goods_receipt.view" },
-  { title: "اندازه‌گیری رول و وزن", href: "/warehouse/measurements", icon: ClipboardCheck, permission: "warehouse.stock.view" },
-  { title: "تأمین‌کنندگان", href: "/warehouse/suppliers", icon: Building2, permission: "warehouse.goods_receipt.create" },
-  { title: "تأمین کسری و پیگیری خرید", href: "/warehouse/production-supply", icon: ClipboardList, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.purchase_request.view"] },
-  { title: "درخواست خرید", href: "/warehouse/purchase-requests", icon: ClipboardList, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.purchase_request.view"] },
-  { title: "سفارش خرید", href: "/warehouse/purchase-orders", icon: ShoppingCart, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.purchase_request.view", "warehouse.purchase_order.view"] },
-  { title: "برنامه کیت‌های ۱۰۰تایی", href: "/warehouse/issue-plan", icon: Boxes, requiredPermissions: ["warehouse.stock.view", "production.work_order.view"] },
-  { title: "حواله و تحویل QR کیت‌ها / تکمیل مواد", href: "/warehouse/material-kits", icon: Boxes, requiredPermissions: ["warehouse.stock.view", "production.work_order.view"] },
-  { title: "دریافت برگشت QR تولید", href: "/warehouse/production-returns", icon: PackagePlus, permission: "warehouse.stock.view" },
+  { title: "موجودی کالا", href: "/warehouse/stock", icon: PackageSearch, permission: "warehouse.stock.view", group: "inventory" },
+  { title: "رزروهای فعال (فروش و تولید)", href: "/warehouse/reservations", icon: ClipboardList, permission: "warehouse.stock.view", group: "inventory" },
+  { title: "گردش‌های انبار", href: "/warehouse/movements", icon: ArrowLeftRight, permission: "warehouse.stock.view", group: "inventory" },
+  { title: "فیش خروج عمومی", href: "/warehouse/issue-slips", icon: ClipboardList, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.goods_issue.view"], group: "outbound" },
+  { title: "QR و برچسب نوع کالا", href: "/warehouse/item-labels", icon: PackageSearch, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view"], group: "inventory" },
+  { title: "ردیابی بچ و تطبیق موجودی", href: "/warehouse/batch-trace", icon: PackageSearch, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view"], group: "inventory" },
+  { title: "بسته‌بندی سفارش", href: "/warehouse/packing-manifests", icon: ClipboardCheck, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "sales.sales_order.view", "production.work_order.view", "warehouse.packing.view"], group: "outbound" },
+  { title: "پیش‌بررسی بسته‌بندی سفارش", href: "/warehouse/packing-readiness", icon: ClipboardCheck, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "sales.sales_order.view", "production.work_order.view"], group: "outbound" },
+  { title: "انبارگردانی و شمارش فیزیکی", href: "/warehouse/stock-counts", icon: ClipboardCheck, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.stock_count.view"], group: "inventory" },
+  { title: "رسید کالا", href: "/warehouse/receipts", icon: PackagePlus, permission: "warehouse.goods_receipt.view", group: "inbound" },
+  { title: "کنترل کیفیت ورودی", href: "/warehouse/quality", icon: ClipboardCheck, permission: "warehouse.goods_receipt.view", group: "inbound" },
+  { title: "اندازه‌گیری رول و وزن", href: "/warehouse/measurements", icon: ClipboardCheck, permission: "warehouse.stock.view", group: "inbound" },
+  { title: "تأمین‌کنندگان", href: "/warehouse/suppliers", icon: Building2, permission: "warehouse.goods_receipt.create", group: "inbound" },
+  { title: "تأمین کسری و پیگیری خرید", href: "/warehouse/production-supply", icon: ClipboardList, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.purchase_request.view"], group: "supply" },
+  { title: "تأمین پیشگیرانه مواد و پیش‌بینی موجودی", href: "/warehouse/production-supply/preventive", icon: BarChart3, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "production.work_order.view"], group: "supply" },
+  { title: "درخواست خرید", href: "/warehouse/purchase-requests", icon: ClipboardList, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.purchase_request.view"], group: "supply" },
+  { title: "سفارش خرید", href: "/warehouse/purchase-orders", icon: ShoppingCart, requiredGlobalPermissions: ["warehouse.stock.view", "items.items.view", "warehouse.purchase_request.view", "warehouse.purchase_order.view"], group: "supply" },
+  { title: "پیش‌نمایش مواد پک", href: "/warehouse/issue-plan", icon: Boxes, requiredGlobalPermissions: ["warehouse.stock.view", "production.work_order.view"], group: "kits" },
+  { title: "حواله و تحویل QR پک‌ها / تکمیل مواد", href: "/warehouse/material-kits", icon: Boxes, requiredGlobalPermissions: ["warehouse.stock.view", "production.work_order.view"], group: "kits" },
+  { title: "دریافت برگشت QR تولید", href: "/warehouse/production-returns", icon: PackagePlus, permission: "warehouse.stock.view", group: "kits" },
 ];
 const accountingNavigation: NavItem[] = [
+  { title: "طرف حساب‌ها و صورتحساب", href: "/accounting/counterparties", icon: Users, requiredGlobalPermissions: ["accounting.sales_settlement.view", "accounting.customer_statement.view"] },
+  { title: "خزانه و مدیریت چک‌ها", href: "/accounting/cheques", icon: Wallet, requiredGlobalPermissions: ["accounting.sales_settlement.view", "accounting.cheque.view"] },
+  { title: "کارتابل مالی فروش", href: "/accounting/settlements", icon: ClipboardList, requiredGlobalPermissions: ["accounting.sales_settlement.view"] },
+  { title: "مشخصات حقوقی فروشنده", href: "/accounting/company-profile", icon: Building2, requiredGlobalPermissions: ["accounting.company_profile.view"] },
   { title: "نمای کلی حسابداری", href: "/accounting", icon: Calculator, permission: "accounting.payroll.view" },
 ];
 
@@ -223,7 +257,7 @@ function normalizeNavSearch(value: string) {
 function matchesNavSearch(item: NavItem, search: string) {
   const query = normalizeNavSearch(search);
   return normalizeNavSearch(item.title).includes(query) ||
-    Boolean(item.group && productionGroups.some(group => group.id === item.group && normalizeNavSearch(group.title).includes(query)));
+    Boolean(item.group && [...productionGroups, ...warehouseGroups].some(group => group.id === item.group && normalizeNavSearch(group.title).includes(query)));
 }
 /* Tailwind UI Classes */
 const navBase = [
@@ -292,7 +326,7 @@ function SidebarNavLink({ item, active, focusable, onNavigate }: {
   );
 }
 function ProductionNavGroup({ group, items, activeHref, pathname, parentExpanded, searching, onNavigate }: {
-  group: (typeof productionGroups)[number];
+  group: (typeof productionGroups)[number] | (typeof warehouseGroups)[number] | (typeof salesGroups)[number];
   items: NavItem[];
   activeHref: string | undefined;
   pathname: string;
@@ -304,7 +338,7 @@ function ProductionNavGroup({ group, items, activeHref, pathname, parentExpanded
   const active = items.some(item => item.href === activeHref);
   const expanded = searching || (override?.pathname === pathname ? override.open : active);
   if (!items.length) return null;
-  const id = `erp-production-group-${group.id}`;
+  const id = `erp-${warehouseGroups.some(g => g.id === group.id) ? "warehouse" : salesGroups.some(g => g.id === group.id) ? "sales" : "production"}-group-${group.id}`;
   const Icon = group.icon;
   return (
     <div className="space-y-1">
@@ -412,12 +446,12 @@ function AnimatedNavSection({
       >
         <div className="min-h-0 overflow-hidden">
           <nav className="mr-5 mt-2 mb-3 space-y-1 border-r border-slate-200/80 pr-3 group-data-[theme=dark]/theme:border-white/10">
-            {id === "erp-production-submenu" ? (
+            {(id === "erp-production-submenu" || id === "erp-warehouse-submenu" || id === "erp-sales-submenu") ? (
               <>
                 {filteredItems.filter(item => !item.group).map(item => (
                   <SidebarNavLink key={item.href} item={item} active={item.href === activeHref} focusable={expanded} onNavigate={onNavigate} />
                 ))}
-                {productionGroups.map(group => (
+                {(id === "erp-production-submenu" ? productionGroups : id === "erp-sales-submenu" ? salesGroups : warehouseGroups).map(group => (
                   <ProductionNavGroup key={group.id} group={group} items={filteredItems.filter(item => item.group === group.id)} activeHref={activeHref} pathname={pathname} parentExpanded={expanded} searching={Boolean(search.trim())} onNavigate={onNavigate} />
                 ))}
               </>

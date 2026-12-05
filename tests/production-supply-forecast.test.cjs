@@ -1,0 +1,9 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const p=require('../modules/warehouse/supply-forecast-policy.ts');
+const now=new Date('2026-12-01T21:00:00Z');
+const cmd={requestId:'s1',expectedRevision:null,eta:'2026-12-03',note:'supplier estimate'};
+test('Tehran civil day and strict date validity',()=>{assert.equal(p.tehranDay(now),'2026-12-02');assert.equal(p.validDay('2026-02-29'),false);assert.equal(p.validDay('2028-02-29'),true);assert.equal(p.parseForecast(cmd,now).eta,'2026-12-03');});
+test('invalid dates, historical estimates and injected fields rejected',()=>{for(const r of [{...cmd,eta:'2026-12-01'},{...cmd,eta:'2026-13-01'},{...cmd,note:' '},{...cmd,actor:'CEO'},{...cmd,expectedRevision:'/'},{...cmd,eta:123}])assert.throws(()=>p.parseForecast(r,now),{statusCode:400});assert.equal(p.parseForecast({...cmd,eta:null},now).eta,null);});
+test('risk classification is conditional and distinguishes same day',()=>{const f=(eta,today='2026-12-02',qty='1.0000')=>p.forecastState('2026-12-04',eta,today,qty);assert.equal(f(null),'MISSING_ETA');assert.equal(f('2026-12-03'),'EARLY');assert.equal(f('2026-12-04'),'SAME_DAY');assert.equal(f('2026-12-05'),'LATE');assert.equal(f('2026-12-03','2026-12-04'),'ETA_OVERDUE');assert.equal(f(null,'2026-12-05'),'NEED_OVERDUE');assert.equal(f('2026-12-06','2026-12-05'),'NEED_OVERDUE');assert.equal(f(null,'2026-12-05','0.0000'),'NO_SHORTAGE');});
+
+test('today, amount increase, exact decimal comparison and delay days',()=>{assert.equal(p.forecastState('2026-12-04','2026-12-02','2026-12-02','2.1','2.1'),'ETA_TODAY');assert.equal(p.forecastState('2026-12-04','2026-12-03','2026-12-02','99999999999999.9999','99999999999999.9998'),'QUANTITY_CHANGED');assert.equal(p.dayDifference('2026-12-04','2026-12-06'),2);assert.equal(p.dayDifference('2026-12-04','2026-12-03'),-1);});

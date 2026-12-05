@@ -29,11 +29,15 @@ export type AggregateProductionOperationStandard = {
 export type ProductionOperationStandardAvgAggregateOutputType = {
   version: number | null
   goodPerHour: runtime.Decimal | null
+  minGoodPerHour: runtime.Decimal | null
+  maxGoodPerHour: runtime.Decimal | null
 }
 
 export type ProductionOperationStandardSumAggregateOutputType = {
   version: number | null
   goodPerHour: runtime.Decimal | null
+  minGoodPerHour: runtime.Decimal | null
+  maxGoodPerHour: runtime.Decimal | null
 }
 
 export type ProductionOperationStandardMinAggregateOutputType = {
@@ -44,6 +48,8 @@ export type ProductionOperationStandardMinAggregateOutputType = {
   status: $Enums.ProductionStandardStatus | null
   outputUnit: $Enums.UnitOfMeasure | null
   goodPerHour: runtime.Decimal | null
+  minGoodPerHour: runtime.Decimal | null
+  maxGoodPerHour: runtime.Decimal | null
   notes: string | null
   createdByUserId: string | null
   approvedByUserId: string | null
@@ -60,6 +66,8 @@ export type ProductionOperationStandardMaxAggregateOutputType = {
   status: $Enums.ProductionStandardStatus | null
   outputUnit: $Enums.UnitOfMeasure | null
   goodPerHour: runtime.Decimal | null
+  minGoodPerHour: runtime.Decimal | null
+  maxGoodPerHour: runtime.Decimal | null
   notes: string | null
   createdByUserId: string | null
   approvedByUserId: string | null
@@ -76,6 +84,8 @@ export type ProductionOperationStandardCountAggregateOutputType = {
   status: number
   outputUnit: number
   goodPerHour: number
+  minGoodPerHour: number
+  maxGoodPerHour: number
   notes: number
   createdByUserId: number
   approvedByUserId: number
@@ -89,11 +99,15 @@ export type ProductionOperationStandardCountAggregateOutputType = {
 export type ProductionOperationStandardAvgAggregateInputType = {
   version?: true
   goodPerHour?: true
+  minGoodPerHour?: true
+  maxGoodPerHour?: true
 }
 
 export type ProductionOperationStandardSumAggregateInputType = {
   version?: true
   goodPerHour?: true
+  minGoodPerHour?: true
+  maxGoodPerHour?: true
 }
 
 export type ProductionOperationStandardMinAggregateInputType = {
@@ -104,6 +118,8 @@ export type ProductionOperationStandardMinAggregateInputType = {
   status?: true
   outputUnit?: true
   goodPerHour?: true
+  minGoodPerHour?: true
+  maxGoodPerHour?: true
   notes?: true
   createdByUserId?: true
   approvedByUserId?: true
@@ -120,6 +136,8 @@ export type ProductionOperationStandardMaxAggregateInputType = {
   status?: true
   outputUnit?: true
   goodPerHour?: true
+  minGoodPerHour?: true
+  maxGoodPerHour?: true
   notes?: true
   createdByUserId?: true
   approvedByUserId?: true
@@ -136,6 +154,8 @@ export type ProductionOperationStandardCountAggregateInputType = {
   status?: true
   outputUnit?: true
   goodPerHour?: true
+  minGoodPerHour?: true
+  maxGoodPerHour?: true
   notes?: true
   createdByUserId?: true
   approvedByUserId?: true
@@ -239,6 +259,8 @@ export type ProductionOperationStandardGroupByOutputType = {
   status: $Enums.ProductionStandardStatus
   outputUnit: $Enums.UnitOfMeasure
   goodPerHour: runtime.Decimal
+  minGoodPerHour: runtime.Decimal | null
+  maxGoodPerHour: runtime.Decimal | null
   notes: string | null
   createdByUserId: string
   approvedByUserId: string | null
@@ -278,6 +300,8 @@ export type ProductionOperationStandardWhereInput = {
   status?: Prisma.EnumProductionStandardStatusFilter<"ProductionOperationStandard"> | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFilter<"ProductionOperationStandard"> | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFilter<"ProductionOperationStandard"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.DecimalNullableFilter<"ProductionOperationStandard"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.DecimalNullableFilter<"ProductionOperationStandard"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.StringNullableFilter<"ProductionOperationStandard"> | string | null
   createdByUserId?: Prisma.StringFilter<"ProductionOperationStandard"> | string
   approvedByUserId?: Prisma.StringNullableFilter<"ProductionOperationStandard"> | string | null
@@ -296,6 +320,8 @@ export type ProductionOperationStandardOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   outputUnit?: Prisma.SortOrder
   goodPerHour?: Prisma.SortOrder
+  minGoodPerHour?: Prisma.SortOrderInput | Prisma.SortOrder
+  maxGoodPerHour?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
   approvedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -318,6 +344,8 @@ export type ProductionOperationStandardWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumProductionStandardStatusFilter<"ProductionOperationStandard"> | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFilter<"ProductionOperationStandard"> | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFilter<"ProductionOperationStandard"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.DecimalNullableFilter<"ProductionOperationStandard"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.DecimalNullableFilter<"ProductionOperationStandard"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.StringNullableFilter<"ProductionOperationStandard"> | string | null
   createdByUserId?: Prisma.StringFilter<"ProductionOperationStandard"> | string
   approvedByUserId?: Prisma.StringNullableFilter<"ProductionOperationStandard"> | string | null
@@ -336,6 +364,8 @@ export type ProductionOperationStandardOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   outputUnit?: Prisma.SortOrder
   goodPerHour?: Prisma.SortOrder
+  minGoodPerHour?: Prisma.SortOrderInput | Prisma.SortOrder
+  maxGoodPerHour?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
   approvedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -360,6 +390,8 @@ export type ProductionOperationStandardScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumProductionStandardStatusWithAggregatesFilter<"ProductionOperationStandard"> | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureWithAggregatesFilter<"ProductionOperationStandard"> | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalWithAggregatesFilter<"ProductionOperationStandard"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.DecimalNullableWithAggregatesFilter<"ProductionOperationStandard"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.DecimalNullableWithAggregatesFilter<"ProductionOperationStandard"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"ProductionOperationStandard"> | string | null
   createdByUserId?: Prisma.StringWithAggregatesFilter<"ProductionOperationStandard"> | string
   approvedByUserId?: Prisma.StringNullableWithAggregatesFilter<"ProductionOperationStandard"> | string | null
@@ -374,6 +406,8 @@ export type ProductionOperationStandardCreateInput = {
   status?: $Enums.ProductionStandardStatus
   outputUnit: $Enums.UnitOfMeasure
   goodPerHour: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: string | null
   createdByUserId: string
   approvedByUserId?: string | null
@@ -392,6 +426,8 @@ export type ProductionOperationStandardUncheckedCreateInput = {
   status?: $Enums.ProductionStandardStatus
   outputUnit: $Enums.UnitOfMeasure
   goodPerHour: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: string | null
   createdByUserId: string
   approvedByUserId?: string | null
@@ -406,6 +442,8 @@ export type ProductionOperationStandardUpdateInput = {
   status?: Prisma.EnumProductionStandardStatusFieldUpdateOperationsInput | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -424,6 +462,8 @@ export type ProductionOperationStandardUncheckedUpdateInput = {
   status?: Prisma.EnumProductionStandardStatusFieldUpdateOperationsInput | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -440,6 +480,8 @@ export type ProductionOperationStandardCreateManyInput = {
   status?: $Enums.ProductionStandardStatus
   outputUnit: $Enums.UnitOfMeasure
   goodPerHour: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: string | null
   createdByUserId: string
   approvedByUserId?: string | null
@@ -454,6 +496,8 @@ export type ProductionOperationStandardUpdateManyMutationInput = {
   status?: Prisma.EnumProductionStandardStatusFieldUpdateOperationsInput | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -470,6 +514,8 @@ export type ProductionOperationStandardUncheckedUpdateManyInput = {
   status?: Prisma.EnumProductionStandardStatusFieldUpdateOperationsInput | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -502,6 +548,8 @@ export type ProductionOperationStandardCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   outputUnit?: Prisma.SortOrder
   goodPerHour?: Prisma.SortOrder
+  minGoodPerHour?: Prisma.SortOrder
+  maxGoodPerHour?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
   approvedByUserId?: Prisma.SortOrder
@@ -513,6 +561,8 @@ export type ProductionOperationStandardCountOrderByAggregateInput = {
 export type ProductionOperationStandardAvgOrderByAggregateInput = {
   version?: Prisma.SortOrder
   goodPerHour?: Prisma.SortOrder
+  minGoodPerHour?: Prisma.SortOrder
+  maxGoodPerHour?: Prisma.SortOrder
 }
 
 export type ProductionOperationStandardMaxOrderByAggregateInput = {
@@ -523,6 +573,8 @@ export type ProductionOperationStandardMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   outputUnit?: Prisma.SortOrder
   goodPerHour?: Prisma.SortOrder
+  minGoodPerHour?: Prisma.SortOrder
+  maxGoodPerHour?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
   approvedByUserId?: Prisma.SortOrder
@@ -539,6 +591,8 @@ export type ProductionOperationStandardMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   outputUnit?: Prisma.SortOrder
   goodPerHour?: Prisma.SortOrder
+  minGoodPerHour?: Prisma.SortOrder
+  maxGoodPerHour?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   createdByUserId?: Prisma.SortOrder
   approvedByUserId?: Prisma.SortOrder
@@ -550,6 +604,8 @@ export type ProductionOperationStandardMinOrderByAggregateInput = {
 export type ProductionOperationStandardSumOrderByAggregateInput = {
   version?: Prisma.SortOrder
   goodPerHour?: Prisma.SortOrder
+  minGoodPerHour?: Prisma.SortOrder
+  maxGoodPerHour?: Prisma.SortOrder
 }
 
 export type ProductionOperationStandardCreateNestedManyWithoutRoutingStepInput = {
@@ -646,6 +702,8 @@ export type ProductionOperationStandardCreateWithoutRoutingStepInput = {
   status?: $Enums.ProductionStandardStatus
   outputUnit: $Enums.UnitOfMeasure
   goodPerHour: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: string | null
   createdByUserId: string
   approvedByUserId?: string | null
@@ -662,6 +720,8 @@ export type ProductionOperationStandardUncheckedCreateWithoutRoutingStepInput = 
   status?: $Enums.ProductionStandardStatus
   outputUnit: $Enums.UnitOfMeasure
   goodPerHour: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: string | null
   createdByUserId: string
   approvedByUserId?: string | null
@@ -707,6 +767,8 @@ export type ProductionOperationStandardScalarWhereInput = {
   status?: Prisma.EnumProductionStandardStatusFilter<"ProductionOperationStandard"> | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFilter<"ProductionOperationStandard"> | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFilter<"ProductionOperationStandard"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.DecimalNullableFilter<"ProductionOperationStandard"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.DecimalNullableFilter<"ProductionOperationStandard"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.StringNullableFilter<"ProductionOperationStandard"> | string | null
   createdByUserId?: Prisma.StringFilter<"ProductionOperationStandard"> | string
   approvedByUserId?: Prisma.StringNullableFilter<"ProductionOperationStandard"> | string | null
@@ -721,6 +783,8 @@ export type ProductionOperationStandardCreateWithoutMachineInput = {
   status?: $Enums.ProductionStandardStatus
   outputUnit: $Enums.UnitOfMeasure
   goodPerHour: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: string | null
   createdByUserId: string
   approvedByUserId?: string | null
@@ -737,6 +801,8 @@ export type ProductionOperationStandardUncheckedCreateWithoutMachineInput = {
   status?: $Enums.ProductionStandardStatus
   outputUnit: $Enums.UnitOfMeasure
   goodPerHour: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: string | null
   createdByUserId: string
   approvedByUserId?: string | null
@@ -778,6 +844,8 @@ export type ProductionOperationStandardCreateManyRoutingStepInput = {
   status?: $Enums.ProductionStandardStatus
   outputUnit: $Enums.UnitOfMeasure
   goodPerHour: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: string | null
   createdByUserId: string
   approvedByUserId?: string | null
@@ -792,6 +860,8 @@ export type ProductionOperationStandardUpdateWithoutRoutingStepInput = {
   status?: Prisma.EnumProductionStandardStatusFieldUpdateOperationsInput | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -808,6 +878,8 @@ export type ProductionOperationStandardUncheckedUpdateWithoutRoutingStepInput = 
   status?: Prisma.EnumProductionStandardStatusFieldUpdateOperationsInput | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -823,6 +895,8 @@ export type ProductionOperationStandardUncheckedUpdateManyWithoutRoutingStepInpu
   status?: Prisma.EnumProductionStandardStatusFieldUpdateOperationsInput | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -838,6 +912,8 @@ export type ProductionOperationStandardCreateManyMachineInput = {
   status?: $Enums.ProductionStandardStatus
   outputUnit: $Enums.UnitOfMeasure
   goodPerHour: runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: string | null
   createdByUserId: string
   approvedByUserId?: string | null
@@ -852,6 +928,8 @@ export type ProductionOperationStandardUpdateWithoutMachineInput = {
   status?: Prisma.EnumProductionStandardStatusFieldUpdateOperationsInput | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -868,6 +946,8 @@ export type ProductionOperationStandardUncheckedUpdateWithoutMachineInput = {
   status?: Prisma.EnumProductionStandardStatusFieldUpdateOperationsInput | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -883,6 +963,8 @@ export type ProductionOperationStandardUncheckedUpdateManyWithoutMachineInput = 
   status?: Prisma.EnumProductionStandardStatusFieldUpdateOperationsInput | $Enums.ProductionStandardStatus
   outputUnit?: Prisma.EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
   goodPerHour?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  minGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  maxGoodPerHour?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdByUserId?: Prisma.StringFieldUpdateOperationsInput | string
   approvedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -901,6 +983,8 @@ export type ProductionOperationStandardSelect<ExtArgs extends runtime.Types.Exte
   status?: boolean
   outputUnit?: boolean
   goodPerHour?: boolean
+  minGoodPerHour?: boolean
+  maxGoodPerHour?: boolean
   notes?: boolean
   createdByUserId?: boolean
   approvedByUserId?: boolean
@@ -919,6 +1003,8 @@ export type ProductionOperationStandardSelectCreateManyAndReturn<ExtArgs extends
   status?: boolean
   outputUnit?: boolean
   goodPerHour?: boolean
+  minGoodPerHour?: boolean
+  maxGoodPerHour?: boolean
   notes?: boolean
   createdByUserId?: boolean
   approvedByUserId?: boolean
@@ -937,6 +1023,8 @@ export type ProductionOperationStandardSelectUpdateManyAndReturn<ExtArgs extends
   status?: boolean
   outputUnit?: boolean
   goodPerHour?: boolean
+  minGoodPerHour?: boolean
+  maxGoodPerHour?: boolean
   notes?: boolean
   createdByUserId?: boolean
   approvedByUserId?: boolean
@@ -955,6 +1043,8 @@ export type ProductionOperationStandardSelectScalar = {
   status?: boolean
   outputUnit?: boolean
   goodPerHour?: boolean
+  minGoodPerHour?: boolean
+  maxGoodPerHour?: boolean
   notes?: boolean
   createdByUserId?: boolean
   approvedByUserId?: boolean
@@ -963,7 +1053,7 @@ export type ProductionOperationStandardSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProductionOperationStandardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "machineId" | "routingStepId" | "version" | "status" | "outputUnit" | "goodPerHour" | "notes" | "createdByUserId" | "approvedByUserId" | "activatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["productionOperationStandard"]>
+export type ProductionOperationStandardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "machineId" | "routingStepId" | "version" | "status" | "outputUnit" | "goodPerHour" | "minGoodPerHour" | "maxGoodPerHour" | "notes" | "createdByUserId" | "approvedByUserId" | "activatedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["productionOperationStandard"]>
 export type ProductionOperationStandardInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   machine?: boolean | Prisma.ProductionMachineDefaultArgs<ExtArgs>
   routingStep?: boolean | Prisma.RoutingStepDefaultArgs<ExtArgs>
@@ -991,6 +1081,8 @@ export type $ProductionOperationStandardPayload<ExtArgs extends runtime.Types.Ex
     status: $Enums.ProductionStandardStatus
     outputUnit: $Enums.UnitOfMeasure
     goodPerHour: runtime.Decimal
+    minGoodPerHour: runtime.Decimal | null
+    maxGoodPerHour: runtime.Decimal | null
     notes: string | null
     createdByUserId: string
     approvedByUserId: string | null
@@ -1429,6 +1521,8 @@ export interface ProductionOperationStandardFieldRefs {
   readonly status: Prisma.FieldRef<"ProductionOperationStandard", 'ProductionStandardStatus'>
   readonly outputUnit: Prisma.FieldRef<"ProductionOperationStandard", 'UnitOfMeasure'>
   readonly goodPerHour: Prisma.FieldRef<"ProductionOperationStandard", 'Decimal'>
+  readonly minGoodPerHour: Prisma.FieldRef<"ProductionOperationStandard", 'Decimal'>
+  readonly maxGoodPerHour: Prisma.FieldRef<"ProductionOperationStandard", 'Decimal'>
   readonly notes: Prisma.FieldRef<"ProductionOperationStandard", 'String'>
   readonly createdByUserId: Prisma.FieldRef<"ProductionOperationStandard", 'String'>
   readonly approvedByUserId: Prisma.FieldRef<"ProductionOperationStandard", 'String'>

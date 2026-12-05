@@ -237,7 +237,7 @@ export async function offerStationHandoff(raw: unknown, actor: string) {
       fail("تحویل اول با مسئول دریافت انبار و انتقال‌های بعدی فقط با اپراتور تحویل‌گیرنده قبلی است.", 403);
     }
     const now = new Date();
-    if (previousStepIndex > 0 && (!assignment.operator.isActive || assignment.operator.accessLevel !== "ERP" || assignment.session.startsAt > now || assignment.session.endsAt <= now)) fail("اپراتور مقصد باید در جلسه شیفت فعال تخصیص یافته باشد.", 403);
+    if (!assignment.operator.isActive || assignment.operator.accessLevel !== "ERP" || assignment.session.endsAt <= now || (previousStepIndex > 0 && assignment.session.startsAt > now)) fail("اپراتور مقصد باید در جلسه شیفت فعال تخصیص یافته باشد.", 403);
     if (previousStepIndex > 0 && qrCode !== kit.qrCode) fail("برای ارسال پک باید QR اصلی همان پک را اسکن کنید.", 403);
     if (previousStepIndex === 0 && qrCode !== null && qrCode !== kit.qrCode) fail("QR متعلق به این پک نیست.", 403);
     if (previousStepIndex > 0) {
@@ -279,13 +279,14 @@ export async function acceptStationHandoff(id: string, raw: unknown, actor: stri
   identifier(id);
   const qrCode = parseQrAction(raw);
   return serializable(async tx => {
-    const handoff = await tx.productionStationHandoff.findUnique({ where: { id }, select: { status: true, qrCode: true, offeredByUserId: true, assignmentId: true, routingStepId: true, kitId: true, kit: { select: { qrCode: true, status: true, workOrderId: true, sequence: true, targetFinishedPieces: true, workOrder: { select: { status: true } } } }, assignment: { select: { machineId: true, sessionId: true, operatorUserId: true, machine: { select: { status: true } }, session: { select: { workOrderId: true, startsAt: true, endsAt: true } } } } } });
+    const handoff = await tx.productionStationHandoff.findUnique({ where: { id }, select: { status: true, qrCode: true, offeredByUserId: true, assignmentId: true, routingStepId: true, kitId: true, kit: { select: { qrCode: true, status: true, workOrderId: true, sequence: true, targetFinishedPieces: true, workOrder: { select: { status: true } } } }, assignment: { select: { machineId: true, sessionId: true, operatorUserId: true, operator: { select: { isActive: true, accessLevel: true } }, machine: { select: { status: true } }, session: { select: { workOrderId: true, startsAt: true, endsAt: true } } } } } });
     if (!handoff || (handoff.qrCode !== qrCode && handoff.kit.qrCode !== qrCode) || handoff.assignment.operatorUserId !== actor) fail("این QR برای شما و این دستگاه صادر نشده است.", 403);
     if (handoff.kit.status !== "ACCEPTED" || !["RELEASED", "IN_PROGRESS"].includes(handoff.kit.workOrder.status) || handoff.assignment.session.workOrderId !== handoff.kit.workOrderId || handoff.assignment.machine.status !== "ACTIVE") fail("پک، دستور تولید یا دستگاه مقصد فعال نیست.");
     if (handoff.status !== "OFFERED") fail("این مرحله قبلاً تحویل گرفته شده است.");
     if (handoff.offeredByUserId === actor) fail("تحویل‌دهنده و تحویل‌گیرنده باید متفاوت باشند.");
     await guardManaged(tx, handoff.assignmentId, handoff.routingStepId);
     const acceptedAt = new Date();
+    if (!handoff.assignment.operator.isActive || handoff.assignment.operator.accessLevel !== "ERP" || handoff.assignment.session.startsAt > acceptedAt || handoff.assignment.session.endsAt <= acceptedAt) fail("تحویل فقط به اپراتور فعال در جلسه شیفت جاری مجاز است.", 403);
     const approved = await guardApsCustody(tx, {orderId:handoff.kit.workOrderId,kitId:handoff.kitId,stepId:handoff.routingStepId,assignmentId:handoff.assignmentId,machineId:handoff.assignment.machineId,operatorId:handoff.assignment.operatorUserId,sessionId:handoff.assignment.sessionId,sessionStart:handoff.assignment.session.startsAt,sessionEnd:handoff.assignment.session.endsAt,kitSequence:handoff.kit.sequence,target:handoff.kit.targetFinishedPieces,now:acceptedAt,action:"ACCEPT"});
     const changed = await tx.productionStationHandoff.updateMany({ where: { id, status: "OFFERED" }, data: { status: "ACCEPTED", acceptedByUserId: actor, acceptedAt } });
     if (changed.count !== 1) fail("این مرحله هم‌زمان تحویل گرفته شد.");

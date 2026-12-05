@@ -21,7 +21,6 @@ import {
   ShieldCheck,
   Timer,
   Users,
-  Wallet,
 } from "lucide-react";
 import { allocationKinds, assertClassifiedAllocation } from "@/modules/attendance/monthly-allocation-policy";
 import { ALLOCATION_LABELS } from "@/modules/attendance/work-allocation-policy";

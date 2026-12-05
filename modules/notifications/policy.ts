@@ -7,11 +7,14 @@ export const NOTIFICATION_PERMISSIONS = {
   shifts: 'attendance.notification.receive',
   sales: 'sales.notification.receive',
   production: 'production.notification.receive',
+  planning: 'production.notification.receive',
   warehouse: 'warehouse.notification.receive',
+  supply: 'warehouse.notification.receive',
+  cheques: 'accounting.notification.receive',
 } as const;
 export type NotificationCategory = keyof typeof NOTIFICATION_PERMISSIONS;
-export const NOTIFICATION_LABELS: Record<NotificationCategory,string> = {letters:'مکاتبات',oversight:'نظارت گردش',tasks:'وظایف',leave:'مرخصی',shifts:'شیفت استثنایی',sales:'فروش',production:'تولید',warehouse:'انبار'};
-export const NOTIFICATION_PATHS: Record<NotificationCategory,string> = {letters:'/correspondence',oversight:'/correspondence/oversight',tasks:'/tasks',leave:'/attendance/leave/reviews',shifts:'/attendance/exceptional-shifts',sales:'/sales/orders',production:'/production/incoming-orders',warehouse:'/warehouse/purchase-requests'};
+export const NOTIFICATION_LABELS: Record<NotificationCategory,string> = {letters:'مکاتبات',oversight:'نظارت گردش',tasks:'وظایف',leave:'مرخصی',shifts:'شیفت استثنایی',sales:'فروش',production:'تولید',planning:'بازبینی برنامه تولید',warehouse:'انبار',supply:'تأمین مواد',cheques:'سررسید چک'};
+export const NOTIFICATION_PATHS: Record<NotificationCategory,string> = {letters:'/correspondence',oversight:'/correspondence/oversight',tasks:'/tasks',leave:'/attendance/leave/reviews',shifts:'/attendance/exceptional-shifts',sales:'/sales/orders',production:'/production/incoming-orders',planning:'/production/aps/deviation',warehouse:'/warehouse/purchase-requests',supply:'/warehouse/production-supply/preventive',cheques:'/accounting/cheques'};
 export const FEED_LIMIT = 50;
 export const STREAM_INTERVAL = 10000;
 export const STREAM_LIFETIME = 50000;

@@ -16,7 +16,7 @@ export default function PurchaseForm({ticket,actions=[],prefillSku}:{ticket?:{id
       const r=await fetch("/api/warehouse/purchase-requests",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",cache:"no-store",body:JSON.stringify(body)});
       const data=await r.json() as {success?:boolean;message?:string;error?:string;data?:{id:string}};
       if(!r.ok||data.success===false||!data.data?.id){if(r.status===400||r.status===422){requestId.current=null;throw new Error(data.message||data.error||"ورودی نامعتبر است.");}setLocked(true);throw new Error(data.message||data.error||"نتیجه ثبت مشخص نیست.");}
-      setLocked(true);window.location.assign(`/warehouse/purchase-requests?status=ALL&requestId=${encodeURIComponent(data.data.id)}`);
+      setLocked(true);window.location.assign(new URL(`/warehouse/purchase-requests?status=ALL&requestId=${encodeURIComponent(data.data.id)}`, window.location.origin).href);
     }catch(e){if(requestId.current||ticket){setLocked(true);setLockedId(requestId.current); }setError(e instanceof Error?e.message:"نتیجه ثبت مشخص نیست.");}finally{pending.current=false;setBusy(false);}
   }
   return <form onSubmit={submit} className="rounded-xl border border-slate-400/25 p-4 space-y-3"><fieldset disabled={busy||locked} className="space-y-3">

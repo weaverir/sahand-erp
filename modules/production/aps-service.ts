@@ -8,8 +8,19 @@ import { activeRate, approvedWindows, ApsError, APS_VIEW, planKits, type Kit, ty
 
 import { verifyPreparedMaterials } from "./aps-material-policy";
 import { KIT_REFERENCE_TYPE } from "../warehouse/material-kit-policy";
-import { activeCapacity, activeCapacityQuery } from "./aps-capacity-policy";
+import { activeCapacity, activeCapacityQuery, assignmentCapacityConflict, type ApsCapacity } from "./aps-capacity-policy";
 import { summarizeApsOrders } from "./aps-order-policy";
+import { readAdaptiveRates } from "./aps-adaptive-reader";
+import { compareApsScenarios, type CapacityBounds } from "./aps-comparison-policy";
+
+import { buildApsDraft, type ApsDraft } from "./aps-draft-policy";
+import type { DraftLock } from "./aps-policy";
+import { selectResourceSuggestions, resourceBlockers, type ResourceCandidate } from "./aps-resource-policy";
+
+import {buildSupplyScenario,type SupplyScenarioSnapshot} from "./aps-supply-scenario-policy";
+import { buildRecovery, recoveryId } from "./aps-recovery-policy";
+import { buildWipRecovery } from "./aps-wip-recovery-policy";
+import { DEVIATION_LIMIT } from "./aps-deviation-policy";
 
 const KIT_LIMIT=200, BOOKING_LIMIT=500, EVIDENCE_LIMIT=3000, OPERATOR_LIMIT=80;
 const kitSelect={id:true,sequence:true,targetFinishedPieces:true,status:true,acceptedAt:true,
@@ -30,8 +41,36 @@ function bound(length:number,max:number,message:string){if(length>max)throw new 
 export async function readAps(actor:string,query:ReturnType<typeof parseApsQuery>){
   return prisma.$transaction(tx=>readApsInTransaction(tx,actor,query),{isolationLevel:"RepeatableRead",timeout:30000});
 }
-export async function readApsInTransaction(tx:Prisma.TransactionClient,actor:string,query:ReturnType<typeof parseApsQuery>){
+export async function readApsComparison(actor:string,query:ReturnType<typeof parseApsQuery>,priority:readonly string[],adaptive=false){
+  return prisma.$transaction(tx=>readApsInTransaction(tx,actor,{...query,scope:query.scope??"orders"},priority,undefined,false,undefined,adaptive),{isolationLevel:"RepeatableRead",timeout:30000});
+}
+export async function readApsDraft(actor:string,query:ReturnType<typeof parseApsQuery>,priority:readonly string[],locks:readonly DraftLock[]):Promise<ApsDraft>{
+  const data=await prisma.$transaction(tx=>readApsInTransaction(tx,actor,{...query,scope:query.scope??"orders"},undefined,{priority,locks}),{isolationLevel:"RepeatableRead",timeout:30000});
+  if(!data.draft)throw new ApsError("پیش‌نمایش دستی در دسترس نیست.");return data.draft;
+}
+export async function readApsResources(actor:string,query:ReturnType<typeof parseApsQuery>){
+  const data=await prisma.$transaction(tx=>readApsInTransaction(tx,actor,{...query,scope:query.scope??"orders"},undefined,undefined,true),{isolationLevel:"RepeatableRead",timeout:30000});
+  if(!data.resources)throw new ApsError("پیشنهاد منابع در دسترس نیست.");
+  return {asOf:data.asOf,horizon:data.horizon,resources:data.resources};
+}
+export async function readApsRecovery(actor:string,query:ReturnType<typeof parseApsQuery>,baselineId:string){
+  const id=recoveryId(baselineId);
+  const data=await prisma.$transaction(tx=>readApsInTransaction(tx,actor,{...query,scope:"reserved"},undefined,undefined,false,undefined,false,id),{isolationLevel:"RepeatableRead",timeout:30000});
+  if(!data.recovery)throw new ApsError("پیش‌نمایش جایگزین در دسترس نیست.");
+  return data.recovery;
+}
+export async function readApsWipRecovery(actor:string,query:ReturnType<typeof parseApsQuery>,baselineId:string){
+  const id=recoveryId(baselineId);
+  const data=await prisma.$transaction(tx=>readApsInTransaction(tx,actor,{...query,scope:"reserved"},undefined,undefined,false,undefined,false,id,true),{isolationLevel:"RepeatableRead",timeout:30000});
+  if(!data.wipRecovery)throw new ApsError("پیش‌نمایش ادامه تولید در دسترس نیست.");
+  return data.wipRecovery;
+}
+export async function readApsInTransaction(tx:Prisma.TransactionClient,actor:string,query:ReturnType<typeof parseApsQuery>,comparisonPriority?:readonly string[],draftRequest?:{priority:readonly string[];locks:readonly DraftLock[]},suggestResources=false,supplySnapshot?:SupplyScenarioSnapshot,adaptive=false,recoveryBaselineId?:string,wipRecoveryRequested=false){
     const {now,horizon,buffer}=query;
+    if(wipRecoveryRequested&&recoveryBaselineId===undefined)throw new ApsError("شناسه نسخه مصوب لازم است.",400);
+    if(recoveryBaselineId!==undefined&&(query.scope!=="reserved"||comparisonPriority!==undefined||draftRequest!==undefined||suggestResources||supplySnapshot!==undefined||adaptive))throw new ApsError("بازبرنامه‌ریزی فقط پیش‌نمایش مستقل است.",400);
+    if(adaptive&&(comparisonPriority===undefined||draftRequest!==undefined||suggestResources||supplySnapshot!==undefined))throw new ApsError("یادگیری فقط در مقایسه مستقل مجاز است.",400);
+    if(supplySnapshot&&(query.scope!=="reserved"||comparisonPriority!==undefined||draftRequest!==undefined||suggestResources))throw new ApsError("سناریوی تأمین فقط برای پیش‌نمایش مستقل مجاز است.",400);
     const grants=await Promise.all(["production.work_order.view",APS_VIEW,...(query.scope==="reserved"?["warehouse.stock.view","items.items.view"]:[])].map(permission=>checkPermission({userId:actor,permission},tx)));
     if(grants.some(g=>!g.allowed||!g.scopes.includes("ALL")))throw new ApsError("مجوز سراسری برنامه‌ریزی تولید لازم است.",403);
     // Keep all selected orders' kits and all overlapping bookings in the same read snapshot.
@@ -46,6 +85,8 @@ export async function readApsInTransaction(tx:Prisma.TransactionClient,actor:str
     const operators=[...new Set(candidates.map(b=>b.operatorUserId))],machines=[...new Set(candidates.map(b=>b.machineId))],steps=[...new Set(candidates.flatMap(b=>b.routingStepId?[b.routingStepId]:[]))];
     bound(operators.length,OPERATOR_LIMIT,"بیش از ۸۰ اپراتور در افق برنامه‌ریزی.");
     const slots:Slot[]=[];
+    let adaptiveStandards:Rate[]=[];
+    const bounds=new Map<string,CapacityBounds>();
     const diagnostics:Record<string,number>={};
     const reject=(reason:string)=>{diagnostics[reason]=(diagnostics[reason]??0)+1;};
     if(candidates.length){
@@ -54,11 +95,13 @@ export async function readApsInTransaction(tx:Prisma.TransactionClient,actor:str
         tx.productionOperatorCapacity.findMany({where:{operatorUserId:{in:operators}},select:{operatorUserId:true,maxMachines:true}}),
         tx.employeeAssignment.findMany({where:{userId:{in:operators},status:"ACTIVE",startDate:{lte:horizon},OR:[{endDate:null},{endDate:{gte:now}}]},select:{userId:true,startDate:true,endDate:true},take:EVIDENCE_LIMIT+1}),
         tx.employeeShiftScheduleSegment.findMany({where:{schedule:{employeeUserId:{in:operators},status:"APPROVED"},startsAt:{lt:horizon},endsAt:{gt:now}},select:{schedule:{select:{employeeUserId:true}},workDate:true,workShiftId:true,startsAt:true,endsAt:true},take:EVIDENCE_LIMIT+1}),
-        tx.productionOperationStandard.findMany({where:{machineId:{in:machines},routingStepId:{in:steps},status:{in:["ACTIVE","RETIRED"]},activatedAt:{lte:now}},select:{id:true,machineId:true,routingStepId:true,status:true,outputUnit:true,goodPerHour:true,version:true,activatedAt:true,createdByUserId:true,approvedByUserId:true},take:EVIDENCE_LIMIT+1}),
+        tx.productionOperationStandard.findMany({where:{machineId:{in:machines},routingStepId:{in:steps},status:{in:["ACTIVE","RETIRED"]},activatedAt:{lte:now}},select:{id:true,machineId:true,routingStepId:true,status:true,outputUnit:true,goodPerHour:true,minGoodPerHour:true,maxGoodPerHour:true,version:true,activatedAt:true,createdByUserId:true,approvedByUserId:true},take:EVIDENCE_LIMIT+1}),
         Promise.all(operators.map(async id=>({id,allowed:(await checkPermission({userId:id,permission:"production.work_order.view"},tx)).allowed}))),
       ]);
       for(const r of [qualifications,memberships,segments,rateRows])bound(r.length,EVIDENCE_LIMIT,"شواهد صلاحیت، شیفت یا استاندارد بیش از سقف است.");
       const rates:Rate[]=rateRows.map(r=>({id:r.id,machineId:r.machineId,stepId:r.routingStepId,status:r.status,unit:r.outputUnit,rate:r.goodPerHour.toString(),version:r.version,activated:r.activatedAt,creator:r.createdByUserId,approver:r.approvedByUserId}));
+      if(adaptive)adaptiveStandards=rates;
+      if(comparisonPriority!==undefined)for(const r of rateRows)bounds.set(r.id,{min:r.minGoodPerHour?.toString()??null,max:r.maxGoodPerHour?.toString()??null});
       const holidayCache=new Map<string,Awaited<ReturnType<typeof productionHolidaySchedule>>>();
       for(const b of candidates){
         const s=b.session,r=b.routingStep;
@@ -104,8 +147,106 @@ export async function readApsInTransaction(tx:Prisma.TransactionClient,actor:str
         verified=verifyPreparedMaterials(orderInputs??[],evidence,balances,holds,moves.flatMap(m=>m.referenceId?[m.referenceId]:[]));
       }
     }
-    const capacity=activeCapacity(await tx.productionApsBaseline.findMany(activeCapacityQuery));
+    const active=await tx.productionApsBaseline.findMany(activeCapacityQuery);
+    const capacity=activeCapacity(active);
     const result=planKits(kits,slots,now,horizon,buffer,verified,capacity);
     const orderCoverage=orderInputs===undefined?undefined:summarizeApsOrders(orderInputs,result.kits,verified);
-    return {...result,...(orderCoverage===undefined?{}:{orderCoverage}),...(verified===undefined?{}:{verifiedPreparedCount:verified.size}),asOf:now.toISOString(),horizon:horizon.toISOString(),days:query.days,buffer,activeBaselineCount:capacity.orderIds.size,bookingCount:bookings.length,candidateCount:candidates.length,slotCount:slots.length,diagnostics:Object.entries(diagnostics).map(([reason,count])=>({reason,count})),mode:"READ_ONLY_SCENARIO" as const};
+    const learned=adaptive?await readAdaptiveRates(tx,slots,adaptiveStandards,now):undefined;
+    const comparison=comparisonPriority===undefined?undefined:compareApsScenarios({kits,slots,now,horizon,buffer,verified,capacity,bounds,priorityNumbers:comparisonPriority,orders:orderInputs??[],standard:result,adaptive:learned});
+    const draft=draftRequest===undefined?undefined:buildApsDraft({kits,slots,now,horizon,buffer,verified,capacity,orders:orderInputs??[],...draftRequest});
+    const resources=suggestResources?await suggestAdditionalResources(tx,kits,slots,bookings.map(b=>({machineId:b.machineId,operatorId:b.operatorUserId,start:b.session.startsAt,end:b.session.endsAt})),capacity,query,result,orderInputs??[],verified):undefined;
+    const supplyScenario=supplySnapshot===undefined?undefined:buildSupplyScenario({kits,slots,orders:orderInputs??[],now,horizon,buffer,verified:verified??new Set<string>(),capacity,standard:result,snapshot:supplySnapshot});
+    let recovery:ReturnType<typeof buildRecovery>|undefined;
+    let wipRecovery:ReturnType<typeof buildWipRecovery>|undefined;
+    if(recoveryBaselineId!==undefined){
+      const baseline=await tx.productionApsBaseline.findUnique({where:{id:recoveryId(recoveryBaselineId)},select:{id:true,workOrderId:true,revokedAt:true,approvedAt:true,firstAt:true,finishAt:true,evidence:true,workOrder:{select:{orderNumber:true,status:true,plannedQuantity:true,plannedEndAt:true}}}});
+      if(!baseline||baseline.revokedAt||!capacity.orderIds.has(baseline.workOrderId))throw new ApsError("نسخه مصوب فعال یافت نشد.",409);
+      const targetSlots=slots.filter(s=>s.orderId===baseline.workOrderId);
+      const [history,leaves,downtimes]=await Promise.all([
+        wipRecoveryRequested?Promise.resolve([]):tx.materialIssueKit.findMany({where:{workOrderId:baseline.workOrderId},take:101,select:{id:true,_count:{select:{stationHandoffs:true,finishedReceipts:true,materialReturns:true}}}}),
+        tx.leaveRequest.findMany({where:{employeeUserId:{in:[...new Set(targetSlots.map(s=>s.operatorId))]},status:"APPROVED",startAt:{lt:horizon},endAt:{gt:now}},take:EVIDENCE_LIMIT+1,select:{employeeUserId:true,startAt:true,endAt:true}}),
+        tx.productionMachineDowntime.findMany({where:{assignment:{machineId:{in:[...new Set(targetSlots.map(s=>s.machineId))]}},status:{in:["REPORTED","CONFIRMED"]},startsAt:{lt:horizon},endsAt:{gt:now}},take:EVIDENCE_LIMIT+1,select:{assignment:{select:{machineId:true}},startsAt:true,endsAt:true}}),
+      ]);
+      const common={baseline:{...baseline,workOrder:{...baseline.workOrder,plannedQuantity:baseline.workOrder.plannedQuantity.toString()}},active,kits,orders:orderInputs??[],slots,blocks:[...leaves.map(l=>({operatorId:l.employeeUserId,start:l.startAt,end:l.endAt})),...downtimes.map(d=>({machineId:d.assignment.machineId,start:d.startsAt,end:d.endsAt}))],standard:result,now,horizon,buffer,verified:verified??new Set<string>()};
+      if(wipRecoveryRequested){
+        const [progress,actual,open]=await Promise.all([
+          tx.materialIssueKit.findMany({where:{workOrderId:baseline.workOrderId},take:101,select:{id:true,workOrderId:true,sequence:true,targetFinishedPieces:true,status:true,acceptedAt:true,_count:{select:{stationHandoffs:true,finishedReceipts:true,materialReturns:true}}}}),
+          tx.productionStationHandoff.findMany({where:{kit:{workOrderId:baseline.workOrderId}},take:DEVIATION_LIMIT+1,select:{id:true,kitId:true,routingStepId:true,assignmentId:true,sequence:true,status:true,inputUnit:true,outputUnit:true,inputQuantity:true,goodQuantity:true,rejectedQuantity:true,acceptedByUserId:true,submittedByUserId:true,verifiedByUserId:true,acceptedAt:true,submittedAt:true,verifiedAt:true,assignment:{select:{machineId:true,operatorUserId:true,sessionId:true,routingStepId:true,session:{select:{workOrderId:true}}}}}}),
+          tx.productionStationHandoff.findMany({where:{status:{in:["OFFERED","ACCEPTED","SUBMITTED"]},assignment:{OR:[{machineId:{in:[...new Set(targetSlots.map(s=>s.machineId))]}},{operatorUserId:{in:[...new Set(targetSlots.map(s=>s.operatorId))]}}]}},take:EVIDENCE_LIMIT+1,select:{assignment:{select:{machineId:true,operatorUserId:true}}}}),
+        ]);
+        bound(actual.length,DEVIATION_LIMIT,"سوابق اجرای دستور بیش از سقف است.");
+        const reports=await tx.productionMaterialReport.findMany({where:{handoffId:{in:actual.map(h=>h.id)}},take:DEVIATION_LIMIT+1,select:{id:true,handoffId:true,revision:true,status:true,reportedByUserId:true,reviewedByUserId:true,reviewedAt:true,createdAt:true}});
+        wipRecovery=buildWipRecovery({...common,history:progress,materialReports:reports,handoffs:actual.map(h=>({id:h.id,kitId:h.kitId,routingStepId:h.routingStepId,assignmentId:h.assignmentId,sequence:h.sequence,status:h.status,inputUnit:h.inputUnit,outputUnit:h.outputUnit,input:h.inputQuantity.toString(),good:h.goodQuantity?.toString()??null,rejected:h.rejectedQuantity?.toString()??null,acceptedByUserId:h.acceptedByUserId,submittedByUserId:h.submittedByUserId,verifiedByUserId:h.verifiedByUserId,acceptedAt:h.acceptedAt,submittedAt:h.submittedAt,verifiedAt:h.verifiedAt,assignment:h.assignment})),openResources:open.map(h=>({machineId:h.assignment.machineId,operatorId:h.assignment.operatorUserId}))});
+      }else recovery=buildRecovery({...common,history});
+    }
+    return {...result,...(wipRecovery===undefined?{}:{wipRecovery}),...(recovery===undefined?{}:{recovery}),...(supplyScenario===undefined?{}:{supplyScenario}),...(resources===undefined?{}:{resources}),...(draft===undefined?{}:{draft}),...(comparison===undefined?{}:{comparison}),...(orderCoverage===undefined?{}:{orderCoverage}),...(verified===undefined?{}:{verifiedPreparedCount:verified.size}),asOf:now.toISOString(),horizon:horizon.toISOString(),days:query.days,buffer,activeBaselineCount:capacity.orderIds.size,bookingCount:bookings.length,candidateCount:candidates.length,slotCount:slots.length,diagnostics:Object.entries(diagnostics).map(([reason,count])=>({reason,count})),mode:"READ_ONLY_SCENARIO" as const};
+}
+
+// Separate, non-approvable simulation. All new candidates occupy an entire existing session.
+async function suggestAdditionalResources(tx:Prisma.TransactionClient,kits:readonly Kit[],slots:readonly Slot[],bookings:readonly {machineId:string;operatorId:string;start:Date;end:Date}[],capacity:ApsCapacity,query:ReturnType<typeof parseApsQuery>,before:ReturnType<typeof planKits>,orders:Parameters<typeof summarizeApsOrders>[0],verified?:ReadonlySet<string>){
+  const {now,horizon,buffer}=query;
+  const missing=new Set(before.kits.filter(k=>k.reason==='NO_SLOT').map(k=>k.orderId));
+  const needed=new Map(kits.filter(k=>missing.has(k.orderId)).map(k=>[k.orderId,k]));
+  const candidates:ResourceCandidate[]=[];
+  const diagnostics:Record<string,number>={};
+  const reject=(r:string)=>{diagnostics[r]=(diagnostics[r]??0)+1;};
+  let sessionCount=0;
+  if(needed.size){
+    const sessions=await tx.productionShiftSession.findMany({where:{workOrderId:{in:[...needed.keys()]},startsAt:{gte:now,lt:horizon},endsAt:{lte:horizon},workOrder:{status:{in:['RELEASED','IN_PROGRESS']}}},select:{id:true,workOrderId:true,workDate:true,workShiftId:true,startsAt:true,endsAt:true},take:51,orderBy:[{startsAt:'asc'},{id:'asc'}]});
+    bound(sessions.length,50,'بیش از ۵۰ جلسه برای پیشنهاد منابع؛ افق را کوتاه کنید.');sessionCount=sessions.length;
+    const stepIds=[...new Set([...needed.values()].flatMap(k=>k.steps.map(s=>s.id)))];
+    const qualifications=await tx.productionOperatorQualification.findMany({where:{enabled:true,routingStepId:{in:stepIds},machine:{status:'ACTIVE',managedAssignments:true},operator:{isActive:true,accessLevel:'ERP'}},select:{operatorUserId:true,machineId:true,routingStepId:true,machine:{select:{name:true,status:true,managedAssignments:true,workCenterCode:true}},operator:{select:{fullName:true,isActive:true,accessLevel:true,employeeProfile:{select:{employmentStatus:true}}}}},take:601});
+    bound(qualifications.length,600,'شواهد صلاحیت برای پیشنهاد منابع بیش از سقف است.');
+    const operators=[...new Set(qualifications.map(q=>q.operatorUserId))],machines=[...new Set(qualifications.map(q=>q.machineId))];
+    bound(operators.length,80,'بیش از ۸۰ اپراتور برای پیشنهاد منابع.');
+    if(qualifications.length&&sessions.length){
+      const [memberships,segments,rateRows,operatorGrants,capacities]=await Promise.all([
+        tx.employeeAssignment.findMany({where:{userId:{in:operators},status:'ACTIVE',startDate:{lte:horizon},OR:[{endDate:null},{endDate:{gte:now}}]},select:{userId:true,startDate:true,endDate:true},take:3001}),
+        tx.employeeShiftScheduleSegment.findMany({where:{schedule:{employeeUserId:{in:operators},status:'APPROVED'},startsAt:{lt:horizon},endsAt:{gt:now}},select:{schedule:{select:{employeeUserId:true}},workDate:true,workShiftId:true,startsAt:true,endsAt:true},take:3001}),
+        tx.productionOperationStandard.findMany({where:{machineId:{in:machines},routingStepId:{in:stepIds},status:{in:['ACTIVE','RETIRED']},activatedAt:{lte:now}},select:{id:true,machineId:true,routingStepId:true,status:true,outputUnit:true,goodPerHour:true,version:true,activatedAt:true,createdByUserId:true,approvedByUserId:true},take:3001}),
+        Promise.all(operators.map(async id=>({id,allowed:(await checkPermission({userId:id,permission:'production.work_order.view'},tx)).allowed}))),
+        tx.productionOperatorCapacity.findMany({where:{operatorUserId:{in:operators}},select:{operatorUserId:true,maxMachines:true}}),
+      ]);
+      for(const rows of [memberships,segments,rateRows])bound(rows.length,3000,'شواهد منابع بیش از سقف است.');
+      const rates:Rate[]=rateRows.map(r=>({id:r.id,machineId:r.machineId,stepId:r.routingStepId,status:r.status,unit:r.outputUnit,rate:r.goodPerHour.toString(),version:r.version,activated:r.activatedAt,creator:r.createdByUserId,approver:r.approvedByUserId}));
+      const hrCache=new Map<string,Awaited<ReturnType<typeof productionHolidaySchedule>>>();
+      const leaveCache=new Map<string,boolean>();
+      let evaluations=0;
+      for(const s of sessions){
+        const k=needed.get(s.workOrderId);
+        if(!k||s.startsAt<now||s.endsAt>horizon||!(s.startsAt<s.endsAt)||+s.endsAt-+s.startsAt>16*3600000){reject('INVALID_SESSION');continue;}
+        for(const step of k.steps){
+          if(slots.some(x=>x.sessionId===s.id&&x.stepId===step.id))continue;
+          const qs=qualifications.filter(q=>q.routingStepId===step.id);
+          if(!qs.length)reject('NO_QUALIFICATION');
+          for(const q of qs){
+            bound(++evaluations,1500,'تعداد ترکیب‌های منابع بیش از سقف است؛ افق را کوتاه کنید.');
+            const machine=q.machine,operator=q.operator,op=q.operatorUserId;
+            if(!machine||machine.status!=='ACTIVE'||!machine.managedAssignments||!step.workCenterCode||machine.workCenterCode!==step.workCenterCode){reject('MACHINE_UNAVAILABLE');continue;}
+            const max=capacities.find(c=>c.operatorUserId===op)?.maxMachines??1;
+            if(!operator||!operator.isActive||operator.accessLevel!=='ERP'||(operator.employeeProfile&&operator.employeeProfile.employmentStatus!=='ACTIVE')||!operatorGrants.some(g=>g.id===op&&g.allowed)||!memberships.some(m=>m.userId===op&&m.startDate<=s.startsAt&&(!m.endDate||m.endDate>=s.endsAt))||!Number.isInteger(max)||max<1||max>8){reject('OPERATOR_UNAVAILABLE');continue;}
+            if(bookings.some(b=>(b.machineId===q.machineId||b.operatorId===op)&&b.start<s.endsAt&&s.startsAt<b.end)||assignmentCapacityConflict(capacity,{machineId:q.machineId,operatorId:op,start:s.startsAt,end:s.endsAt})){reject('BOOKED_RESOURCE');continue;}
+            const rate=activeRate(rates,q.machineId,step.id,now);if(!rate){reject('NO_ACTIVE_RATE');continue;}
+            const key=JSON.stringify([s.id,op]);
+            if(!hrCache.has(key)){
+              bound(hrCache.size+1,200,'تعداد بررسی‌های شیفت بیش از سقف است؛ افق را کوتاه کنید.');
+              hrCache.set(key,await productionHolidaySchedule(tx,op,s));
+              leaveCache.set(key,!!await tx.leaveRequest.findFirst({where:{employeeUserId:op,status:'APPROVED',startAt:{lt:s.endsAt},endAt:{gt:s.startsAt}},select:{id:true}}));
+            }
+            const holiday=hrCache.get(key);
+            const own=holiday?holiday.segments:segments.filter(x=>x.schedule.employeeUserId===op&&+x.workDate===+s.workDate&&x.workShiftId===s.workShiftId&&x.startsAt<s.endsAt&&x.endsAt>s.startsAt);
+            const windows=approvedWindows(own.map(x=>({start:x.startsAt,end:x.endsAt})),s.startsAt,s.endsAt);
+            if(leaveCache.get(key)||!windows.length||!scheduleCovers(own,s.startsAt,s.endsAt,now)){reject('HR_WINDOW_MISSING');continue;}
+            const id=`virtual:${s.id}:${step.id}:${q.machineId}:${op}`;
+            candidates.push({orderId:k.orderId,orderNumber:k.orderNumber,due:k.due,sequence:step.sequence,stepId:step.id,step:step.name,sessionId:s.id,start:s.startsAt,end:s.endsAt,machineId:q.machineId,machine:machine.name,operatorId:op,operator:operator.fullName,slots:windows.map(w=>({id,orderId:k.orderId,stepId:step.id,machineId:q.machineId,machine:machine.name,operatorId:op,operator:operator.fullName,sessionId:s.id,start:w.start,end:w.end,rate:rate.rate,standardId:rate.id,version:rate.version}))});
+          }
+        }
+      }
+    }
+  }
+  const selected=selectResourceSuggestions(candidates,bookings,capacity,slots);
+  const expanded=[...slots,...selected.flatMap(c=>c.slots)];bound(expanded.length,3000,'پنجره‌های پیشنهادی بیش از سقف است.');
+  const after=planKits(kits,expanded,now,horizon,buffer,verified,capacity);
+  const used=new Set(after.operations.map(o=>o.assignmentId));
+  return {mode:'RESOURCE_SUGGESTION_ONLY' as const,sessionCount,candidateCount:candidates.length,diagnostics:Object.entries(diagnostics).map(([reason,count])=>({reason,count})),suggestions:selected.map(c=>({orderId:c.orderId,orderNumber:c.orderNumber,stepId:c.stepId,step:c.step,sessionId:c.sessionId,machineId:c.machineId,machine:c.machine,operatorId:c.operatorId,operator:c.operator,start:c.start.toISOString(),end:c.end.toISOString(),used:c.slots.some(s=>used.has(s.id))})),before,after,beforeOrders:summarizeApsOrders(orders,before.kits,verified),afterOrders:summarizeApsOrders(orders,after.kits,verified),beforeBlockers:resourceBlockers(before),afterBlockers:resourceBlockers(after)};
 }
